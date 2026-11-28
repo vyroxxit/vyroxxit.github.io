@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Contract generator | VYROXX IT</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{var th=localStorage.getItem("vx-theme");if(/^(light|dark|legend|hacker)$/.test(th))document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
+<link rel="stylesheet" href="arsenal.css?v=1">
+<style>
+html{zoom:1!important}
+body{background:var(--bg);min-height:100vh}
+.wrap2{width:min(1500px,96%);margin:0 auto;padding:10px 0 60px}
+.cg{display:grid;grid-template-columns:minmax(340px,500px) 1fr;gap:22px;align-items:start}
+.fp{display:grid;gap:16px}
+.fc{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--surface)}
+.fc h2{margin:0 0 12px;font-size:19px}.fc .hint{color:var(--muted);font-size:14px;margin:-6px 0 12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2 .full{grid-column:1/-1}
+.fc label.l{display:block;font-size:13.5px;font-weight:600;margin:0 0 3px;color:var(--muted)}
+.fc input,.fc select,.fc textarea{width:100%;font:inherit;font-size:15.5px;color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,var(--surface));border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.fc textarea{min-height:76px;resize:vertical}
+.fc input:focus,.fc select:focus,.fc textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.fc input[type=checkbox]{width:auto}
+.seg2{display:flex;gap:6px;flex-wrap:wrap}.seg2 button{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:7px 16px;border-radius:10px;cursor:pointer}
+.seg2 button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.sg{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px}
+.sg h4{margin:10px 0 4px;color:var(--accent);font-size:13.5px;letter-spacing:.04em}
+.sg label{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:14.5px;cursor:pointer;line-height:1.5}
+.sg small{display:block;color:var(--muted)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:10px;background:color-mix(in srgb,var(--bg) 92%,transparent);padding:10px;border:1px solid var(--line);border-radius:16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btns .btn{flex:1;text-align:center;min-width:130px}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.pv{position:sticky;top:10px}
+.pvh{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 10px;color:var(--muted)}
+#view{background:color-mix(in srgb,var(--ink) 9%,var(--bg));border-radius:16px;padding:14px;overflow:auto;max-height:calc(100vh - 90px)}
+#view .pg{margin:0 auto 14px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+#meas{position:absolute;left:-12000px;top:0;width:794px}
+.rl{display:grid;gap:6px;margin-top:8px}.rl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:6px 0;font-size:13.5px}.rl b{direction:ltr}
+.nt2{border:1px solid color-mix(in srgb,#E8A317 60%,var(--line));background:color-mix(in srgb,#E8A317 10%,transparent);border-radius:14px;padding:12px 16px;line-height:1.8;margin-bottom:16px;font-size:14.5px}
+.gate{min-height:55vh;display:grid;place-items:center;text-align:center}.gate .box{max-width:460px}
+.hid{display:none!important}
+/* ---------- the paper ---------- */
+.pg{width:794px;height:1123px;background:#fff;color:#161616;display:flex;flex-direction:column;font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;font-size:12.6px;line-height:1.72;box-sizing:border-box;text-align:start}
+.pg *{box-sizing:border-box}
+.ph.first{display:flex;align-items:center;gap:16px;border-bottom:3px solid #0F8B8D;padding:34px 52px 14px}
+.ph.first svg{width:40px;height:52px;flex:none}
+.ph .nm{font-weight:700;font-size:22px;letter-spacing:.14em;direction:ltr;text-align:start}.ph .nm b{color:#0F8B8D;font-weight:700}
+.ph .ct2{font-size:11px;color:#555;direction:ltr;text-align:start}
+.ph.small{padding:22px 52px 6px;margin:0;font-size:10.5px;color:#666;border-bottom:1px solid #ddd;display:flex;justify-content:space-between}
+.pb{flex:1;padding:14px 52px 6px;overflow:hidden}
+.pf{margin:0 52px 26px;padding-top:8px;border-top:1px solid #ccc;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#555}
+.pf .ini i{display:inline-block;width:34px;height:20px;border:1px solid #888;margin-inline-start:6px;vertical-align:middle}
+.pg h1.ct{text-align:center;font-size:21px;margin:4px 0 8px;letter-spacing:.03em;line-height:1.3}
+.pg .cm{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;border:1px solid #bbb;border-radius:6px;padding:6px 12px;margin-bottom:10px}
+.pg h2.sh{font-size:13.2px;letter-spacing:.05em;margin:12px 0 6px;padding:3px 10px;background:#eaf5f5;border-inline-start:4px solid #0F8B8D;line-height:1.5}
+.pg .party{margin:5px 0;text-align:justify}
+.pg .dots{display:inline-block;border-bottom:1px dotted #333;height:1.05em;vertical-align:baseline}
+.pg .v{font-weight:700}
+.pg .art{margin:0 0 7px}.pg .art h3{font-size:12.4px;margin:0 0 1px;line-height:1.5}.pg .art p{margin:0;text-align:justify}
+.pg .sv{margin:3px 0 5px}.pg .sv ul{margin:2px 0 4px;padding-inline-start:20px}.pg .sv li{margin:0}
+.pg table.tt{width:100%;border-collapse:collapse;margin:6px 0}.pg table.tt td{border:1px solid #aaa;padding:4px 9px;vertical-align:top}.pg table.tt td:first-child{width:36%;background:#f4f4f4;font-weight:600}
+.pg .sig{display:flex;justify-content:space-between;gap:26px;margin-top:8px}.pg .sig>div{flex:1;border:1px solid #888;border-radius:6px;padding:8px 10px;height:118px;font-size:12px}
+.pg .sig small{display:block;color:#666;font-size:10.5px;margin-top:2px}
+.pg .rd{margin:10px 0 4px;text-align:justify}
+.pg .agree{font-weight:700;margin:10px 0 4px}
+@media print{
+ @page{size:A4;margin:0}
+ html{zoom:1!important}body{background:#fff!important}
+ .noprint{display:none!important}.wrap2{width:auto;padding:0}.cg{display:block}.pv{position:static}.pvh{display:none}
+ #view{background:none;padding:0;max-height:none;overflow:visible;zoom:1!important}
+ #view .pg{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+ #view .pg:last-child{break-after:auto;page-break-after:auto}
+}
+@media (max-width:1000px){.cg{grid-template-columns:1fr}.pv{position:static}#view{max-height:none}}
+</style>
+</head>
+<body style="--c:var(--accent);--on:var(--on-accent)">
+
+<div class="wrap2">
+<header class="top noprint" style="padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+  <a class="logo" href="/" aria-label="VYROXX IT"><svg viewBox="135 96 130 204" aria-hidden="true"><path d="M200 135 L255 155 V215 C255 250 230 275 200 292 C170 275 145 250 145 215 V155 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round"/><path d="M172 182 L200 240 L228 182" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="166" r="7" fill="var(--hot)"/><path d="M168 128 L178 104 L200 120 L222 104 L232 128 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/></svg><span>VYROXX <b>IT</b></span></a>
+  <div class="tools"><span id="who" class="mono" style="color:var(--muted);font-size:14px;direction:ltr"></span><button class="btn alt sm hid" id="out" type="button" data-t="Sign out"></button>
+    <div class="seg" id="seg" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ar">ع</button><button type="button" data-l="fr">FR</button><button type="button" data-l="es">ES</button></div>
+    <button class="theme" id="theme" type="button" aria-label="Theme"></button></div>
+</header>
+
+<section id="gate" class="gate"><div class="box"><h1 style="margin:0 0 8px" data-t="Contract generator"></h1>
+  <p id="gmsg" style="color:var(--muted)" data-t="This page is for the administrator and authorized staff only."></p>
+  <button class="btn" id="in" type="button" data-t="Sign in with Google"></button><p id="gerr" style="color:var(--hot);min-height:1.6em"></p></div></section>
+
+<main id="app" class="hid">
+  <div style="margin-bottom:16px"><span class="tp-eyebrow" data-t="CONTRACTS"></span><h1 style="font-size:clamp(30px,4vw,48px);margin:8px 0 6px" data-t="Contract generator"></h1>
+  <p style="color:var(--muted);max-width:60em;margin:0" data-t="Create a protective service contract as a PDF in the client’s language. Fill in what you know; anything left blank prints as a line the client can handwrite."></p></div>
+  <div class="nt2 noprint" data-t="Legal note: this is a template, not legal advice. Have a Moroccan lawyer review it before you rely on it, because mandatory law can limit some clauses (for example limits of liability)."></div>
+  <div class="cg">
+   <div class="fp noprint">
+    <section class="fc"><h2 data-t="1 · Language and type"></h2>
+      <label class="l" data-t="Contract language"></label><div class="seg2" id="lg"><button type="button" data-lc="ar">العربية</button><button type="button" data-lc="fr">Français</button><button type="button" data-lc="en">English</button><button type="button" data-lc="es">Español</button></div>
+      <label class="l" style="margin-top:12px" data-t="Contract type"></label><div class="seg2" id="ty"><button type="button" data-ty="ind" data-t="Individual"></button><button type="button" data-ty="biz" data-t="Business"></button></div></section>
+    <section class="fc"><h2 data-t="2 · Services"></h2><p class="hint" data-t="Choose one or more services."></p>
+      <input id="sq" type="text" data-ph="Search services…" autocomplete="off"><div class="sg" id="sl"></div></section>
+    <section class="fc"><h2 data-t="3 · Client details"></h2><p class="hint" data-t="Leave blank to let the client handwrite it on the printed contract."></p>
+      <div id="fi" class="g2"><div class="full"><label class="l" data-t="Full name"></label><input id="c_name"></div><div><label class="l" data-t="National ID (CIN)"></label><input id="c_cin" class="mono" style="direction:ltr"></div><div><label class="l" data-t="Address (city)"></label><input id="c_addr"></div><div><label class="l" data-t="Phone"></label><input id="c_phone" style="direction:ltr"></div><div><label class="l" data-t="Email"></label><input id="c_email" type="email" style="direction:ltr"></div></div>
+      <div id="fb" class="g2 hid"><div class="full"><label class="l" data-t="Company name"></label><input id="b_co"></div><div><label class="l" data-t="Legal form"></label><input id="b_form"></div><div><label class="l" data-t="ICE number"></label><input id="b_ice" style="direction:ltr"></div><div><label class="l" data-t="Trade register (RC)"></label><input id="b_rc" style="direction:ltr"></div><div><label class="l" data-t="Address (city)"></label><input id="b_addr"></div><div><label class="l" data-t="Phone"></label><input id="b_phone" style="direction:ltr"></div><div><label class="l" data-t="Email"></label><input id="b_email" type="email" style="direction:ltr"></div><div><label class="l" data-t="Representative name"></label><input id="b_rep"></div><div><label class="l" data-t="Capacity / title"></label><input id="b_cap"></div><div class="full"><label class="l" data-t="Representative CIN"></label><input id="b_repcin" style="direction:ltr"></div></div></section>
+    <section class="fc"><h2 data-t="4 · Terms"></h2>
+      <div id="ti" class="g2"><div><label class="l" data-t="Total price"></label><input id="t_price" inputmode="decimal" style="direction:ltr"></div><div><label class="l" data-t="Currency"></label><select id="t_cur" class="cur"><option>MAD</option><option>EUR</option><option>USD</option></select></div><div><label class="l" data-t="Deposit"></label><input id="t_dep" inputmode="decimal" style="direction:ltr"></div><div><label class="l" data-t="Payment method"></label><input id="t_meth"></div><div class="full"><label class="l" data-t="Delivery / duration"></label><input id="t_dur"></div></div>
+      <div id="tb" class="g2 hid"><div><label class="l" data-t="Fee (excl. VAT)"></label><input id="t_fee" inputmode="decimal" style="direction:ltr"></div><div><label class="l" data-t="Billing"></label><select id="t_bill"><option value="one" data-t="One-time">One-time</option><option value="mon" data-t="Monthly">Monthly</option><option value="yea" data-t="Yearly">Yearly</option></select></div><div><label class="l" data-t="Start date"></label><input id="t_start" type="date"></div><div><label class="l" data-t="Initial term (months)"></label><input id="t_term" inputmode="numeric" value="12"></div><div><label class="l" data-t="Notice period (days)"></label><input id="t_notice" inputmode="numeric" value="30"></div><div><label class="l" data-t="Pay within (days)"></label><input id="t_pay" inputmode="numeric" value="15"></div></div>
+      <div class="g2" style="margin-top:10px"><div class="full"><label class="l" data-t="Specific details agreed (optional)"></label><textarea id="t_det"></textarea></div>
+      <div class="full"><label class="chk" style="display:flex;gap:8px;align-items:center;font-size:14.5px"><input type="checkbox" id="t_annex"> <span data-t="Include the equipment receipt annex"></span></label></div>
+      <div class="full" id="eq"><label class="l" data-t="Equipment (optional)"></label><textarea id="t_equip" data-ph="Device, serial, problem, condition, accessories"></textarea></div></div></section>
+    <section class="fc"><h2 data-t="5 · Contract info"></h2><div class="g2"><div class="full"><label class="l" data-t="Contract number"></label><input id="m_ref" class="mono" style="direction:ltr"></div><div><label class="l" data-t="Date"></label><input id="m_date" type="date"></div><div><label class="l" data-t="Place"></label><input id="m_place"></div></div></section>
+    <details class="fc"><summary style="cursor:pointer;font-weight:700;font-size:17px" data-t="Your details (saved on this device only)"></summary><div class="g2" style="margin-top:12px"><div class="full"><label class="l" data-t="Business name"></label><input id="p_name"></div><div><label class="l" data-t="Manager / owner"></label><input id="p_owner"></div><div><label class="l" data-t="ICE / registration"></label><input id="p_reg"></div><div class="full"><label class="l" data-t="Address"></label><input id="p_addr"></div><div><label class="l" data-t="Phone"></label><input id="p_phone" style="direction:ltr"></div><div><label class="l" data-t="Email"></label><input id="p_email" style="direction:ltr"></div><div><label class="l" data-t="Jurisdiction city"></label><input id="p_city"></div><div><label class="l" data-t="Workmanship guarantee (days)"></label><input id="p_days" inputmode="numeric"></div></div></details>
+    <section class="fc"><h2 data-t="Contract register"></h2><p class="hint" data-t="Only the number, date, type, language and services are saved. Never the client’s personal data."></p>
+      <label class="chk" style="display:flex;gap:8px;align-items:center;font-size:14.5px"><input type="checkbox" id="rg" checked> <span data-t="Save it in the contract register"></span></label>
+      <div style="margin-top:10px"><button class="btn alt sm" id="rr" type="button" data-t="Refresh"></button></div><div class="rl" id="rl"></div></section>
+    <div class="btns"><button class="btn" id="dl" type="button" data-t="Download PDF"></button><button class="btn alt" id="pr" type="button" data-t="Print"></button><button class="btn alt" id="rs" type="button" data-t="Reset form"></button></div>
+   </div>
+   <div class="pv"><div class="pvh noprint"><b data-t="Live preview"></b><span id="pc"></span></div><div id="view"></div></div>
+  </div>
+</main>
+<div id="meas" aria-hidden="true"></div>
+</div>
+<div class="ts" id="ts" role="status"><span></span></div>
+
+<script src="arsenal-ui.js"></script>
+<script src="vx-control-contracts-data-7c41e92b5d08.js"></script>
+<script src="services-data.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,collection,query,orderBy,limit,getDocs,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const FB={apiKey:"AIzaSyDcRn9c0mtFmGt_fKZh5KKEM6_kbZq6_e0",authDomain:"vyroxx-it.firebaseapp.com",projectId:"vyroxx-it",appId:"1:546399615544:web:5da34c579291fdc0c6c4cd"};
+const OWNER="vyroxxvx@gmail.com";
+const app=initializeApp(FB),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id),T=VXA.T,esc=VXA.esc;
+VXA.add({"__title": ["مولّد العقود | VYROXX IT", "Contract generator | VYROXX IT", "Générateur de contrats | VYROXX IT", "Generador de contratos | VYROXX IT"], "CONTRACTS": ["العقود", "CONTRACTS", "CONTRATS", "CONTRATOS"], "Contract generator": ["مولّد العقود", "Contract generator", "Générateur de contrats", "Generador de contratos"], "Create a protective service contract as a PDF in the client’s language. Fill in what you know; anything left blank prints as a line the client can handwrite.": ["أنشئ عقد خدمة يحميك بصيغة PDF بلغة العميل. املأ ما تعرفه، وكل ما تتركه فارغًا يُطبع خطًّا ليكتبه العميل بيده.", "Create a protective service contract as a PDF in the client’s language. Fill in what you know; anything left blank prints as a line the client can handwrite.", "Créez un contrat de service protecteur en PDF dans la langue du client. Remplissez ce que vous savez ; tout champ vide s’imprime comme une ligne que le client écrira à la main.", "Crea un contrato de servicio protector en PDF en el idioma del cliente. Rellena lo que sepas; lo que dejes en blanco se imprime como una línea para que el cliente lo escriba a mano."], "Sign in with Google": ["تسجيل الدخول بحساب Google", "Sign in with Google", "Se connecter avec Google", "Iniciar sesión con Google"], "This page is for the administrator and authorized staff only.": ["هذه الصفحة للمدير والموظفين المخوَّلين فقط.", "This page is for the administrator and authorized staff only.", "Cette page est réservée à l’administrateur et au personnel autorisé.", "Esta página es solo para el administrador y el personal autorizado."], "You don’t have permission to use the contracts tool.": ["ليست لديك صلاحية استعمال أداة العقود.", "You don’t have permission to use the contracts tool.", "Vous n’avez pas la permission d’utiliser l’outil de contrats.", "No tienes permiso para usar la herramienta de contratos."], "Sign out": ["تسجيل الخروج", "Sign out", "Se déconnecter", "Cerrar sesión"], "Loading…": ["جارٍ التحميل…", "Loading…", "Chargement…", "Cargando…"], "1 · Language and type": ["1 · اللغة والنوع", "1 · Language and type", "1 · Langue et type", "1 · Idioma y tipo"], "Contract language": ["لغة العقد", "Contract language", "Langue du contrat", "Idioma del contrato"], "Contract type": ["نوع العقد", "Contract type", "Type de contrat", "Tipo de contrato"], "Individual": ["فرد", "Individual", "Particulier", "Particular"], "Business": ["شركة", "Business", "Entreprise", "Empresa"], "2 · Services": ["2 · الخدمات", "2 · Services", "2 · Services", "2 · Servicios"], "Search services…": ["ابحث في الخدمات…", "Search services…", "Rechercher des services…", "Buscar servicios…"], "Choose one or more services.": ["اختر خدمة أو أكثر.", "Choose one or more services.", "Choisissez un ou plusieurs services.", "Elige uno o más servicios."], "IT Support & Maintenance": ["الدعم التقني والصيانة", "IT Support & Maintenance", "Support & maintenance informatique", "Soporte y mantenimiento TI"], "Web & App Development": ["تطوير الويب والتطبيقات", "Web & App Development", "Développement web et applications", "Desarrollo web y de aplicaciones"], "Cybersecurity": ["الأمن السيبراني", "Cybersecurity", "Cybersécurité", "Ciberseguridad"], "Business services": ["خدمات الشركات", "Business services", "Services pour entreprises", "Servicios para empresas"], "3 · Client details": ["3 · بيانات العميل", "3 · Client details", "3 · Coordonnées du client", "3 · Datos del cliente"], "Leave blank to let the client handwrite it on the printed contract.": ["اتركه فارغًا ليكتبه العميل بيده على العقد المطبوع.", "Leave blank to let the client handwrite it on the printed contract.", "Laissez vide pour que le client l’écrive à la main sur le contrat imprimé.", "Déjalo en blanco para que el cliente lo escriba a mano en el contrato impreso."], "Full name": ["الاسم الكامل", "Full name", "Nom et prénom", "Nombre y apellidos"], "National ID (CIN)": ["البطاقة الوطنية (CIN)", "National ID (CIN)", "Carte nationale (CIN)", "Documento nacional (CIN)"], "Address (city)": ["العنوان (المدينة)", "Address (city)", "Adresse (ville)", "Dirección (ciudad)"], "Phone": ["الهاتف", "Phone", "Téléphone", "Teléfono"], "Email": ["البريد الإلكتروني", "Email", "E-mail", "Correo electrónico"], "Company name": ["اسم الشركة", "Company name", "Raison sociale", "Razón social"], "Legal form": ["الشكل القانوني", "Legal form", "Forme juridique", "Forma jurídica"], "ICE number": ["رقم ICE", "ICE number", "N° ICE", "N.º ICE"], "Trade register (RC)": ["السجل التجاري (RC)", "Trade register (RC)", "Registre de commerce (RC)", "Registro mercantil (RC)"], "Representative name": ["اسم الممثل", "Representative name", "Nom du représentant", "Nombre del representante"], "Capacity / title": ["الصفة", "Capacity / title", "Qualité / fonction", "Cargo / calidad"], "Representative CIN": ["بطاقة الممثل", "Representative CIN", "CIN du représentant", "CIN del representante"], "4 · Terms": ["4 · الشروط المالية", "4 · Terms", "4 · Conditions", "4 · Condiciones"], "Total price": ["الثمن الإجمالي", "Total price", "Prix total", "Precio total"], "Currency": ["العملة", "Currency", "Devise", "Moneda"], "Deposit": ["التسبيق", "Deposit", "Acompte", "Anticipo"], "Payment method": ["طريقة الأداء", "Payment method", "Mode de paiement", "Forma de pago"], "Delivery / duration": ["التسليم / المدة", "Delivery / duration", "Livraison / durée", "Entrega / duración"], "Fee (excl. VAT)": ["الأتعاب (دون ضريبة)", "Fee (excl. VAT)", "Honoraires (HT)", "Honorarios (sin IVA)"], "Billing": ["الفوترة", "Billing", "Facturation", "Facturación"], "One-time": ["دفعة واحدة", "One-time", "Forfait unique", "Pago único"], "Monthly": ["شهريًا", "Monthly", "Mensuelle", "Mensual"], "Yearly": ["سنويًا", "Yearly", "Annuelle", "Anual"], "Start date": ["تاريخ البدء", "Start date", "Date de début", "Fecha de inicio"], "Initial term (months)": ["المدة الأولية (أشهر)", "Initial term (months)", "Durée initiale (mois)", "Duración inicial (meses)"], "Notice period (days)": ["أجل الإشعار (أيام)", "Notice period (days)", "Préavis (jours)", "Preaviso (días)"], "Pay within (days)": ["الأداء داخل (أيام)", "Pay within (days)", "Paiement sous (jours)", "Pago en (días)"], "Specific details agreed (optional)": ["تفاصيل خاصة متفق عليها (اختياري)", "Specific details agreed (optional)", "Précisions convenues (facultatif)", "Detalles acordados (opcional)"], "Include the equipment receipt annex": ["أضف ملحق وصل استلام المعدات", "Include the equipment receipt annex", "Inclure l’annexe récépissé de matériel", "Incluir el anexo de recibo de equipo"], "Equipment (optional)": ["المعدات (اختياري)", "Equipment (optional)", "Matériel (facultatif)", "Equipo (opcional)"], "Device, serial, problem, condition, accessories": ["الجهاز والرقم التسلسلي والعطل والحالة والملحقات", "Device, serial, problem, condition, accessories", "Appareil, n° de série, problème, état, accessoires", "Dispositivo, serie, problema, estado, accesorios"], "5 · Contract info": ["5 · بيانات العقد", "5 · Contract info", "5 · Informations du contrat", "5 · Datos del contrato"], "Contract number": ["رقم العقد", "Contract number", "N° de contrat", "N.º de contrato"], "Date": ["التاريخ", "Date", "Date", "Fecha"], "Place": ["المكان", "Place", "Lieu", "Lugar"], "Your details (saved on this device only)": ["بياناتك أنت (تُحفظ على هذا الجهاز فقط)", "Your details (saved on this device only)", "Vos informations (enregistrées sur cet appareil uniquement)", "Tus datos (guardados solo en este dispositivo)"], "Business name": ["الاسم التجاري", "Business name", "Nom commercial", "Nombre comercial"], "Manager / owner": ["المسؤول / المالك", "Manager / owner", "Gérant / propriétaire", "Gerente / propietario"], "Address": ["العنوان", "Address", "Adresse", "Dirección"], "ICE / registration": ["ICE / التسجيل", "ICE / registration", "ICE / immatriculation", "ICE / inscripción"], "Jurisdiction city": ["مدينة الاختصاص", "Jurisdiction city", "Ville de juridiction", "Ciudad de jurisdicción"], "Workmanship guarantee (days)": ["ضمان جودة العمل (أيام)", "Workmanship guarantee (days)", "Garantie de la prestation (jours)", "Garantía del trabajo (días)"], "Download PDF": ["تحميل PDF", "Download PDF", "Télécharger le PDF", "Descargar PDF"], "Print": ["طباعة", "Print", "Imprimer", "Imprimir"], "Save it in the contract register": ["احفظه في سجل العقود", "Save it in the contract register", "L’enregistrer dans le registre des contrats", "Guardarlo en el registro de contratos"], "Reset form": ["مسح النموذج", "Reset form", "Réinitialiser", "Restablecer"], "Generating the PDF…": ["جارٍ إنشاء PDF…", "Generating the PDF…", "Création du PDF…", "Generando el PDF…"], "Live preview": ["معاينة مباشرة", "Live preview", "Aperçu en direct", "Vista previa"], "pages": ["صفحات", "pages", "pages", "páginas"], "Contract register": ["سجل العقود", "Contract register", "Registre des contrats", "Registro de contratos"], "Only the number, date, type, language and services are saved. Never the client’s personal data.": ["يُحفظ فقط الرقم والتاريخ والنوع واللغة والخدمات. ولا تُحفظ أبدًا بيانات العميل الشخصية.", "Only the number, date, type, language and services are saved. Never the client’s personal data.", "Seuls le numéro, la date, le type, la langue et les services sont enregistrés. Jamais les données personnelles du client.", "Solo se guardan el número, la fecha, el tipo, el idioma y los servicios. Nunca los datos personales del cliente."], "Refresh": ["تحديث", "Refresh", "Actualiser", "Actualizar"], "No contracts yet.": ["لا توجد عقود بعد.", "No contracts yet.", "Aucun contrat pour l’instant.", "Aún no hay contratos."], "Saved in the register": ["حُفظ في السجل", "Saved in the register", "Enregistré dans le registre", "Guardado en el registro"], "Could not save to the register. The PDF was still created.": ["تعذّر الحفظ في السجل. وقد أُنشئ ملف PDF مع ذلك.", "Could not save to the register. The PDF was still created.", "Enregistrement impossible dans le registre. Le PDF a tout de même été créé.", "No se pudo guardar en el registro. El PDF se creó igualmente."], "Choose at least one service first.": ["اختر خدمة واحدة على الأقل أولًا.", "Choose at least one service first.", "Choisissez d’abord au moins un service.", "Elige primero al menos un servicio."], "Legal note: this is a template, not legal advice. Have a Moroccan lawyer review it before you rely on it, because mandatory law can limit some clauses (for example limits of liability).": ["ملاحظة قانونية: هذا نموذج وليس استشارة قانونية. اعرضه على محامٍ مغربي قبل الاعتماد عليه، لأن القانون الآمر قد يقيّد بعض البنود (مثل تحديد المسؤولية).", "Legal note: this is a template, not legal advice. Have a Moroccan lawyer review it before you rely on it, because mandatory law can limit some clauses (for example limits of liability).", "Note juridique : ceci est un modèle, pas un avis juridique. Faites-le relire par un avocat marocain avant de vous y fier, car le droit impératif peut limiter certaines clauses (par exemple les limitations de responsabilité).", "Nota legal: esto es una plantilla, no asesoramiento jurídico. Haz que lo revise un abogado marroquí antes de basarte en él, porque la ley imperativa puede limitar algunas cláusulas (por ejemplo los límites de responsabilidad)."], "Ready": ["جاهز", "Ready", "Prêt", "Listo"], "PDF downloaded": ["تم تحميل PDF", "PDF downloaded", "PDF téléchargé", "PDF descargado"], "Could not create the PDF. Try Print and choose “Save as PDF”.": ["تعذّر إنشاء PDF. جرّب «طباعة» ثم اختر «حفظ بصيغة PDF».", "Could not create the PDF. Try Print and choose “Save as PDF”.", "Impossible de créer le PDF. Essayez Imprimer puis « Enregistrer au format PDF ».", "No se pudo crear el PDF. Prueba Imprimir y elige «Guardar como PDF»."]});
+const CT=window.VX_CT,SVD=window.VX_SV;
+const LOCALE={ar:"ar-MA-u-nu-latn",en:"en-GB",fr:"fr-FR",es:"es-ES"};
+const BZCAT=["security","security","support","web"],CATS=["support","web","security"];
+const catOf=i=>SVD.SEC.includes(i)?"security":SVD.DEV.includes(i)?"web":"support";
+let user=null,inited=false,S={lang:"ar",type:"ind"},SEL=new Set(),annexTouched=false,tmr=null,busy=false;
+
+/* ---------- small helpers ---------- */
+const DOTS=w=>'<span class="dots" style="min-width:'+(w||140)+'px">&nbsp;</span>';
+const val=(v,w)=>String(v||"").trim()?'<b class="v">'+esc(String(v).trim())+"</b>":DOTS(w);
+const nl=s=>esc(s).replace(/\n/g,"<br>");
+function fill(tpl,vars){return esc(tpl).replace(/\{(\w+)\}/g,(m,k)=>vars[k]!==undefined?vars[k]:m)}
+function fmtDate(iso,l){const d=new Date((iso||new Date().toISOString().slice(0,10))+"T12:00:00");return d.toLocaleDateString(LOCALE[l],{day:"numeric",month:"long",year:"numeric"})}
+const pad=n=>String(n).padStart(2,"0");
+function newRef(){const d=new Date(),r=Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,"X");return "VX-C-"+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+"-"+r}
+const g=id=>($(id)?$(id).value:"").trim();
+
+/* ---------- state from the form ---------- */
+function PV(){return {name:g("p_name")||"VYROXX IT SERVICES",owner:g("p_owner"),addr:g("p_addr"),phone:g("p_phone"),email:g("p_email")||"vyroxxvx@gmail.com",reg:g("p_reg"),city:g("p_city")||"Fès",days:g("p_days")||"15"}}
+function readState(){
+  const biz=S.type==="biz",s={lang:S.lang,type:S.type,sel:[...SEL],ref:g("m_ref")||"VX-C-------",date:g("m_date"),place:g("m_place")||PV().city,details:g("t_det"),annex:$("t_annex").checked,equip:g("t_equip"),cur:g("t_cur")||"MAD",prov:PV()};
+  s.c=biz?{co:g("b_co"),form:g("b_form"),ice:g("b_ice"),rc:g("b_rc"),addr:g("b_addr"),phone:g("b_phone"),email:g("b_email"),rep:g("b_rep"),cap:g("b_cap"),repcin:g("b_repcin")}:{name:g("c_name"),cin:g("c_cin"),addr:g("c_addr"),phone:g("c_phone"),email:g("c_email")};
+  s.t=biz?{fee:g("t_fee"),bill:g("t_bill"),start:g("t_start"),term:g("t_term"),notice:g("t_notice"),pay:g("t_pay")}:{price:g("t_price"),dep:g("t_dep"),meth:g("t_meth"),dur:g("t_dur")};
+  return s;
+}
+
+/* ---------- contract content (pure: returns blocks of HTML) ---------- */
+function buildBlocks(s){
+  const L=CT[s.lang],U=L.ui,biz=s.type==="biz",P=s.prov,out=[],money=v=>v?esc(v)+" "+esc(s.cur):DOTS(120);
+  const art=(n,a)=>{const txt=fill(a[1],{prov:"<b>"+esc(P.name)+"</b>",pemail:esc(P.email),days:esc(P.days),city:esc(s.place)});return '<div class="art"><h3>'+esc(U.art)+" "+n+" — "+esc(a[0])+"</h3><p>"+txt+"</p></div>"};
+  out.push({h:'<h1 class="ct">'+esc(biz?U.title_b:U.title_i)+'</h1><div class="cm"><span>'+esc(U.ref)+": <b>"+esc(s.ref)+"</b></span><span>"+esc(U.date)+": <b>"+esc(fmtDate(s.date,s.lang))+"</b></span><span>"+esc(U.place)+": <b>"+esc(s.place)+"</b></span></div>"});
+  out.push({h:'<h2 class="sh">'+esc(U.parties)+"</h2>",head:1});
+  out.push({h:'<div class="party"><b>'+esc(U.p_role)+":</b> "+fill(U.prov_txt,{prov:"<b>"+esc(P.name)+"</b>",owner:val(P.owner,150),paddr:val(P.addr,190),pphone:val(P.phone,110),pemail:val(P.email,150),preg:val(P.reg,150)})+"</div>"});
+  const c=s.c;
+  out.push({h:'<div class="party"><b>'+esc(U.c_role)+":</b> "+(biz?fill(U.cli_b,{co:val(c.co,170),form:val(c.form,90),ice:val(c.ice,110),rc:val(c.rc,100),addr:val(c.addr,230),phone:val(c.phone,110),email:val(c.email,150),rep:val(c.rep,150),cap:val(c.cap,110),repcin:val(c.repcin,100),prov:"<b>"+esc(P.name)+"</b>"}):fill(U.cli_i,{name:val(c.name,200),cin:val(c.cin,110),addr:val(c.addr,240),phone:val(c.phone,110),email:val(c.email,150),prov:"<b>"+esc(P.name)+"</b>"}))+"</div>"});
+  out.push({h:'<p class="agree">'+esc(U.agree)+"</p>"});
+  // service description
+  let items="";
+  if(!biz)s.sel.forEach(i=>{const x=SVD.SV[s.lang][i];items+='<div class="sv"><b>'+esc(x[0])+"</b><ul>"+x[1].map(b=>"<li>"+esc(b)+"</li>").join("")+"</ul></div>"});
+  else s.sel.forEach(i=>{const G=SVD.BZ[s.lang][i];items+='<div class="sv"><b>'+esc(G[2])+"</b><ul>"+G[3].map(b=>"<li><b>"+esc(b[0])+"</b> "+esc(b[1])+"</li>").join("")+"</ul></div>"});
+  out.push({h:'<h2 class="sh">'+esc(U.s_desc)+"</h2>",head:1});
+  out.push({h:'<table class="tt"><tr><td>'+esc(U.svc)+"</td><td>"+items+"</td></tr></table>"});
+  let rows="";const t=s.t,bal=()=>{const a=parseFloat(t.price),b=parseFloat(t.dep||0);return isFinite(a)&&isFinite(b)?(a-b).toLocaleString("en-US",{maximumFractionDigits:2}):""};
+  if(!biz)rows=[[U.price,money(t.price)],[U.dep,money(t.dep)],[U.bal,t.price?money(bal()):DOTS(120)],[U.meth,t.meth?esc(t.meth):DOTS(150)],[U.dur,t.dur?esc(t.dur):DOTS(150)]].map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+r[1]+"</td></tr>").join("");
+  else{const bl={one:U.one,mon:U.mon,yea:U.yea}[t.bill]||U.one;rows=[[U.fee,(t.fee?esc(t.fee)+" "+esc(s.cur)+" ("+esc(U.vat)+")":DOTS(120))+" — "+esc(bl)],[U.start,t.start?esc(fmtDate(t.start,s.lang)):DOTS(130)],[U.term,t.term?esc(t.term)+" "+esc(U.months):DOTS(60)],[U.notice,t.notice?esc(t.notice):DOTS(50)],[U.pay,t.pay?esc(t.pay):DOTS(50)]].map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+r[1]+"</td></tr>").join("")}
+  rows+="<tr><td>"+esc(U.det)+"</td><td>"+(s.details?nl(s.details):DOTS(300)+"<br>"+DOTS(300))+"</td></tr>";
+  out.push({h:'<table class="tt">'+rows+"</table>"});
+  // general terms
+  out.push({h:'<h2 class="sh">'+esc(U.s_terms)+"</h2>",head:1});
+  let n=0;(biz?L.biz:L.ind).forEach(a=>{n++;out.push({h:art(n,a)})});
+  // special conditions
+  const cats=new Set(s.sel.map(i=>biz?BZCAT[i]:catOf(i)));
+  const list=CATS.filter(k=>cats.has(k));
+  if(list.length){out.push({h:'<h2 class="sh">'+esc(U.s_spec)+"</h2>",head:1});list.forEach(k=>L.cat[k].forEach(a=>{n++;out.push({h:art(n,a)})}))}
+  // closing + signatures
+  out.push({h:'<div class="rd"><b>'+esc(U.read)+".</b> "+fill(U.signed,{city:esc(s.place),date:esc(fmtDate(s.date,s.lang))})+'</div><div class="sig"><div><b>'+esc(U.c_sig)+"</b><small>("+esc(U.read)+")</small></div><div><b>"+esc(U.p_sig)+"</b></div></div>",keep:1});
+  // equipment receipt annex (support)
+  if(s.annex){
+    const eq=s.equip?nl(s.equip):DOTS(300)+"<br>"+DOTS(300);
+    const rowsA=[[U.a_dev,eq],[U.a_ser,DOTS(240)],[U.a_prob,DOTS(300)+"<br>"+DOTS(300)],[U.a_cond,DOTS(300)+"<br>"+DOTS(300)],[U.a_acc,DOTS(300)],[U.a_bak,"☐ "+esc(U.a_yes)+" &nbsp;&nbsp; ☐ "+esc(U.a_no)],[U.a_rec,DOTS(240)]].map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+r[1]+"</td></tr>").join("");
+    out.push({brk:1,h:'<h2 class="sh">'+esc(U.annex)+" — "+esc(U.ref)+" "+esc(s.ref)+'</h2><p class="rd">'+esc(U.a_intro)+'</p><table class="tt">'+rowsA+'</table><p class="rd" style="font-size:11.5px">'+esc(U.a_note)+'</p><div class="sig"><div><b>'+esc(U.c_sig)+"</b></div><div><b>"+esc(U.p_sig)+"</b></div></div>"});
+  }
+  return out;
+}
+
+/* ---------- pagination: A4 pages measured in an off-screen box ---------- */
+const HDR1=s=>'<div class="ph first">'+"<svg viewBox=\"135 96 130 204\" aria-hidden=\"true\"><path d=\"M200 135 L255 155 V215 C255 250 230 275 200 292 C170 275 145 250 145 215 V155 Z\" fill=\"#fff\" stroke=\"#12263A\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M172 182 L200 240 L228 182\" fill=\"none\" stroke=\"#0F8B8D\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"200\" cy=\"166\" r=\"7\" fill=\"#D9482B\"/><path d=\"M168 128 L178 104 L200 120 L222 104 L232 128 Z\" fill=\"#0F8B8D\" stroke=\"#12263A\" stroke-width=\"5\" stroke-linejoin=\"round\"/></svg>"+'<div><div class="nm">VYROXX <b>IT</b> SERVICES</div><div class="ct2">'+esc(CT[s.lang].ui.tag)+" · "+esc(s.prov.email)+(s.prov.phone?" · "+esc(s.prov.phone):"")+" · vyroxxit.github.io</div></div></div>";
+const HDRN=s=>'<div class="ph small"><span>VYROXX IT SERVICES</span><span>'+esc(s.ref)+"</span></div>";
+function paginate(blocks,s){
+  const meas=$("meas");meas.textContent="";const pages=[];
+  const mk=()=>{const pg=document.createElement("div");pg.className="pg";pg.dir=s.lang==="ar"?"rtl":"ltr";pg.lang=s.lang;pg.innerHTML=(pages.length?HDRN(s):HDR1(s))+'<div class="pb"></div><div class="pf"></div>';meas.appendChild(pg);pages.push(pg);return pg.querySelector(".pb")};
+  let pb=mk();
+  blocks.forEach(b=>{
+    if(b.brk&&pb.children.length)pb=mk();
+    const d=document.createElement("div");d.innerHTML=b.h;if(b.head)d.dataset.head="1";pb.appendChild(d);
+    if(pb.scrollHeight>pb.clientHeight+1&&pb.children.length>1){
+      pb.removeChild(d);const prev=pb.lastElementChild;
+      if(prev&&prev.dataset.head==="1"){pb.removeChild(prev);pb=mk();pb.appendChild(prev);pb.appendChild(d)}else{pb=mk();pb.appendChild(d)}
+    }
+  });
+  const U=CT[s.lang].ui;
+  pages.forEach((pg,i)=>{pg.querySelector(".pf").innerHTML="<span>"+esc(s.ref)+"</span><span>"+esc(U.page)+" "+(i+1)+" "+esc(U.of)+" "+pages.length+'</span><span class="ini">'+esc(U.init)+': <i></i><i></i></span>'});
+  return pages;
+}
+function render(){
+  const s=readState();const pages=paginate(buildBlocks(s),s);
+  const v=$("view");v.textContent="";pages.forEach(p=>v.appendChild(p.cloneNode(true)));
+  const z=Math.min(1,(v.clientWidth-30)/794);if(z>0)v.querySelectorAll(".pg").forEach(p=>{p.style.zoom=z});
+  $("pc").textContent=pages.length+" "+T("pages");
+  return pages;
+}
+const later=()=>{clearTimeout(tmr);tmr=setTimeout(render,160)};
+
+/* ---------- service picker ---------- */
+function drawServices(){
+  const box=$("sl"),q=g("sq").toLowerCase(),l=S.lang;box.textContent="";
+  const add=(i,title,sub)=>{
+    const hay=(title+" "+(sub||"")).toLowerCase();if(q&&hay.indexOf(q)<0)return;
+    const lab=document.createElement("label"),cb=document.createElement("input");cb.type="checkbox";cb.checked=SEL.has(i);
+    cb.onchange=()=>{cb.checked?SEL.add(i):SEL.delete(i);autoAnnex();render()};
+    const sp=document.createElement("span");sp.textContent=title;if(sub){const sm=document.createElement("small");sm.textContent=sub;sp.appendChild(sm)}
+    lab.appendChild(cb);lab.appendChild(sp);box.appendChild(lab);
+  };
+  if(S.type==="ind"){
+    const names={support:"IT Support & Maintenance",web:"Web & App Development",security:"Cybersecurity"};
+    CATS.forEach(c=>{const idx=SVD.SV[l].map((x,i)=>i).filter(i=>catOf(i)===c);const h=document.createElement("h4");h.textContent=T(names[c]);box.appendChild(h);idx.forEach(i=>add(i,SVD.SV[l][i][0]))});
+  }else{
+    SVD.BZ[l].forEach((G,i)=>add(i,G[2],G[3].map(x=>x[0].replace(/:$/,"")).join(" · ")));
+  }
+}
+function autoAnnex(){if(annexTouched)return;const sup=S.type==="ind"&&[...SEL].some(i=>catOf(i)==="support");$("t_annex").checked=sup;$("eq").classList.toggle("hid",!sup&&!$("t_annex").checked)}
+
+/* ---------- ui wiring ---------- */
+function setLang(l){S.lang=l;document.querySelectorAll("#lg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lc===l)));drawServices();render()}
+function setType(t){S.type=t;SEL=new Set();document.querySelectorAll("#ty button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ty===t)));
+  $("fi").classList.toggle("hid",t==="biz");$("fb").classList.toggle("hid",t!=="biz");$("ti").classList.toggle("hid",t==="biz");$("tb").classList.toggle("hid",t!=="biz");
+  annexTouched=false;autoAnnex();drawServices();render()}
+$("lg").onclick=e=>{const b=e.target.closest("[data-lc]");if(b)setLang(b.dataset.lc)};
+$("ty").onclick=e=>{const b=e.target.closest("[data-ty]");if(b)setType(b.dataset.ty)};
+$("sq").oninput=drawServices;
+$("t_annex").onchange=()=>{annexTouched=true;$("eq").classList.toggle("hid",!$("t_annex").checked);render()};
+const PROV_IDS=["p_name","p_owner","p_addr","p_phone","p_email","p_reg","p_city","p_days"];
+function loadProv(){let o={};try{o=JSON.parse(localStorage.getItem("vx-ct-prov")||"{}")}catch(e){}
+  const D={p_name:"VYROXX IT SERVICES",p_addr:"Fès, Maroc",p_phone:"+212 646 126 501",p_email:"vyroxxvx@gmail.com",p_city:"Fès",p_days:"15"};
+  PROV_IDS.forEach(i=>{$(i).value=o[i]!==undefined?o[i]:(D[i]||"")})}
+function saveProv(){const o={};PROV_IDS.forEach(i=>o[i]=$(i).value);try{localStorage.setItem("vx-ct-prov",JSON.stringify(o))}catch(e){}}
+function resetForm(){document.querySelectorAll(".fp input:not(#rg):not(#sq),.fp textarea").forEach(e=>{if(PROV_IDS.includes(e.id))return;if(e.type==="checkbox")e.checked=false;else e.value=""});
+  $("t_term").value="12";$("t_notice").value="30";$("t_pay").value="15";SEL=new Set();annexTouched=false;$("m_ref").value=newRef();$("m_date").value=new Date().toISOString().slice(0,10);$("m_place").value=PV().city;autoAnnex();drawServices();render()}
+$("rs").onclick=resetForm;
+document.addEventListener("input",e=>{if(e.target.closest(".fp")){if(PROV_IDS.includes(e.target.id))saveProv();if(e.target.id!=="sq")later()}});
+document.addEventListener("change",e=>{if(e.target.closest(".fp")&&e.target.tagName==="SELECT")later()});
+
+/* ---------- output: PDF, print, register ---------- */
+const LIBS=["https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js","https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"];
+let libP=null;const loadJs=u=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>no(new Error("load"));document.head.appendChild(s)});
+const libs=()=>window.html2canvas&&window.jspdf?Promise.resolve():(libP||(libP=Promise.all(LIBS.map(loadJs)).catch(e=>{libP=null;throw e})));
+function needService(){if(!SEL.size){VXA.toast(T("Choose at least one service first."));return true}return false}
+async function register(s){
+  if(!$("rg").checked||!user)return;
+  try{await setDoc(doc(db,"contracts",s.ref),{ref:s.ref,type:s.type==="biz"?"business":"individual",lang:s.lang,services:s.sel.map(i=>(s.type==="biz"?"b":"s")+i),by:user.email,at:serverTimestamp()});VXA.toast(T("Saved in the register"));loadRegister()}
+  catch(e){VXA.toast(T("Could not save to the register. The PDF was still created."))}
+}
+$("dl").onclick=async()=>{
+  if(busy||needService())return;busy=true;const b=$("dl"),old=b.textContent;b.disabled=true;b.textContent=T("Generating the PDF…");
+  try{
+    await libs();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const pages=render(),s=readState(),{jsPDF}=window.jspdf,pdf=new jsPDF({unit:"mm",format:"a4",orientation:"p"});
+    for(let i=0;i<pages.length;i++){
+      const cv=await window.html2canvas(pages[i],{scale:2,backgroundColor:"#ffffff",logging:false,useCORS:true});
+      if(i)pdf.addPage();pdf.addImage(cv.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);
+    }
+    pdf.setProperties({title:CT[s.lang].ui[s.type==="biz"?"title_b":"title_i"]+" "+s.ref,author:"VYROXX IT SERVICES",subject:s.ref});
+    pdf.save("VYROXX-Contract-"+s.ref+"-"+s.lang+".pdf");VXA.toast(T("PDF downloaded"));await register(s);
+  }catch(e){VXA.toast(T("Could not create the PDF. Try Print and choose “Save as PDF”."))}
+  b.disabled=false;b.textContent=old;busy=false;
+};
+$("pr").onclick=async()=>{if(needService())return;if(document.fonts&&document.fonts.ready)await document.fonts.ready;const s=readState();render();window.print();register(s)};
+async function loadRegister(){
+  const box=$("rl");box.textContent="";
+  try{const q=await getDocs(query(collection(db,"contracts"),orderBy("at","desc"),limit(12)));
+    if(q.empty){box.textContent=T("No contracts yet.");return}
+    q.forEach(d=>{const x=d.data(),r=document.createElement("div"),a=document.createElement("b"),b=document.createElement("span");a.textContent=x.ref;b.textContent=(x.at&&x.at.toDate?x.at.toDate().toLocaleDateString("fr-FR"):"")+" · "+x.type+" · "+x.lang+" · "+(x.services||[]).length;r.appendChild(a);r.appendChild(b);box.appendChild(r)});
+  }catch(e){box.textContent="—"}
+}
+$("rr").onclick=loadRegister;
+
+/* ---------- access control ---------- */
+function show(id){$("gate").classList.toggle("hid",id==="app");$("app").classList.toggle("hid",id!=="app");$("out").classList.toggle("hid",!user)}
+$("in").onclick=async()=>{$("gerr").textContent="";const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")signInWithRedirect(auth,p);else if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")$("gerr").textContent=e.code||e.message}};
+$("out").onclick=()=>signOut(auth);
+function initApp(){
+  if(inited){render();return}inited=true;
+  loadProv();$("m_ref").value=newRef();$("m_date").value=new Date().toISOString().slice(0,10);$("m_place").value=PV().city;$("t_start").value=new Date().toISOString().slice(0,10);
+  setLang("ar");setType("ind");loadRegister();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
+  addEventListener("resize",later);
+}
+onAuthStateChanged(auth,async u=>{
+  user=u;$("who").textContent=u?u.email:"";
+  if(!u){$("gmsg").textContent=T("This page is for the administrator and authorized staff only.");$("in").classList.remove("hid");show("gate");return}
+  let ok=u.emailVerified&&u.email===OWNER;
+  if(!ok&&u.emailVerified){try{const s=await getDoc(doc(db,"staff",(u.email||"").toLowerCase()));ok=s.exists()&&s.data().contracts===true}catch(e){}}
+  if(user!==u)return;
+  if(ok){show("app");initApp()}else{$("gmsg").textContent=T("You don’t have permission to use the contracts tool.");$("in").classList.add("hid");show("gate")}
+});
+VXA.onLang(()=>{if(inited){drawServices();$("pc").textContent=$("view").children.length+" "+T("pages")}});
+VXA.start();
+</script>
+</body>
+</html>
