@@ -110,6 +110,50 @@ details.cust summary{cursor:pointer;color:var(--accent);font-weight:500}
 @media(prefers-reduced-motion:reduce){.rqa::before,.rqa-live i{animation:none}}
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:20px}
 dialog::backdrop{background:rgba(0,0,0,.55)}
+
+#guest.ax{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:5fr 6fr;padding:0;border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 11%,var(--surface)),var(--surface) 58%)}
+[dir="rtl"] #guest.ax{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 11%,var(--surface)),var(--surface) 58%)}
+#guest.ax::before{content:"";position:absolute;z-index:-1;width:420px;height:420px;inset-inline-start:-140px;top:-160px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 34%,transparent),transparent 68%);animation:rqf 10s ease-in-out infinite alternate}
+[dir="rtl"] #guest.ax::before{animation-name:rqfr}
+.ax-l{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.ax-emb{width:60px;height:76px;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--accent) 65%,transparent))}
+.ax-l h1{margin:6px 0 0;font-size:clamp(26px,3vw,36px);line-height:1.5}.ax-l p{margin:0}
+.ax-b{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}.ax-b li{display:flex;gap:12px;align-items:center}
+.ax-b span{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line))}
+.ax-b svg{width:20px;height:20px}.ax-l .offer{margin-top:6px}#axVf .ax-nav .btn{flex:1}
+.ax-r{padding:clamp(22px,3.4vw,40px);background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-inline-start:1px solid var(--line)}
+.ax-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-bottom:20px}
+.ax-tabs button{position:relative;z-index:1;font:inherit;font-weight:700;border:0;background:none;color:var(--muted);padding:10px;cursor:pointer;border-radius:10px;transition:color .25s}
+.ax-tabs[data-t="in"] button[data-tab="in"],.ax-tabs[data-t="up"] button[data-tab="up"]{color:var(--on-accent)}
+.ax-ind{position:absolute;inset-block:4px;inset-inline-start:4px;width:calc(50% - 4px);border-radius:10px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 78%,var(--hot)));transition:transform .3s}
+.ax-tabs[data-t="up"] .ax-ind{transform:translateX(100%)}[dir="rtl"] .ax-tabs[data-t="up"] .ax-ind{transform:translateX(-100%)}
+.ax-fl{position:relative;margin-bottom:12px}
+.ax-fl svg.i{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.ax-fl input,.ax-fl select{margin:0;padding:13px 14px;padding-inline-start:42px;border-radius:12px;font-size:15.5px;transition:border-color .2s,box-shadow .2s}
+.ax-fl input:focus,.ax-fl select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.ax-fl.bad input,.ax-fl.bad select{border-color:var(--hot)}.ax-fl.ok input{border-color:#2fd27a}
+.ax-eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);cursor:pointer;padding:6px;display:grid}.ax-eye svg{width:18px;height:18px}
+.ax-fl:has(.ax-eye) input{padding-inline-end:42px}
+.ax-lb{font-size:13px;color:var(--muted);margin:2px 0 4px}
+.ax-hint{font-size:12.5px;color:var(--muted);margin:-6px 0 10px;min-height:1.3em}.ax-hint.ok{color:#2fd27a}.ax-hint.bad{color:var(--hot)}
+.ax-meter{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:2px 0 8px}.ax-meter i{height:5px;border-radius:5px;background:var(--line);transition:background .3s}
+.ax-meter[data-s="1"] i:nth-child(-n+1){background:var(--hot)}.ax-meter[data-s="2"] i:nth-child(-n+2){background:#E8A317}.ax-meter[data-s="3"] i:nth-child(-n+3){background:var(--accent)}.ax-meter[data-s="4"] i{background:#2fd27a}
+.ax-rules{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.ax-rules span{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);transition:.2s}
+.ax-rules span.on{color:#2fd27a;border-color:color-mix(in srgb,#2fd27a 50%,var(--line));background:color-mix(in srgb,#2fd27a 10%,transparent)}
+.ax-steps{display:flex;gap:10px;list-style:none;padding:0;margin:0 0 16px}.ax-steps li{flex:1;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);padding-bottom:8px;border-bottom:2px solid var(--line)}
+.ax-steps b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1.5px solid var(--line)}
+.ax-steps li.on{color:var(--ink);border-color:var(--accent)}.ax-steps li.on b{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ax-ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin:6px 0}.ax-ck input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--accent)}.ax-ck a{color:var(--accent)}
+.ax-row{text-align:end;margin:-2px 0 6px;font-size:13.5px}.ax-row a,.ax-sw a{color:var(--accent);font-weight:700;cursor:pointer}
+.ax-go{width:100%;padding:13px;font-size:16.5px;border-radius:12px}.ax-nav{display:flex;gap:10px}.ax-nav .btn{padding:13px 18px;border-radius:12px}.ax-nav .ax-go{flex:1;width:auto}
+.ax-msg{min-height:1.4em;font-size:14px;margin:4px 0 10px;color:var(--hot);font-weight:500}.ax-msg.ok{color:#2fd27a}
+.ax-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:18px 0 12px}.ax-or::before,.ax-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.ax-soc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ax-soc .btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px;border-radius:12px;white-space:nowrap}
+.ax-g,.ax-fb{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1}.ax-g{background:#fff;color:#4285F4}.ax-fb{background:#1877F2;color:#fff}
+.ax-sw{text-align:center;color:var(--muted);font-size:14px;margin:14px 0 0}
+.ax-h2{margin:0 0 8px;font-size:24px}.ax-vf{text-align:center}.ax-vf .ic{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))}.ax-vf .ic svg{width:34px;height:34px}
+@media(max-width:820px){#guest.ax{grid-template-columns:1fr}.ax-r{border-inline-start:0;border-top:1px solid var(--line)}.ax-b{display:none}}
+@media(prefers-reduced-motion:reduce){#guest.ax::before{animation:none}}
 @media (min-width:1241px){.wrap{max-width:1280px}}
 @media (min-width:1360px){html{zoom:1.1}}
 </style>
@@ -129,11 +173,67 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
   <div class="warn" id="banned" hidden><b data-i="banned_t">تم حظر حسابك</b><p style="margin:6px 0 0" data-i="banned_p"></p></div>
 
-  <main id="guest" class="card">
-    <h1 data-i="g_h">حسابي</h1>
-    <p class="muted" data-i="g_p1">سجّل الدخول لتحفظ معلوماتك، وتتابع حالة طلباتك، وتجمع نقاطًا تمنحك خدمة مجانية بعد كل 5 طلبات مكتملة.</p>
-    <p class="offer" data-i="g_p3"></p>
-    <p class="muted" data-i="g_p2">نستخدم حساب Google فقط، فلا نحفظ كلمة مرور لك أبدًا.</p>
+  <main id="guest" class="card ax">
+    <div class="ax-l">
+      <svg class="ax-emb" viewBox="135 96 130 204" aria-hidden="true"><path d="M200 135 L255 155 V215 C255 250 230 275 200 292 C170 275 145 250 145 215 V155 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round"/><path d="M172 182 L200 240 L228 182" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="166" r="7" fill="var(--hot)"/><path d="M168 128 L178 104 L200 120 L222 104 L232 128 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/></svg>
+      <h1 data-ax="h"></h1>
+      <p class="muted" data-ax="sub"></p>
+      <ul class="ax-b"><li><span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><b data-ax="b1"></b></li><li><span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L8 14.2 3 9.3l6.9-1z"/></svg></span><b data-ax="b2"></b></li><li><span><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><b data-ax="b3"></b></li></ul>
+      <p class="offer" data-i="g_p3"></p>
+    </div>
+    <div class="ax-r">
+      <div id="axMain">
+        <div class="ax-tabs" id="axTabs" data-t="in" role="tablist"><i class="ax-ind"></i><button type="button" data-tab="in" data-ax="t_in"></button><button type="button" data-tab="up" data-ax="t_up"></button></div>
+        <form id="axIn" class="ax-f" novalidate>
+          <div class="ax-fl" id="ax_id_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="ax_id" type="text" data-axp="id_ph" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+          <div class="ax-fl" id="ax_pw_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input id="ax_pw" type="password" data-axp="pw_ph" autocomplete="current-password"><button class="ax-eye" type="button" data-eye="ax_pw" aria-label="show"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <div class="ax-row"><a id="axForgot" data-ax="forgot"></a></div>
+          <p class="ax-msg" id="axInMsg" role="alert"></p>
+          <button class="btn ax-go" id="axInBtn" type="submit" data-ax="login_btn"></button>
+          <p class="ax-sw"><span data-ax="no_acc"></span> <a data-go="up" data-ax="t_up"></a></p>
+        </form>
+        <form id="axUp" class="ax-f" hidden novalidate>
+          <ol class="ax-steps"><li class="on" id="axS1i"><b>1</b><span data-ax="s1"></span></li><li id="axS2i"><b>2</b><span data-ax="s2"></span></li></ol>
+          <div id="axS1">
+            <div class="ax-fl" id="ax_u_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="ax_u" type="text" data-axp="u_ph" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20"></div><p class="ax-hint" id="ax_u_h" data-ax="u_hint"></p>
+            <div class="ax-fl" id="ax_em_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><input id="ax_em" type="email" data-axp="em_ph" autocomplete="off" autocomplete="email" maxlength="120"></div>
+            <div class="ax-fl" id="ax_p1_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input id="ax_p1" type="password" data-axp="pw_ph" autocomplete="new-password"><button class="ax-eye" type="button" data-eye="ax_p1" aria-label="show"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            <div class="ax-meter" id="axMeter" data-s="0"><i></i><i></i><i></i><i></i></div>
+            <div class="ax-rules"><span data-r="len" data-ax="r_len"></span><span data-r="up" data-ax="r_up"></span><span data-r="lo" data-ax="r_lo"></span><span data-r="num" data-ax="r_num"></span><span data-r="sym" data-ax="r_sym"></span></div>
+            <div class="ax-fl" id="ax_p2_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input id="ax_p2" type="password" data-axp="pw2_ph" autocomplete="new-password"><button class="ax-eye" type="button" data-eye="ax_p2" aria-label="show"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          </div>
+          <div id="axS2" hidden>
+            <div class="ax-fl" id="ax_nm_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="ax_nm" type="text" data-axp="nm_ph" autocomplete="off" autocomplete="name" maxlength="120"></div>
+            <div class="ax-fl" id="ax_cc_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><select id="ax_cc"></select></div>
+            <div class="ax-fl" id="ax_ct_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><input id="ax_ct" type="text" data-axp="city_ph" autocomplete="off" autocomplete="address-level2" maxlength="80"></div>
+            <label class="ax-lb" for="ax_bd" data-ax="bd_l"></label>
+            <div class="ax-fl" id="ax_bd_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><input id="ax_bd" type="date" min="1900-01-01"></div>
+            <div class="ax-fl" id="ax_ph_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><input id="ax_ph" type="tel" data-axp="ph_ph" autocomplete="off" autocomplete="tel" maxlength="24" dir="ltr"></div>
+            <label class="ax-ck"><input type="checkbox" id="ax_tm"><span><span data-ax="terms_a"></span> <a href="legal.html" target="_blank" rel="noopener" data-ax="terms_l"></a></span></label>
+          </div>
+          <p class="ax-msg" id="axUpMsg" role="alert"></p>
+          <div class="ax-nav"><button class="btn alt" type="button" id="axBack" data-ax="back" hidden></button><button class="btn ax-go" type="button" id="axNext" data-ax="next"></button><button class="btn ax-go" type="submit" id="axCreate" data-ax="create" hidden></button></div>
+          <p class="ax-sw"><span data-ax="has_acc"></span> <a data-go="in" data-ax="t_in"></a></p>
+        </form>
+        <form id="axFg" class="ax-f" hidden novalidate>
+          <h2 class="ax-h2" data-ax="fg_h"></h2><p class="muted" data-ax="fg_p"></p>
+          <div class="ax-fl" id="ax_fid_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="ax_fid" type="text" data-axp="id_ph" autocomplete="off" autocapitalize="none"></div>
+          <p class="ax-msg" id="axFgMsg" role="alert"></p>
+          <button class="btn ax-go" type="submit" data-ax="fg_btn"></button>
+          <p class="ax-sw"><a data-go="in" data-ax="t_in"></a></p>
+        </form>
+        <div class="ax-or"><span data-ax="or"></span></div>
+        <div class="ax-soc"><button class="btn alt" type="button" id="axG"><b class="ax-g">G</b><span>Google</span></button><button class="btn alt" type="button" id="axF"><b class="ax-fb">f</b><span>Facebook</span></button></div>
+      </div>
+      <section id="axVf" class="ax-vf" hidden>
+        <div class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></div>
+        <h2 class="ax-h2" data-ax="vf_h"></h2>
+        <p class="muted"><span data-ax="vf_p"></span> <b id="axVfMail" dir="ltr"></b></p><p class="muted" data-ax="vf_p2"></p>
+        <p class="ax-msg" id="axVfMsg" role="status"></p>
+        <button class="btn ax-go" type="button" id="axVfOk" data-ax="vf_btn"></button>
+        <div class="ax-nav" style="margin-top:10px"><button class="btn alt" type="button" id="axVfRe" data-ax="vf_re"></button><button class="btn alt" type="button" id="axVfOut" data-ax="vf_out"></button></div>
+      </section>
+    </div>
   </main>
 
   <main id="app" hidden>
@@ -207,8 +307,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="vx-doc.js?v=3" defer></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,addDoc,doc,setDoc,getDoc,getDocs,query,where,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,GoogleAuthProvider,FacebookAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,doc,setDoc,getDoc,getDocs,query,where,updateDoc,deleteDoc,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ====== عدّل هذا القسم فقط ====== */
 const RC_KEY=""; /* reCAPTCHA v3 site key for Firebase App Check */
@@ -542,6 +642,7 @@ function setLang(l){
   $("auth").textContent=user?t.logout:t.login;
   renderMine();renderNewPerms();renderAdmin();
   try{localStorage.setItem("vx-lang",l)}catch(e){}
+  if(window.axApply)window.axApply();
 }
 document.querySelectorAll("[data-lang]").forEach(b=>{b.onclick=()=>setLang(b.getAttribute("data-lang"))});
 
@@ -551,6 +652,131 @@ if(cfg.apiKey.startsWith("PASTE")){
   const app=initializeApp(cfg);
   if(RC_KEY){try{const ac=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js");ac.initializeAppCheck(app,{provider:new ac.ReCaptchaV3Provider(RC_KEY),isTokenAutoRefreshEnabled:true})}catch(e){}}
   const auth=getAuth(app),db=getFirestore(app);
+
+  /* ================= VYROXX accounts: username + password, email verification, Google / Facebook ================= */
+  {
+  const AXD={
+h:["حسابك في VYROXX IT","Your VYROXX IT account","Votre compte VYROXX IT","Tu cuenta VYROXX IT"],
+sub:["سجّل الدخول أو أنشئ حسابًا مستقلًا لتتابع طلباتك وتجمع نقاط الولاء.","Sign in or create your own account to track requests and earn loyalty points.","Connectez-vous ou créez un compte pour suivre vos demandes et gagner des points.","Inicia sesión o crea tu cuenta para seguir tus solicitudes y ganar puntos."],
+b1:["تتبّع طلباتك لحظة بلحظة","Track every request live","Suivez chaque demande en direct","Sigue cada solicitud en vivo"],
+b2:["خدمة مجانية بعد كل 5 طلبات","A free service after every 5 orders","Un service gratuit tous les 5 achats","Un servicio gratis cada 5 pedidos"],
+b3:["محمي بتأكيد البريد وكلمة مرور قوية","Protected by email check and a strong password","Protégé par e-mail vérifié et mot de passe fort","Protegido con correo verificado y contraseña fuerte"],
+t_in:["تسجيل الدخول","Sign in","Connexion","Entrar"],t_up:["إنشاء حساب","Sign up","Créer un compte","Crear cuenta"],
+id_ph:["اسم المستخدم أو البريد الإلكتروني","Username or email","Nom d’utilisateur ou e-mail","Usuario o correo"],
+pw_ph:["كلمة المرور","Password","Mot de passe","Contraseña"],
+forgot:["نسيت كلمة المرور؟","Forgot password?","Mot de passe oublié ?","¿Olvidaste tu contraseña?"],
+login_btn:["دخول","Sign in","Se connecter","Entrar"],
+or:["أو تابع بواسطة","or continue with","ou continuer avec","o continúa con"],
+no_acc:["ليس لديك حساب؟","No account yet?","Pas de compte ?","¿Sin cuenta?"],has_acc:["لديك حساب؟","Already have one?","Déjà un compte ?","¿Ya tienes cuenta?"],
+s1:["الحساب","Account","Compte","Cuenta"],s2:["بياناتك","Your details","Vos infos","Tus datos"],
+u_ph:["اسم المستخدم (مثال: anas.fes)","Username (e.g. anas.fes)","Nom d’utilisateur (ex. anas.fes)","Usuario (ej. anas.fes)"],
+u_hint:["3–20: أحرف إنجليزية صغيرة وأرقام و . _ فقط","3–20 chars: lowercase letters, digits, . and _","3–20 : minuscules, chiffres, . et _","3–20: minúsculas, números, . y _"],
+u_ok:["متاح ✓","Available ✓","Disponible ✓","Disponible ✓"],u_taken:["محجوز، اختر اسمًا آخر","Taken, choose another","Déjà pris, choisissez-en un autre","Ocupado, elige otro"],
+u_chk:["جارٍ التحقق…","Checking…","Vérification…","Comprobando…"],u_bad:["اسم غير صالح أو محجوز","Invalid or reserved name","Nom invalide ou réservé","Nombre inválido o reservado"],
+em_ph:["البريد الإلكتروني","Email address","Adresse e-mail","Correo electrónico"],pw2_ph:["أكّد كلمة المرور","Confirm password","Confirmez le mot de passe","Confirma la contraseña"],
+r_len:["10 أحرف+","10+ chars","10+ car.","10+ car."],r_up:["حرف كبير","Uppercase","Majuscule","Mayúscula"],r_lo:["حرف صغير","Lowercase","Minuscule","Minúscula"],r_num:["رقم","Number","Chiffre","Número"],r_sym:["رمز خاص","Symbol","Symbole","Símbolo"],
+nm_ph:["الاسم الكامل","Full name","Nom complet","Nombre completo"],cc_ph:["اختر الدولة","Select country","Choisir le pays","Elige el país"],city_ph:["المدينة","City","Ville","Ciudad"],
+bd_l:["تاريخ الازدياد","Date of birth","Date de naissance","Fecha de nacimiento"],ph_ph:["رقم الهاتف (+212…)","Phone number (+212…)","Téléphone (+212…)","Teléfono (+212…)"],
+terms_a:["أوافق على","I agree to the","J’accepte les","Acepto los"],terms_l:["الشروط وسياسة الخصوصية","Terms & Privacy Policy","Conditions et confidentialité","Términos y privacidad"],
+next:["التالي","Next","Suivant","Siguiente"],back:["رجوع","Back","Retour","Atrás"],create:["إنشاء الحساب","Create account","Créer le compte","Crear cuenta"],
+vf_h:["تحقق من بريدك الإلكتروني","Verify your email","Vérifiez votre e-mail","Verifica tu correo"],vf_p:["أرسلنا رابط تأكيد إلى","We sent a confirmation link to","Lien de confirmation envoyé à","Enlace de confirmación enviado a"],
+vf_p2:["افتح الرسالة واضغط الرابط (وافحص البريد المزعج)، ثم ارجع هنا. سيُفتح حسابك تلقائيًا.","Open the message and click the link (check spam too), then come back. Your account opens automatically.","Ouvrez le message, cliquez sur le lien (vérifiez les indésirables) puis revenez : votre compte s’ouvre seul.","Abre el mensaje, pulsa el enlace (mira el spam) y vuelve: tu cuenta se abrirá sola."],
+vf_btn:["تم التأكيد","I verified","J’ai confirmé","Ya verifiqué"],vf_re:["إعادة الإرسال","Resend","Renvoyer","Reenviar"],vf_out:["تسجيل الخروج","Sign out","Déconnexion","Salir"],
+vf_wait:["بانتظار التأكيد…","Waiting for confirmation…","En attente de confirmation…","Esperando confirmación…"],vf_no:["لم يتم التأكيد بعد","Not verified yet","Pas encore confirmé","Aún sin verificar"],vf_sent:["أُرسل الرابط من جديد","Link sent again","Lien renvoyé","Enlace reenviado"],
+fg_h:["استعادة كلمة المرور","Reset password","Réinitialiser","Restablecer contraseña"],fg_p:["أدخل بريدك أو اسم المستخدم وسنرسل رابط الاستعادة.","Enter your email or username and we’ll send a reset link.","Entrez votre e-mail ou identifiant, nous enverrons un lien.","Introduce tu correo o usuario y enviaremos un enlace."],
+fg_btn:["إرسال الرابط","Send link","Envoyer le lien","Enviar enlace"],fg_ok:["إن كان الحساب موجودًا فقد أُرسل رابط الاستعادة إلى بريده.","If the account exists, a reset link was sent to its email.","Si le compte existe, un lien a été envoyé.","Si la cuenta existe, se envió un enlace."],
+e_req:["أكمل الحقول المطلوبة","Please fill the required fields","Remplissez les champs requis","Completa los campos"],e_cred:["بيانات الدخول غير صحيحة","Incorrect sign-in details","Identifiants incorrects","Datos incorrectos"],
+e_many:["محاولات كثيرة، حاول لاحقًا","Too many attempts, try later","Trop de tentatives, réessayez plus tard","Demasiados intentos, inténtalo luego"],e_mail:["أدخل بريدًا إلكترونيًا صحيحًا","Enter a valid email","E-mail invalide","Correo no válido"],
+e_used:["هذا البريد مسجّل مسبقًا","This email is already registered","E-mail déjà utilisé","Este correo ya está registrado"],e_pw:["كلمة المرور لا تحقق كل الشروط","Password does not meet all the rules","Mot de passe non conforme","Contraseña no válida"],
+e_pw2:["كلمتا المرور غير متطابقتين","Passwords do not match","Les mots de passe diffèrent","Las contraseñas no coinciden"],e_age:["يجب أن يكون عمرك 13 سنة على الأقل","You must be at least 13","13 ans minimum","Debes tener al menos 13 años"],
+e_ph:["أدخل رقم هاتف صحيحًا","Enter a valid phone number","Téléphone invalide","Teléfono no válido"],e_terms:["يجب الموافقة على الشروط","Please accept the terms","Acceptez les conditions","Acepta los términos"],
+e_net:["مشكلة في الاتصال بالإنترنت","Network problem","Problème réseau","Problema de red"],e_off:["هذه الطريقة غير مفعّلة بعد","This sign-in method isn’t enabled yet","Méthode non activée","Método no habilitado aún"],
+e_diff:["هذا البريد مرتبط بطريقة دخول أخرى، استعملها","This email uses another sign-in method; use that one","Cet e-mail utilise une autre méthode","Este correo usa otro método"],e_gen:["حدث خطأ، حاول مجددًا","Something went wrong, try again","Une erreur est survenue","Algo salió mal"],
+e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازدياد","Select country and fill city and date of birth","Pays, ville et date de naissance requis","Elige país, ciudad y fecha de nacimiento"]};
+
+  const CC="AF AX AL DZ AS AD AO AI AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BA BW BR BN BG BF BI KH CM CA CV KY CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG KP MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW XK".split(" ");
+  const RES=["admin","administrator","root","owner","vyroxx","vyroxxit","support","staff","system","moderator","info","contact","help","security"];
+  const A=id=>document.getElementById(id),ax=k=>{const v=AXD[k];return v?(v[{ar:0,en:1,fr:2,es:3}[lang]]||v[1]):k};
+  const msg=(id,t,ok)=>{const e=A(id);e.textContent=t||"";e.classList.toggle("ok",!!ok)};
+  const mark=(id,s)=>{const w=A(id+"_w");if(w){w.classList.toggle("bad",s==="bad");w.classList.toggle("ok",s==="ok")}};
+  function fillCountries(){const s=A("ax_cc"),cur=s.value;let dn=null;try{dn=new Intl.DisplayNames([lang],{type:"region"})}catch(e){}
+    const o=CC.map(c=>[c,dn?(dn.of(c)||c):c]).sort((x,y)=>x[1].localeCompare(y[1],lang));
+    s.innerHTML='<option value="">'+ax("cc_ph")+'</option>'+o.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("");s.value=cur}
+  function axApply(){document.querySelectorAll("[data-ax]").forEach(e=>{e.textContent=ax(e.dataset.ax)});document.querySelectorAll("[data-axp]").forEach(e=>{e.placeholder=ax(e.dataset.axp)});fillCountries();
+    const v=window.__axVerifyUser;if(v)A("axVfMail").textContent=v.email||""}
+  window.axApply=axApply;
+  const forms={in:A("axIn"),up:A("axUp"),fg:A("axFg")};
+  function tab(n){Object.keys(forms).forEach(k=>{forms[k].hidden=k!==n});A("axTabs").hidden=n==="fg";if(n!=="fg")A("axTabs").dataset.t=n;["axInMsg","axUpMsg","axFgMsg"].forEach(i=>msg(i,""))}
+  document.querySelectorAll("#axTabs [data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{tab(b.dataset.go);window.scrollTo({top:0,behavior:"smooth"})});
+  A("axForgot").onclick=()=>tab("fg");
+  [[forms.in,"axInMsg"],[forms.up,"axUpMsg"],[forms.fg,"axFgMsg"]].forEach(([f,m])=>f.addEventListener("input",()=>msg(m,"")));
+  document.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{const i=A(b.dataset.eye);i.type=i.type==="password"?"text":"password";b.style.color=i.type==="text"?"var(--accent)":""});
+  const errMsg=e=>{const c=(e&&e.code)||"";if(/invalid-credential|wrong-password|user-not-found|invalid-email|invalid-login/.test(c))return ax("e_cred");if(c==="auth/too-many-requests")return ax("e_many");if(c==="auth/email-already-in-use")return ax("e_used");
+    if(c==="auth/weak-password")return ax("e_pw");if(c==="auth/network-request-failed")return ax("e_net");if(c==="auth/operation-not-allowed")return ax("e_off");if(c==="auth/account-exists-with-different-credential")return ax("e_diff");return ax("e_gen")+(c?" ("+c+")":"")};
+  const UOK=u=>/^[a-z0-9._]{3,20}$/.test(u)&&!/^[._]|[._]$|[._]{2}/.test(u)&&!RES.includes(u);
+  async function resolveEmail(id){id=id.trim().toLowerCase();if(id.includes("@"))return id;if(!UOK(id)&&!/^[a-z0-9._]{3,20}$/.test(id))return null;try{const s=await getDoc(doc(db,"usernames",id));return s.exists()?s.data().email:null}catch(e){return null}}
+  /* ---- sign in ---- */
+  forms.in.onsubmit=async ev=>{ev.preventDefault();const id=A("ax_id").value.trim(),pw=A("ax_pw").value,b=A("axInBtn");msg("axInMsg","");
+    if(!id||!pw){msg("axInMsg",ax("e_req"));return}
+    b.disabled=true;try{const email=await resolveEmail(id);if(!email){msg("axInMsg",ax("e_cred"));b.disabled=false;return}await signInWithEmailAndPassword(auth,email,pw)}catch(e){msg("axInMsg",errMsg(e))}b.disabled=false};
+  /* ---- password rules ---- */
+  const pr=p=>({len:p.length>=10,up:/[A-Z]/.test(p),lo:/[a-z]/.test(p),num:/[0-9]/.test(p),sym:/[^A-Za-z0-9\s]/.test(p)});
+  function pwOK(p,u){const r=pr(p);return Object.values(r).every(Boolean)&&!/\s/.test(p)&&!(u&&u.length>=3&&p.toLowerCase().includes(u))}
+  function checkPw(){const p=A("ax_p1").value,r=pr(p),n=Object.values(r).filter(Boolean).length;
+    document.querySelectorAll(".ax-rules [data-r]").forEach(s=>s.classList.toggle("on",r[s.dataset.r]));
+    A("axMeter").dataset.s=!p?0:n===5?(p.length>=14?4:3):n>=4?2:1;
+    const c=A("ax_p2").value;mark("ax_p2",c?(c===p?"ok":"bad"):"")}
+  A("ax_p1").addEventListener("input",checkPw);A("ax_p2").addEventListener("input",checkPw);
+  /* ---- username availability ---- */
+  let ut=0,uOK=false;const uh=(t,c)=>{const h=A("ax_u_h");h.textContent=t;h.className="ax-hint "+(c||"")};
+  A("ax_u").addEventListener("input",()=>{const i=A("ax_u");i.value=i.value.toLowerCase().replace(/[^a-z0-9._]/g,"");const u=i.value;clearTimeout(ut);uOK=false;mark("ax_u","");
+    if(!u){uh(ax("u_hint"));return}if(!UOK(u)){uh(ax("u_bad"),"bad");mark("ax_u","bad");return}uh(ax("u_chk"));
+    ut=setTimeout(async()=>{try{const s=await getDoc(doc(db,"usernames",u));if(A("ax_u").value!==u)return;uOK=!s.exists();uh(uOK?ax("u_ok"):ax("u_taken"),uOK?"ok":"bad");mark("ax_u",uOK?"ok":"bad")}catch(e){uh(ax("u_hint"))}},450)});
+  /* ---- sign up (2 steps) ---- */
+  let step=1;const goStep=n=>{step=n;A("axS1").hidden=n!==1;A("axS2").hidden=n!==2;A("axBack").hidden=n===1;A("axNext").hidden=n===2;A("axCreate").hidden=n!==2;A("axS1i").classList.toggle("on",n===1);A("axS2i").classList.toggle("on",n===2);msg("axUpMsg","")};
+  const mailOK=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+  function step1(){const u=A("ax_u").value,e=A("ax_em").value.trim(),p=A("ax_p1").value;
+    if(!u||!e||!p||!A("ax_p2").value){msg("axUpMsg",ax("e_req"));return false}
+    if(!UOK(u)){mark("ax_u","bad");msg("axUpMsg",ax("u_bad"));return false}if(!uOK){msg("axUpMsg",ax("u_taken"));return false}
+    if(!mailOK(e)){mark("ax_em","bad");msg("axUpMsg",ax("e_mail"));return false}
+    if(!pwOK(p,u)){msg("axUpMsg",ax("e_pw"));return false}if(p!==A("ax_p2").value){msg("axUpMsg",ax("e_pw2"));return false}return true}
+  function step2(){const bd=A("ax_bd").value;
+    if(!A("ax_nm").value.trim()){mark("ax_nm","bad");msg("axUpMsg",ax("e_req"));return false}
+    if(!A("ax_cc").value||!A("ax_ct").value.trim()||!bd){msg("axUpMsg",ax("e_loc"));return false}
+    const d=new Date(bd+"T12:00:00"),age=(Date.now()-d)/31557600000;if(isNaN(age)||age<13||age>120){msg("axUpMsg",ax("e_age"));return false}
+    if(!/^\+?[0-9 ()\-]{7,20}$/.test(A("ax_ph").value.trim())){mark("ax_ph","bad");msg("axUpMsg",ax("e_ph"));return false}
+    if(!A("ax_tm").checked){msg("axUpMsg",ax("e_terms"));return false}return true}
+  A("axNext").onclick=()=>{if(step1())goStep(2)};A("axBack").onclick=()=>goStep(1);
+  forms.up.onsubmit=async ev=>{ev.preventDefault();if(step===1){if(step1())goStep(2);return}if(!step1()){goStep(1);return}if(!step2())return;
+    const b=A("axCreate"),u=A("ax_u").value,email=A("ax_em").value.trim().toLowerCase(),name=A("ax_nm").value.trim();b.disabled=true;let cred;
+    try{cred=await createUserWithEmailAndPassword(auth,email,A("ax_p1").value)}catch(e){msg("axUpMsg",errMsg(e));if(e.code==="auth/email-already-in-use")goStep(1);b.disabled=false;return}
+    try{await updateProfile(cred.user,{displayName:name});
+      const w=writeBatch(db);
+      w.set(doc(db,"usernames",u),{uid:cred.user.uid,email:email,createdAt:serverTimestamp()});
+      w.set(doc(db,"users",cred.user.uid),{name:name,phone:A("ax_ph").value.trim(),email:email,username:u,country:A("ax_cc").value,city:A("ax_ct").value.trim(),birth:A("ax_bd").value,lastLogin:serverTimestamp()});
+      await w.commit()}
+    catch(e){try{await deleteUser(cred.user)}catch(_){}let taken=false;try{taken=(await getDoc(doc(db,"usernames",u))).exists()}catch(_){}
+      goStep(1);if(taken){uOK=false;uh(ax("u_taken"),"bad");mark("ax_u","bad");msg("axUpMsg",ax("u_taken"))}else msg("axUpMsg",ax("e_gen")+" ("+((e&&e.code)||"error")+")");b.disabled=false;return}
+    try{await sendEmailVerification(cred.user)}catch(e){}b.disabled=false};
+  /* ---- forgot password ---- */
+  forms.fg.onsubmit=async ev=>{ev.preventDefault();const id=A("ax_fid").value.trim();if(!id){msg("axFgMsg",ax("e_req"));return}
+    try{const em=await resolveEmail(id);if(em)await sendPasswordResetEmail(auth,em)}catch(e){if(e.code==="auth/too-many-requests"){msg("axFgMsg",ax("e_many"));return}}msg("axFgMsg",ax("fg_ok"),true)};
+  /* ---- social ---- */
+  async function social(p){try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")signInWithRedirect(auth,p);else if(!/popup-closed|cancelled/.test(e.code||""))msg("axInMsg",errMsg(e))}}
+  A("axG").onclick=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});social(p)};
+  A("axF").onclick=()=>social(new FacebookAuthProvider());
+  /* ---- email verification screen ---- */
+  let poll=0,cool=0;
+  async function checkVerified(manual){const u=auth.currentUser;if(!u)return;try{await u.reload();if(u.emailVerified){clearInterval(poll);await u.getIdToken(true);location.reload()}else if(manual)msg("axVfMsg",ax("vf_no"))}catch(e){}}
+  window.axVerify=u=>{window.__axVerifyUser=u;const on=!!u;A("axVf").hidden=!on;A("axMain").hidden=on;clearInterval(poll);
+    if(on){A("axVfMail").textContent=u.email||"";msg("axVfMsg",ax("vf_wait"),true);poll=setInterval(()=>checkVerified(false),4000)}};
+  A("axVfOk").onclick=()=>checkVerified(true);
+  A("axVfRe").onclick=async()=>{if(Date.now()<cool)return;cool=Date.now()+60000;try{await sendEmailVerification(auth.currentUser);msg("axVfMsg",ax("vf_sent"),true)}catch(e){msg("axVfMsg",errMsg(e))}};
+  A("axVfOut").onclick=()=>signOut(auth);
+  A("ax_bd").max=new Date(Date.now()-13*31557600000).toISOString().slice(0,10);
+  axApply();
+  }
 
   $("auth").onclick=async()=>{
     if(user){await signOut(auth);return}
@@ -566,6 +792,8 @@ if(cfg.apiKey.startsWith("PASTE")){
     user=u;mine=null;adm=null;usr=null;stf=null;rev=null;rep=null;perms={};isOwner=false;
     $("auth").textContent=u?tt().logout:tt().login;
     $("banned").hidden=true;$("adminBox").hidden=true;
+    if(u&&!u.emailVerified&&u.email){$("guest").hidden=false;$("app").hidden=true;window.axVerify&&window.axVerify(u);return}
+    window.axVerify&&window.axVerify(null);
     $("guest").hidden=!!u;$("app").hidden=!u;
     if(!u)return;
     isOwner=u.email===ADMIN&&u.emailVerified;
