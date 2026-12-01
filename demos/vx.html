@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VYROXX VX | ملابس الشارع</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--a:#E4182B;--a2:#ff4a5a;--bg:#080808;--s:#121212;--s2:#1a1a1a;--ln:#2a2a2a;--w:#F3EFE8;--m:#9d9a95;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(78px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--w);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font-family:inherit}
+.d{font-family:'Anton','Cairo',sans-serif;font-weight:400;letter-spacing:.03em}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+section{padding:90px 0}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 10px;line-height:1.15;font-weight:900}h2 b{color:var(--a)}
+.sub{color:var(--m);margin:0 0 40px;max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;font:800 1rem 'Cairo';border:2px solid var(--a);cursor:pointer;transition:.25s;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);background:none;color:var(--w)}
+.btn.p{background:var(--a)}.btn.p:hover{background:var(--w);color:#000;border-color:var(--w);transform:translateY(-3px)}
+.btn.o:hover{background:var(--a);transform:translateY(-3px)}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+header{position:fixed;top:0;inset-inline:0;z-index:60;padding-top:env(safe-area-inset-top,0px);transition:.3s}
+header.sc{background:rgba(8,8,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{width:44px;height:42px}
+.logo span{font-size:1.55rem;line-height:1}.logo small{display:block;color:var(--a);font-size:.68rem;letter-spacing:.5em}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{font-weight:700;color:#ccc;position:relative;padding:6px 0}nav a:hover{color:var(--a2)}
+nav a::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:2px;width:0;background:var(--a);transition:.3s}nav a:hover::after{width:100%}
+.ic{display:flex;gap:8px;align-items:center}
+.cb{position:relative;background:none;border:2px solid var(--a);color:var(--w);height:44px;padding:0 16px;cursor:pointer;font-weight:800;display:flex;align-items:center;gap:8px;transition:.2s}
+.cb:hover{background:var(--a)}.cb em{background:var(--a);color:#fff;min-width:22px;height:22px;display:grid;place-items:center;font-style:normal;font-size:.8rem}.cb:hover em{background:#fff;color:#000}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--w)}
+.burger i{display:block;height:3px;background:currentColor;margin:6px 8px;transition:.3s}
+.burger.x i:nth-child(1){transform:translateY(9px) rotate(45deg)}.burger.x i:nth-child(2){opacity:0}.burger.x i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.hero{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:center;padding:120px 0 90px;overflow:hidden;background:radial-gradient(ellipse at 75% 40%,rgba(228,24,43,.28),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(228,24,43,.1),transparent 50%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;position:relative}
+.tag{display:inline-block;border:1px solid var(--a);color:var(--a2);padding:3px 16px;font-weight:700;font-size:.88rem;margin-bottom:18px}
+.hero h1{margin:0;font-size:clamp(2.8rem,8vw,6rem);line-height:1.05;font-weight:900}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--a)}
+.hero p{color:var(--m);font-size:1.1rem;max-width:480px;margin:20px 0 32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.vx{position:relative;display:grid;place-items:center;perspective:900px}
+.vx svg{width:min(100%,430px);filter:drop-shadow(0 0 50px rgba(228,24,43,.45));transition:transform .15s;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -14px}}
+.mq{background:var(--a);overflow:hidden;white-space:nowrap;padding:12px 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:2}
+.mq div{display:inline-block;animation:mq 24s linear infinite;font-size:1.5rem}.mq span{margin:0 24px}
+@keyframes mq{to{transform:translateX(50%)}}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.fl button{background:var(--s);border:1px solid var(--ln);color:#ddd;padding:8px 22px;font-weight:700;cursor:pointer;transition:.2s}
+.fl button:hover{border-color:var(--a)}.fl button.on{background:var(--a);border-color:var(--a);color:#fff}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{background:var(--s);border:1px solid var(--ln);position:relative;overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+.pc:hover{transform:translateY(-8px);border-color:var(--a);box-shadow:0 14px 40px rgba(228,24,43,.18)}
+.pic{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--s2),var(--s));position:relative;cursor:pointer}
+.pic svg{width:78%;transition:.4s}.pc:hover .pic svg{transform:scale(1.09) rotate(-3deg)}
+.bd{position:absolute;top:12px;inset-inline-start:12px;background:var(--a);color:#fff;font-weight:800;font-size:.75rem;padding:1px 12px}
+.pi{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pi h3{margin:0;font-size:1.02rem}.pi small{color:var(--m)}
+.pr{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.pr b{font-size:1.4rem;color:var(--w)}.pr s{color:var(--m);font-size:.85rem;margin-inline-start:8px}
+.add{background:var(--a);color:#fff;border:0;width:42px;height:42px;font-size:1.4rem;font-weight:900;cursor:pointer;transition:.2s}.add:hover{background:var(--w);color:#000}
+.lk{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:230px 230px;gap:14px}
+.lk div{position:relative;overflow:hidden;border:1px solid var(--ln);display:flex;align-items:flex-end;padding:22px;transition:.4s;background:linear-gradient(160deg,var(--s2),#050505)}
+.lk div:first-child{grid-row:span 2;background:linear-gradient(160deg,rgba(228,24,43,.55),#050505 70%)}
+.lk div::before{content:"VX";position:absolute;top:-10px;inset-inline-end:10px;font:400 9rem/1 'Anton';color:rgba(255,255,255,.05);transition:.4s}
+.lk div:hover{border-color:var(--a)}.lk div:hover::before{color:rgba(228,24,43,.25);transform:scale(1.1)}
+.lk b{font-size:1.5rem;display:block;position:relative}.lk span{color:var(--m);position:relative}
+.ft{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ft div{background:var(--s);padding:26px;border-top:3px solid var(--a)}.ft i{font-style:normal;font-size:1.9rem}.ft h3{margin:6px 0 2px;font-size:1.1rem}.ft p{margin:0;color:var(--m);font-size:.92rem}
+.nl{background:linear-gradient(120deg,var(--a),#8d0b18);padding:50px 30px;text-align:center}
+.nl h2{margin-bottom:8px}.nl p{margin:0 0 22px}
+.nl form{display:flex;gap:10px;max-width:480px;margin:auto}
+.nl input{flex:1;padding:14px;border:0;background:#fff;color:#000;font:inherit;min-width:0}
+.nl button{background:#000;color:#fff;border:0;padding:0 26px;font-weight:800;cursor:pointer}.nl button:hover{background:#222}
+footer{border-top:1px solid var(--ln);padding:36px 0;color:var(--m);text-align:center}
+footer a{color:var(--a2);margin:0 10px;font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:80;opacity:0;pointer-events:none;transition:.3s}.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(430px,100%);background:var(--s);z-index:90;transform:translateX(105%);visibility:hidden;transition:transform .4s,visibility .4s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);border-inline-end:2px solid var(--a)}
+.dr.on{transform:none;visibility:visible}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--ln)}.dh h3{margin:0;font-size:1.3rem}
+.x{background:none;border:1px solid var(--ln);color:var(--w);width:38px;height:38px;cursor:pointer;font-size:1.1rem}.x:hover{border-color:var(--a);color:var(--a)}
+.ci{flex:1;overflow:auto;padding:14px 20px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}
+.it svg{width:64px;height:64px;background:var(--s2)}.it h4{margin:0;font-size:.95rem}.it small{color:var(--m)}
+.q{display:flex;align-items:center;gap:8px;margin-top:4px}.q button{width:26px;height:26px;background:var(--s2);border:1px solid var(--ln);color:var(--w);cursor:pointer}.q button:hover{border-color:var(--a)}
+.rm{background:none;border:0;color:var(--m);cursor:pointer;font-size:1.2rem}.rm:hover{color:var(--a)}
+.cf{padding:16px 20px;border-top:1px solid var(--ln);display:grid;gap:10px}
+.cf input{width:100%;background:var(--bg);border:1px solid var(--ln);color:var(--w);padding:11px;font:inherit}.cf input:focus{border-color:var(--a);outline:none}
+.tt{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:800}.tt small{font-weight:400;color:var(--m)}
+.em{text-align:center;color:var(--m);padding:50px 0}
+.md{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:16px}.md.on{display:grid}
+.mb{background:var(--s);border:1px solid var(--a);padding:26px;width:min(420px,100%);animation:pop .25s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.mb h3{margin:0 0 4px}.sz{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}
+.sz button{min-width:48px;height:46px;background:var(--bg);border:1px solid var(--ln);color:var(--w);font-weight:800;cursor:pointer}.sz button.on{background:var(--a);border-color:var(--a)}
+.mb .btn{width:100%}
+.ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--w);color:#000;font-weight:800;padding:10px 24px;z-index:120;transform:translateY(140%);transition:.35s}.ts.on{transform:none}
+.lang{display:flex;gap:4px}.lang button{background:var(--s);border:1px solid var(--ln);color:#ddd;padding:5px 9px;font:800 .78rem 'Cairo';cursor:pointer}.lang button.on,.lang button:hover{background:var(--a);border-color:var(--a);color:#fff}
+[dir=ltr] .dr:not(.on){transform:translateX(-105%)}
+[dir=ltr] .mq div{animation-name:mql}@keyframes mql{to{transform:translateX(-50%)}}
+@media(max-width:520px){.cb span{display:none}.lang button{padding:5px 6px}}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}.rv.in{opacity:1;transform:none}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.vx{order:-1}.vx svg{width:min(60%,260px)}.gr{grid-template-columns:1fr 1fr}.ft{grid-template-columns:1fr 1fr}.lk{grid-template-columns:1fr 1fr;grid-template-rows:auto}.lk div:first-child{grid-column:span 2;grid-row:auto;min-height:220px}.lk div{min-height:170px}
+.burger{display:block}nav{position:fixed;top:calc(78px + env(safe-area-inset-top,0px));inset-inline:0;background:rgba(8,8,8,.98);border-bottom:2px solid var(--a);max-height:0;overflow:hidden;transition:max-height .4s}nav.open{max-height:380px}nav ul{flex-direction:column;gap:0;padding:8px 20px 18px}nav li a{display:block;padding:13px 0;border-bottom:1px solid var(--ln)}section{padding:64px 0}}
+@media(max-width:520px){.gr{gap:10px}.pi{padding:10px}.nl form{flex-direction:column}.nl button{padding:14px}.ft{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="gt"><path d="M30 12 10 26l10 14 8-5v53h44V35l8 5 10-14-20-14c-4 8-36 8-40 0z"/></g>
+<g id="gh"><path d="M32 12 8 30l6 36 12-2v26h48V64l12 2 6-36-24-18c-4 12-32 12-36 0z"/><path d="M38 68h24l4 16H34z" fill="rgba(0,0,0,.18)"/></g>
+<g id="gj"><path d="M30 10 6 28l6 38 14-2v26h48V64l14 2 6-38-24-18-8 8H38z"/><path d="M50 18v72M38 10l12 14 12-14" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/></g>
+<g id="gc"><path d="M10 62C10 32 28 18 50 18s38 14 40 44z"/><path d="M62 60h34c0 10-26 12-34 6z" fill="rgba(0,0,0,.25)"/></g>
+<g id="gp"><path d="M30 8h40l8 86H56L50 42l-6 52H22z"/><path d="M30 8h40v8H30z" fill="rgba(0,0,0,.25)"/></g>
+</defs></svg>
+
+<header id="hd"><div class="wrap nav">
+<a href="#home" class="logo" aria-label="VYROXX VX"><svg viewBox="0 0 68 64"><polyline points="6,8 24,54 42,8" fill="none" stroke="#F3EFE8" stroke-width="9" stroke-linejoin="miter"/><path d="M36 8 64 56M64 8 36 56" stroke="#E4182B" stroke-width="9" fill="none"/></svg><span class="d">VYROXX<small>VX</small></span></a>
+<nav id="nv"><ul><li><a href="#home">الرئيسية</a></li><li><a href="#shop">المتجر</a></li><li><a href="#look">اللوك بوك</a></li><li><a href="#why">لماذا نحن</a></li><li><a href="#news">النشرة</a></li></ul></nav>
+<div class="ic"><div class="lang" id="lang" role="group" aria-label="Language"><button data-g="0">AR</button><button data-g="1">EN</button><button data-g="2">FR</button><button data-g="3">ES</button></div><button class="cb" id="co" aria-label="السلة">🛒 <span>السلة</span><em id="cn">0</em></button><button class="burger" id="bg" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button></div>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+<div><span class="tag">مجموعة 2026 · إصدار محدود</span>
+<h1>ارتدِ <em>القوة</em><br>اصنع هيبتك</h1>
+<p>VYROXX VX علامة ملابس شارع بقصات جريئة وخامات ثقيلة، مصممة لمن لا يمرّ مرور الكرام.</p>
+<div class="cta"><a href="#shop" class="btn p">تسوّق الآن</a><a href="#look" class="btn o">شاهد المجموعة</a></div></div>
+<div class="vx" id="vx"><svg viewBox="0 0 68 64"><polyline points="6,8 24,54 42,8" fill="none" stroke="#F3EFE8" stroke-width="9"/><path d="M36 8 64 56M64 8 36 56" stroke="#E4182B" stroke-width="9" fill="none"/></svg></div>
+</div></section>
+<div class="mq" aria-hidden="true"><div class="d"><span>VYROXX VX</span>✕<span>STREET WEAR</span>✕<span>LIMITED DROP</span>✕<span>WEAR THE POWER</span>✕<span>VYROXX VX</span>✕<span>STREET WEAR</span>✕<span>LIMITED DROP</span>✕<span>WEAR THE POWER</span>✕</div></div>
+
+<section id="shop"><div class="wrap">
+<h2 class="rv">المتجر <b>الجديد</b></h2><p class="sub rv">قطع ثقيلة بجودة عالية. الأسعار بالدرهم المغربي.</p>
+<div class="fl" id="fl"><button class="on" data-c="all">الكل</button><button data-c="tee">تيشيرتات</button><button data-c="hoodie">هوديز</button><button data-c="jacket">جاكيتات</button><button data-c="pants">بناطيل</button><button data-c="cap">إكسسوارات</button></div>
+<div class="gr" id="gr"></div>
+</div></section>
+
+<section id="look" style="background:var(--s)"><div class="wrap">
+<h2 class="rv">اللوك بوك <b>2026</b></h2><p class="sub rv">ثلاثة عوالم، هوية واحدة.</p>
+<div class="lk rv"><div><span><b>NIGHT RIDER</b>أسود كامل لليل المدينة</span></div><div><span><b>BLOOD LINE</b>الأحمر الجريء</span></div><div><span><b>BONE WHITE</b>عظمي نقي</span></div><div style="grid-column:span 2"><span><b>OVERSIZED FIT</b>قصات واسعة ومريحة بخامات 380 غرام</span></div></div>
+</div></section>
+
+<section id="why"><div class="wrap">
+<h2 class="rv">لماذا <b>VYROXX VX</b></h2><p class="sub rv">تجربة شراء بسيطة وثقة كاملة.</p>
+<div class="ft rv"><div><i>🚚</i><h3>توصيل لكل المغرب</h3><p>مجاني للطلبات فوق 500 درهم.</p></div><div><i>💵</i><h3>الدفع عند الاستلام</h3><p>ادفع بعد أن تجرب القطعة.</p></div><div><i>🔄</i><h3>تبديل مجاني</h3><p>خلال 7 أيام إذا لم يناسبك المقاس.</p></div><div><i>🧵</i><h3>خامات ثقيلة</h3><p>قطن عالي الكثافة وخياطة متينة.</p></div></div>
+</div></section>
+
+<section id="news" style="padding-top:0"><div class="wrap"><div class="nl rv"><h2>انضم لعائلة <b style="color:#000">VX</b></h2><p>اشترك ليصلك كل دروب جديد وخصم 10% على أول طلب.</p>
+<form id="nf"><input type="email" id="ne" placeholder="بريدك الإلكتروني" required aria-label="البريد الإلكتروني"><button type="submit">اشترك</button></form></div></div></section>
+</main>
+<footer><div class="wrap"><b class="d" style="color:var(--w);letter-spacing:.15em">VYROXX VX</b> · © 2026 جميع الحقوق محفوظة<br><a href="https://wa.me/212646126501" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/vyroxx_it/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a><a href="https://www.facebook.com/profile.php?id=61576004765268" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a><a href="https://vyroxxit.github.io/" target="_blank" rel="noopener">VYROXX IT</a></div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="سلة التسوق"><div class="dh"><h3>سلتك</h3><button class="x" id="cx" aria-label="إغلاق">✕</button></div>
+<div class="ci" id="ci"></div>
+<div class="cf" id="cf"><div class="tt"><span>المجموع</span><span id="tt">0 د.م</span></div><small id="sh" style="color:var(--m)"></small>
+<input id="fn" placeholder="الاسم الكامل"><input id="fp" type="tel" placeholder="رقم الهاتف"><input id="fc" placeholder="المدينة والعنوان">
+<button class="btn p" id="ck">إتمام الطلب عبر WhatsApp</button></div></aside>
+<div class="md" id="md"><div class="mb"><h3 id="mt"></h3><small id="mp" style="color:var(--m)"></small><div class="sz" id="sz"></div><button class="btn p" id="ma">أضف إلى السلة</button><button class="btn" style="width:100%;margin-top:8px;border-color:var(--ln)" id="mc">إلغاء</button></div></div>
+<div class="ts" id="ts" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=[
+{id:1,n:'تيشيرت VX Core',t:'tee',c:'#161616',k:'#F3EFE8',p:190,b:'الأكثر مبيعاً',s:['S','M','L','XL'],ty:58},
+{id:2,n:'تيشيرت Bone Oversized',t:'tee',c:'#E8E3D8',k:'#080808',p:220,b:'جديد',s:['M','L','XL','XXL'],ty:58},
+{id:3,n:'هودي Blood Line',t:'hoodie',c:'#B3111F',k:'#F3EFE8',p:480,o:600,b:'-20%',s:['S','M','L','XL'],ty:52},
+{id:4,n:'هودي Night Rider',t:'hoodie',c:'#1c1c1c',k:'#E4182B',p:450,b:'الأكثر مبيعاً',s:['S','M','L','XL','XXL'],ty:52},
+{id:5,n:'جاكيت Bomber VX',t:'jacket',c:'#252a27',k:'#E4182B',p:650,b:'إصدار محدود',s:['M','L','XL'],ty:36},
+{id:6,n:'بنطال Cargo Black',t:'pants',c:'#1a1a1a',k:'#E4182B',p:380,b:'',s:['30','32','34','36'],ty:30},
+{id:7,n:'كاب VX Crown',t:'cap',c:'#E4182B',k:'#080808',p:140,b:'جديد',s:['حجم واحد'],ty:50},
+{id:8,n:'تيشيرت Crimson Drip',t:'tee',c:'#C8101F',k:'#F3EFE8',p:200,o:250,b:'-20%',s:['S','M','L','XL'],ty:58}];
+const G={tee:'gt',hoodie:'gh',jacket:'gj',cap:'gc',pants:'gp'};
+const art=p=>`<svg viewBox="0 0 100 100" role="img" aria-label="${TN(p.n)}"><g fill="${p.c}" stroke="rgba(255,255,255,.2)" stroke-width="1.2"><use href="#${G[p.t]}"/></g><text x="${p.t==='jacket'?38:50}" y="${p.ty}" text-anchor="middle" font-family="Anton" font-size="${p.t==='jacket'?11:p.t==='cap'?12:18}" fill="${p.k}" letter-spacing="1">VX</text></svg>`;
+const fm=n=>n.toLocaleString('en')+' '+T('د.م');
+let cat='all',cart=[],sel=null,size=null;
+try{cart=JSON.parse(localStorage.getItem('vx_cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('vx_cart',JSON.stringify(cart))}catch(e){}};
+function grid(){$('#gr').innerHTML=P.filter(p=>cat==='all'||p.t===cat||(cat==='cap'&&p.t==='cap')).map(p=>`<article class="pc rv in"><div class="pic" data-id="${p.id}">${p.b?`<span class="bd">${T(p.b)}</span>`:''}${art(p)}</div><div class="pi"><h3>${TN(p.n)}</h3><small>${T('المقاسات:')} ${p.s.map(T).join(' · ')}</small><div class="pr"><span><b class="d">${fm(p.p)}</b>${p.o?`<s>${fm(p.o)}</s>`:''}</span><button class="add" data-id="${p.id}" aria-label="${TN(p.n)}">+</button></div></div></article>`).join('')||'<p class="em">'+T('لا توجد قطع في هذا القسم حالياً.')+'</p>'}
+$('#fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#fl button').forEach(x=>x.classList.toggle('on',x===b));grid()};
+$('#gr').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;sel=P.find(p=>p.id==b.dataset.id);size=null;$('#mt').textContent=TN(sel.n);$('#mp').textContent=fm(sel.p);
+$('#sz').innerHTML=sel.s.map(s=>`<button data-s="${s}">${T(s)}</button>`).join('');if(sel.s.length===1){size=sel.s[0];$('#sz button').classList.add('on')}$('#md').classList.add('on')};
+$('#sz').onclick=e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;$$('#sz button').forEach(x=>x.classList.toggle('on',x===b))};
+$('#mc').onclick=()=>$('#md').classList.remove('on');
+$('#md').onclick=e=>{if(e.target.id==='md')$('#md').classList.remove('on')};
+$('#ma').onclick=()=>{if(!size){toast(T('اختر المقاس أولاً'));return}const k=sel.id+'-'+size,it=cart.find(i=>i.k===k);it?it.q++:cart.push({k,id:sel.id,s:size,q:1});save();$('#md').classList.remove('on');rc();toast(T('تمت الإضافة إلى السلة ✓'))};
+function rc(){const n=cart.reduce((a,i)=>a+i.q,0),t=cart.reduce((a,i)=>a+P.find(p=>p.id===i.id).p*i.q,0);$('#cn').textContent=n;$('#tt').textContent=fm(t);
+$('#sh').textContent=t?(t>=500?'🎉 '+T('التوصيل مجاني'):T('أضف')+' '+fm(500-t)+' '+T('للحصول على توصيل مجاني')):'';
+$('#cf').style.display=n?'grid':'none';
+$('#ci').innerHTML=n?cart.map(i=>{const p=P.find(x=>x.id===i.id);return `<div class="it">${art(p)}<div><h4>${TN(p.n)}</h4><small>${T('المقاس:')} ${T(i.s)} · ${fm(p.p)}</small><div class="q"><button data-k="${i.k}" data-d="-1" aria-label="${T('إنقاص')}">−</button><b>${i.q}</b><button data-k="${i.k}" data-d="1" aria-label="${T('زيادة')}">+</button></div></div><button class="rm" data-k="${i.k}" data-d="0" aria-label="${T('حذف')}">🗑</button></div>`}).join(''):'<p class="em">'+T('سلتك فارغة. ابدأ التسوق!')+'</p>'}
+$('#ci').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const i=cart.find(x=>x.k===b.dataset.k),d=+b.dataset.d;if(!d)cart=cart.filter(x=>x!==i);else{i.q+=d;if(i.q<1)cart=cart.filter(x=>x!==i)}save();rc()};
+const op=v=>{$('#dr').classList.toggle('on',v);$('#ov').classList.toggle('on',v)};
+$('#co').onclick=()=>op(true);$('#cx').onclick=()=>op(false);$('#ov').onclick=()=>op(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'){op(false);$('#md').classList.remove('on')}});
+$('#ck').onclick=()=>{const n=$('#fn').value.trim(),p=$('#fp').value.trim(),c=$('#fc').value.trim();if(!n||!p||!c){toast(T('أكمل الاسم والهاتف والعنوان'));return}
+let t=0;const ls=cart.map(i=>{const x=P.find(y=>y.id===i.id);t+=x.p*i.q;return `- ${x.n} | ${i.s} × ${i.q} = ${x.p*i.q} د.م`});
+const m=`طلب جديد من VYROXX VX\n${ls.join('\n')}\nالمجموع: ${t} د.م ${t>=500?'(توصيل مجاني)':'(+ رسوم التوصيل)'}\nالاسم: ${n}\nالهاتف: ${p}\nالعنوان: ${c}\nالدفع عند الاستلام`;
+open('https://wa.me/212646126501?text='+encodeURIComponent(m),'_blank')};
+let tm;function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2200)}
+$('#nf').onsubmit=e=>{e.preventDefault();toast(T('مرحباً بك في عائلة VX 🔥'));e.target.reset()};
+const hd=$('#hd'),nv=$('#nv'),bg=$('#bg');
+addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>40),{passive:true});
+bg.onclick=()=>{const o=nv.classList.toggle('open');bg.classList.toggle('x',o);bg.setAttribute('aria-expanded',o)};
+$$('nav a').forEach(a=>a.onclick=()=>{nv.classList.remove('open');bg.classList.remove('x')});
+const vx=$('#vx');vx.onmousemove=e=>{const r=vx.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;vx.firstElementChild.style.transform=`rotateY(${x*24}deg) rotateX(${-y*24}deg)`};vx.onmouseleave=()=>vx.firstElementChild.style.transform='';
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>ro.observe(e));
+/* ---- i18n: AR / EN / FR / ES ---- */
+const D={};`الرئيسية|Home|Accueil|Inicio
+المتجر|Shop|Boutique|Tienda
+اللوك بوك|Lookbook|Lookbook|Lookbook
+لماذا نحن|Why us|Pourquoi nous|Por qué nosotros
+النشرة|Newsletter|Newsletter|Boletín
+السلة|Cart|Panier|Carrito
+مجموعة 2026 · إصدار محدود|2026 Collection · Limited edition|Collection 2026 · Édition limitée|Colección 2026 · Edición limitada
+ارتدِ|Wear|Portez|Viste
+القوة|POWER|LA PUISSANCE|EL PODER
+اصنع هيبتك|Command respect|Imposez le respect|Impón respeto
+VYROXX VX علامة ملابس شارع بقصات جريئة وخامات ثقيلة، مصممة لمن لا يمرّ مرور الكرام.|VYROXX VX is a streetwear brand with bold cuts and heavyweight fabrics, made for those who never go unnoticed.|VYROXX VX est une marque streetwear aux coupes audacieuses et aux tissus épais, pour ceux qui ne passent jamais inaperçus.|VYROXX VX es una marca streetwear con cortes atrevidos y tejidos pesados, hecha para quienes nunca pasan desapercibidos.
+تسوّق الآن|Shop now|Acheter|Comprar ahora
+شاهد المجموعة|View the collection|Voir la collection|Ver la colección
+الجديد|the new drop|nouveautés|novedades
+قطع ثقيلة بجودة عالية. الأسعار بالدرهم المغربي.|Heavyweight pieces, premium quality. Prices in Moroccan dirhams.|Pièces épaisses de haute qualité. Prix en dirhams marocains.|Prendas pesadas de alta calidad. Precios en dírhams marroquíes.
+الكل|All|Tout|Todo
+تيشيرتات|T-shirts|T-shirts|Camisetas
+هوديز|Hoodies|Sweats à capuche|Sudaderas
+جاكيتات|Jackets|Vestes|Chaquetas
+بناطيل|Pants|Pantalons|Pantalones
+إكسسوارات|Accessories|Accessoires|Accesorios
+ثلاثة عوالم، هوية واحدة.|Three worlds, one identity.|Trois univers, une identité.|Tres mundos, una identidad.
+أسود كامل لليل المدينة|All black for the city night|Tout noir pour la nuit urbaine|Todo negro para la noche urbana
+الأحمر الجريء|Bold red|Le rouge audacieux|El rojo atrevido
+عظمي نقي|Pure bone white|Blanc os pur|Blanco hueso puro
+قصات واسعة ومريحة بخامات 380 غرام|Wide, comfortable cuts in 380 gsm fabrics|Coupes amples et confortables, tissus 380 g|Cortes amplios y cómodos en tejidos de 380 g
+لماذا|Why|Pourquoi|Por qué
+تجربة شراء بسيطة وثقة كاملة.|A simple shopping experience and complete trust.|Un achat simple et une confiance totale.|Una compra sencilla y total confianza.
+توصيل لكل المغرب|Delivery across Morocco|Livraison partout au Maroc|Envío a todo Marruecos
+مجاني للطلبات فوق 500 درهم.|Free on orders over 500 MAD.|Gratuite dès 500 MAD d’achat.|Gratis en pedidos de más de 500 MAD.
+الدفع عند الاستلام|Cash on delivery|Paiement à la livraison|Pago contra reembolso
+ادفع بعد أن تجرب القطعة.|Pay after you try the piece.|Payez après avoir essayé la pièce.|Paga después de probártela.
+تبديل مجاني|Free exchange|Échange gratuit|Cambio gratis
+خلال 7 أيام إذا لم يناسبك المقاس.|Within 7 days if the size doesn’t fit.|Sous 7 jours si la taille ne convient pas.|En 7 días si la talla no te queda bien.
+خامات ثقيلة|Heavyweight fabrics|Tissus épais|Tejidos pesados
+قطن عالي الكثافة وخياطة متينة.|High-density cotton and durable stitching.|Coton haute densité et coutures solides.|Algodón de alta densidad y costuras resistentes.
+انضم لعائلة|Join the family|Rejoignez la famille|Únete a la familia
+اشترك ليصلك كل دروب جديد وخصم 10% على أول طلب.|Subscribe to get every new drop and 10% off your first order.|Abonnez-vous pour chaque nouveau drop et 10 % sur votre première commande.|Suscríbete para recibir cada nuevo drop y 10 % de descuento en tu primer pedido.
+بريدك الإلكتروني|Your email|Votre e-mail|Tu correo electrónico
+اشترك|Subscribe|S’abonner|Suscribirse
+· © 2026 جميع الحقوق محفوظة|· © 2026 All rights reserved|· © 2026 Tous droits réservés|· © 2026 Todos los derechos reservados
+سلتك|Your cart|Votre panier|Tu carrito
+المجموع|Total|Total|Total
+الاسم الكامل|Full name|Nom complet|Nombre completo
+رقم الهاتف|Phone number|Numéro de téléphone|Número de teléfono
+المدينة والعنوان|City and address|Ville et adresse|Ciudad y dirección
+إتمام الطلب عبر WhatsApp|Complete order via WhatsApp|Finaliser via WhatsApp|Completar pedido por WhatsApp
+أضف إلى السلة|Add to cart|Ajouter au panier|Añadir al carrito
+إلغاء|Cancel|Annuler|Cancelar
+المقاسات:|Sizes:|Tailles :|Tallas:
+المقاس:|Size:|Taille :|Talla:
+حجم واحد|One size|Taille unique|Talla única
+الأكثر مبيعاً|Best seller|Meilleure vente|Más vendido
+جديد|New|Nouveau|Nuevo
+إصدار محدود|Limited edition|Édition limitée|Edición limitada
+لا توجد قطع في هذا القسم حالياً.|No pieces in this category yet.|Aucune pièce dans cette catégorie.|No hay piezas en esta categoría.
+سلتك فارغة. ابدأ التسوق!|Your cart is empty. Start shopping!|Votre panier est vide. Commencez vos achats !|Tu carrito está vacío. ¡Empieza a comprar!
+التوصيل مجاني|Free delivery|Livraison gratuite|Envío gratis
+أضف|Add|Ajoutez|Añade
+للحصول على توصيل مجاني|for free delivery|pour la livraison gratuite|para envío gratis
+اختر المقاس أولاً|Choose a size first|Choisissez d’abord la taille|Elige primero la talla
+تمت الإضافة إلى السلة ✓|Added to cart ✓|Ajouté au panier ✓|Añadido al carrito ✓
+أكمل الاسم والهاتف والعنوان|Fill in name, phone and address|Renseignez nom, téléphone et adresse|Completa nombre, teléfono y dirección
+مرحباً بك في عائلة VX 🔥|Welcome to the VX family 🔥|Bienvenue dans la famille VX 🔥|Bienvenido a la familia VX 🔥
+د.م|MAD|MAD|MAD
+إنقاص|Decrease|Diminuer|Disminuir
+زيادة|Increase|Augmenter|Aumentar
+حذف|Remove|Supprimer|Eliminar
+تيشيرت|T-shirt|T-shirt|Camiseta
+هودي|Hoodie|Sweat à capuche|Sudadera
+جاكيت|Jacket|Veste|Chaqueta
+بنطال|Pants|Pantalon|Pantalón
+كاب|Cap|Casquette|Gorra`.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());D[p[0]]=p});
+const LN=['ar','en','fr','es'],TT=['VYROXX VX | ملابس الشارع','VYROXX VX | Streetwear','VYROXX VX | Streetwear','VYROXX VX | Streetwear'];
+let cur=0;try{cur=+localStorage.getItem('vx_lang')||0}catch(e){}
+const orig=new WeakMap();
+const T=k=>cur&&D[k]?D[k][cur]:k;
+const TN=n=>cur?n.replace(/^\S+/,w=>T(w)):n;
+function walk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const pn=n.parentNode.nodeName;if(pn==='SCRIPT'||pn==='STYLE')continue;const o=orig.get(n),base=o===undefined?n.nodeValue:o,k=base.trim();if(!k||!D[k])continue;if(o===undefined)orig.set(n,base);n.nodeValue=cur?base.replace(k,T(k)):base}}
+function setLang(i){cur=i;try{localStorage.setItem('vx_lang',i)}catch(e){}document.documentElement.lang=LN[i];document.documentElement.dir=i?'ltr':'rtl';$$('#lang button').forEach(b=>b.classList.toggle('on',+b.dataset.g===i));$$('[placeholder]').forEach(e=>{if(!e.dataset.ph)e.dataset.ph=e.placeholder;e.placeholder=T(e.dataset.ph)});document.title=TT[i];grid();rc();walk()}
+$('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(+b.dataset.g)};
+setLang(cur);
+</script>
+</body>
+</html>

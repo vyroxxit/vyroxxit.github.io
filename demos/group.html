@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VYROXX GROUP | مجموعة علامات تجارية</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--a:#2f80ff;--a2:#8ec5ff;--bg:#060a14;--s:#0d1424;--s2:#131c33;--ln:#1f2a47;--w:#eef3ff;--m:#93a1c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(78px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--w);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font-family:inherit}
+.d{font-family:'Anton','Cairo',sans-serif;font-weight:400;letter-spacing:.05em}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}section{padding:92px 0}
+h2{font-size:clamp(1.9rem,4.8vw,3.1rem);margin:0 0 8px;line-height:1.2;font-weight:900}h2 b{color:var(--a2)}
+.sub{color:var(--m);margin:0 0 40px;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 30px;font:800 1rem 'Cairo';border:1.5px solid var(--a);cursor:pointer;transition:.25s;background:none;color:var(--w);border-radius:6px}
+.btn.p{background:var(--a);box-shadow:0 8px 28px rgba(47,128,255,.35)}.btn.p:hover{background:#fff;color:#06101f;transform:translateY(-3px)}.btn.o:hover{background:var(--a);transform:translateY(-3px)}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+header{position:fixed;top:0;inset-inline:0;z-index:60;padding-top:env(safe-area-inset-top,0px);transition:.3s}header.sc{background:rgba(6,10,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{width:46px;height:46px}.logo span{font-size:1.45rem;line-height:1}.logo small{display:block;color:var(--a2);font-size:.66rem;letter-spacing:.5em}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}nav a{font-weight:700;color:#c9d4f0;position:relative;padding:6px 0}nav a:hover{color:var(--a2)}
+nav a::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:2px;width:0;background:var(--a);transition:.3s}nav a:hover::after{width:100%}
+.lang{display:flex;gap:4px}.lang button{background:var(--s);border:1px solid var(--ln);color:#dde6ff;padding:5px 9px;font:800 .78rem 'Cairo';cursor:pointer;border-radius:6px}.lang button.on,.lang button:hover{background:var(--a);border-color:var(--a);color:#fff}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--w)}.burger i{display:block;height:3px;background:currentColor;margin:6px 8px;transition:.3s}
+.burger.x i:nth-child(1){transform:translateY(9px) rotate(45deg)}.burger.x i:nth-child(2){opacity:0}.burger.x i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 90px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 25%,rgba(47,128,255,.22),transparent 55%)}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;max-width:900px;text-align:center}
+.tag{display:inline-block;border:1px solid var(--ln);background:rgba(13,20,36,.8);color:var(--a2);padding:4px 18px;border-radius:99px;font-weight:700;font-size:.88rem;margin-bottom:20px}
+.hero h1{margin:0;font-size:clamp(2.6rem,7.5vw,5.6rem);line-height:1.1;font-weight:900}.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--m);font-size:1.15rem;max-width:620px;margin:22px auto 32px}.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-46px;position:relative;z-index:2}.st div{background:var(--s);border:1px solid var(--ln);border-radius:12px;padding:22px;text-align:center}.st b{font-size:2.5rem;display:block;color:var(--a2);line-height:1.1}.st span{color:var(--m)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.ab p{color:var(--m);font-size:1.05rem}
+.vl{display:grid;grid-template-columns:1fr 1fr;gap:14px}.vl div{background:var(--s);border:1px solid var(--ln);border-top:3px solid var(--a);border-radius:10px;padding:22px}.vl h3{margin:0 0 4px;color:var(--a2)}.vl p{margin:0;font-size:.92rem}
+.dv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bc{background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:8px;transition:.35s;position:relative;overflow:hidden}
+.bc::after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(var(--c,var(--a)),transparent 70%);opacity:.25;transition:.4s}
+.bc:hover{transform:translateY(-8px);border-color:var(--c,var(--a))}.bc:hover::after{opacity:.6;transform:scale(1.4)}
+.bc .ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:1.8rem;background:var(--s2);border:1px solid var(--ln)}.bc h3{margin:4px 0 0;font-size:1.5rem;letter-spacing:.06em}.bc p{margin:0;color:var(--m);font-size:.95rem;flex:1}
+.bc .go{font-weight:800;color:var(--c,var(--a2));margin-top:8px}.bc .soon{color:var(--m);font-size:.85rem;margin-top:8px}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.tl::before{content:"";position:absolute;top:22px;inset-inline:0;height:2px;background:linear-gradient(90deg,var(--a),transparent)}
+.tl div{position:relative;padding-top:50px}.tl div::before{content:"";position:absolute;top:14px;inset-inline-start:0;width:18px;height:18px;border-radius:50%;background:var(--a);box-shadow:0 0 0 6px rgba(47,128,255,.2)}
+.tl b{font-size:2rem;color:var(--a2);display:block;line-height:1}.tl p{margin:6px 0 0;color:var(--m)}
+.ld{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ld div{background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:30px;text-align:center;transition:.3s}.ld div:hover{border-color:var(--a);transform:translateY(-6px)}
+.av{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:2rem;background:linear-gradient(135deg,var(--a),#1b4fb5)}.ld h3{margin:0}.ld small{color:var(--m)}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:26px}.info a,.info div{background:var(--s);border:1px solid var(--ln);border-inline-start:3px solid var(--a);border-radius:8px;padding:16px 20px;margin-bottom:12px;display:flex;gap:16px;align-items:center;transition:.25s}.info a:hover{background:var(--s2)}.info i{font-style:normal;font-size:1.5rem}.info small{display:block;color:var(--m)}
+form{background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:28px;display:grid;gap:12px}
+input,select,textarea{width:100%;padding:13px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;color:var(--w);font:inherit}input:focus,select:focus,textarea:focus{border-color:var(--a);outline:none}
+footer{border-top:1px solid var(--ln);padding:34px 0;text-align:center;color:var(--m)}footer a{color:var(--a2);margin:0 9px;font-weight:700}
+.ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#fff;color:#06101f;font-weight:800;padding:10px 24px;border-radius:8px;z-index:120;transform:translateY(160%);transition:.35s}.ts.on{transform:none}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}.rv.in{opacity:1;transform:none}
+@media(max-width:980px){.ab,.ct{grid-template-columns:1fr}.dv,.ld{grid-template-columns:1fr 1fr}.st{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr 1fr;row-gap:30px}
+.burger{display:block}nav{position:fixed;top:calc(78px + env(safe-area-inset-top,0px));inset-inline:0;background:rgba(6,10,20,.98);border-bottom:2px solid var(--a);max-height:0;overflow:hidden;transition:max-height .4s}nav.open{max-height:420px}nav ul{flex-direction:column;gap:0;padding:8px 20px 18px}nav li a{display:block;padding:13px 0;border-bottom:1px solid var(--ln)}section{padding:64px 0}.hd-cta{display:none}}
+@media(max-width:600px){.dv,.ld,.vl,.tl{grid-template-columns:1fr}.lang button{padding:5px 6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap nav">
+<a href="#home" class="logo" aria-label="VYROXX GROUP"><svg viewBox="0 0 64 64"><path d="M32 3 58 17v30L32 61 6 47V17z" fill="#060a14" stroke="#2f80ff" stroke-width="3"/><polyline points="18,20 32,46 46,20" fill="none" stroke="#eef3ff" stroke-width="7"/><circle cx="18" cy="20" r="3.5" fill="#8ec5ff"/><circle cx="46" cy="20" r="3.5" fill="#8ec5ff"/><circle cx="32" cy="46" r="3.5" fill="#8ec5ff"/></svg><span class="d">VYROXX<small>GROUP</small></span></a>
+<nav id="nv"><ul><li><a href="#home">الرئيسية</a></li><li><a href="#about">عن المجموعة</a></li><li><a href="#brands">علاماتنا</a></li><li><a href="#journey">مسيرتنا</a></li><li><a href="#team">القيادة</a></li><li><a href="#contact">تواصل</a></li></ul></nav>
+<a href="#contact" class="btn p hd-cta" style="padding:9px 22px">تواصل معنا</a>
+<div class="lang" id="lang" role="group" aria-label="Language"><button data-g="0">AR</button><button data-g="1">EN</button><button data-g="2">FR</button><button data-g="3">ES</button></div>
+<button class="burger" id="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero" id="home"><canvas id="cv" aria-hidden="true"></canvas><div class="wrap">
+<span class="tag">مجموعة VYROXX · المغرب</span>
+<h1>نبني علامات <em>تصنع الفرق</em></h1>
+<p>مجموعة VYROXX تضم علامات متخصصة في التقنية والرياضة والأزياء والتعليم والعناية. هوية واحدة، وجودة تتكرر في كل ما نقدمه.</p>
+<div class="cta"><a href="#brands" class="btn p">اكتشف علاماتنا</a><a href="#contact" class="btn o">تواصل معنا</a></div>
+</div></section>
+<div class="wrap st rv"><div><b class="d" data-n="6">0</b><span>علامات تجارية</span></div><div><b class="d" data-n="5000">0</b><span>عميل وشريك</span></div><div><b class="d" data-n="4">0</b><span>لغات</span></div><div><b class="d" data-n="24">0</b><span>ساعة دعم يومياً</span></div></div>
+
+<section id="about"><div class="wrap ab"><div class="rv"><h2>عن <b>المجموعة</b></h2><p>VYROXX مجموعة مغربية تجمع علامات تجارية تحت مظلة واحدة، كل علامة تخدم قطاعاً مختلفاً بمعايير احترافية واحدة: الجودة والوضوح وراحة العميل.</p><p>نؤمن أن الهوية القوية تبدأ من التفاصيل، ولهذا نصمم كل تجربة بعناية من الموقع إلى الخدمة.</p></div>
+<div class="vl rv"><div><h3>رؤيتنا</h3><p>أن نكون مجموعة مرجعية في كل قطاع ندخله.</p></div><div><h3>رسالتنا</h3><p>تجارب احترافية تحترم وقت العميل وثقته.</p></div><div><h3>الجودة</h3><p>معايير ثابتة في كل علامة.</p></div><div><h3>الابتكار</h3><p>أدوات حديثة وتطوير مستمر.</p></div></div></div></section>
+
+<section id="brands" style="background:var(--s)"><div class="wrap"><h2 class="rv">ست علامات <b>تحت مظلة واحدة</b></h2><p class="sub rv">ست علامات، قطاعات متنوعة وهوية مشتركة.</p><div class="dv" id="dv"></div></div></section>
+
+<section id="journey"><div class="wrap"><h2 class="rv">مسيرتنا <b>نحو الأمام</b></h2><p class="sub rv">محطات توضيحية، عدّلها بتواريخ مجموعتك الحقيقية.</p>
+<div class="tl rv"><div><b class="d">2021</b><p>تأسيس المجموعة</p></div><div><b class="d">2023</b><p>إطلاق علامات الرياضة والأزياء</p></div><div><b class="d">2025</b><p>التوسع في التعليم والعناية</p></div><div><b class="d">2026</b><p>ست علامات وأربع لغات</p></div></div></div></section>
+
+<section id="team" style="background:var(--s)"><div class="wrap"><h2 class="rv">فريق <b>القيادة</b></h2><p class="sub rv">أسماء توضيحية، استبدلها بفريقك الحقيقي.</p>
+<div class="ld rv"><div><span class="av">👤</span><h3>المدير العام</h3><small>الاستراتيجية والتطوير</small></div><div><span class="av">💻</span><h3>مدير التقنية</h3><small>المنتجات الرقمية والأمن</small></div><div><span class="av">📈</span><h3>مدير العمليات</h3><small>الجودة وتجربة العملاء</small></div></div></div></section>
+
+<section id="contact"><div class="wrap"><h2 class="rv">لنبدأ <b>التعاون</b></h2><p class="sub rv">للشراكات والاستفسارات وطلبات الخدمة، اكتب لنا وسنرد سريعاً.</p>
+<div class="ct"><div class="info rv"><a href="tel:+212646126501"><i>📞</i><span><small>الهاتف</small><span dir="ltr">+212 646 126 501</span></span></a><a href="https://wa.me/212646126501" target="_blank" rel="noopener"><i>💬</i><span><small>WhatsApp</small>راسلنا مباشرة</span></a><div><i>📍</i><span><small>المقر</small>فاس، المغرب</span></div><div><i>🕒</i><span><small>ساعات العمل</small>من الاثنين إلى السبت، 9 صباحاً حتى 7 مساءً</span></div></div>
+<form id="fm" class="rv"><input id="nm" placeholder="الاسم الكامل" required><input id="ph" type="tel" placeholder="رقم الهاتف" required><select id="dp"></select><textarea id="ms" rows="4" placeholder="رسالتك"></textarea><button class="btn p" type="submit">أرسل عبر WhatsApp</button></form></div></div></section>
+</main>
+<footer><div class="wrap">© 2026 VYROXX GROUP. جميع الحقوق محفوظة.<br><a href="https://wa.me/212646126501" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/vyroxx_it/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61576004765268" target="_blank" rel="noopener">Facebook</a><a href="https://vyroxxit.github.io/" target="_blank" rel="noopener">VYROXX IT</a></div></footer>
+<div class="ts" id="ts" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* روابط مواقع العلامات: ضع رابط كل موقع هنا (فارغ = "قريباً") */
+const LINKS={it:'https://vyroxxit.github.io/',gym:'',vx:'',academy:'',barber:'',beauty:''};
+const BR=[['it','VYROXX IT','💻','#2f80ff','خدمات تقنية وأمن سيبراني وتطوير مواقع للشركات والأفراد.'],['gym','VYROXX GYM','🏋️','#ffd400','صالة كمال أجسام وتدريب شخصي ببرامج احترافية.'],['vx','VYROXX VX','👕','#e4182b','ملابس شارع بقصات جريئة وخامات ثقيلة.'],['academy','VYROXX ACADEMY','🎓','#7c5cff','دروس عن بعد مباشرة لجميع المستويات.'],['barber','VYROXX BARBER','💈','#19c37d','صالون حلاقة رجالية فاخرة بحجز مواعيد.'],['beauty','VYROXX BEAUTY','💄','#ff4f9a','صالون نسائي للشعر والمكياج والعناية.']];
+let cur=0,tmr;const T=k=>cur&&D[k]?D[k][cur]:k;
+function brands(){$('#dv').innerHTML=BR.map(b=>{const u=LINKS[b[0]],i=`<span class="ic">${b[2]}</span><h3 class="d">${b[1]}</h3><p>${T(b[4])}</p>`;
+return u?`<a class="bc rv in" style="--c:${b[3]}" href="${u}" target="_blank" rel="noopener">${i}<span class="go">${T('زيارة الموقع')} ${cur?'→':'←'}</span></a>`:`<div class="bc rv in" style="--c:${b[3]}">${i}<span class="soon">${T('قريباً')}</span></div>`}).join('')}
+function dept(){const v=$('#dp').value;$('#dp').innerHTML=`<option value="">${T('عام / شراكات')}</option>`+BR.map(b=>`<option>${b[1]}</option>`).join('');if(v)$('#dp').value=v}
+$('#fm').onsubmit=e=>{e.preventDefault();open('https://wa.me/212646126501?text='+encodeURIComponent(`مرحباً VYROXX GROUP\nالقسم: ${$('#dp').value||'عام'}\nالاسم: ${$('#nm').value}\nالهاتف: ${$('#ph').value}\n${$('#ms').value}`),'_blank');toast(T('جارٍ فتح WhatsApp…'))};
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>e.classList.remove('on'),2400)}
+const hd=$('#hd'),nv=$('#nv'),bg=$('#bg');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>40),{passive:true});
+bg.onclick=()=>{const o=nv.classList.toggle('open');bg.classList.toggle('x',o);bg.setAttribute('aria-expanded',o)};$$('nav a').forEach(a=>a.onclick=()=>{nv.classList.remove('open');bg.classList.remove('x')});
+const cn=el=>{const n=+el.dataset.n,st=Math.max(1,Math.ceil(n/50));let v=0;const id=setInterval(()=>{v=Math.min(n,v+st);el.textContent=(n>=100?'+':'')+v;if(v>=n)clearInterval(id)},30)};
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(cn);ro.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>ro.observe(e));
+/* network canvas */
+const cv=$('#cv'),cx=cv.getContext('2d');let W,H,N=[];const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sz(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);N=Array.from({length:Math.min(70,Math.floor(W/16))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+function fr(){cx.clearRect(0,0,W,H);N.forEach(p=>{if(!RM){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}});
+for(let i=0;i<N.length;i++){for(let j=i+1;j<N.length;j++){const dx=N[i].x-N[j].x,dy=N[i].y-N[j].y,d=Math.hypot(dx,dy);if(d<130){cx.strokeStyle=`rgba(142,197,255,${.28*(1-d/130)})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(N[i].x,N[i].y);cx.lineTo(N[j].x,N[j].y);cx.stroke()}}cx.fillStyle='#8ec5ff';cx.beginPath();cx.arc(N[i].x,N[i].y,2,0,7);cx.fill()}
+if(!RM)requestAnimationFrame(fr)}
+addEventListener('resize',()=>{sz();RM&&fr()});sz();fr();
+/* i18n */
+const D={};`الرئيسية|Home|Accueil|Inicio
+عن المجموعة|About|À propos|Nosotros
+علاماتنا|Our brands|Nos marques|Nuestras marcas
+مسيرتنا|Our journey|Notre parcours|Nuestro camino
+القيادة|Leadership|Direction|Liderazgo
+تواصل|Contact|Contact|Contacto
+تواصل معنا|Contact us|Contactez-nous|Contáctanos
+مجموعة VYROXX · المغرب|VYROXX Group · Morocco|Groupe VYROXX · Maroc|Grupo VYROXX · Marruecos
+نبني علامات|We build brands|Nous bâtissons des marques|Construimos marcas
+تصنع الفرق|that make a difference|qui font la différence|que marcan la diferencia
+مجموعة VYROXX تضم علامات متخصصة في التقنية والرياضة والأزياء والتعليم والعناية. هوية واحدة، وجودة تتكرر في كل ما نقدمه.|VYROXX Group brings together brands specialized in technology, sports, fashion, education and care. One identity, and quality repeated in everything we offer.|Le groupe VYROXX réunit des marques spécialisées dans la technologie, le sport, la mode, l’éducation et le soin. Une identité, une qualité constante.|El grupo VYROXX reúne marcas especializadas en tecnología, deporte, moda, educación y cuidado. Una identidad y una calidad constante en todo lo que ofrecemos.
+اكتشف علاماتنا|Discover our brands|Découvrir nos marques|Descubre nuestras marcas
+علامات تجارية|brands|marques|marcas
+عميل وشريك|clients and partners|clients et partenaires|clientes y socios
+لغات|languages|langues|idiomas
+ساعة دعم يومياً|support hours daily|heures de support par jour|horas de soporte al día
+عن|About|À propos du|Sobre el
+المجموعة|the group|groupe|grupo
+VYROXX مجموعة مغربية تجمع علامات تجارية تحت مظلة واحدة، كل علامة تخدم قطاعاً مختلفاً بمعايير احترافية واحدة: الجودة والوضوح وراحة العميل.|VYROXX is a Moroccan group bringing brands under one umbrella. Each serves a different sector with the same professional standards: quality, clarity and customer comfort.|VYROXX est un groupe marocain réunissant des marques sous une même bannière, chacune dans un secteur différent avec les mêmes standards : qualité, clarté et confort du client.|VYROXX es un grupo marroquí que reúne marcas bajo un mismo paraguas, cada una en un sector distinto con los mismos estándares: calidad, claridad y comodidad del cliente.
+نؤمن أن الهوية القوية تبدأ من التفاصيل، ولهذا نصمم كل تجربة بعناية من الموقع إلى الخدمة.|We believe a strong identity starts with details, so we design every experience with care, from website to service.|Nous croyons qu’une identité forte naît des détails ; chaque expérience est conçue avec soin, du site au service.|Creemos que una identidad fuerte empieza en los detalles, por eso diseñamos cada experiencia con cuidado, de la web al servicio.
+رؤيتنا|Our vision|Notre vision|Nuestra visión
+أن نكون مجموعة مرجعية في كل قطاع ندخله.|To be a reference group in every sector we enter.|Être un groupe de référence dans chaque secteur.|Ser un grupo de referencia en cada sector.
+رسالتنا|Our mission|Notre mission|Nuestra misión
+تجارب احترافية تحترم وقت العميل وثقته.|Professional experiences that respect customers’ time and trust.|Des expériences pros qui respectent le temps et la confiance du client.|Experiencias profesionales que respetan el tiempo y la confianza del cliente.
+الجودة|Quality|Qualité|Calidad
+معايير ثابتة في كل علامة.|Consistent standards in every brand.|Des standards constants dans chaque marque.|Estándares constantes en cada marca.
+الابتكار|Innovation|Innovation|Innovación
+أدوات حديثة وتطوير مستمر.|Modern tools and continuous improvement.|Outils modernes et amélioration continue.|Herramientas modernas y mejora continua.
+ست علامات|Six brands|Six marques|Seis marcas
+تحت مظلة واحدة|under one roof|sous un même toit|bajo un mismo techo
+ست علامات، قطاعات متنوعة وهوية مشتركة.|Six brands, diverse sectors, one shared identity.|Six marques, des secteurs variés, une identité commune.|Seis marcas, sectores variados e identidad compartida.
+خدمات تقنية وأمن سيبراني وتطوير مواقع للشركات والأفراد.|Tech services, cybersecurity and web development for companies and individuals.|Services technologiques, cybersécurité et développement web pour entreprises et particuliers.|Servicios tecnológicos, ciberseguridad y desarrollo web para empresas y particulares.
+صالة كمال أجسام وتدريب شخصي ببرامج احترافية.|Bodybuilding gym and personal training with pro programs.|Salle de musculation et coaching personnel avec programmes pros.|Gimnasio de culturismo y entrenamiento personal con programas profesionales.
+ملابس شارع بقصات جريئة وخامات ثقيلة.|Streetwear with bold cuts and heavyweight fabrics.|Streetwear aux coupes audacieuses et tissus épais.|Streetwear con cortes atrevidos y tejidos pesados.
+دروس عن بعد مباشرة لجميع المستويات.|Live online lessons for every level.|Cours en ligne en direct pour tous les niveaux.|Clases online en vivo para todos los niveles.
+صالون حلاقة رجالية فاخرة بحجز مواعيد.|Luxury men’s barbershop with online booking.|Barbier haut de gamme avec réservation en ligne.|Barbería de lujo con reserva online.
+صالون نسائي للشعر والمكياج والعناية.|Women’s salon for hair, makeup and care.|Salon féminin : cheveux, maquillage et soins.|Salón femenino de cabello, maquillaje y cuidado.
+زيارة الموقع|Visit site|Visiter le site|Visitar el sitio
+قريباً|Coming soon|Bientôt|Próximamente
+نحو الأمام|so far|jusqu’ici|hasta hoy
+محطات توضيحية، عدّلها بتواريخ مجموعتك الحقيقية.|Sample milestones, edit them with your real dates.|Jalons fictifs, remplacez-les par vos vraies dates.|Hitos ilustrativos, edítalos con tus fechas reales.
+تأسيس المجموعة|Group founded|Création du groupe|Fundación del grupo
+إطلاق علامات الرياضة والأزياء|Launch of sports and fashion brands|Lancement des marques sport et mode|Lanzamiento de marcas de deporte y moda
+التوسع في التعليم والعناية|Expansion into education and care|Expansion dans l’éducation et le soin|Expansión en educación y cuidado
+ست علامات وأربع لغات|Six brands and four languages|Six marques et quatre langues|Seis marcas y cuatro idiomas
+فريق|Our|Équipe de|Equipo de
+أسماء توضيحية، استبدلها بفريقك الحقيقي.|Sample roles, replace them with your real team.|Postes fictifs, remplacez-les par votre équipe.|Cargos ilustrativos, reemplázalos por tu equipo real.
+المدير العام|General Manager|Directeur général|Director general
+الاستراتيجية والتطوير|Strategy and development|Stratégie et développement|Estrategia y desarrollo
+مدير التقنية|CTO|Directeur technique|Director de tecnología
+المنتجات الرقمية والأمن|Digital products and security|Produits numériques et sécurité|Productos digitales y seguridad
+مدير العمليات|Operations Manager|Directeur des opérations|Director de operaciones
+الجودة وتجربة العملاء|Quality and customer experience|Qualité et expérience client|Calidad y experiencia del cliente
+لنبدأ|Let’s start|Commençons|Empecemos
+التعاون|working together|à collaborer|a colaborar
+للشراكات والاستفسارات وطلبات الخدمة، اكتب لنا وسنرد سريعاً.|For partnerships, inquiries and service requests, write to us and we’ll reply quickly.|Pour partenariats, questions et demandes de service, écrivez-nous, nous répondons vite.|Para alianzas, consultas y solicitudes de servicio, escríbenos y responderemos pronto.
+الهاتف|Phone|Téléphone|Teléfono
+راسلنا مباشرة|Message us directly|Écrivez-nous directement|Escríbenos directamente
+المقر|Headquarters|Siège|Sede
+فاس، المغرب|Fez, Morocco|Fès, Maroc|Fez, Marruecos
+ساعات العمل|Working hours|Horaires|Horario
+من الاثنين إلى السبت، 9 صباحاً حتى 7 مساءً|Monday to Saturday, 9 AM to 7 PM|Du lundi au samedi, de 9 h à 19 h|De lunes a sábado, de 9:00 a 19:00
+الاسم الكامل|Full name|Nom complet|Nombre completo
+رقم الهاتف|Phone number|Numéro de téléphone|Número de teléfono
+رسالتك|Your message|Votre message|Tu mensaje
+عام / شراكات|General / partnerships|Général / partenariats|General / alianzas
+أرسل عبر WhatsApp|Send via WhatsApp|Envoyer via WhatsApp|Enviar por WhatsApp
+جارٍ فتح WhatsApp…|Opening WhatsApp…|Ouverture de WhatsApp…|Abriendo WhatsApp…
+© 2026 VYROXX GROUP. جميع الحقوق محفوظة.|© 2026 VYROXX GROUP. All rights reserved.|© 2026 VYROXX GROUP. Tous droits réservés.|© 2026 VYROXX GROUP. Todos los derechos reservados.`.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());D[p[0]]=p});
+const LN=['ar','en','fr','es'],TT=['VYROXX GROUP | مجموعة علامات تجارية','VYROXX GROUP | A group of brands','VYROXX GROUP | Un groupe de marques','VYROXX GROUP | Un grupo de marcas'];
+try{cur=+localStorage.getItem('vx_lang')||0}catch(e){}
+const orig=new WeakMap();
+function walk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const pn=n.parentNode.nodeName;if(pn==='SCRIPT'||pn==='STYLE')continue;const o=orig.get(n),base=o===undefined?n.nodeValue:o,k=base.trim();if(!k||!D[k])continue;if(o===undefined)orig.set(n,base);n.nodeValue=cur?base.replace(k,T(k)):base}}
+function setLang(i){cur=i;try{localStorage.setItem('vx_lang',i)}catch(e){}document.documentElement.lang=LN[i];document.documentElement.dir=i?'ltr':'rtl';$$('#lang button').forEach(b=>b.classList.toggle('on',+b.dataset.g===i));$$('[placeholder]').forEach(e=>{if(!e.dataset.ph)e.dataset.ph=e.placeholder;e.placeholder=T(e.dataset.ph)});document.title=TT[i];brands();dept();walk()}
+$('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(+b.dataset.g)};
+setLang(cur);
+</script>
+</body>
+</html>

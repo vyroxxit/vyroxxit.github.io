@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VYROXX BEAUTY | صالون نسائي فاخر</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--a:#FF4F9A;--a2:#FFB3D1;--v:#9b5de5;--bg:#12060d;--s:#1c0c15;--s2:#2a1220;--ln:#3a1d2d;--w:#FFF1F5;--m:#c9a6b6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(78px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--w);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font-family:inherit}
+.d{font-family:'Anton','Cairo',sans-serif;font-weight:400;letter-spacing:.04em}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}section{padding:88px 0}
+h2{font-size:clamp(1.9rem,5vw,3.2rem);margin:0 0 8px;line-height:1.2;font-weight:900}h2 b{background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--m);margin:0 0 36px;max-width:540px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 30px;font:800 1rem 'Cairo';border:2px solid var(--a);cursor:pointer;transition:.25s;background:none;color:var(--w);border-radius:99px}
+.btn.p{background:linear-gradient(120deg,var(--a),#d9276f);border-color:transparent;box-shadow:0 8px 28px rgba(255,79,154,.35)}.btn.p:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(255,79,154,.55)}.btn.o:hover{background:var(--a);transform:translateY(-3px)}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+header{position:fixed;top:0;inset-inline:0;z-index:60;padding-top:env(safe-area-inset-top,0px);transition:.3s}header.sc{background:rgba(18,6,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{width:46px;height:46px}.logo span{font-size:1.45rem;line-height:1}.logo small{display:block;color:var(--a);font-size:.66rem;letter-spacing:.5em}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}nav a{font-weight:700;color:#e8cfda;position:relative;padding:6px 0}nav a:hover{color:var(--a)}
+.lang{display:flex;gap:4px}.lang button{background:var(--s);border:1px solid var(--ln);color:#eed;padding:5px 9px;font:800 .78rem 'Cairo';cursor:pointer;border-radius:8px}.lang button.on,.lang button:hover{background:var(--a);border-color:var(--a);color:#fff}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--w)}.burger i{display:block;height:3px;background:currentColor;margin:6px 8px;transition:.3s;border-radius:2px}
+.burger.x i:nth-child(1){transform:translateY(9px) rotate(45deg)}.burger.x i:nth-child(2){opacity:0}.burger.x i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 90px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 30%,rgba(255,79,154,.3),transparent 55%),radial-gradient(ellipse at 8% 90%,rgba(155,93,229,.22),transparent 50%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;position:relative}
+.tag{display:inline-block;border:1px solid var(--a);color:var(--a2);padding:3px 16px;border-radius:99px;font-weight:700;font-size:.88rem;margin-bottom:18px}
+.hero h1{margin:0;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.12;font-weight:900}.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--m);font-size:1.12rem;max-width:500px;margin:20px 0 30px}.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap;color:var(--m)}.stats b{display:block;font-size:2.3rem;color:var(--a);line-height:1}
+.em{display:grid;place-items:center;position:relative}.em svg{width:min(100%,400px);filter:drop-shadow(0 0 50px rgba(255,79,154,.45));animation:fl 6s ease-in-out infinite}@keyframes fl{50%{translate:0 -14px}}
+.sp{position:absolute;color:var(--a2);animation:tw 3s infinite}.sp:nth-child(2){top:8%;inset-inline-end:10%}.sp:nth-child(3){bottom:12%;inset-inline-start:8%;animation-delay:1s}@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+.mq{background:linear-gradient(90deg,var(--a),var(--v));overflow:hidden;white-space:nowrap;padding:11px 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:2}
+.mq div{display:inline-block;animation:mq 24s linear infinite;font-size:1.45rem}.mq span{margin:0 24px}@keyframes mq{to{transform:translateX(50%)}}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.fl button{background:var(--s);border:1px solid var(--ln);color:#eed;padding:8px 22px;font-weight:700;cursor:pointer;border-radius:99px;transition:.2s}.fl button.on,.fl button:hover{background:var(--a);border-color:var(--a);color:#fff}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cd{background:var(--s);border:1px solid var(--ln);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:6px;transition:.35s}.cd:hover{transform:translateY(-8px);border-color:var(--a);box-shadow:0 16px 40px rgba(255,79,154,.2)}
+.cd .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(135deg,var(--a),var(--v))}.cd h3{margin:4px 0 0;font-size:1.12rem}.cd small{color:var(--m)}
+.cd .f{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid var(--ln)}.cd .f b{font-size:1.5rem;color:var(--a2)}.cd .btn{padding:6px 16px;font-size:.85rem}
+.ft{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.ft div{background:linear-gradient(135deg,var(--s2),var(--s));border:1px solid var(--ln);border-radius:18px;padding:20px;display:flex;gap:14px;align-items:center}.ft i{font-style:normal;font-size:1.8rem}.ft small{display:block;color:var(--m)}
+#quiz{background:var(--s)}.qz{max-width:720px;background:var(--bg);border:1px solid var(--ln);border-radius:26px;padding:34px;margin:auto}
+.dots{display:flex;gap:8px;margin-bottom:18px}.dots i{flex:1;height:5px;border-radius:9px;background:var(--ln)}.dots i.on{background:var(--a)}
+.qz h3{margin:0 0 16px;font-size:1.4rem}.opts{display:grid;gap:10px}.opts button{background:var(--s);border:1px solid var(--ln);color:var(--w);padding:14px 18px;border-radius:14px;font:700 1rem 'Cairo';cursor:pointer;text-align:start;transition:.2s}.opts button:hover{border-color:var(--a);transform:translateX(-4px)}[dir=ltr] .opts button:hover{transform:translateX(4px)}
+.res{text-align:center}.res .big{font-size:3.4rem;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}.res p{color:var(--m)}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.pl{background:var(--s);border:1px solid var(--ln);border-radius:26px;padding:34px 28px;display:flex;flex-direction:column;position:relative;transition:.3s}.pl:hover{transform:translateY(-8px)}
+.pl.hot{border:2px solid var(--a);box-shadow:0 0 60px rgba(255,79,154,.25)}.pl .bd{position:absolute;top:-14px;inset-inline-start:26px;background:linear-gradient(90deg,var(--a),var(--v));padding:2px 16px;border-radius:99px;font-weight:800;font-size:.82rem}
+.pl h3{margin:0;font-size:1.8rem;color:var(--a2)}.pl .pr{font-size:3rem;line-height:1.1;margin:6px 0}.pl .pr small{font:600 .9rem 'Cairo';color:var(--m)}
+.pl ul{list-style:none;padding:0;margin:16px 0 24px;flex:1}.pl li{padding:7px 0;border-bottom:1px solid var(--ln);display:flex;gap:10px}.pl li::before{content:"✦";color:var(--a)}
+#book{background:var(--s)}.bkf{max-width:640px;margin:auto;display:grid;gap:12px;background:var(--bg);border:1px solid var(--ln);border-radius:26px;padding:32px}
+.bkf input,.bkf select{width:100%;padding:14px;background:var(--s);border:1px solid var(--ln);border-radius:14px;color:var(--w);font:inherit}.bkf input:focus,.bkf select:focus{border-color:var(--a);outline:none}.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ct a,.ct div{background:var(--s);border:1px solid var(--ln);border-radius:18px;padding:18px 22px;display:flex;gap:16px;align-items:center;transition:.25s}.ct a:hover{border-color:var(--a)}.ct i{font-style:normal;font-size:1.5rem}.ct small{display:block;color:var(--m)}
+footer{border-top:1px solid var(--ln);padding:32px 0;text-align:center;color:var(--m)}footer a{color:var(--a2);margin:0 10px;font-weight:700}
+.ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#fff;color:#111;font-weight:800;padding:10px 24px;border-radius:99px;z-index:120;transform:translateY(160%);transition:.35s}.ts.on{transform:none}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}.rv.in{opacity:1;transform:none}
+[dir=ltr] .mq div{animation-name:mql}@keyframes mql{to{transform:translateX(-50%)}}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.em{order:-1}.em svg{width:min(60%,250px)}.gr{grid-template-columns:1fr 1fr}.pk{grid-template-columns:1fr;max-width:460px;margin:auto}
+.burger{display:block}nav{position:fixed;top:calc(78px + env(safe-area-inset-top,0px));inset-inline:0;background:rgba(18,6,13,.98);border-bottom:2px solid var(--a);max-height:0;overflow:hidden;transition:max-height .4s}nav.open{max-height:420px}nav ul{flex-direction:column;gap:0;padding:8px 20px 18px}nav li a{display:block;padding:13px 0;border-bottom:1px solid var(--ln)}section{padding:64px 0}.hd-cta{display:none}}
+@media(max-width:600px){.gr,.ft,.ct,.r2{grid-template-columns:1fr}.lang button{padding:5px 6px}.qz{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap nav">
+<a href="#home" class="logo" aria-label="VYROXX BEAUTY"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#12060d" stroke="#FF4F9A" stroke-width="3"/><polyline points="16,18 32,50 48,18" fill="none" stroke="#FFF1F5" stroke-width="7"/><path d="M46 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFB3D1"/></svg><span class="d">VYROXX<small>BEAUTY</small></span></a>
+<nav id="nv"><ul><li><a href="#home">الرئيسية</a></li><li><a href="#services">الخدمات</a></li><li><a href="#quiz">اكتشفي باقتك</a></li><li><a href="#packages">الباقات</a></li><li><a href="#book">احجزي</a></li><li><a href="#contact">تواصلي</a></li></ul></nav>
+<a href="#book" class="btn p hd-cta" style="padding:9px 22px">احجزي الآن</a>
+<div class="lang" id="lang" role="group" aria-label="Language"><button data-g="0">AR</button><button data-g="1">EN</button><button data-g="2">FR</button><button data-g="3">ES</button></div>
+<button class="burger" id="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div>
+<span class="tag">صالون نسائي فاخر في فاس</span>
+<h1>جمالك <em>يستحق الأفضل</em></h1>
+<p>شعر ومكياج وأظافر وعناية بالبشرة في أجواء خاصة ومريحة للنساء فقط. احجزي موعدك واكتشفي باقتك المثالية.</p>
+<div class="cta"><a href="#book" class="btn p">احجزي موعدك</a><a href="#quiz" class="btn o">اكتشفي باقتك</a></div>
+<div class="stats"><div><b class="d">+4000</b>زبونة سعيدة</div><div><b class="d">+12</b>خبيرة تجميل</div><div><b class="d">100%</b>منتجات أصلية</div></div></div>
+<div class="em"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#12060d" stroke="#FF4F9A" stroke-width="2"/><polyline points="16,18 32,50 48,18" fill="none" stroke="#FFF1F5" stroke-width="7"/><path d="M46 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFB3D1"/></svg><span class="sp">✦</span><span class="sp">✧</span></div>
+</div></section>
+<div class="mq" aria-hidden="true"><div class="d"><span>VYROXX BEAUTY</span>✦<span>GLOW UP</span>✦<span>SHINE BRIGHT</span>✦<span>BOOK NOW</span>✦<span>VYROXX BEAUTY</span>✦<span>GLOW UP</span>✦<span>SHINE BRIGHT</span>✦<span>BOOK NOW</span>✦</div></div>
+
+<section id="services"><div class="wrap"><h2 class="rv">خدماتنا <b>لكِ</b></h2><p class="sub rv">اختاري القسم الذي يناسبك ثم احجزي بنقرة واحدة.</p>
+<div class="fl" id="fl"><button class="on" data-c="all">الكل</button><button data-c="h">الشعر</button><button data-c="n">الأظافر</button><button data-c="m">المكياج</button><button data-c="s">البشرة</button></div>
+<div class="gr" id="gr"></div>
+<div class="ft rv"><div><i>🌸</i><span><b>بيئة نسائية خاصة</b><small>راحة وخصوصية كاملة</small></span></div><div><i>💎</i><span><b>منتجات أصلية</b><small>ماركات عالمية موثوقة</small></span></div><div><i>🧼</i><span><b>تعقيم كامل</b><small>أدوات نظيفة لكل زبونة</small></span></div></div>
+</div></section>
+
+<section id="quiz"><div class="wrap"><h2 class="rv">اكتشفي <b>باقتك المثالية</b></h2><p class="sub rv">ثلاثة أسئلة سريعة فقط.</p><div class="qz rv" id="qz"></div></div></section>
+
+<section id="packages"><div class="wrap"><h2 class="rv">باقات <b>التجميل</b></h2><p class="sub rv">وفّري أكثر مع باقاتنا المتكاملة. الأسعار بالدرهم وقابلة للتعديل.</p><div class="pk" id="pk"></div></div></section>
+
+<section id="book" style="background:var(--s)"><div class="wrap"><h2 class="rv">احجزي <b>موعدك</b></h2><p class="sub rv">يصلك التأكيد عبر WhatsApp.</p>
+<form class="bkf rv" id="bf"><input id="nm" placeholder="الاسم الكامل" required><input id="ph" type="tel" placeholder="رقم الهاتف" required><select id="sl"></select>
+<div class="r2"><input id="dt" type="date" required><select id="tm"></select></div><button class="btn p" type="submit">تأكيد الحجز عبر WhatsApp</button></form></div></section>
+
+<section id="contact"><div class="wrap"><h2 class="rv">زوريننا <b>في فاس</b></h2><p class="sub rv">يسعدنا استقبالك كل يوم.</p>
+<div class="ct rv"><a href="tel:+212646126501"><i>📞</i><span><small>الهاتف</small><span dir="ltr">+212 646 126 501</span></span></a>
+<a href="https://wa.me/212646126501" target="_blank" rel="noopener"><i>💬</i><span><small>WhatsApp</small>احجزي عبر المحادثة</span></a>
+<div><i>📍</i><span><small>العنوان</small>شارع الحسن الثاني، فاس، المغرب</span></div>
+<div><i>🕒</i><span><small>ساعات العمل</small>كل يوم من 10 صباحاً حتى 9 مساءً</span></div></div></div></section>
+</main>
+<footer><div class="wrap">© 2026 VYROXX BEAUTY. جميع الحقوق محفوظة.<br><a href="https://wa.me/212646126501" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/vyroxx_it/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61576004765268" target="_blank" rel="noopener">Facebook</a><a href="https://vyroxxit.github.io/" target="_blank" rel="noopener">VYROXX IT</a></div></footer>
+<div class="ts" id="ts" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S=[['h','✂️','قص وتصفيف',150,45],['h','🎨','صبغة وألوان',400,120],['n','💅','مانيكير جل',120,45],['n','🦶','بديكير سبا',150,50],['m','💄','مكياج سهرة',300,60],['m','👰','مكياج عروس',900,120],['s','🧖‍♀️','تنظيف بشرة عميق',250,60],['s','✨','قناع الذهب المضيء',350,60]];
+const P=[['GLOW',300,['قص وتصفيف','مانيكير جل','قناع الذهب المضيء']],['QUEEN',550,['صبغة وألوان','مكياج سهرة','بديكير سبا','تنظيف بشرة عميق']],['BRIDE',1500,['مكياج عروس','قص وتصفيف','مانيكير جل','بديكير سبا','جلسة تجريبية مجانية']]];
+const Q=[['ما المناسبة؟',['يوم عادي','سهرة أو حفل','حفل زفاف']],['ماذا تحتاجين أكثر؟',['الشعر','البشرة','المكياج والأظافر']],['ما ميزانيتك؟',['أقل من 400 درهم','من 400 إلى 800 درهم','أكثر من 800 درهم']]];
+let cat='all',ans=[],cur=0,tmr;
+const T=k=>cur&&D[k]?D[k][cur]:k;
+function grid(){$('#gr').innerHTML=S.map((s,i)=>[s,i]).filter(([s])=>cat==='all'||s[0]===cat).map(([s,i])=>`<article class="cd"><span class="ic">${s[1]}</span><h3>${T(s[2])}</h3><small>${s[4]} ${T('دقيقة')}</small><div class="f"><b class="d">${s[3]} <small>${T('درهم')}</small></b><button class="btn p" data-s="${i}">${T('احجزي')}</button></div></article>`).join('')}
+function pk(){$('#pk').innerHTML=P.map((p,i)=>`<div class="pl ${i==1?'hot':''}">${i==1?`<span class="bd">${T('الأكثر طلباً')}</span>`:''}<h3 class="d">${p[0]}</h3><div class="pr d">${p[1]} <small>${T('درهم')}</small></div><ul>${p[2].map(x=>`<li>${T(x)}</li>`).join('')}</ul><button class="btn ${i==1?'p':'o'}" data-p="${i}">${T('احجزي الآن')}</button></div>`).join('')}
+function opts(){const v=$('#sl').value;$('#sl').innerHTML=S.map((s,i)=>`<option value="s${i}">${T(s[2])} · ${s[3]} ${T('درهم')}</option>`).join('')+P.map((p,i)=>`<option value="p${i}">${T('باقة')} ${p[0]} · ${p[1]} ${T('درهم')}</option>`).join('');if(v)$('#sl').value=v;
+const t=$('#tm').value;$('#tm').innerHTML=Array.from({length:11},(_,i)=>`<option>${10+i}:00</option>`).join('');if(t)$('#tm').value=t}
+function quiz(){const st=ans.length;let h=`<div class="dots">${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+if(st<3)h+=`<h3>${T(Q[st][0])}</h3><div class="opts">${Q[st][1].map((o,i)=>`<button data-q="${i}">${T(o)}</button>`).join('')}</div>`;
+else{const r=ans[0]==2?2:(ans[0]==1||ans[2]>=1?1:0);h=`<div class="res"><p>${T('باقتك المثالية')}</p><div class="big d">${P[r][0]}</div><p>${P[r][2].map(T).join(' · ')}</p><h3>${P[r][1]} ${T('درهم')}</h3><button class="btn p" data-p="${r}">${T('احجزي هذه الباقة')}</button> <button class="btn o" data-r="1">${T('أعيدي الاختبار')}</button></div>`}
+$('#qz').innerHTML=h}
+const go=v=>{$('#sl').value=v;$('#book').scrollIntoView({behavior:'smooth'})};
+document.addEventListener('click',e=>{let b;
+if(b=e.target.closest('#fl button')){cat=b.dataset.c;$$('#fl button').forEach(x=>x.classList.toggle('on',x===b));grid()}
+else if(b=e.target.closest('[data-s]'))go('s'+b.dataset.s);
+else if(b=e.target.closest('[data-p]'))go('p'+b.dataset.p);
+else if(b=e.target.closest('[data-q]')){ans.push(+b.dataset.q);quiz()}
+else if(e.target.closest('[data-r]')){ans=[];quiz()}});
+$('#dt').min=new Date().toISOString().slice(0,10);
+$('#bf').onsubmit=e=>{e.preventDefault();const v=$('#sl').value,n=v[0]==='s'?S[+v.slice(1)][2]+' ('+S[+v.slice(1)][3]+' درهم)':'باقة '+P[+v.slice(1)][0]+' ('+P[+v.slice(1)][1]+' درهم)';
+open('https://wa.me/212646126501?text='+encodeURIComponent(`حجز جديد - VYROXX BEAUTY\nالخدمة: ${n}\nالتاريخ: ${$('#dt').value}\nالوقت: ${$('#tm').value}\nالاسم: ${$('#nm').value}\nالهاتف: ${$('#ph').value}`),'_blank');toast(T('جارٍ فتح WhatsApp…'))};
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>e.classList.remove('on'),2400)}
+const hd=$('#hd'),nv=$('#nv'),bg=$('#bg');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>40),{passive:true});
+bg.onclick=()=>{const o=nv.classList.toggle('open');bg.classList.toggle('x',o);bg.setAttribute('aria-expanded',o)};$$('nav a').forEach(a=>a.onclick=()=>{nv.classList.remove('open');bg.classList.remove('x')});
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>ro.observe(e));
+/* i18n */
+const D={};`الرئيسية|Home|Accueil|Inicio
+الخدمات|Services|Services|Servicios
+اكتشفي باقتك|Find your package|Trouvez votre pack|Descubre tu pack
+الباقات|Packages|Packs|Packs
+احجزي|Book|Réserver|Reserva
+تواصلي|Contact|Contact|Contacto
+احجزي الآن|Book now|Réserver|Reserva ya
+صالون نسائي فاخر في فاس|Luxury women’s salon in Fez|Salon de beauté haut de gamme à Fès|Salón de belleza de lujo en Fez
+جمالك|Your beauty|Votre beauté|Tu belleza
+يستحق الأفضل|deserves the best|mérite le meilleur|merece lo mejor
+شعر ومكياج وأظافر وعناية بالبشرة في أجواء خاصة ومريحة للنساء فقط. احجزي موعدك واكتشفي باقتك المثالية.|Hair, makeup, nails and skincare in a private, comfortable space for women only. Book your slot and find your perfect package.|Cheveux, maquillage, ongles et soins du visage dans un cadre privé et confortable, réservé aux femmes. Réservez et trouvez votre pack idéal.|Cabello, maquillaje, uñas y cuidado de la piel en un espacio privado y cómodo solo para mujeres. Reserva y descubre tu pack ideal.
+احجزي موعدك|Book your slot|Réservez|Reserva tu cita
+زبونة سعيدة|happy clients|clientes heureuses|clientas felices
+خبيرة تجميل|beauty experts|expertes beauté|expertas en belleza
+منتجات أصلية|original products|produits authentiques|productos originales
+خدماتنا|Our services|Nos services|Nuestros servicios
+لكِ|for you|pour vous|para ti
+اختاري القسم الذي يناسبك ثم احجزي بنقرة واحدة.|Pick the category you like and book in one tap.|Choisissez votre catégorie et réservez en un clic.|Elige la categoría que prefieras y reserva en un toque.
+الكل|All|Tout|Todo
+الشعر|Hair|Cheveux|Cabello
+الأظافر|Nails|Ongles|Uñas
+المكياج|Makeup|Maquillage|Maquillaje
+البشرة|Skin|Peau|Piel
+قص وتصفيف|Cut & styling|Coupe et coiffage|Corte y peinado
+صبغة وألوان|Hair color|Coloration|Tinte y color
+مانيكير جل|Gel manicure|Manucure gel|Manicura en gel
+بديكير سبا|Spa pedicure|Pédicure spa|Pedicura spa
+مكياج سهرة|Evening makeup|Maquillage de soirée|Maquillaje de noche
+مكياج عروس|Bridal makeup|Maquillage mariée|Maquillaje de novia
+تنظيف بشرة عميق|Deep facial cleansing|Nettoyage de peau profond|Limpieza facial profunda
+قناع الذهب المضيء|Illuminating gold mask|Masque or illuminateur|Mascarilla de oro luminosa
+جلسة تجريبية مجانية|Free trial session|Séance d’essai gratuite|Sesión de prueba gratis
+دقيقة|min|min|min
+درهم|MAD|MAD|MAD
+بيئة نسائية خاصة|Private women-only space|Espace privé réservé aux femmes|Espacio privado solo para mujeres
+راحة وخصوصية كاملة|Total comfort and privacy|Confort et intimité totale|Comodidad y privacidad total
+ماركات عالمية موثوقة|Trusted global brands|Marques internationales de confiance|Marcas internacionales de confianza
+تعقيم كامل|Full sterilization|Stérilisation complète|Esterilización completa
+أدوات نظيفة لكل زبونة|Clean tools for every client|Outils propres pour chaque cliente|Herramientas limpias para cada clienta
+اكتشفي|Find|Trouvez|Descubre
+باقتك المثالية|your perfect package|votre pack idéal|tu pack ideal
+ثلاثة أسئلة سريعة فقط.|Just three quick questions.|Seulement trois questions rapides.|Solo tres preguntas rápidas.
+ما المناسبة؟|What’s the occasion?|Quelle est l’occasion ?|¿Cuál es la ocasión?
+يوم عادي|Regular day|Jour normal|Día normal
+سهرة أو حفل|Evening or party|Soirée ou fête|Fiesta o evento
+حفل زفاف|Wedding|Mariage|Boda
+ماذا تحتاجين أكثر؟|What do you need most?|De quoi avez-vous le plus besoin ?|¿Qué necesitas más?
+المكياج والأظافر|Makeup & nails|Maquillage et ongles|Maquillaje y uñas
+ما ميزانيتك؟|What’s your budget?|Quel est votre budget ?|¿Cuál es tu presupuesto?
+أقل من 400 درهم|Under 400 MAD|Moins de 400 MAD|Menos de 400 MAD
+من 400 إلى 800 درهم|400 to 800 MAD|De 400 à 800 MAD|De 400 a 800 MAD
+أكثر من 800 درهم|Over 800 MAD|Plus de 800 MAD|Más de 800 MAD
+باقتك المثالية|Your perfect package|Votre pack idéal|Tu pack ideal
+احجزي هذه الباقة|Book this package|Réserver ce pack|Reserva este pack
+أعيدي الاختبار|Retake the quiz|Refaire le test|Repetir el test
+باقات|Beauty|Packs|Packs de
+التجميل|packages|beauté|belleza
+وفّري أكثر مع باقاتنا المتكاملة. الأسعار بالدرهم وقابلة للتعديل.|Save more with our complete packages. Prices in MAD, subject to change.|Économisez avec nos packs complets. Prix en MAD, modifiables.|Ahorra más con nuestros packs completos. Precios en MAD, modificables.
+الأكثر طلباً|Most popular|Le plus demandé|Más popular
+باقة|Package|Pack|Pack
+موعدك|your slot|votre créneau|tu cita
+احجزي|Book|Réserver|Reserva
+يصلك التأكيد عبر WhatsApp.|Confirmation arrives on WhatsApp.|Confirmation sur WhatsApp.|La confirmación llega por WhatsApp.
+الاسم الكامل|Full name|Nom complet|Nombre completo
+رقم الهاتف|Phone number|Numéro de téléphone|Número de teléfono
+تأكيد الحجز عبر WhatsApp|Confirm via WhatsApp|Confirmer via WhatsApp|Confirmar por WhatsApp
+جارٍ فتح WhatsApp…|Opening WhatsApp…|Ouverture de WhatsApp…|Abriendo WhatsApp…
+زوريننا|Visit us|Venez nous voir|Visítanos
+في فاس|in Fez|à Fès|en Fez
+يسعدنا استقبالك كل يوم.|We’re happy to welcome you every day.|Nous vous accueillons tous les jours.|Nos alegra recibirte cada día.
+الهاتف|Phone|Téléphone|Teléfono
+احجزي عبر المحادثة|Book via chat|Réserver par chat|Reserva por chat
+العنوان|Address|Adresse|Dirección
+شارع الحسن الثاني، فاس، المغرب|Hassan II Street, Fez, Morocco|Avenue Hassan II, Fès, Maroc|Calle Hassan II, Fez, Marruecos
+ساعات العمل|Opening hours|Horaires|Horario
+كل يوم من 10 صباحاً حتى 9 مساءً|Every day, 10 AM to 9 PM|Tous les jours de 10 h à 21 h|Todos los días de 10:00 a 21:00
+© 2026 VYROXX BEAUTY. جميع الحقوق محفوظة.|© 2026 VYROXX BEAUTY. All rights reserved.|© 2026 VYROXX BEAUTY. Tous droits réservés.|© 2026 VYROXX BEAUTY. Todos los derechos reservados.`.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());D[p[0]]=p});
+const LN=['ar','en','fr','es'],TT=['VYROXX BEAUTY | صالون نسائي فاخر','VYROXX BEAUTY | Luxury women’s salon','VYROXX BEAUTY | Salon de beauté haut de gamme','VYROXX BEAUTY | Salón de belleza de lujo'];
+try{cur=+localStorage.getItem('vx_lang')||0}catch(e){}
+const orig=new WeakMap();
+function walk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const pn=n.parentNode.nodeName;if(pn==='SCRIPT'||pn==='STYLE')continue;const o=orig.get(n),base=o===undefined?n.nodeValue:o,k=base.trim();if(!k||!D[k])continue;if(o===undefined)orig.set(n,base);n.nodeValue=cur?base.replace(k,T(k)):base}}
+function setLang(i){cur=i;try{localStorage.setItem('vx_lang',i)}catch(e){}document.documentElement.lang=LN[i];document.documentElement.dir=i?'ltr':'rtl';$$('#lang button').forEach(b=>b.classList.toggle('on',+b.dataset.g===i));$$('[placeholder]').forEach(e=>{if(!e.dataset.ph)e.dataset.ph=e.placeholder;e.placeholder=T(e.dataset.ph)});document.title=TT[i];grid();pk();opts();quiz();walk()}
+$('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(+b.dataset.g)};
+setLang(cur);
+</script>
+</body>
+</html>

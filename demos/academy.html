@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VYROXX ACADEMY | دروس عن بعد للطلاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--a:#7C5CFF;--a2:#A78BFF;--c:#22D3EE;--bg:#070812;--s:#0e1020;--s2:#151833;--ln:#24284d;--w:#F2F3FF;--m:#9aa0c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(78px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--w);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font-family:inherit}
+.d{font-family:'Anton','Cairo',sans-serif;font-weight:400;letter-spacing:.04em}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+section{padding:88px 0}
+h2{font-size:clamp(1.9rem,4.8vw,3.2rem);margin:0 0 10px;line-height:1.2;font-weight:900}h2 b{background:linear-gradient(90deg,var(--a2),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--m);margin:0 0 40px;max-width:540px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 30px;font:800 1rem 'Cairo';border:2px solid var(--a);cursor:pointer;transition:.25s;background:none;color:var(--w);border-radius:12px}
+.btn.p{background:linear-gradient(120deg,var(--a),#5b3ee0);border-color:transparent;box-shadow:0 8px 28px rgba(124,92,255,.35)}.btn.p:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(124,92,255,.55)}
+.btn.o:hover{background:var(--a);transform:translateY(-3px)}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+header{position:fixed;top:0;inset-inline:0;z-index:60;padding-top:env(safe-area-inset-top,0px);transition:.3s}
+header.sc{background:rgba(7,8,18,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{width:46px;height:46px}
+.logo span{font-size:1.45rem;line-height:1}.logo small{display:block;color:var(--c);font-size:.66rem;letter-spacing:.42em}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav a{font-weight:700;color:#cfd2f5;position:relative;padding:6px 0}nav a:hover{color:var(--c)}
+nav a::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:2px;width:0;background:var(--c);transition:.3s}nav a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--w)}
+.burger i{display:block;height:3px;background:currentColor;margin:6px 8px;transition:.3s;border-radius:2px}
+.burger.x i:nth-child(1){transform:translateY(9px) rotate(45deg)}.burger.x i:nth-child(2){opacity:0}.burger.x i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 20%,rgba(124,92,255,.35),transparent 55%),radial-gradient(ellipse at 10% 85%,rgba(34,211,238,.16),transparent 50%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(167,139,255,.22) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;position:relative}
+.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--ln);background:var(--s);padding:5px 16px;border-radius:99px;font-weight:700;font-size:.88rem;margin-bottom:18px}
+.tag i{width:9px;height:9px;border-radius:50%;background:#ff4d6d;animation:pl 1.4s infinite}@keyframes pl{50%{opacity:.3}}
+.hero h1{margin:0;font-size:clamp(2.5rem,7vw,5rem);line-height:1.1;font-weight:900}
+.hero h1 b{background:linear-gradient(90deg,var(--a2),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--m);font-size:1.12rem;max-width:500px;margin:20px 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.live{background:linear-gradient(160deg,var(--s2),var(--s));border:1px solid var(--ln);border-radius:22px;padding:22px;box-shadow:0 30px 80px rgba(124,92,255,.25);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -12px}}
+.lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.lh b{color:#ff4d6d;font-size:.85rem}
+.scr{background:#05060f;border-radius:14px;aspect-ratio:16/10;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--ln)}
+.scr svg{width:60%;opacity:.95}.scr em{position:absolute;bottom:10px;inset-inline-start:12px;font-style:normal;font-size:.8rem;color:var(--m)}
+.tm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}
+.tm div{background:var(--bg);border-radius:12px;padding:8px}.tm b{display:block;font-size:1.7rem;line-height:1.1;color:var(--c)}.tm small{color:var(--m)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-40px;position:relative;z-index:2}
+.st div{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:22px;text-align:center}.st b{font-size:2.4rem;display:block;color:var(--a2);line-height:1.1}.st span{color:var(--m)}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.fl button{background:var(--s);border:1px solid var(--ln);color:#d5d8ff;padding:8px 20px;font-weight:700;cursor:pointer;border-radius:99px;transition:.2s}
+.fl button:hover{border-color:var(--a)}.fl button.on{background:var(--a);border-color:var(--a);color:#fff}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cd{background:var(--s);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;transition:.35s;position:relative;overflow:hidden}
+.cd:hover{transform:translateY(-8px);border-color:var(--a);box-shadow:0 18px 44px rgba(124,92,255,.22)}
+.cd .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,var(--a),var(--c))}
+.cd .lv{color:var(--c);font-size:.82rem;font-weight:700}.cd h3{margin:0;font-size:1.2rem}.cd p{margin:0;color:var(--m);font-size:.92rem}
+.cd .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;border-top:1px solid var(--ln)}
+.cd .ft b{font-size:1.4rem}.cd .ft small{color:var(--m)}
+.cd .btn{padding:8px 20px;font-size:.9rem;border-radius:10px}
+.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.stp div{background:var(--s);border:1px solid var(--ln);border-radius:18px;padding:28px;position:relative;counter-increment:s}
+.stp div::before{content:counter(s);position:absolute;top:-18px;inset-inline-start:22px;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--c));display:grid;place-items:center;font:400 1.3rem 'Anton'}
+.stp h3{margin:6px 0 4px}.stp p{margin:0;color:var(--m)}
+.tc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tc div{text-align:center;background:var(--s);border:1px solid var(--ln);border-radius:18px;padding:26px 16px;transition:.3s}.tc div:hover{border-color:var(--c);transform:translateY(-6px)}
+.av{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font:400 2rem 'Anton';background:linear-gradient(135deg,var(--a),var(--c))}
+.tc h3{margin:0;font-size:1.05rem}.tc small{color:var(--m)}
+.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--s);border:1px solid var(--ln);border-radius:22px;padding:34px 28px;display:flex;flex-direction:column;position:relative;transition:.3s}.plan:hover{transform:translateY(-8px)}
+.plan.hot{border:2px solid var(--a);box-shadow:0 0 60px rgba(124,92,255,.25)}
+.plan.hot::before{content:attr(data-b);position:absolute;top:-14px;inset-inline-start:26px;background:linear-gradient(90deg,var(--a),var(--c));padding:2px 16px;border-radius:99px;font-weight:800;font-size:.82rem}
+.plan h3{margin:0;font-size:1.3rem;color:var(--a2)}.pr{font-size:3rem;line-height:1.1;margin:8px 0 2px;font-family:'Anton'}.pr small{font:600 .95rem 'Cairo';color:var(--m)}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;flex:1}.plan li{padding:8px 0;border-bottom:1px solid var(--ln);display:flex;gap:10px;color:#dcdfff}.plan li::before{content:"✓";color:var(--c);font-weight:900}
+.rv2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv2 div{background:var(--s);border:1px solid var(--ln);border-radius:18px;padding:24px}.rv2 p{margin:0 0 14px;color:#dcdfff}.rv2 b{color:var(--a2)}.rv2 small{color:var(--m);display:block}
+.fq{max-width:800px}.fq details{background:var(--s);border:1px solid var(--ln);border-radius:14px;margin-bottom:10px;padding:0 20px;transition:.2s}
+.fq details[open]{border-color:var(--a)}.fq summary{cursor:pointer;padding:16px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between}
+.fq summary::after{content:"+";color:var(--c);font-size:1.4rem;line-height:1}.fq details[open] summary::after{content:"−"}.fq summary::-webkit-details-marker{display:none}
+.fq p{margin:0 0 16px;color:var(--m)}
+.cta2{background:linear-gradient(120deg,var(--a),#3b2bb5);border-radius:26px;padding:50px 30px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.cta2 h2{margin:0 0 8px}.cta2 p{margin:0;opacity:.9}
+form.f{display:grid;gap:10px}
+.f input,.f select{width:100%;padding:13px 14px;border-radius:10px;border:0;background:rgba(7,8,18,.75);color:var(--w);font:inherit}.f input::placeholder{color:#8f94c0}
+.f .btn{background:#fff;color:#241a6b;border:0}.f .btn:hover{background:var(--c);color:#000}
+footer{border-top:1px solid var(--ln);padding:34px 0;text-align:center;color:var(--m)}footer a{color:var(--a2);margin:0 10px;font-weight:700}
+.md{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:16px;background:rgba(0,0,0,.72)}.md.on{display:grid}
+.mb{background:var(--s);border:1px solid var(--a);border-radius:20px;padding:26px;width:min(430px,100%);animation:pop .25s}@keyframes pop{from{transform:scale(.92);opacity:0}}
+.mb h3{margin:0 0 4px}.mb small{color:var(--m)}.mb .f{margin-top:16px}.mb .f input,.mb .f select{background:var(--bg);border:1px solid var(--ln)}.mb .f .btn{background:var(--a);color:#fff}
+.ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#fff;color:#111;font-weight:800;padding:10px 24px;border-radius:99px;z-index:120;transform:translateY(160%);transition:.35s}.ts.on{transform:none}
+.lang{display:flex;gap:4px}.lang button{background:var(--s);border:1px solid var(--ln);color:#cfd2f5;padding:5px 9px;border-radius:8px;font:800 .78rem 'Cairo';cursor:pointer}.lang button.on,.lang button:hover{background:var(--a);border-color:var(--a);color:#fff}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}.rv.in{opacity:1;transform:none}
+@media(max-width:980px){.hero .wrap,.cta2{grid-template-columns:1fr}.gr,.pl,.rv2,.stp{grid-template-columns:1fr 1fr}.tc{grid-template-columns:1fr 1fr}.st{grid-template-columns:1fr 1fr}
+.burger{display:block}nav{position:fixed;top:calc(78px + env(safe-area-inset-top,0px));inset-inline:0;background:rgba(7,8,18,.98);border-bottom:2px solid var(--a);max-height:0;overflow:hidden;transition:max-height .4s}nav.open{max-height:420px}nav ul{flex-direction:column;gap:0;padding:8px 20px 18px}nav li a{display:block;padding:13px 0;border-bottom:1px solid var(--ln)}section{padding:64px 0}.hd-cta{display:none}}
+@media(max-width:640px){.gr,.pl,.rv2,.stp{grid-template-columns:1fr}.stp div{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap nav">
+<a href="#home" class="logo" aria-label="VYROXX ACADEMY"><svg viewBox="0 0 64 64"><polygon points="32,4 62,18 32,32 2,18" fill="#7C5CFF"/><path d="M14 26v10c0 5 8 9 18 9s18-4 18-9V26l-18 8z" fill="#5b3ee0"/><polyline points="20,38 32,60 44,38" fill="none" stroke="#F2F3FF" stroke-width="6" stroke-linejoin="miter"/><path d="M58 20v16" stroke="#22D3EE" stroke-width="3"/><circle cx="58" cy="38" r="3" fill="#22D3EE"/></svg><span class="d">VYROXX<small>ACADEMY</small></span></a>
+<nav id="nv"><ul><li><a href="#home">الرئيسية</a></li><li><a href="#courses">الدروس</a></li><li><a href="#how">كيف نعمل</a></li><li><a href="#teachers">الأساتذة</a></li><li><a href="#plans">الأسعار</a></li><li><a href="#faq">الأسئلة</a></li></ul></nav>
+<a href="#join" class="btn p hd-cta" style="padding:9px 22px">حصة تجريبية مجانية</a>
+<div class="lang" id="lang" role="group" aria-label="Language"><button data-g="0">AR</button><button data-g="1">EN</button><button data-g="2">FR</button><button data-g="3">ES</button></div>
+<button class="burger" id="bg" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+<div><span class="tag"><i></i>حصص مباشرة كل يوم</span>
+<h1>تعلّم من بيتك <b>بمستوى الأفضل</b></h1>
+<p>دروس عن بعد مباشرة مع أساتذة متخصصين لجميع المستويات: من الابتدائي إلى الباكالوريا والجامعة واللغات والبرمجة.</p>
+<div class="cta"><a href="#join" class="btn p">احجز حصة مجانية</a><a href="#courses" class="btn o">استعرض الدروس</a></div></div>
+<div class="live"><div class="lh"><span class="d">LIVE CLASS</span><b>● مباشر الآن</b></div>
+<div class="scr"><svg viewBox="0 0 64 64"><polygon points="32,6 60,20 32,34 4,20" fill="#7C5CFF"/><path d="M16 28v10c0 5 7 8 16 8s16-3 16-8V28l-16 8z" fill="#5b3ee0"/><path d="M56 22v14" stroke="#22D3EE" stroke-width="3"/></svg><em>الحصة القادمة: رياضيات الباك · 18:00</em></div>
+<div class="tm"><div><b class="d" id="th">00</b><small>ساعة</small></div><div><b class="d" id="tmn">00</b><small>دقيقة</small></div><div><b class="d" id="ts2">00</b><small>ثانية</small></div></div></div>
+</div></section>
+
+<div class="wrap st rv"><div><b class="d" data-n="2500">0</b><span>طالب مسجّل</span></div><div><b class="d" data-n="40">0</b><span>أستاذ متخصص</span></div><div><b class="d" data-n="120">0</b><span>درس ومادة</span></div><div><b class="d" data-n="98">0</b><span>% نسبة الرضا</span></div></div>
+
+<section id="courses"><div class="wrap">
+<h2 class="rv">دروسنا <b>لكل مستوى</b></h2><p class="sub rv">اختر مستواك وسجّل في المادة التي تحتاجها. الأسعار بالدرهم شهرياً.</p>
+<div class="fl" id="fl"><button class="on" data-l="all">الكل</button><button data-l="الابتدائي">الابتدائي</button><button data-l="الإعدادي">الإعدادي</button><button data-l="الثانوي">الثانوي والباك</button><button data-l="الجامعي">الجامعي</button><button data-l="لغات">اللغات</button><button data-l="برمجة">البرمجة</button></div>
+<div class="gr" id="gr"></div>
+</div></section>
+
+<section id="how" style="background:var(--s)"><div class="wrap">
+<h2 class="rv">كيف <b>نعمل؟</b></h2><p class="sub rv">ثلاث خطوات بسيطة للبدء.</p>
+<div class="stp rv"><div><h3>سجّل وحدد مستواك</h3><p>اختر المادة والمستوى وسنتواصل معك لتأكيد الجدول المناسب.</p></div><div><h3>احضر الحصة مباشرة</h3><p>حصص تفاعلية عبر الإنترنت مع سبورة رقمية وإمكانية طرح الأسئلة.</p></div><div><h3>راجع وتابع تقدمك</h3><p>تسجيل لكل حصة، تمارين، وتقرير شهري لولي الأمر.</p></div></div>
+</div></section>
+
+<section id="teachers"><div class="wrap">
+<h2 class="rv">أساتذتنا <b>نخبة المتخصصين</b></h2><p class="sub rv">خبرة تدريسية حقيقية وأسلوب يبسّط الصعب.</p>
+<div class="tc rv"><div><span class="av">أ</span><h3>أ. أمين</h3><small>الرياضيات · الثانوي والباك</small></div><div><span class="av">س</span><h3>أ. سلمى</h3><small>الفيزياء والكيمياء</small></div><div><span class="av">ي</span><h3>أ. يوسف</h3><small>الفرنسية والإنجليزية</small></div><div><span class="av">ر</span><h3>أ. ريم</h3><small>البرمجة والذكاء الاصطناعي</small></div></div>
+</div></section>
+
+<section id="plans" style="background:var(--s)"><div class="wrap">
+<h2 class="rv">الأسعار <b>الباقات</b></h2><p class="sub rv">اختر ما يناسب ميزانيتك. الأسعار تقريبية وقابلة للتعديل.</p>
+<div class="pl">
+<div class="plan rv"><h3>حصص جماعية</h3><div class="pr">150 <small>درهم / شهر / مادة</small></div><ul><li>8 حصص مباشرة شهرياً</li><li>مجموعات صغيرة</li><li>تسجيل الحصص</li><li>تمارين أسبوعية</li></ul><button class="btn o" data-open="حصص جماعية">سجّل الآن</button></div>
+<div class="plan hot rv" data-b="الأكثر اختياراً"><h3>باقة الباكالوريا</h3><div class="pr">400 <small>درهم / شهر</small></div><ul><li>3 مواد أساسية</li><li>16 حصة مباشرة شهرياً</li><li>امتحانات تجريبية ومراجعات</li><li>تقرير شهري لولي الأمر</li></ul><button class="btn p" data-open="باقة الباكالوريا">سجّل الآن</button></div>
+<div class="plan rv"><h3>دروس خصوصية</h3><div class="pr">120 <small>درهم / الحصة</small></div><ul><li>أستاذ واحد لك فقط</li><li>وقت مرن حسب جدولك</li><li>خطة مخصصة لمستواك</li><li>متابعة مباشرة عبر WhatsApp</li></ul><button class="btn o" data-open="دروس خصوصية">سجّل الآن</button></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2 class="rv">آراء <b>الطلاب وأولياء الأمور</b></h2><p class="sub rv">أمثلة توضيحية، استبدلها بآراء حقيقية.</p>
+<div class="rv2 rv"><div><p>تحسنت نقطتي في الرياضيات من 9 إلى 16 خلال شهرين بفضل الشرح الواضح.</p><b>طالب في الباك</b><small>الدار البيضاء</small></div><div><p>الحصص منظمة والتسجيلات ساعدت ابنتي على المراجعة في أي وقت.</p><b>ولية أمر</b><small>فاس</small></div><div><p>تعلمت أساسيات البرمجة من الصفر وأنشأت أول موقع لي.</p><b>طالب جامعي</b><small>الرباط</small></div></div>
+</div></section>
+
+<section id="faq" style="background:var(--s)"><div class="wrap">
+<h2 class="rv">الأسئلة <b>الشائعة</b></h2><p class="sub rv">إجابات سريعة قبل أن تبدأ.</p>
+<div class="fq rv"><details><summary>ماذا أحتاج لحضور الحصص؟</summary><p>هاتف أو حاسوب واتصال إنترنت مستقر وسماعات. نرسل لك رابط الحصة قبل موعدها.</p></details>
+<details><summary>هل توجد حصة تجريبية؟</summary><p>نعم، أول حصة تجريبية مجانية لتتعرف على الأستاذ وأسلوب الشرح قبل الاشتراك.</p></details>
+<details><summary>ماذا لو فاتتني حصة؟</summary><p>كل حصة تُسجَّل وتصلك لتشاهدها في أي وقت، ويمكنك طرح أسئلتك على الأستاذ لاحقاً.</p></details>
+<details><summary>كيف أدفع؟</summary><p>يتم الاتفاق على طريقة الدفع بعد التسجيل، ويمكن الدفع شهرياً دون التزام طويل.</p></details></div>
+</div></section>
+
+<section id="join"><div class="wrap"><div class="cta2 rv"><div><h2>ابدأ بحصة <b style="-webkit-text-fill-color:#22D3EE">مجانية</b></h2><p>اترك بياناتك وسنتواصل معك عبر WhatsApp لتحديد موعد الحصة التجريبية.</p></div>
+<form class="f" id="jf"><input id="jn" placeholder="الاسم الكامل" required><input id="jp" type="tel" placeholder="رقم الهاتف" required>
+<select id="jl"><option>الابتدائي</option><option>الإعدادي</option><option>الثانوي والباك</option><option>الجامعي</option><option>اللغات</option><option>البرمجة</option></select><button class="btn" type="submit">احجز حصتي المجانية</button></form></div></div></section>
+</main>
+
+<footer><div class="wrap"><b class="d" style="color:var(--w);letter-spacing:.15em">VYROXX ACADEMY</b> · © 2026 جميع الحقوق محفوظة<br><a href="https://wa.me/212646126501" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/vyroxx_it/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a><a href="https://www.facebook.com/profile.php?id=61576004765268" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a><a href="https://vyroxxit.github.io/" target="_blank" rel="noopener">VYROXX IT</a></div></footer>
+
+<div class="md" id="md"><div class="mb"><h3 id="mt"></h3><small id="ms"></small>
+<form class="f" id="ef"><input id="en" placeholder="الاسم الكامل" required><input id="ep" type="tel" placeholder="رقم الهاتف" required><button class="btn" type="submit">تأكيد عبر WhatsApp</button><button class="btn" type="button" id="ec" style="background:none;border:1px solid var(--ln);color:var(--w)">إلغاء</button></form></div></div>
+<div class="ts" id="ts" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const WA='212646126501';
+const C=[
+['📐','الرياضيات','الثانوي','أ. أمين','التفاضل والتكامل والمتتاليات والهندسة بأسلوب مبسط.',180],
+['⚛️','الفيزياء والكيمياء','الثانوي','أ. سلمى','تجارب ومسائل مع حل نموذجي للامتحانات الوطنية.',170],
+['🧬','علوم الحياة والأرض','الثانوي','أ. هند','شرح مرئي مع ملخصات ومراجعات.',150],
+['🔢','الحساب والرياضيات','الابتدائي','أ. ليلى','أسس الحساب بألعاب تعليمية ممتعة.',100],
+['📖','اللغة العربية','الإعدادي','أ. كريم','نحو وصرف وإنشاء وقراءة.',120],
+['🧪','الفيزياء والكيمياء','الإعدادي','أ. سلمى','تبسيط المفاهيم مع تطبيقات يومية.',130],
+['🗣️','الفرنسية','لغات','أ. يوسف','محادثة وقواعد وتحضير للمباريات والامتحانات.',150],
+['🌍','الإنجليزية','لغات','أ. يوسف','من المبتدئ إلى المتقدم، مع تدريب على المحادثة.',150],
+['💻','البرمجة والويب','برمجة','أ. ريم','HTML وCSS وJavaScript ومشاريع حقيقية.',250],
+['🤖','الذكاء الاصطناعي','برمجة','أ. ريم','مدخل عملي لأدوات الذكاء الاصطناعي.',260],
+['📊','الإحصاء والاقتصاد','الجامعي','أ. ياسين','دعم لطلاب الجامعات مع تمارين محلولة.',220],
+['🧮','الرياضيات الجامعية','الجامعي','أ. أمين','التحليل والجبر للسنوات الأولى.',230]];
+let lv='all',sel=null;
+function grid(){$('#gr').innerHTML=C.map((c,i)=>[c,i]).filter(([c])=>lv==='all'||c[2]===lv).map(([c,i])=>`<article class="cd rv in"><span class="ic">${c[0]}</span><span class="lv">${c[2]}</span><h3>${c[1]}</h3><p>${c[4]}</p><small style="color:var(--m)">مع <span>${c[3]}</span></small><div class="ft"><span><b class="d">${c[5]}</b> <small>درهم/شهر</small></span><button class="btn p" data-i="${i}">سجّل</button></div></article>`).join('');walk()}
+$('#fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;lv=b.dataset.l;$$('#fl button').forEach(x=>x.classList.toggle('on',x===b));grid()};
+const openM=(t,s)=>{sel=t;$('#mt').textContent=t;$('#ms').textContent=s||'';$('#md').classList.add('on')};
+$('#gr').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const c=C[b.dataset.i];openM(T(c[1])+' ('+T(c[2])+')',T('مع')+' '+T(c[3])+' · '+c[5]+' '+T('درهم/شهر'))};
+$$('[data-open]').forEach(b=>b.onclick=()=>openM(T(b.dataset.open),T('سنتواصل معك لتأكيد التفاصيل')));
+$('#ec').onclick=()=>$('#md').classList.remove('on');
+$('#md').onclick=e=>{if(e.target.id==='md')$('#md').classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#md').classList.remove('on')});
+$('#ef').onsubmit=e=>{e.preventDefault();wa(`مرحباً VYROXX ACADEMY، أريد التسجيل في: ${sel}\nالاسم: ${$('#en').value}\nالهاتف: ${$('#ep').value}`);$('#md').classList.remove('on')};
+$('#jf').onsubmit=e=>{e.preventDefault();wa(`مرحباً VYROXX ACADEMY، أريد حصة تجريبية مجانية.\nالاسم: ${$('#jn').value}\nالهاتف: ${$('#jp').value}\nالمستوى: ${$('#jl').value}`)};
+const wa=t=>{open(`https://wa.me/${WA}?text=`+encodeURIComponent(t),'_blank');toast(T('جارٍ فتح WhatsApp…'))};
+let tm;function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2200)}
+function cd(){const n=new Date(),t=new Date(n);t.setHours(18,0,0,0);if(t<=n)t.setDate(t.getDate()+1);let s=Math.floor((t-n)/1000);const p=v=>String(v).padStart(2,'0');$('#th').textContent=p(Math.floor(s/3600));$('#tmn').textContent=p(Math.floor(s%3600/60));$('#ts2').textContent=p(s%60)}
+cd();setInterval(cd,1000);
+const hd=$('#hd'),nv=$('#nv'),bg=$('#bg');
+addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>40),{passive:true});
+bg.onclick=()=>{const o=nv.classList.toggle('open');bg.classList.toggle('x',o);bg.setAttribute('aria-expanded',o)};
+$$('nav a').forEach(a=>a.onclick=()=>{nv.classList.remove('open');bg.classList.remove('x')});
+const cn=el=>{const n=+el.dataset.n;let v=0;const st=Math.ceil(n/50);const id=setInterval(()=>{v=Math.min(n,v+st);el.textContent=(el.dataset.n==='98'?'':'+')+v;if(v>=n)clearInterval(id)},30)};
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('[data-n]',e.target).length;e.target.querySelectorAll('[data-n]').forEach(cn);ro.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>ro.observe(e));
+/* ---- i18n: AR / EN / FR / ES ---- */
+const N={'أمين':'Amine','سلمى':'Salma','هند':'Hind','ليلى':'Laila','كريم':'Karim','يوسف':'Youssef','ريم':'Rim','ياسين':'Yassine'};
+const D={};`الرئيسية|Home|Accueil|Inicio
+الدروس|Courses|Cours|Cursos
+كيف نعمل|How it works|Comment ça marche|Cómo funciona
+الأساتذة|Teachers|Professeurs|Profesores
+الأسعار|Pricing|Tarifs|Precios
+الأسئلة|Questions|Questions|Preguntas
+حصة تجريبية مجانية|Free trial class|Cours d’essai gratuit|Clase de prueba gratis
+حصص مباشرة كل يوم|Live classes every day|Cours en direct chaque jour|Clases en vivo cada día
+تعلّم من بيتك|Learn from home|Apprenez de chez vous|Aprende desde casa
+بمستوى الأفضل|at the top level|au meilleur niveau|al mejor nivel
+دروس عن بعد مباشرة مع أساتذة متخصصين لجميع المستويات: من الابتدائي إلى الباكالوريا والجامعة واللغات والبرمجة.|Live online lessons with specialist teachers for every level: primary school to baccalaureate, university, languages and coding.|Cours en ligne en direct avec des professeurs spécialisés, pour tous les niveaux : du primaire au baccalauréat, à l’université, langues et programmation.|Clases online en vivo con profesores especializados para todos los niveles: primaria, bachillerato, universidad, idiomas y programación.
+احجز حصة مجانية|Book a free class|Réserver un cours gratuit|Reserva una clase gratis
+استعرض الدروس|Browse courses|Voir les cours|Ver cursos
+● مباشر الآن|● Live now|● En direct|● En vivo
+الحصة القادمة: رياضيات الباك · 18:00|Next class: Bac Maths · 18:00|Prochain cours : Maths Bac · 18:00|Próxima clase: Matemáticas Bac · 18:00
+ساعة|Hours|Heures|Horas
+دقيقة|Minutes|Minutes|Minutos
+ثانية|Seconds|Secondes|Segundos
+طالب مسجّل|Students enrolled|Élèves inscrits|Estudiantes inscritos
+أستاذ متخصص|Specialist teachers|Professeurs spécialisés|Profesores especializados
+درس ومادة|Lessons and subjects|Cours et matières|Clases y materias
+% نسبة الرضا|% satisfaction|% de satisfaction|% de satisfacción
+دروسنا|Our courses|Nos cours|Nuestros cursos
+لكل مستوى|for every level|pour chaque niveau|para cada nivel
+اختر مستواك وسجّل في المادة التي تحتاجها. الأسعار بالدرهم شهرياً.|Pick your level and enroll in the subject you need. Prices in dirhams per month.|Choisissez votre niveau et inscrivez-vous à la matière voulue. Prix en dirhams par mois.|Elige tu nivel e inscríbete en la materia que necesitas. Precios en dírhams al mes.
+الكل|All|Tous|Todos
+الابتدائي|Primary|Primaire|Primaria
+الإعدادي|Middle school|Collège|Secundaria
+الثانوي والباك|High school & Bac|Lycée et Bac|Bachillerato y Bac
+الثانوي|High school|Lycée|Bachillerato
+الجامعي|University|Université|Universidad
+اللغات|Languages|Langues|Idiomas
+لغات|Languages|Langues|Idiomas
+البرمجة|Coding|Programmation|Programación
+برمجة|Coding|Programmation|Programación
+الرياضيات|Mathematics|Mathématiques|Matemáticas
+الفيزياء والكيمياء|Physics & Chemistry|Physique-Chimie|Física y Química
+علوم الحياة والأرض|Life & Earth Sciences|SVT|Ciencias naturales
+الحساب والرياضيات|Arithmetic & Maths|Calcul et maths|Cálculo y matemáticas
+اللغة العربية|Arabic language|Langue arabe|Lengua árabe
+الفرنسية|French|Français|Francés
+الإنجليزية|English|Anglais|Inglés
+البرمجة والويب|Coding & Web|Programmation et web|Programación y web
+الذكاء الاصطناعي|Artificial Intelligence|Intelligence artificielle|Inteligencia artificial
+الإحصاء والاقتصاد|Statistics & Economics|Statistiques et économie|Estadística y economía
+الرياضيات الجامعية|University Maths|Maths universitaires|Matemáticas universitarias
+التفاضل والتكامل والمتتاليات والهندسة بأسلوب مبسط.|Calculus, sequences and geometry explained simply.|Analyse, suites et géométrie expliquées simplement.|Cálculo, sucesiones y geometría explicados de forma sencilla.
+تجارب ومسائل مع حل نموذجي للامتحانات الوطنية.|Experiments and problems with model solutions for national exams.|Expériences et exercices avec corrigés pour les examens nationaux.|Experimentos y problemas con soluciones modelo para los exámenes nacionales.
+شرح مرئي مع ملخصات ومراجعات.|Visual explanations with summaries and revisions.|Explications visuelles avec résumés et révisions.|Explicaciones visuales con resúmenes y repasos.
+أسس الحساب بألعاب تعليمية ممتعة.|Arithmetic basics through fun educational games.|Bases du calcul par des jeux éducatifs amusants.|Bases del cálculo con juegos educativos divertidos.
+نحو وصرف وإنشاء وقراءة.|Grammar, morphology, writing and reading.|Grammaire, conjugaison, rédaction et lecture.|Gramática, morfología, redacción y lectura.
+تبسيط المفاهيم مع تطبيقات يومية.|Simplified concepts with everyday applications.|Notions simplifiées avec des applications du quotidien.|Conceptos simplificados con aplicaciones cotidianas.
+محادثة وقواعد وتحضير للمباريات والامتحانات.|Conversation, grammar and prep for entrance and school exams.|Conversation, grammaire et préparation aux concours et examens.|Conversación, gramática y preparación para pruebas y exámenes.
+من المبتدئ إلى المتقدم، مع تدريب على المحادثة.|Beginner to advanced, with speaking practice.|Du débutant à l’avancé, avec pratique de la conversation.|De principiante a avanzado, con práctica de conversación.
+HTML وCSS وJavaScript ومشاريع حقيقية.|HTML, CSS, JavaScript and real projects.|HTML, CSS, JavaScript et projets réels.|HTML, CSS, JavaScript y proyectos reales.
+مدخل عملي لأدوات الذكاء الاصطناعي.|A practical introduction to AI tools.|Une initiation pratique aux outils d’IA.|Introducción práctica a las herramientas de IA.
+دعم لطلاب الجامعات مع تمارين محلولة.|Support for university students with solved exercises.|Soutien aux étudiants avec exercices corrigés.|Apoyo a universitarios con ejercicios resueltos.
+التحليل والجبر للسنوات الأولى.|Analysis and algebra for first-year students.|Analyse et algèbre pour les premières années.|Análisis y álgebra para primeros cursos.
+مع|with|avec|con
+درهم/شهر|MAD/month|MAD/mois|MAD/mes
+سجّل|Enroll|S’inscrire|Inscribirse
+كيف|How it|Comment|Cómo
+نعمل؟|works?|ça marche ?|funciona?
+ثلاث خطوات بسيطة للبدء.|Three simple steps to get started.|Trois étapes simples pour commencer.|Tres pasos sencillos para empezar.
+سجّل وحدد مستواك|Sign up and set your level|Inscrivez-vous et choisissez votre niveau|Regístrate y define tu nivel
+اختر المادة والمستوى وسنتواصل معك لتأكيد الجدول المناسب.|Choose the subject and level and we’ll contact you to confirm the right schedule.|Choisissez la matière et le niveau, nous vous contactons pour confirmer l’horaire.|Elige la materia y el nivel y te contactaremos para confirmar el horario.
+احضر الحصة مباشرة|Join the live class|Suivez le cours en direct|Asiste a la clase en vivo
+حصص تفاعلية عبر الإنترنت مع سبورة رقمية وإمكانية طرح الأسئلة.|Interactive online classes with a digital whiteboard and room for questions.|Cours interactifs en ligne avec tableau numérique et questions possibles.|Clases interactivas online con pizarra digital y espacio para preguntas.
+راجع وتابع تقدمك|Review and track your progress|Révisez et suivez vos progrès|Repasa y sigue tu progreso
+تسجيل لكل حصة، تمارين، وتقرير شهري لولي الأمر.|A recording of every class, exercises, and a monthly parent report.|Enregistrement de chaque cours, exercices et bilan mensuel pour les parents.|Grabación de cada clase, ejercicios e informe mensual para los padres.
+أساتذتنا|Our teachers|Nos professeurs|Nuestros profesores
+نخبة المتخصصين|an elite of specialists|une élite de spécialistes|una élite de especialistas
+خبرة تدريسية حقيقية وأسلوب يبسّط الصعب.|Real teaching experience and a style that makes hard things simple.|Une vraie expérience et une pédagogie qui simplifie le difficile.|Experiencia docente real y un estilo que simplifica lo difícil.
+أ|A|A|A
+س|S|S|S
+ي|Y|Y|Y
+ر|R|R|R
+الرياضيات · الثانوي والباك|Maths · High school & Bac|Maths · Lycée et Bac|Matemáticas · Bachillerato y Bac
+الفرنسية والإنجليزية|French & English|Français et anglais|Francés e inglés
+البرمجة والذكاء الاصطناعي|Coding & AI|Programmation et IA|Programación e IA
+الباقات|plans|Formules|Planes
+اختر ما يناسب ميزانيتك. الأسعار تقريبية وقابلة للتعديل.|Choose what fits your budget. Prices are approximate and may change.|Choisissez selon votre budget. Prix indicatifs, susceptibles de changer.|Elige lo que se ajuste a tu presupuesto. Precios aproximados y modificables.
+حصص جماعية|Group classes|Cours collectifs|Clases grupales
+باقة الباكالوريا|Baccalaureate pack|Pack Baccalauréat|Pack Bachillerato
+دروس خصوصية|Private lessons|Cours particuliers|Clases particulares
+درهم / شهر / مادة|MAD / month / subject|MAD / mois / matière|MAD / mes / materia
+درهم / شهر|MAD / month|MAD / mois|MAD / mes
+درهم / الحصة|MAD / session|MAD / séance|MAD / sesión
+8 حصص مباشرة شهرياً|8 live classes per month|8 cours en direct par mois|8 clases en vivo al mes
+مجموعات صغيرة|Small groups|Petits groupes|Grupos reducidos
+تسجيل الحصص|Class recordings|Enregistrements des cours|Grabaciones de clases
+تمارين أسبوعية|Weekly exercises|Exercices hebdomadaires|Ejercicios semanales
+3 مواد أساسية|3 core subjects|3 matières principales|3 materias principales
+16 حصة مباشرة شهرياً|16 live classes per month|16 cours en direct par mois|16 clases en vivo al mes
+امتحانات تجريبية ومراجعات|Mock exams and revisions|Examens blancs et révisions|Exámenes de práctica y repasos
+تقرير شهري لولي الأمر|Monthly parent report|Bilan mensuel pour les parents|Informe mensual para los padres
+أستاذ واحد لك فقط|One teacher just for you|Un professeur rien que pour vous|Un profesor solo para ti
+وقت مرن حسب جدولك|Flexible times to fit your schedule|Horaires flexibles selon votre emploi du temps|Horario flexible según tu agenda
+خطة مخصصة لمستواك|A plan tailored to your level|Un plan adapté à votre niveau|Un plan adaptado a tu nivel
+متابعة مباشرة عبر WhatsApp|Direct follow-up on WhatsApp|Suivi direct sur WhatsApp|Seguimiento directo por WhatsApp
+سجّل الآن|Enroll now|S’inscrire|Inscríbete ya
+الأكثر اختياراً|Most popular|Le plus choisi|Más elegido
+آراء|Reviews from|Avis des|Opiniones de
+الطلاب وأولياء الأمور|students and parents|élèves et parents|estudiantes y padres
+أمثلة توضيحية، استبدلها بآراء حقيقية.|Sample reviews, replace with real ones.|Exemples fictifs, à remplacer par de vrais avis.|Ejemplos ilustrativos, reemplázalos por opiniones reales.
+تحسنت نقطتي في الرياضيات من 9 إلى 16 خلال شهرين بفضل الشرح الواضح.|My maths grade went from 9 to 16 in two months thanks to the clear explanations.|Ma note en maths est passée de 9 à 16 en deux mois grâce aux explications claires.|Mi nota de matemáticas subió de 9 a 16 en dos meses gracias a las explicaciones claras.
+الحصص منظمة والتسجيلات ساعدت ابنتي على المراجعة في أي وقت.|The classes are well organized and the recordings help my daughter revise anytime.|Les cours sont bien organisés et les enregistrements aident ma fille à réviser à tout moment.|Las clases están bien organizadas y las grabaciones ayudan a mi hija a repasar cuando quiere.
+تعلمت أساسيات البرمجة من الصفر وأنشأت أول موقع لي.|I learned coding basics from scratch and built my first website.|J’ai appris les bases de la programmation de zéro et créé mon premier site.|Aprendí programación desde cero y creé mi primer sitio web.
+طالب في الباك|Bac student|Élève en Bac|Estudiante de Bac
+ولية أمر|Parent|Parent d’élève|Madre de estudiante
+طالب جامعي|University student|Étudiant|Estudiante universitario
+الدار البيضاء|Casablanca|Casablanca|Casablanca
+فاس|Fez|Fès|Fez
+الرباط|Rabat|Rabat|Rabat
+الشائعة|people ask|fréquentes|frecuentes
+إجابات سريعة قبل أن تبدأ.|Quick answers before you start.|Réponses rapides avant de commencer.|Respuestas rápidas antes de empezar.
+ماذا أحتاج لحضور الحصص؟|What do I need to attend classes?|De quoi ai-je besoin pour suivre les cours ?|¿Qué necesito para asistir a las clases?
+هاتف أو حاسوب واتصال إنترنت مستقر وسماعات. نرسل لك رابط الحصة قبل موعدها.|A phone or computer, a stable internet connection and headphones. We send you the class link before it starts.|Un téléphone ou ordinateur, une connexion stable et un casque. Nous vous envoyons le lien avant le cours.|Un móvil u ordenador, internet estable y auriculares. Te enviamos el enlace antes de la clase.
+هل توجد حصة تجريبية؟|Is there a trial class?|Y a-t-il un cours d’essai ?|¿Hay una clase de prueba?
+نعم، أول حصة تجريبية مجانية لتتعرف على الأستاذ وأسلوب الشرح قبل الاشتراك.|Yes, the first trial class is free so you can meet the teacher and their style before subscribing.|Oui, le premier cours d’essai est gratuit pour découvrir le professeur avant de vous abonner.|Sí, la primera clase de prueba es gratis para que conozcas al profesor antes de suscribirte.
+ماذا لو فاتتني حصة؟|What if I miss a class?|Et si je rate un cours ?|¿Y si me pierdo una clase?
+كل حصة تُسجَّل وتصلك لتشاهدها في أي وقت، ويمكنك طرح أسئلتك على الأستاذ لاحقاً.|Every class is recorded and sent to you to watch anytime, and you can ask the teacher questions later.|Chaque cours est enregistré et envoyé pour être revu à tout moment ; vous pouvez poser vos questions ensuite.|Cada clase se graba y te la enviamos para verla cuando quieras; puedes preguntar al profesor después.
+كيف أدفع؟|How do I pay?|Comment payer ?|¿Cómo pago?
+يتم الاتفاق على طريقة الدفع بعد التسجيل، ويمكن الدفع شهرياً دون التزام طويل.|Payment is arranged after enrollment, and you can pay monthly with no long commitment.|Le paiement se règle après l’inscription, mensuellement et sans engagement long.|El pago se acuerda tras la inscripción y puedes pagar mensualmente sin compromiso largo.
+ابدأ بحصة|Start with a|Commencez par un cours|Empieza con una clase
+مجانية|free class|gratuit|gratis
+اترك بياناتك وسنتواصل معك عبر WhatsApp لتحديد موعد الحصة التجريبية.|Leave your details and we’ll contact you on WhatsApp to schedule the trial class.|Laissez vos coordonnées, nous vous contacterons sur WhatsApp pour fixer le cours d’essai.|Deja tus datos y te contactaremos por WhatsApp para fijar la clase de prueba.
+الاسم الكامل|Full name|Nom complet|Nombre completo
+رقم الهاتف|Phone number|Numéro de téléphone|Número de teléfono
+احجز حصتي المجانية|Book my free class|Réserver mon cours gratuit|Reservar mi clase gratis
+· © 2026 جميع الحقوق محفوظة|· © 2026 All rights reserved|· © 2026 Tous droits réservés|· © 2026 Todos los derechos reservados
+تأكيد عبر WhatsApp|Confirm on WhatsApp|Confirmer sur WhatsApp|Confirmar por WhatsApp
+إلغاء|Cancel|Annuler|Cancelar
+سنتواصل معك لتأكيد التفاصيل|We’ll contact you to confirm the details|Nous vous contacterons pour confirmer|Te contactaremos para confirmar los detalles
+جارٍ فتح WhatsApp…|Opening WhatsApp…|Ouverture de WhatsApp…|Abriendo WhatsApp…`.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());D[p[0]]=p});
+const LN=['ar','en','fr','es'],TT=['VYROXX ACADEMY | دروس عن بعد للطلاب','VYROXX ACADEMY | Online lessons for students','VYROXX ACADEMY | Cours en ligne pour élèves','VYROXX ACADEMY | Clases online para estudiantes'];
+let cur=0;try{cur=+localStorage.getItem('vx_lang')||0}catch(e){}
+const orig=new WeakMap();
+const T=k=>cur?(D[k]?D[k][cur]:(k.startsWith('أ. ')&&N[k.slice(3)]?'Prof. '+N[k.slice(3)]:k)):k;
+function walk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const pn=n.parentNode.nodeName;if(pn==='SCRIPT'||pn==='STYLE')continue;let o=orig.get(n);const base=o===undefined?n.nodeValue:o,k=base.trim();if(!k||!(D[k]||(k.startsWith('أ. ')&&N[k.slice(3)])))continue;if(o===undefined)orig.set(n,base);n.nodeValue=cur?base.replace(k,T(k)):base}}
+function setLang(i){cur=i;try{localStorage.setItem('vx_lang',i)}catch(e){}document.documentElement.lang=LN[i];document.documentElement.dir=i?'ltr':'rtl';$$('#lang button').forEach(b=>b.classList.toggle('on',+b.dataset.g===i));$$('[placeholder]').forEach(e=>{if(!e.dataset.ph)e.dataset.ph=e.placeholder;e.placeholder=T(e.dataset.ph)});document.title=TT[i];$('.plan.hot').dataset.b=T('الأكثر اختياراً');walk()}
+$('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(+b.dataset.g)};
+grid();setLang(cur);
+</script>
+</body>
+</html>

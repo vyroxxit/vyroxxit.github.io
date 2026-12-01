@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VYROXX BARBER | حلاقة رجالية فاخرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--a:#19C37D;--a2:#5ff0b0;--bg:#090909;--s:#121211;--s2:#1b1b19;--ln:#2a2a27;--w:#F1ECE0;--m:#9a978d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(78px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--w);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font-family:inherit}
+.d{font-family:'Anton','Cairo',sans-serif;font-weight:400;letter-spacing:.04em}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}section{padding:88px 0}
+h2{font-size:clamp(1.9rem,5vw,3.2rem);margin:0 0 8px;line-height:1.2;font-weight:900}h2 b{color:var(--a)}
+.sub{color:var(--m);margin:0 0 38px;max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 30px;font:800 1rem 'Cairo';border:2px solid var(--a);cursor:pointer;transition:.25s;background:none;color:var(--w);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.btn.p{background:var(--a);color:#04140d}.btn.p:hover{background:var(--w);border-color:var(--w);transform:translateY(-3px)}.btn.o:hover{background:var(--a);color:#04140d;transform:translateY(-3px)}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+header{position:fixed;top:0;inset-inline:0;z-index:60;padding-top:env(safe-area-inset-top,0px);transition:.3s}
+header.sc{background:rgba(9,9,9,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{width:46px;height:46px}.logo span{font-size:1.45rem;line-height:1}.logo small{display:block;color:var(--a);font-size:.66rem;letter-spacing:.5em}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}nav a{font-weight:700;color:#ccc;position:relative;padding:6px 0}nav a:hover{color:var(--a2)}
+nav a::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:2px;width:0;background:var(--a);transition:.3s}nav a:hover::after{width:100%}
+.lang{display:flex;gap:4px}.lang button{background:var(--s);border:1px solid var(--ln);color:#ddd;padding:5px 9px;font:800 .78rem 'Cairo';cursor:pointer}.lang button.on,.lang button:hover{background:var(--a);border-color:var(--a);color:#04140d}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--w)}.burger i{display:block;height:3px;background:currentColor;margin:6px 8px;transition:.3s}
+.burger.x i:nth-child(1){transform:translateY(9px) rotate(45deg)}.burger.x i:nth-child(2){opacity:0}.burger.x i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 90px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 35%,rgba(25,195,125,.22),transparent 55%),radial-gradient(ellipse at 5% 95%,rgba(25,195,125,.08),transparent 50%)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(60deg,transparent 0 46px,rgba(241,236,224,.035) 46px 47px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;position:relative}
+.tag{display:inline-block;border:1px solid var(--a);color:var(--a2);padding:3px 16px;font-weight:700;font-size:.88rem;margin-bottom:18px}
+.hero h1{margin:0;font-size:clamp(2.7rem,7.5vw,5.6rem);line-height:1.08;font-weight:900}.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--a)}
+.hero p{color:var(--m);font-size:1.12rem;max-width:480px;margin:20px 0 30px}.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:36px;margin-top:40px;flex-wrap:wrap;color:var(--m)}.stats b{display:block;font-size:2.3rem;color:var(--a);line-height:1}
+.em{display:grid;place-items:center}.em svg{width:min(100%,400px);filter:drop-shadow(0 0 40px rgba(25,195,125,.4));animation:fl 6s ease-in-out infinite}@keyframes fl{50%{translate:0 -14px}}
+.mq{background:var(--a);color:#04140d;overflow:hidden;white-space:nowrap;padding:11px 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:2}
+.mq div{display:inline-block;animation:mq 24s linear infinite;font-size:1.45rem}.mq span{margin:0 24px}@keyframes mq{to{transform:translateX(50%)}}
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cd{background:var(--s);border:1px solid var(--ln);padding:26px;position:relative;overflow:hidden;transition:.35s;display:flex;flex-direction:column;gap:6px}
+.cd:hover{transform:translateY(-8px);border-color:var(--a)}.cd::before{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--a);transform:scaleX(0);transform-origin:right;transition:.4s}.cd:hover::before{transform:scaleX(1)}
+.cd h3{margin:0;font-size:1.25rem}.cd small{color:var(--m)}.cd .f{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)}.cd .f b{font-size:1.8rem;color:var(--a)}
+.cd .btn{padding:7px 20px;font-size:.9rem}
+#book{background:var(--s)}.bk{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.stp{background:var(--bg);border:1px solid var(--ln);padding:20px;margin-bottom:14px}.stp h3{margin:0 0 12px;font-size:1rem;color:var(--a2)}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.ch{background:var(--s);border:1px solid var(--ln);color:#ddd;padding:8px 16px;cursor:pointer;font-weight:700;font-size:.92rem;transition:.2s}
+.ch:hover{border-color:var(--a)}.ch.on{background:var(--a);border-color:var(--a);color:#04140d}.ch[disabled]{opacity:.28;cursor:not-allowed;text-decoration:line-through}
+.sum{background:var(--bg);border:2px solid var(--a);padding:24px;position:sticky;top:96px;align-self:start}.sum h3{margin:0 0 12px}
+.sum p{margin:0 0 6px;color:var(--m)}.sum p b{color:var(--w)}.sum input{width:100%;margin:6px 0;padding:12px;background:var(--s);border:1px solid var(--ln);color:var(--w);font:inherit}.sum input:focus{border-color:var(--a);outline:none}.sum .btn{width:100%;margin-top:10px}
+.tc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tc div{background:var(--s);border:1px solid var(--ln);padding:30px 20px;text-align:center;transition:.3s}.tc div:hover{border-color:var(--a);transform:translateY(-6px)}
+.av{width:86px;height:86px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font:400 2.2rem 'Anton';background:linear-gradient(135deg,var(--a),#0b7a4c);color:#04140d}.tc h3{margin:0}.tc small{color:var(--m)}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ct a,.ct div{background:var(--s);border-inline-start:4px solid var(--a);padding:18px 22px;display:flex;gap:16px;align-items:center;transition:.25s}.ct a:hover{background:var(--s2)}.ct i{font-style:normal;font-size:1.5rem}.ct small{display:block;color:var(--m)}
+footer{border-top:1px solid var(--ln);padding:32px 0;text-align:center;color:var(--m)}footer a{color:var(--a2);margin:0 10px;font-weight:700}
+.ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--w);color:#000;font-weight:800;padding:10px 24px;z-index:120;transform:translateY(160%);transition:.35s}.ts.on{transform:none}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}.rv.in{opacity:1;transform:none}
+[dir=ltr] .mq div{animation-name:mql}@keyframes mql{to{transform:translateX(-50%)}}
+@media(max-width:980px){.hero .wrap,.bk{grid-template-columns:1fr}.em{order:-1}.em svg{width:min(60%,250px)}.sv,.tc{grid-template-columns:1fr 1fr}.sum{position:static}
+.burger{display:block}nav{position:fixed;top:calc(78px + env(safe-area-inset-top,0px));inset-inline:0;background:rgba(9,9,9,.98);border-bottom:2px solid var(--a);max-height:0;overflow:hidden;transition:max-height .4s}nav.open{max-height:380px}nav ul{flex-direction:column;gap:0;padding:8px 20px 18px}nav li a{display:block;padding:13px 0;border-bottom:1px solid var(--ln)}section{padding:64px 0}.hd-cta{display:none}}
+@media(max-width:600px){.sv,.tc,.ct{grid-template-columns:1fr}.lang button{padding:5px 6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap nav">
+<a href="#home" class="logo" aria-label="VYROXX BARBER"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#090909" stroke="#19C37D" stroke-width="3"/><polyline points="16,16 32,50 48,16" fill="none" stroke="#F1ECE0" stroke-width="7"/><circle cx="21" cy="11" r="4" fill="none" stroke="#19C37D" stroke-width="2.5"/><circle cx="43" cy="11" r="4" fill="none" stroke="#19C37D" stroke-width="2.5"/></svg><span class="d">VYROXX<small>BARBER</small></span></a>
+<nav id="nv"><ul><li><a href="#home">الرئيسية</a></li><li><a href="#services">الخدمات</a></li><li><a href="#book">احجز موعدك</a></li><li><a href="#team">الحلاقون</a></li><li><a href="#contact">تواصل</a></li></ul></nav>
+<a href="#book" class="btn p hd-cta" style="padding:9px 22px">احجز الآن</a>
+<div class="lang" id="lang" role="group" aria-label="Language"><button data-g="0">AR</button><button data-g="1">EN</button><button data-g="2">FR</button><button data-g="3">ES</button></div>
+<button class="burger" id="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div>
+<span class="tag">حلاقة رجالية فاخرة في فاس</span>
+<h1>أناقتك <em>تبدأ هنا</em></h1>
+<p>حلاقون محترفون وأدوات حديثة وجلسة فاخرة. احجز موعدك في أقل من دقيقة.</p>
+<div class="cta"><a href="#book" class="btn p">احجز موعدك</a><a href="#services" class="btn o">شاهد الخدمات</a></div>
+<div class="stats"><div><b class="d">+8</b>سنوات خبرة</div><div><b class="d">+5000</b>زبون راضٍ</div><div><b class="d">3</b>حلاقين محترفين</div></div></div>
+<div class="em"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#090909" stroke="#19C37D" stroke-width="2"/><polyline points="16,16 32,50 48,16" fill="none" stroke="#F1ECE0" stroke-width="7"/><circle cx="21" cy="11" r="4" fill="none" stroke="#19C37D" stroke-width="2.5"/><circle cx="43" cy="11" r="4" fill="none" stroke="#19C37D" stroke-width="2.5"/></svg></div>
+</div></section>
+<div class="mq" aria-hidden="true"><div class="d"><span>VYROXX BARBER</span>✂<span>SHARP CUTS</span>✂<span>CLEAN FADES</span>✂<span>BOOK NOW</span>✂<span>VYROXX BARBER</span>✂<span>SHARP CUTS</span>✂<span>CLEAN FADES</span>✂<span>BOOK NOW</span>✂</div></div>
+
+<section id="services"><div class="wrap"><h2 class="rv">الخدمات <b>والأسعار</b></h2><p class="sub rv">اختر خدمتك ثم احجز موعدك مباشرة.</p><div class="sv" id="sv"></div></div></section>
+
+<section id="book"><div class="wrap"><h2 class="rv">احجز <b>موعدك</b></h2><p class="sub rv">خطوات بسيطة، ويصلك التأكيد عبر WhatsApp.</p>
+<div class="bk"><div>
+<div class="stp"><h3>1 · اختر الخدمة</h3><div class="chs" id="s1"></div></div>
+<div class="stp"><h3>2 · اختر الحلاق</h3><div class="chs" id="s2"></div></div>
+<div class="stp"><h3>3 · اختر اليوم</h3><div class="chs" id="s3"></div></div>
+<div class="stp"><h3>4 · اختر الوقت</h3><div class="chs" id="s4"></div></div></div>
+<aside class="sum"><h3>ملخص الحجز</h3><div id="sm"></div><input id="nm" placeholder="الاسم الكامل"><input id="ph" type="tel" placeholder="رقم الهاتف"><button class="btn p" id="ok">تأكيد الحجز عبر WhatsApp</button></aside></div>
+</div></section>
+
+<section id="team" style="background:var(--s)"><div class="wrap"><h2 class="rv">فريق <b>الحلاقين</b></h2><p class="sub rv">خبرة وذوق ودقة في كل تفصيل.</p>
+<div class="tc rv"><div><span class="av">أ</span><h3>أمين</h3><small>حلاق رئيسي</small></div><div><span class="av">ي</span><h3>يوسف</h3><small>متخصص اللحية</small></div><div><span class="av">ر</span><h3>ريان</h3><small>متخصص القصات العصرية</small></div></div></div></section>
+
+<section id="contact"><div class="wrap"><h2 class="rv">زرنا <b>في فاس</b></h2><p class="sub rv">نسعد باستقبالك كل يوم.</p>
+<div class="ct rv"><a href="tel:+212646126501"><i>📞</i><span><small>الهاتف</small><span dir="ltr">+212 646 126 501</span></span></a>
+<a href="https://wa.me/212646126501" target="_blank" rel="noopener"><i>💬</i><span><small>WhatsApp</small>احجز عبر المحادثة</span></a>
+<div><i>📍</i><span><small>العنوان</small>شارع الحسن الثاني، فاس، المغرب</span></div>
+<div><i>🕒</i><span><small>ساعات العمل</small>كل يوم من 10 صباحاً حتى 10 ليلاً</span></div></div></div></section>
+</main>
+<footer><div class="wrap">© 2026 VYROXX BARBER. جميع الحقوق محفوظة.<br><a href="https://wa.me/212646126501" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/vyroxx_it/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61576004765268" target="_blank" rel="noopener">Facebook</a><a href="https://vyroxxit.github.io/" target="_blank" rel="noopener">VYROXX IT</a></div></footer>
+<div class="ts" id="ts" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S=[['قصة شعر كلاسيكية',60,30],['تحديد اللحية',40,20],['قصة + لحية',90,50],['حلاقة بالموس الساخن',70,30],['عناية بالوجه',80,30],['باقة العريس',250,120]],BR=['أي حلاق','أمين','يوسف','ريان'];
+let sv=-1,br=-1,dt=-1,tm='',cur=0,tmr;const LC=['ar-u-nu-latn','en','fr','es'];
+const dayOf=i=>{const d=new Date();d.setDate(d.getDate()+i);return d};
+const taken=(i,t,b)=>{const h=+t.split(':')[0],m=t.endsWith('30')?1:0;return (dayOf(i).getDate()*7+h*13+m*5+b*3)%4===0};
+const T=k=>cur&&D[k]?D[k][cur]:k;
+const dl=i=>dayOf(i).toLocaleDateString(LC[cur],{weekday:'short',day:'numeric',month:'short'});
+function svc(){$('#sv').innerHTML=S.map((s,i)=>`<article class="cd rv in"><h3>${T(s[0])}</h3><small>${s[2]} ${T('دقيقة')}</small><div class="f"><b class="d">${s[1]} <small>${T('درهم')}</small></b><button class="btn p" data-b="${i}">${T('احجز')}</button></div></article>`).join('')}
+function book(){
+$('#s1').innerHTML=S.map((s,i)=>`<button class="ch ${sv===i?'on':''}" data-k="sv" data-v="${i}">${T(s[0])} · ${s[1]} ${T('درهم')}</button>`).join('');
+$('#s2').innerHTML=BR.map((b,i)=>`<button class="ch ${br===i?'on':''}" data-k="br" data-v="${i}">${T(b)}</button>`).join('');
+$('#s3').innerHTML=[0,1,2,3,4,5,6].map(i=>`<button class="ch ${dt===i?'on':''}" data-k="dt" data-v="${i}">${dl(i)}</button>`).join('');
+let h='';if(dt<0)h=`<small style="color:var(--m)">${T('اختر اليوم أولاً')}</small>`;else for(let x=10;x<22;x++)['00','30'].forEach(m=>{const t=x+':'+m,tk=taken(dt,t,Math.max(br,0));h+=`<button class="ch ${tm===t?'on':''}" data-k="tm" data-v="${t}" ${tk?'disabled title="'+T('محجوز')+'"':''}>${t}</button>`});
+$('#s4').innerHTML=h;
+const r=(l,v)=>`<p>${T(l)}: <b>${v||'—'}</b></p>`;
+$('#sm').innerHTML=r('الخدمة',sv>=0?T(S[sv][0]):'')+r('الحلاق',br>=0?T(BR[br]):'')+r('اليوم',dt>=0?dl(dt):'')+r('الوقت',tm)+r('المجموع',sv>=0?S[sv][1]+' '+T('درهم'):'')}
+document.addEventListener('click',e=>{const c=e.target.closest('.ch');if(c&&!c.disabled){const k=c.dataset.k,v=c.dataset.v;if(k==='sv')sv=+v;else if(k==='br')br=+v;else if(k==='dt'){dt=+v;tm=''}else tm=v;book();return}
+const b=e.target.closest('[data-b]');if(b){sv=+b.dataset.b;book();$('#book').scrollIntoView({behavior:'smooth'})}});
+$('#ok').onclick=()=>{const n=$('#nm').value.trim(),p=$('#ph').value.trim();if(sv<0||br<0||dt<0||!tm||!n||!p){toast(T('أكمل جميع الخطوات والبيانات'));return}
+const m=`حجز جديد - VYROXX BARBER\nالخدمة: ${S[sv][0]} (${S[sv][1]} درهم)\nالحلاق: ${BR[br]}\nالتاريخ: ${dayOf(dt).toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})}\nالوقت: ${tm}\nالاسم: ${n}\nالهاتف: ${p}`;
+open('https://wa.me/212646126501?text='+encodeURIComponent(m),'_blank');toast(T('جارٍ فتح WhatsApp…'))};
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>e.classList.remove('on'),2400)}
+const hd=$('#hd'),nv=$('#nv'),bg=$('#bg');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>40),{passive:true});
+bg.onclick=()=>{const o=nv.classList.toggle('open');bg.classList.toggle('x',o);bg.setAttribute('aria-expanded',o)};$$('nav a').forEach(a=>a.onclick=()=>{nv.classList.remove('open');bg.classList.remove('x')});
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>ro.observe(e));
+/* i18n */
+const D={};`الرئيسية|Home|Accueil|Inicio
+الخدمات|Services|Services|Servicios
+احجز موعدك|Book your slot|Réservez|Reserva tu cita
+الحلاقون|Barbers|Barbiers|Barberos
+تواصل|Contact|Contact|Contacto
+احجز الآن|Book now|Réserver|Reserva ya
+حلاقة رجالية فاخرة في فاس|Luxury men’s barbershop in Fez|Barbier pour hommes haut de gamme à Fès|Barbería masculina de lujo en Fez
+أناقتك|Your style|Votre style|Tu estilo
+تبدأ هنا|starts here|commence ici|empieza aquí
+حلاقون محترفون وأدوات حديثة وجلسة فاخرة. احجز موعدك في أقل من دقيقة.|Pro barbers, modern tools and a premium session. Book in under a minute.|Barbiers pros, outils modernes et séance haut de gamme. Réservez en moins d’une minute.|Barberos profesionales, herramientas modernas y una sesión de lujo. Reserva en menos de un minuto.
+شاهد الخدمات|See services|Voir les services|Ver servicios
+سنوات خبرة|years of experience|ans d’expérience|años de experiencia
+زبون راضٍ|happy clients|clients satisfaits|clientes satisfechos
+حلاقين محترفين|pro barbers|barbiers pros|barberos profesionales
+والأسعار|and prices|et tarifs|y precios
+اختر خدمتك ثم احجز موعدك مباشرة.|Pick your service, then book your slot.|Choisissez votre service puis réservez.|Elige tu servicio y reserva tu cita.
+قصة شعر كلاسيكية|Classic haircut|Coupe classique|Corte clásico
+تحديد اللحية|Beard shaping|Taille de barbe|Perfilado de barba
+قصة + لحية|Haircut + beard|Coupe + barbe|Corte + barba
+حلاقة بالموس الساخن|Hot-razor shave|Rasage au rasoir chaud|Afeitado con navaja caliente
+عناية بالوجه|Facial care|Soin du visage|Cuidado facial
+باقة العريس|Groom package|Pack marié|Pack novio
+دقيقة|min|min|min
+درهم|MAD|MAD|MAD
+احجز|Book|Réserver|Reservar
+احجز|Book|Réserver|Reservar
+موعدك|your slot|votre créneau|tu cita
+خطوات بسيطة، ويصلك التأكيد عبر WhatsApp.|Simple steps, confirmation arrives on WhatsApp.|Quelques étapes, confirmation sur WhatsApp.|Pasos sencillos y confirmación por WhatsApp.
+1 · اختر الخدمة|1 · Choose a service|1 · Choisissez le service|1 · Elige el servicio
+2 · اختر الحلاق|2 · Choose a barber|2 · Choisissez le barbier|2 · Elige el barbero
+3 · اختر اليوم|3 · Choose a day|3 · Choisissez le jour|3 · Elige el día
+4 · اختر الوقت|4 · Choose a time|4 · Choisissez l’heure|4 · Elige la hora
+ملخص الحجز|Booking summary|Récapitulatif|Resumen de la reserva
+الخدمة|Service|Service|Servicio
+الحلاق|Barber|Barbier|Barbero
+اليوم|Day|Jour|Día
+الوقت|Time|Heure|Hora
+المجموع|Total|Total|Total
+أي حلاق|Any barber|Peu importe|Cualquiera
+اختر اليوم أولاً|Choose a day first|Choisissez d’abord le jour|Elige primero el día
+محجوز|Booked|Réservé|Ocupado
+الاسم الكامل|Full name|Nom complet|Nombre completo
+رقم الهاتف|Phone number|Numéro de téléphone|Número de teléfono
+تأكيد الحجز عبر WhatsApp|Confirm via WhatsApp|Confirmer via WhatsApp|Confirmar por WhatsApp
+أكمل جميع الخطوات والبيانات|Complete all steps and details|Complétez toutes les étapes|Completa todos los pasos y datos
+جارٍ فتح WhatsApp…|Opening WhatsApp…|Ouverture de WhatsApp…|Abriendo WhatsApp…
+فريق|The team of|L’équipe des|El equipo de
+الحلاقين|barbers|barbiers|barberos
+خبرة وذوق ودقة في كل تفصيل.|Experience, taste and precision in every detail.|Expérience, goût et précision dans chaque détail.|Experiencia, gusto y precisión en cada detalle.
+أ|A|A|A
+ي|Y|Y|Y
+ر|R|R|R
+أمين|Amine|Amine|Amine
+يوسف|Youssef|Youssef|Youssef
+ريان|Rayan|Rayan|Rayan
+حلاق رئيسي|Head barber|Barbier en chef|Barbero jefe
+متخصص اللحية|Beard specialist|Spécialiste barbe|Especialista en barba
+متخصص القصات العصرية|Modern cuts specialist|Spécialiste coupes modernes|Especialista en cortes modernos
+زرنا|Visit us|Venez|Visítanos
+في فاس|in Fez|à Fès|en Fez
+نسعد باستقبالك كل يوم.|We’re happy to welcome you every day.|Nous vous accueillons tous les jours.|Nos alegra recibirte cada día.
+الهاتف|Phone|Téléphone|Teléfono
+احجز عبر المحادثة|Book via chat|Réserver par chat|Reserva por chat
+العنوان|Address|Adresse|Dirección
+شارع الحسن الثاني، فاس، المغرب|Hassan II Street, Fez, Morocco|Avenue Hassan II, Fès, Maroc|Calle Hassan II, Fez, Marruecos
+ساعات العمل|Opening hours|Horaires|Horario
+كل يوم من 10 صباحاً حتى 10 ليلاً|Every day, 10 AM to 10 PM|Tous les jours de 10 h à 22 h|Todos los días de 10:00 a 22:00
+© 2026 VYROXX BARBER. جميع الحقوق محفوظة.|© 2026 VYROXX BARBER. All rights reserved.|© 2026 VYROXX BARBER. Tous droits réservés.|© 2026 VYROXX BARBER. Todos los derechos reservados.`.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());D[p[0]]=p});
+const LN=['ar','en','fr','es'],TT=['VYROXX BARBER | حلاقة رجالية فاخرة','VYROXX BARBER | Luxury barbershop','VYROXX BARBER | Barbier haut de gamme','VYROXX BARBER | Barbería de lujo'];
+try{cur=+localStorage.getItem('vx_lang')||0}catch(e){}
+const orig=new WeakMap();
+function walk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const pn=n.parentNode.nodeName;if(pn==='SCRIPT'||pn==='STYLE')continue;const o=orig.get(n),base=o===undefined?n.nodeValue:o,k=base.trim();if(!k||!D[k])continue;if(o===undefined)orig.set(n,base);n.nodeValue=cur?base.replace(k,T(k)):base}}
+function setLang(i){cur=i;try{localStorage.setItem('vx_lang',i)}catch(e){}document.documentElement.lang=LN[i];document.documentElement.dir=i?'ltr':'rtl';$$('#lang button').forEach(b=>b.classList.toggle('on',+b.dataset.g===i));$$('[placeholder]').forEach(e=>{if(!e.dataset.ph)e.dataset.ph=e.placeholder;e.placeholder=T(e.dataset.ph)});document.title=TT[i];svc();book();walk()}
+$('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(+b.dataset.g)};
+setLang(cur);
+</script>
+</body>
+</html>
