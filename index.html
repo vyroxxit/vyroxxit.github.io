@@ -447,6 +447,128 @@ html[dir=rtl] .rv-stars{justify-content:flex-end}
 :root[data-theme="hacker"] .appbox{border-color:rgba(0,255,65,.45);border-radius:4px;box-shadow:0 0 14px rgba(0,255,65,.14),inset 0 0 18px rgba(0,255,65,.04)}
 :root[data-theme="hacker"] .bx-ic,:root[data-theme="hacker"] .bcard,:root[data-theme="hacker"] .appbox .note{border-radius:6px}
 :root[data-theme="hacker"] .ap-actions .btn,:root[data-theme="hacker"] .su-actions .btn,:root[data-theme="hacker"] .lo-pro .btn{border-radius:4px}
+/* ===== Pro tips CTA + FAQ ===== */
+.lo-pro.tp-cta{grid-template-columns:auto 1fr auto;gap:18px 26px}
+@media (max-width:760px){.lo-pro.tp-cta{grid-template-columns:auto 1fr}.lo-pro.tp-cta .btn{grid-column:1/-1;width:100%}}
+.faq details{position:relative;isolation:isolate;overflow:hidden;padding:4px 22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 65%);transition:transform .25s,border-color .25s,box-shadow .25s}
+[dir="rtl"] .faq details{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 65%)}
+.faq details::before{content:"";position:absolute;z-index:-1;inset-inline-start:-90px;top:-110px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 68%);opacity:0;transition:opacity .3s}
+.faq details:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 16px 34px -18px var(--accent)}
+.faq details[open]{border-color:var(--accent);box-shadow:0 20px 44px -22px var(--accent)}
+.faq details:hover::before,.faq details[open]::before{opacity:1}
+.faq summary{gap:14px;padding:16px 0;font-weight:600;justify-content:flex-start}
+.faq summary::before{content:"?";flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:17px;font-weight:700;line-height:1;color:var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 26%,transparent),color-mix(in srgb,var(--accent) 6%,transparent));border:1px solid color-mix(in srgb,var(--accent) 42%,transparent)}
+.faq summary::after{margin-inline-start:auto;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px;border:1.5px solid color-mix(in srgb,var(--accent) 50%,var(--line));transition:background .2s,color .2s,transform .3s}
+.faq details:hover summary::after{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.faq details[open] summary::after{background:var(--accent);color:var(--on-accent);border-color:var(--accent);transform:rotate(180deg)}
+.faq details[open] p{padding-top:14px;border-top:1px dashed var(--line);animation:fqin .35s ease both}
+@keyframes fqin{from{opacity:0;transform:translateY(-6px)}}
+:root[data-theme="hacker"] .faq summary::before{border-radius:6px}
+@media (prefers-reduced-motion:reduce){.faq details,.faq details[open] p{transition:none;animation:none}.faq details:hover{transform:none}}
+/* ===== Identity: each card has its own look ===== */
+/* -- Track: scanner console -- */
+.track::after{width:440px;height:440px;inset-inline-end:-120px;bottom:-190px}
+.trow{background-color:color-mix(in srgb,var(--bg) 70%,transparent);background-image:linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent));background-repeat:no-repeat;background-size:16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px;background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;border-radius:14px}
+:root .trow input,:root .trow input:focus{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+/* -- App: devices -- */
+.appbox{grid-template-columns:1fr auto;grid-template-areas:"txt art" "act art" "note note";gap:18px 40px;align-items:center}
+.appbox .ap-t{grid-area:txt;align-self:end}
+.appbox .ap-actions{grid-area:act;align-self:start}
+.appbox .note{grid-area:note}
+.appbox::after{background-image:radial-gradient(color-mix(in srgb,var(--accent) 38%,transparent) 1.2px,transparent 1.8px);background-size:18px 18px;opacity:.55}
+.ap-art{grid-area:art;position:relative;width:270px;height:170px}
+.ap-lap{position:absolute;inset-inline-start:0;top:4px;width:208px;height:130px;border-radius:12px;border:2px solid color-mix(in srgb,var(--accent) 55%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 26%,var(--surface)),color-mix(in srgb,var(--bg) 85%,transparent));box-shadow:0 22px 44px -22px var(--accent)}
+.ap-lap::after{content:"";position:absolute;inset-inline:-18px;bottom:-13px;height:10px;border-radius:0 0 14px 14px;background:color-mix(in srgb,var(--accent) 38%,var(--line))}
+.ap-lap i{position:absolute;inset:14px 16px;border-radius:6px;background:linear-gradient(var(--accent),var(--accent)) 0 0/38% 7px no-repeat,repeating-linear-gradient(180deg,color-mix(in srgb,var(--ink) 16%,transparent) 0 5px,transparent 5px 15px) 0 18px/100% 80px no-repeat}
+.ap-ph{position:absolute;inset-inline-end:0;bottom:0;width:78px;height:142px;border-radius:18px;border:2px solid color-mix(in srgb,var(--accent) 60%,var(--line));background:color-mix(in srgb,var(--bg) 88%,var(--surface));box-shadow:0 20px 40px -14px var(--accent);animation:apf 5s ease-in-out infinite alternate}
+.ap-ph::before{content:"";position:absolute;top:6px;inset-inline:0;margin-inline:auto;width:22px;height:4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.ap-ph i{position:absolute;inset:18px 8px 10px;border-radius:10px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 80%,transparent) 5px,transparent 6px) 0 0/22px 26px}
+@keyframes apf{to{transform:translateY(-8px)}}
+@media (max-width:760px){.appbox{grid-template-columns:1fr;grid-template-areas:"art" "txt" "act" "note"}.ap-art{justify-self:center;margin-top:8px}.appbox .ap-t,.appbox .ap-actions{align-self:auto}}
+@media (max-width:430px){.ap-art{transform:scale(.85);transform-origin:center top;margin-bottom:-20px}}
+/* -- Support: bank cards -- */
+.support{background:linear-gradient(135deg,color-mix(in srgb,var(--hot) 9%,var(--surface)),color-mix(in srgb,var(--accent) 7%,var(--surface)) 70%)}
+[dir="rtl"] .support{background:linear-gradient(225deg,color-mix(in srgb,var(--hot) 9%,var(--surface)),color-mix(in srgb,var(--accent) 7%,var(--surface)) 70%)}
+.support::before{background:radial-gradient(circle,color-mix(in srgb,var(--hot) 26%,transparent),transparent 68%)}
+.support::after{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--line) 80%,transparent) 0 1px,transparent 1px 14px);background-size:auto;opacity:.5}
+.su-art{position:relative;width:170px;height:124px;flex:none}
+.su-c1,.su-c2{position:absolute;width:130px;height:82px;border-radius:13px;box-shadow:0 16px 30px -14px rgba(0,0,0,.45)}
+.su-c2{inset-inline-start:0;top:0;transform:rotate(-9deg);background:linear-gradient(160deg,color-mix(in srgb,var(--hot) 55%,var(--surface)),color-mix(in srgb,var(--hot) 20%,var(--surface)));border:1px solid color-mix(in srgb,var(--hot) 50%,transparent)}
+.su-c1{inset-inline-end:0;bottom:0;transform:rotate(7deg);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--ink)));border:1px solid color-mix(in srgb,var(--on-accent) 25%,transparent)}
+.su-c1::before{content:"";position:absolute;top:15px;inset-inline-start:14px;width:24px;height:18px;border-radius:4px;background:linear-gradient(135deg,color-mix(in srgb,var(--on-accent) 85%,var(--hot)),color-mix(in srgb,var(--on-accent) 55%,var(--hot)))}
+.su-c1::after{content:"";position:absolute;bottom:13px;inset-inline-start:14px;width:84px;height:5px;background:radial-gradient(circle,color-mix(in srgb,var(--on-accent) 85%,transparent) 2px,transparent 2.6px) 0 0/10px 5px repeat-x}
+.bcard,.bcard:first-child{border-inline-start:4px solid var(--accent)}
+:root[data-theme="hacker"] .su-c1,:root[data-theme="hacker"] .su-c2{border-radius:6px}
+@media (max-width:430px){.su-art{transform:scale(.8);transform-origin:top;margin-bottom:-18px}}
+/* -- Loyalty: perforated ticket -- */
+.lo-tk{padding:0;gap:0;align-items:stretch;background:linear-gradient(135deg,color-mix(in srgb,var(--hot) 10%,var(--surface)),color-mix(in srgb,var(--accent) 9%,var(--surface)))}
+[dir="rtl"] .lo-tk{background:linear-gradient(225deg,color-mix(in srgb,var(--hot) 10%,var(--surface)),color-mix(in srgb,var(--accent) 9%,var(--surface)))}
+.lo-tk>div:first-child{padding:clamp(22px,3.4vw,40px);align-self:center}
+.lo-tk .lo-act{position:relative;align-content:center;padding:clamp(22px,3.4vw,40px);border-inline-start:2px dashed color-mix(in srgb,var(--hot) 55%,var(--line));background:color-mix(in srgb,var(--hot) 6%,transparent)}
+.lo-n{position:absolute;inset-inline-start:-16px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}
+.lo-n1{top:-15px}.lo-n2{bottom:-15px}
+.lo-tk .lo-stamps{gap:10px}
+.lo-tk .lo-stamps i{width:42px;height:42px;font-size:18px}
+@media (max-width:760px){.lo-tk{grid-template-columns:1fr}.lo-tk .lo-act{border-inline-start:0;border-top:2px dashed color-mix(in srgb,var(--hot) 55%,var(--line))}.lo-n1{top:-16px;bottom:auto}.lo-n2{top:-16px;bottom:auto;inset-inline-start:auto;inset-inline-end:-16px}}
+@media (max-width:430px){.lo-tk .lo-stamps i{width:36px;height:36px}}
+/* -- Security CTA: pulsing shield -- */
+.lo-pro.tp-cta{border-top:3px solid var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 7%,var(--surface)),color-mix(in srgb,var(--accent) 10%,var(--surface)))}
+[dir="rtl"] .lo-pro.tp-cta{background:linear-gradient(225deg,color-mix(in srgb,var(--ink) 7%,var(--surface)),color-mix(in srgb,var(--accent) 10%,var(--surface)))}
+.lo-pro.tp-cta::after{background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--accent) 16%,transparent) 0 1px,transparent 1px 12px);background-size:auto;opacity:.6}
+.tp-sh{position:relative;width:96px;height:96px;display:grid;place-items:center;flex:none}
+.tp-sh::before,.tp-sh::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent);animation:tsp 3.2s ease-out infinite}
+.tp-sh::after{animation-delay:1.6s}
+@keyframes tsp{from{transform:scale(.7);opacity:.9}to{transform:scale(1.45);opacity:0}}
+.tp-sh svg{position:relative;width:70px;height:70px;filter:drop-shadow(0 8px 18px color-mix(in srgb,var(--accent) 60%,transparent))}
+.tp-sh .sh{fill:color-mix(in srgb,var(--accent) 24%,var(--surface));stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+.tp-sh .ck{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tp-cta .btn::before{content:"";width:17px;height:17px;flex:none;margin-inline-end:9px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3'/%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3'/%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3C/svg%3E") center/contain no-repeat}
+/* -- FAQ: chat bubbles -- */
+.faq{gap:14px}
+.faq details,[dir="rtl"] .faq details,:root[data-theme] .faq details{background:none;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible;transform:none}
+.faq details::before{display:none}
+.faq details:hover,.faq details[open]{transform:none;box-shadow:none;border:0}
+.faq summary{padding:14px 18px;gap:14px;background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));border-radius:22px;border-start-start-radius:6px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.faq details:hover summary{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 14px 30px -18px var(--accent)}
+.faq details[open] summary{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.faq details[open] p,.faq p{margin:10px 0 2px;margin-inline-start:auto;max-width:94%;padding:14px 18px;color:var(--ink);line-height:1.8;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:22px;border-end-end-radius:6px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 20%,var(--surface)),color-mix(in srgb,var(--accent) 7%,var(--surface)))}
+[dir="rtl"] .faq details[open] p{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 20%,var(--surface)),color-mix(in srgb,var(--accent) 7%,var(--surface)))}
+.faq details[open] p{animation:fqin .35s ease both}
+:root[data-theme="hacker"] .faq summary,:root[data-theme="hacker"] .faq p{border-radius:6px}
+@media (prefers-reduced-motion:reduce){.ap-ph,.tp-sh::before,.tp-sh::after{animation:none}.faq details:hover summary{transform:none}}
+/* -- How we work: journey path -- */
+.steps{--g:clamp(34px,4.4vw,60px);grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:26px}
+.step{position:relative;padding:26px 26px 28px;border-radius:22px;border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));background:linear-gradient(var(--accent),var(--accent)) 0 0/100% 3px no-repeat,linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 68%);transition:transform .25s,border-color .25s,box-shadow .25s}
+[dir="rtl"] .step{background:linear-gradient(var(--accent),var(--accent)) 0 0/100% 3px no-repeat,linear-gradient(225deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 68%)}
+.step:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 38px -20px var(--accent)}
+.st-top{position:relative;width:60px;height:60px}
+.st-ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%,transparent),color-mix(in srgb,var(--accent) 7%,transparent));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 14px 30px -14px var(--accent),inset 0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
+.st-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step:last-child .st-ic{color:var(--on-accent);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 68%,var(--ink)));border-color:transparent}
+.step .num{position:absolute;top:-8px;inset-inline-end:-8px;width:26px;height:26px;font-size:13px;border:2px solid var(--surface);box-shadow:0 4px 12px -4px var(--accent)}
+.step h3{margin:18px 0 8px;font-size:clamp(19px,1.7vw,22px)}
+.step p{line-height:1.8}
+.step:not(:last-child)::after{content:"";position:absolute;top:55px;inset-inline-start:calc(100% + 6px);width:calc(var(--g) - 12px);border-top:2px dashed color-mix(in srgb,var(--accent) 65%,transparent);transform-origin:left center}
+[dir="rtl"] .step:not(:last-child)::after{transform-origin:right center}
+.step:not(:last-child)::before{content:"";position:absolute;top:51px;inset-inline-start:calc(100% + var(--g) - 17px);width:9px;height:9px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg)}
+[dir="rtl"] .step:not(:last-child)::before{transform:rotate(-135deg)}
+.steps.js:not(.in) .step{opacity:0}
+.steps.js:not(.in) .step::after{transform:scaleX(0)}
+.steps.js:not(.in) .step::before{opacity:0}
+.steps.in .step{animation:stin .6s ease backwards;animation-delay:calc(var(--k)*.16s)}
+.steps.in .step::after{transition:transform .45s ease calc(var(--k)*.16s + .4s)}
+.steps.in .step::before{transition:opacity .3s calc(var(--k)*.16s + .75s)}
+@keyframes stin{from{opacity:0;transform:translateY(22px)}}
+:root[data-theme="hacker"] .st-ic{border-radius:6px}
+@media (max-width:860px){
+  .steps{--g:30px;grid-template-columns:1fr}
+  .step:not(:last-child)::after{top:100%;inset-inline-start:55px;width:0;height:calc(var(--g) - 12px);margin-top:6px;border-top:0;border-inline-start:2px dashed color-mix(in srgb,var(--accent) 65%,transparent);transform-origin:center top}
+  [dir="rtl"] .step:not(:last-child)::after{transform-origin:center top}
+  .steps.js:not(.in) .step::after{transform:scaleY(0)}
+  .step:not(:last-child)::before{top:calc(100% + var(--g) - 16px);inset-inline-start:51px;transform:rotate(135deg)}
+  [dir="rtl"] .step:not(:last-child)::before{transform:rotate(135deg)}
+}
+@media (prefers-reduced-motion:reduce){.steps.in .step,.step{animation:none;transition:none}.step:hover{transform:none}}
 .rqx{position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(26px,4vw,56px);border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 60%);overflow:hidden}
 .rqx::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;inset-inline-start:-140px;top:-180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 38%,transparent),transparent 68%);animation:rqf 9s ease-in-out infinite alternate}
 .rqx::after{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;-webkit-mask-image:linear-gradient(120deg,transparent 30%,#000);mask-image:linear-gradient(120deg,transparent 30%,#000)}
@@ -484,6 +606,7 @@ html[dir=rtl] .rv-stars{justify-content:flex-end}
 .ct-pill,.ct-cp{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap;transition:.2s}
 .ct-pill svg,.ct-cp svg{width:15px;height:15px}
 .ct-pill:hover,.ct-cp:hover,.ct-cp.ok{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.ct-soc{display:flex;gap:8px;flex:none}.ct-soc a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--ink);transition:background .2s,color .2s,border-color .2s,transform .2s}.ct-soc .i{width:19px;height:19px}.ct-soc a:hover,.ct-soc a:focus-visible{background:var(--c);border-color:var(--c);color:#fff;transform:translateY(-2px)}
 .ct-k .imp{padding:0;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 84%,var(--hot)));transition:filter .2s}.ct-k .imp:hover{filter:brightness(1.07)}
 .ct-go{flex:1;align-self:stretch;display:flex;align-items:center;gap:14px;padding:14px 20px;color:var(--on-accent);text-decoration:none}
 .ct-go .ic{color:var(--on-accent);background:color-mix(in srgb,var(--on-accent) 16%,transparent);border-color:color-mix(in srgb,var(--on-accent) 30%,transparent)}
@@ -825,7 +948,7 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
       <ul class="ct-t ct-k" style="--i:1">
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><small data-i="f1">Phone / WhatsApp</small><a class="ct-a" href="tel:+212646126501" dir="ltr"><b>+212646126501</b></a></div><a class="ct-pill" href="https://wa.me/212646126501" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span>WhatsApp</span></a></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><div><small data-i="f2">Email</small><a class="ct-a" href="mailto:vyroxxvx@gmail.com"><b>vyroxxvx@<wbr>gmail.com</b></a></div><button class="ct-cp" type="button" data-copy="vyroxxvx@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-i="fx_copy">Copy</span></button></li>
-        <li class="imp"><a class="ct-go" href="request.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span><div><small data-i="ct_cta_l">The fastest way to get help</small><b data-i="r_h">Send your problem</b></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg></span><div><small data-i="ct_fol">Follow us</small><a class="ct-a" href="https://www.instagram.com/vyroxx_it/" target="_blank" rel="noopener noreferrer" dir="ltr"><b>@vyroxx_it</b></a></div><span class="ct-soc"><a href="https://www.instagram.com/vyroxx_it/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" style="--c:#C13584"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.facebook.com/profile.php?id=61576004765268" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" style="--c:#1877F2"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></a></span></li>
       </ul>
     </div>
 
@@ -932,9 +1055,9 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
       <p class="about" data-i="a_p">We are the VYROXX IT SERVICES team: technical support and maintenance, cybersecurity, and web and app development under one roof, with broad hands-on experience in system maintenance and data protection. We believe your technology is entirely our responsibility, so we guarantee the highest standards of security, complete confidentiality and professionalism when handling your devices, accounts and projects, as if they were our own.</p>
       <h2 data-i="w_h">How we work</h2>
       <div class="steps">
-        <div class="step"><span class="num">1</span><h3 data-i="w1t">Send your problem</h3><p data-i="w1d">From the website or via WhatsApp, with details about your device, problem or project.</p></div>
-        <div class="step"><span class="num">2</span><h3 data-i="w2t">We reply and diagnose</h3><p data-i="w2d">We analyze the problem carefully and set the right solution and timeframe.</p></div>
-        <div class="step"><span class="num">3</span><h3 data-i="w3t">We fix it</h3><p data-i="w3d">Either on site or remotely with the latest support tools.</p></div>
+        <div class="step" style="--k:0"><div class="st-top"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span><span class="num">1</span></div><h3 data-i="w1t">Send your problem</h3><p data-i="w1d">From the website or via WhatsApp, with details about your device, problem or project.</p></div>
+        <div class="step" style="--k:1"><div class="st-top"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M7.5 11h2l1.2-2.5 1.6 5 1.2-2.5h1"/></svg></span><span class="num">2</span></div><h3 data-i="w2t">We reply and diagnose</h3><p data-i="w2d">We analyze the problem carefully and set the right solution and timeframe.</p></div>
+        <div class="step" style="--k:2"><div class="st-top"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="num">3</span></div><h3 data-i="w3t">We fix it</h3><p data-i="w3d">Either on site or remotely with the latest support tools.</p></div>
       </div>
     </section>
 
@@ -944,7 +1067,8 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
       <p class="sub" data-i="tp_sub">Not the usual “use a strong password” advice. These are the practices security professionals actually apply to harden their accounts, devices and networks.</p>
       <div class="tp-filters" id="tpFilters" role="group" aria-label="Filter"></div>
       <div class="tp-grid" id="tpGrid"></div>
-      <div class="loyal tp-cta">
+      <div class="loyal lo-pro tp-cta">
+        <div class="tp-sh" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="sh" d="M12 2.8l8 3.2v5.8c0 4.9-3.3 8.8-8 10-4.7-1.2-8-5.1-8-10V6l8-3.2z"/><path class="ck" d="M8.3 12.3l2.7 2.7 4.7-5.2"/></svg></div>
         <div>
           <h2 data-i="tp_ct_h">Want these measures applied to your devices and accounts?</h2>
           <p data-i="tp_ct_p">We apply them with you step by step, on site in Morocco or remotely from anywhere.</p>
@@ -966,12 +1090,12 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
     </section>
 
     <section class="tight">
-      <div class="loyal lo-pro">
+      <div class="loyal lo-pro lo-tk">
         <div>
           <h2 data-i="lo_h">🎁 Every 5 completed requests = a free service</h2>
           <p data-i="lo_p">Sign in with Google from “My account” to get your first order at a symbolic price, follow your requests and earn loyalty points automatically. Ordering without an account is always possible, but without these offers.</p>
         </div>
-        <div class="lo-act"><div class="lo-stamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><a class="btn" href="account.html" data-i="lo_b">Open my account</a></div>
+        <div class="lo-act"><i class="lo-n lo-n1" aria-hidden="true"></i><i class="lo-n lo-n2" aria-hidden="true"></i><div class="lo-stamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><a class="btn" href="account.html" data-i="lo_b">Open my account</a></div>
       </div>
     </section>
 
@@ -1006,8 +1130,8 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
     </section>
     <section class="tight" id="app">
       <div class="appbox">
-        <span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="14" height="10" rx="1.6"/><path d="M6 18h7M9.5 14v4"/><rect x="15.5" y="8.5" width="6" height="11" rx="1.6"/></svg></span>
-        <div><h3 data-i="ap_h">Get the VYROXX IT app</h3><p data-i="ap_p">Install our app on your phone or computer for quick access to our services, request tracking and support.</p></div>
+        <div class="ap-art" aria-hidden="true"><div class="ap-lap"><i></i></div><div class="ap-ph"><i></i></div></div>
+        <div class="ap-t"><h3 data-i="ap_h">Get the VYROXX IT app</h3><p data-i="ap_p">Install our app on your phone or computer for quick access to our services, request tracking and support.</p></div>
         <div class="ap-actions">
           <a class="btn" href="VYROXX-IT.apk" download data-i="ap_and">Download for Android</a>
           <a class="btn alt" href="VYROXX-IT-Windows.zip" download data-i="ap_win">Download for Windows</a>
@@ -1017,7 +1141,7 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
     </section>
     <section class="tight" id="support" hidden>
       <div class="support">
-        <span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a1.5 1.5 0 0 1 1.5 1.5V8"/><path d="M3 7.5V17a2 2 0 0 0 2 2h14a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 19 8H5.5A2.5 2.5 0 0 1 3 7.5z"/><circle cx="16.5" cy="13.5" r="1.1"/></svg></span>
+        <div class="su-art" aria-hidden="true"><div class="su-c2"></div><div class="su-c1"></div></div>
         <div><h3 data-i="su_h">Payment &amp; support</h3><p data-i="su_p">Pay for a service after we agree on the final price, by bank transfer or PayPal. You can also support our work with a small amount; support is entirely optional.</p></div>
         <div class="su-actions">
           <a class="btn alt" id="suPP" target="_blank" rel="noopener noreferrer" hidden>PayPal</a>
@@ -1433,6 +1557,7 @@ document.getElementById("tkBtn").onclick=async function(){
 };
 document.getElementById("tkCode").onkeydown=function(ev){if(ev.key==="Enter"){ev.preventDefault();document.getElementById("tkBtn").click()}};
 document.querySelectorAll(".tk-chip").forEach(function(c){c.onclick=function(){var i=document.getElementById("tkCode");i.value=c.dataset.p+i.value.replace(/^(VX|RP)-?/i,"");i.focus();var n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}}});
+(function(){var st=document.querySelector(".steps");if(!st)return;var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(r||!("IntersectionObserver" in window)){st.classList.add("in");return}st.classList.add("js");var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){st.classList.add("in");io.disconnect()}},{threshold:.2});io.observe(st)})();
 function pdfRun(btn,d){var t=T[lang],lab=btn.textContent;btn.disabled=true;btn.textContent=t.pdf_wait;Promise.resolve().then(function(){return window.vxPdf(d,lang)}).catch(function(){alert(t.pdf_fail)}).then(function(){btn.disabled=false;btn.textContent=lab})}
 var themeBtn=document.getElementById("theme");
 var vxRain=(function(){
@@ -1488,7 +1613,7 @@ document.querySelectorAll(".gm").forEach(function(a){a.onclick=function(e){if(!/
   if(d.banks&&d.banks.length){var n=document.createElement("p");n.className="su-ref";n.setAttribute("data-i","su_ref");n.textContent="Please include your name or request number in the transfer reference.";bx.appendChild(n);bk.hidden=false;has=true;bk.onclick=function(){bx.hidden=!bx.hidden}}
   document.getElementById("support").hidden=!has;
 })();
-Object.assign(T.en,{nav10:"Portfolio"});Object.assign(T.ar,{nav10:"أعمالنا"});Object.assign(T.fr,{nav10:"Réalisations"});Object.assign(T.es,{nav10:"Proyectos"});
+Object.assign(T.en,{nav10:"Portfolio"});Object.assign(T.ar,{nav10:"أعمالنا"});Object.assign(T.fr,{nav10:"Réalisations"});Object.assign(T.es,{nav10:"Proyectos"});Object.assign(T.en,{ct_fol:"Follow us"});Object.assign(T.ar,{ct_fol:"تابعنا"});Object.assign(T.fr,{ct_fol:"Suivez-nous"});Object.assign(T.es,{ct_fol:"Síguenos"});
 Object.assign(T.en,{"pf_eb": "PORTFOLIO", "pf_h": "Work we’re proud of", "pf_sub": "Selected web, cybersecurity and IT projects, delivered with care for individuals and businesses.", "pf_all": "View the full portfolio", "pf_ctah": "Want to see more?", "pf_ctap": "Browse every project by category: web, cybersecurity, IT support and business.", "pf_web": "Web & apps", "pf_security": "Cybersecurity", "pf_support": "IT support", "pf_business": "Business", "pf_sample": "Sample", "pf_out": "Outcome"});Object.assign(T.ar,{"pf_eb": "أعمالنا", "pf_h": "أعمال نفتخر بها", "pf_sub": "مختارات من مشاريع الويب والأمن السيبراني والدعم التقني، أنجزناها بعناية لأفراد وشركات.", "pf_all": "عرض كل الأعمال", "pf_ctah": "تريد رؤية المزيد؟", "pf_ctap": "تصفّح كل المشاريع حسب القسم: ويب، أمن سيبراني، دعم تقني، وشركات.", "pf_web": "ويب وتطبيقات", "pf_security": "الأمن السيبراني", "pf_support": "الدعم التقني", "pf_business": "الشركات", "pf_sample": "مثال", "pf_out": "النتيجة"});Object.assign(T.fr,{"pf_eb": "RÉALISATIONS", "pf_h": "Des réalisations dont nous sommes fiers", "pf_sub": "Une sélection de projets web, de cybersécurité et d’informatique, réalisés avec soin pour des particuliers et des entreprises.", "pf_all": "Voir toutes les réalisations", "pf_ctah": "Envie d’en voir plus ?", "pf_ctap": "Parcourez tous les projets par catégorie : web, cybersécurité, support informatique et entreprises.", "pf_web": "Web et apps", "pf_security": "Cybersécurité", "pf_support": "Support informatique", "pf_business": "Entreprises", "pf_sample": "Exemple", "pf_out": "Résultat"});Object.assign(T.es,{"pf_eb": "PROYECTOS", "pf_h": "Trabajos de los que estamos orgullosos", "pf_sub": "Una selección de proyectos web, de ciberseguridad y de TI, realizados con esmero para particulares y empresas.", "pf_all": "Ver todos los proyectos", "pf_ctah": "¿Quieres ver más?", "pf_ctap": "Explora todos los proyectos por categoría: web, ciberseguridad, soporte TI y empresas.", "pf_web": "Web y apps", "pf_security": "Ciberseguridad", "pf_support": "Soporte TI", "pf_business": "Empresas", "pf_sample": "Ejemplo", "pf_out": "Resultado"});
 Object.assign(T.en,{"pf_support": "IT Support & Maintenance", "pf_web": "Web & App Development", "pf_security": "Cybersecurity", "pf_live": "Live"});Object.assign(T.ar,{"pf_support": "الدعم التقني والصيانة", "pf_web": "تطوير الويب والتطبيقات", "pf_security": "الأمن السيبراني", "pf_live": "يعمل فعليًا"});Object.assign(T.fr,{"pf_support": "Support & maintenance informatique", "pf_web": "Développement web et applications", "pf_security": "Cybersécurité", "pf_live": "En ligne"});Object.assign(T.es,{"pf_support": "Soporte y mantenimiento TI", "pf_web": "Desarrollo web y de aplicaciones", "pf_security": "Ciberseguridad", "pf_live": "En vivo"});
 function vxPortfolio(l){
