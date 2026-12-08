@@ -402,6 +402,51 @@ html[dir=rtl] .rv-stars{justify-content:flex-end}
 .appbox h3{margin:0 0 6px}
 .appbox p{margin:0}
 .ap-actions{display:flex;flex-wrap:wrap;gap:12px}
+/* ===== Pro cards: app / support / loyalty ===== */
+.appbox,.support,.lo-pro{position:relative;isolation:isolate;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:24px;padding:clamp(22px,3.4vw,40px);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface) 62%)}
+[dir="rtl"] .appbox,[dir="rtl"] .support,[dir="rtl"] .lo-pro{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface) 62%)}
+.appbox::before,.support::before,.lo-pro::before{content:"";position:absolute;z-index:-1;width:460px;height:460px;inset-inline-start:-150px;top:-210px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 34%,transparent),transparent 68%);animation:rqf 10s ease-in-out infinite alternate}
+.appbox::after,.support::after,.lo-pro::after{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;opacity:.3;-webkit-mask-image:linear-gradient(120deg,transparent 35%,#000);mask-image:linear-gradient(120deg,transparent 35%,#000)}
+.bx-ic{flex:none;width:66px;height:66px;border-radius:20px;display:grid;place-items:center;color:var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%,transparent),color-mix(in srgb,var(--accent) 7%,transparent));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 14px 34px -14px var(--accent),inset 0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
+.bx-ic svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.appbox,.support{grid-template-columns:auto 1fr auto;align-items:center;gap:18px 26px}
+.support{display:grid}
+.appbox h3,.support h3{margin:0 0 6px;font-size:clamp(20px,2.2vw,26px)}
+.appbox p,.support p{margin:0;color:var(--muted)}
+.ap-actions,.su-actions{display:flex;flex-wrap:wrap;gap:12px}
+.appbox .note{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--bg) 55%,transparent);font-size:14.5px}
+.bankbox{grid-column:1/-1;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start}
+.bankbox .su-ref{grid-column:1/-1}
+.bcard .btn.alt{justify-self:start;padding:10px 22px;border-radius:12px;font-size:15px;background:transparent;border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--ink);transition:background .2s,color .2s}
+.bcard .btn.alt:hover{background:var(--accent);color:var(--on-accent)}
+.bcard,.bcard:first-child{display:grid;gap:8px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.bcard>b{font-size:17px;line-height:1.5}
+.su-ref{margin:0;font-size:14px;color:var(--muted)}
+.ap-actions .btn,.su-actions .btn,.lo-pro .btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:14px;padding:14px 28px;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s,color .2s,border-color .2s}
+.ap-actions .btn:not(.alt),.lo-pro .btn{border:0;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--ink)));box-shadow:0 12px 28px -12px var(--accent)}
+[dir="rtl"] .ap-actions .btn:not(.alt),[dir="rtl"] .lo-pro .btn{background:linear-gradient(225deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--ink)))}
+.ap-actions .btn.alt,.su-actions .btn.alt{background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--ink)}
+.ap-actions .btn:hover,.su-actions .btn:hover,.lo-pro .btn:hover{transform:translateY(-2px);filter:none}
+.ap-actions .btn:not(.alt):hover,.lo-pro .btn:hover{box-shadow:0 16px 32px -10px var(--accent)}
+.ap-actions .btn.alt:hover,.su-actions .btn.alt:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.ap-actions .btn::before{content:"";width:18px;height:18px;flex:none;margin-inline-end:9px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat}
+.lo-pro{display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px 40px}
+.lo-pro h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 10px}
+.lo-pro p{margin:0;color:var(--muted);max-width:40em}
+.lo-act{display:grid;justify-items:center;gap:18px}
+.lo-stamps{display:flex;gap:9px}
+.lo-stamps i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;line-height:1;background:var(--accent);color:var(--on-accent);box-shadow:0 0 16px -3px var(--accent)}
+.lo-stamps i::after{content:"\2713";font-weight:700}
+.lo-stamps i:last-child{background:color-mix(in srgb,var(--hot) 14%,transparent);border:1.5px dashed var(--hot);box-shadow:0 0 22px -4px var(--hot);animation:lop 2.4s ease-in-out infinite}
+.lo-stamps i:last-child::after{content:"\1F381";font-weight:400}
+@keyframes lop{50%{transform:scale(1.12)}}
+@media (max-width:760px){.appbox,.support{grid-template-columns:auto 1fr}.appbox .ap-actions,.support .su-actions{grid-column:1/-1}.ap-actions .btn,.su-actions .btn{flex:1 1 180px}.lo-pro{grid-template-columns:1fr}.lo-act{justify-items:stretch}.lo-stamps{justify-content:center}.lo-pro .btn{width:100%}}
+@media (max-width:430px){.bx-ic{width:54px;height:54px;border-radius:16px}.bx-ic svg{width:27px;height:27px}.lo-stamps i{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){.appbox::before,.support::before,.lo-pro::before,.lo-stamps i{animation:none}}
+:root[data-theme="legend"] .appbox{border-color:rgba(245,184,61,.38);box-shadow:0 0 22px rgba(124,77,255,.14)}
+:root[data-theme="hacker"] .appbox{border-color:rgba(0,255,65,.45);border-radius:4px;box-shadow:0 0 14px rgba(0,255,65,.14),inset 0 0 18px rgba(0,255,65,.04)}
+:root[data-theme="hacker"] .bx-ic,:root[data-theme="hacker"] .bcard,:root[data-theme="hacker"] .appbox .note{border-radius:6px}
+:root[data-theme="hacker"] .ap-actions .btn,:root[data-theme="hacker"] .su-actions .btn,:root[data-theme="hacker"] .lo-pro .btn{border-radius:4px}
 .rqx{position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(26px,4vw,56px);border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,var(--surface)),var(--surface) 60%);overflow:hidden}
 .rqx::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;inset-inline-start:-140px;top:-180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 38%,transparent),transparent 68%);animation:rqf 9s ease-in-out infinite alternate}
 .rqx::after{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;-webkit-mask-image:linear-gradient(120deg,transparent 30%,#000);mask-image:linear-gradient(120deg,transparent 30%,#000)}
@@ -921,12 +966,12 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
     </section>
 
     <section class="tight">
-      <div class="loyal">
+      <div class="loyal lo-pro">
         <div>
           <h2 data-i="lo_h">🎁 Every 5 completed requests = a free service</h2>
           <p data-i="lo_p">Sign in with Google from “My account” to get your first order at a symbolic price, follow your requests and earn loyalty points automatically. Ordering without an account is always possible, but without these offers.</p>
         </div>
-        <a class="btn" href="account.html" data-i="lo_b">Open my account</a>
+        <div class="lo-act"><div class="lo-stamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><a class="btn" href="account.html" data-i="lo_b">Open my account</a></div>
       </div>
     </section>
 
@@ -961,6 +1006,7 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
     </section>
     <section class="tight" id="app">
       <div class="appbox">
+        <span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="14" height="10" rx="1.6"/><path d="M6 18h7M9.5 14v4"/><rect x="15.5" y="8.5" width="6" height="11" rx="1.6"/></svg></span>
         <div><h3 data-i="ap_h">Get the VYROXX IT app</h3><p data-i="ap_p">Install our app on your phone or computer for quick access to our services, request tracking and support.</p></div>
         <div class="ap-actions">
           <a class="btn" href="VYROXX-IT.apk" download data-i="ap_and">Download for Android</a>
@@ -971,6 +1017,7 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
     </section>
     <section class="tight" id="support" hidden>
       <div class="support">
+        <span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a1.5 1.5 0 0 1 1.5 1.5V8"/><path d="M3 7.5V17a2 2 0 0 0 2 2h14a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 19 8H5.5A2.5 2.5 0 0 1 3 7.5z"/><circle cx="16.5" cy="13.5" r="1.1"/></svg></span>
         <div><h3 data-i="su_h">Payment &amp; support</h3><p data-i="su_p">Pay for a service after we agree on the final price, by bank transfer or PayPal. You can also support our work with a small amount; support is entirely optional.</p></div>
         <div class="su-actions">
           <a class="btn alt" id="suPP" target="_blank" rel="noopener noreferrer" hidden>PayPal</a>
