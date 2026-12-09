@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script src="legal.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1519">
+<meta name="description" content="Seal your digital evidence with a tamper-evident SHA-256 fingerprint, get a chain-of-custody receipt and open a forensic case. Files never leave your device.">
+<link rel="canonical" href="https://vyroxxit.github.io/forensic.html">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VYROXX IT">
+<meta property="og:title" content="Digital Evidence Lab | VYROXX IT">
+<meta property="og:url" content="https://vyroxxit.github.io/forensic.html">
+<meta property="og:image" content="https://vyroxxit.github.io/og-image.jpg">
+<title>Digital Evidence Lab | VYROXX IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#F1F4F3;--surface:#FFFFFF;--ink:#12263A;--muted:#52667A;--line:#D3DDDD;--accent:#0F8B8D;--on-accent:#FFFFFF;--hot:#D9482B;--ok:#18A058;--warn:#E09A12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1519;--surface:#142228;--ink:#E6EFEF;--muted:#9BB1B5;--line:#24383E;--accent:#3CC4C4;--on-accent:#0C1519;--hot:#FF7A59;--ok:#2FD27A;--warn:#F5B83D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1519;--surface:#142228;--ink:#E6EFEF;--muted:#9BB1B5;--line:#24383E;--accent:#3CC4C4;--on-accent:#0C1519;--hot:#FF7A59;--ok:#2FD27A;--warn:#F5B83D;color-scheme:dark}
+:root[data-theme="legend"]{--bg:#0B0716;--surface:#150E26;--ink:#F3E9D2;--muted:#BBAAD8;--line:#3A2A5E;--accent:#F5B83D;--on-accent:#1A1024;--hot:#FF6B94;--ok:#7DE2A6;--warn:#FFD36B;color-scheme:dark}
+:root[data-theme="legend"] body{background:radial-gradient(1100px 560px at 88% -8%,rgba(245,184,61,.15),transparent 60%),radial-gradient(900px 600px at 0% 25%,rgba(124,77,255,.24),transparent 60%),var(--bg);background-attachment:fixed}
+:root[data-theme="legend"] h1,:root[data-theme="legend"] h2{background:linear-gradient(90deg,#FFE29A,#F5B83D 45%,#E58BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="hacker"]{--bg:#000;--surface:#04100A;--ink:#B8FFC8;--muted:#4FC26E;--line:#0F5A24;--accent:#00FF41;--on-accent:#00170A;--hot:#FF2E63;--ok:#00FF41;--warn:#FFD400;color-scheme:dark}
+:root[data-theme="hacker"] body{background:repeating-linear-gradient(0deg,rgba(0,255,65,.05) 0 1px,transparent 1px 3px),radial-gradient(900px 500px at 50% -10%,rgba(0,255,65,.12),transparent 65%),#000;background-attachment:fixed}
+:root[data-theme="hacker"] h1,:root[data-theme="hacker"] h2{color:var(--accent);text-shadow:0 0 10px rgba(0,255,65,.6)}
+:root[data-theme="hacker"] .gl,:root[data-theme="hacker"] .btn,:root[data-theme="hacker"] textarea{border-radius:4px}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
+.logo{font-weight:700;font-size:20px;text-decoration:none;direction:ltr;white-space:nowrap}
+.logo b{color:var(--accent)}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button,.theme{font:inherit;font-size:14px;border:0;background:transparent;color:var(--muted);padding:5px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.theme{border:1.5px solid var(--line);border-radius:8px;font-size:16px;line-height:1.5;align-self:stretch;display:grid;place-items:center;min-width:2.5em;padding:0}
+.acc{font-size:14px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:5px 11px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;white-space:nowrap;background:var(--accent);color:var(--on-accent);padding:13px 28px;border-radius:12px;text-decoration:none;box-shadow:0 12px 30px -12px var(--accent);transition:transform .2s,filter .2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.hot{background:var(--hot);color:#fff;box-shadow:0 12px 30px -12px var(--hot)}
+.eb{display:inline-flex;gap:9px;align-items:center;font:700 12.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:7px 15px;border-radius:99px;direction:ltr}
+.eb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pul 2s infinite}
+@keyframes pul{70%{box-shadow:0 0 0 8px transparent}}
+.gl{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:24px;box-shadow:0 30px 60px -36px #000}
+:root[data-theme="legend"] .gl{border-color:rgba(245,184,61,.38);box-shadow:0 0 26px rgba(124,77,255,.16)}
+.hero{position:relative;display:grid;grid-template-columns:1.2fr .9fr;gap:30px;align-items:center;padding:34px 0 46px}
+.hero::before{content:"";position:absolute;z-index:-1;inset-inline-start:-160px;top:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 66%);pointer-events:none}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.25;margin:18px 0 14px;padding-block:.1em;font-weight:700}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--accent),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.12em}
+.lead{color:var(--muted);max-width:33em;margin:0 0 24px;font-size:18px}
+.pts{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.pts li{font-size:14px;font-weight:700;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.pts li::before{content:"✓ ";color:var(--ok)}
+main section{padding:44px 0}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.35;margin:0 0 8px;padding-block:.08em}
+.sub{color:var(--muted);margin:0 0 28px;max-width:38em}
+.hid{display:none!important}
+.note{font-size:13px;color:var(--muted)}
+.cta{position:relative;text-align:center;padding:44px 24px;border-radius:28px;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 220px at 50% -20%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%)}
+.cta>*{position:relative}.cta p{color:var(--muted);max-width:34em;margin:0 auto 20px}
+footer{padding:30px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:30px}
+[dir="rtl"] .eb,[dir="rtl"] .eb *{letter-spacing:0}
+.hero{grid-template-columns:1.1fr 1fr}
+.tape{position:relative;overflow:hidden;margin:0 -22px;padding:9px 0;background:repeating-linear-gradient(-45deg,var(--warn) 0 22px,#14110a 22px 44px);transform:rotate(-1deg);box-shadow:0 10px 30px -14px #000;direction:ltr}
+.tape span{display:inline-block;white-space:nowrap;padding:3px 0;background:#14110a;color:var(--warn);font:700 12.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.3em;animation:tp 28s linear infinite}
+@keyframes tp{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.art2{position:relative;justify-self:center;width:min(400px,86vw);aspect-ratio:1;display:grid;place-items:center}
+.art2::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent),transparent 68%);filter:blur(4px)}
+.art2 .sg{position:relative;width:100%;height:100%}
+.sg{display:block;overflow:visible;direction:ltr}
+.sg .sr{fill:none;stroke:var(--accent);stroke-width:.7;stroke-dasharray:1.5 3.5;transform-origin:0 0;animation:rot 50s linear infinite}
+.sg .si{fill:color-mix(in srgb,var(--accent) 16%,var(--surface));stroke:var(--accent);stroke-width:.8}
+.sg .po{fill:color-mix(in srgb,var(--hot) 35%,transparent);stroke:var(--hot);stroke-width:.8;stroke-linejoin:round}
+.sg .bars{transform-origin:0 0;animation:rot 90s linear infinite reverse}
+@keyframes rot{to{transform:rotate(1turn)}}
+.fc{position:absolute;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:14px;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;direction:ltr;white-space:nowrap;animation:fl 5s ease-in-out infinite}
+.fc.a{top:6%;inset-inline-start:-2%}.fc.b{bottom:8%;inset-inline-end:-2%;animation-delay:-2s}.fc.c{top:44%;inset-inline-end:-6%;animation-delay:-3.4s;color:var(--ok)}
+@keyframes fl{50%{transform:translateY(-9px)}}
+.lab{display:grid;grid-template-columns:1fr 1.15fr;overflow:hidden}
+.dzw{padding:26px;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.dz{position:relative;min-height:230px;border-radius:20px;border:2px dashed color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--bg) 60%,transparent);display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s}
+.dz:hover,.dz.ov{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.dz::after{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 18px var(--accent);animation:lz 3.6s ease-in-out infinite}
+@keyframes lz{0%,100%{top:0}50%{top:calc(100% - 3px)}}
+.dz b{display:block;font-size:19px}.dz small{color:var(--muted)}.dz i{font-style:normal;font-size:40px;display:block;margin-bottom:6px}
+.hx{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--accent);direction:ltr;word-break:break-all;min-height:2.6em;opacity:.85}
+.vf{padding:14px;border-radius:16px;border:1px solid var(--line);display:grid;gap:8px}
+.vf h4{margin:0;font-size:15px}
+.vf input[type=text]{width:100%;font:12.5px ui-monospace,Menlo,Consolas,monospace;direction:ltr;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink)}
+.vf input:focus{border-color:var(--accent);outline:0}
+.vr{font-weight:700;font-size:14.5px}.vr.ok{color:var(--ok)}.vr.no{color:var(--hot)}
+.rp{padding:26px;display:flex;flex-direction:column;gap:14px;min-height:420px}
+.idle{margin:auto;text-align:center;color:var(--muted);max-width:19em}
+.idle .sg{width:130px;height:130px;margin:0 auto 12px;opacity:.5}
+.fl{display:grid;gap:10px}
+.fcd{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;padding:12px;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:color-mix(in srgb,var(--surface) 80%,transparent);animation:ri .5s both}
+@keyframes ri{from{opacity:0;transform:translateY(8px)}}
+.fcd .sg{width:76px;height:76px}
+.fcd b{display:block;font-size:15px;word-break:break-all}.fcd small{color:var(--muted);font-size:12.5px;direction:ltr;display:block;text-align:start;unicode-bidi:isolate}
+[dir="rtl"] .vf input::placeholder{direction:rtl;font-family:inherit}
+.fcd code{display:block;margin-top:4px;font:11.5px/1.5 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:start;word-break:break-all;color:var(--accent)}
+.fcd .bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.fcd .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+.sum{padding:16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.sum small{color:var(--muted)}.sum .id{font:700 clamp(20px,3vw,28px)/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ok);direction:ltr;text-align:start}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row .btn{padding:10px 18px;font-size:14.5px}
+.warn{font-size:13px;color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;color:var(--ink);padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent;display:flex;gap:8px;align-items:center;transition:border-color .2s,background .2s}
+.tabs button[aria-pressed="true"],.tabs button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pn>div{padding:22px;border-radius:20px}
+.pn h4{margin:0 0 10px;font-size:16px}
+.pn ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pn li{position:relative;padding-inline-start:30px;font-size:15.5px;line-height:1.7}
+.pn li::before{position:absolute;inset-inline-start:0;top:0;font-weight:700}
+.pn .y{border-block-start:3px solid var(--ok)}.pn .y li::before{content:"✔";color:var(--ok)}
+.pn .n{border-block-start:3px solid var(--hot)}.pn .n li::before{content:"✖";color:var(--hot)}
+.pt{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.cs{padding:30px;border-radius:26px;display:grid;gap:18px}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tl button{font:inherit;cursor:pointer;color:var(--ink);text-align:start;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent);display:grid;gap:4px;transition:border-color .2s,transform .2s}
+.tl button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.tl button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:0 0 22px -8px var(--accent)}
+.tl i{font-style:normal;font-size:26px}.tl b{font-size:15.5px;line-height:1.4}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.fm input,.fm textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink)}
+.fm textarea{min-height:130px;resize:vertical;line-height:1.7}
+.fm .w{grid-column:1/-1}
+.fm input:focus,.fm textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.inc{display:flex;gap:10px;align-items:center;font-size:14.5px}
+.err{color:var(--hot);font-weight:700;min-height:1.4em;margin:0}
+.pl3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pl3>div{padding:22px;border-radius:20px;border-block-start:3px solid var(--accent)}
+.pl3 b{display:block;font-size:17px;margin-bottom:4px}.pl3 span{color:var(--muted);font-size:14.5px;line-height:1.8}
+#ps{display:none}
+@media (max-width:900px){.hero,.lab,.pn,.fm,.pl3{grid-template-columns:1fr}.dzw{border-inline-end:0;border-bottom:1px solid var(--line)}.tl{grid-template-columns:1fr 1fr}.hero{padding-top:14px}}
+@media (max-width:560px){.acc{display:none}.tl{grid-template-columns:1fr}.dzw,.rp,.cs{padding:20px}.fcd{grid-template-columns:60px 1fr}.fcd .sg{width:60px;height:60px}}
+@media print{body{background:#fff!important;color:#000!important;font-size:12pt}.wrap{display:none!important}#ps{display:block!important;padding:18mm;font-family:Arial,"IBM Plex Sans Arabic",sans-serif;color:#000}#ps h1{font-size:20pt;color:#000!important;background:none!important;-webkit-text-fill-color:#000;margin:0 0 4mm}#ps table{width:100%;border-collapse:collapse;margin:4mm 0}#ps td,#ps th{border:1px solid #444;padding:2mm 3mm;text-align:start;font-size:10pt;vertical-align:top;word-break:break-all}#ps .sig{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:14mm}#ps .sig div{border-top:1px solid #000;padding-top:2mm;font-size:10pt}#ps small{font-size:9pt}html{zoom:1!important}}
+@media (prefers-reduced-motion:reduce){.tape span,.dz::after,.sg .sr,.sg .bars,.fc,.fcd{animation:none}}
+@media (min-width:1360px){html{zoom:1.1}}
+</style>
+<script src="vx-site.js?v=1" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="index.html">VYROXX <b>IT</b></a>
+  <div class="tools"><a class="acc" href="index.html" data-i="back">Home</a><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">ع</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="es">ES</button></div><button class="theme" id="theme" type="button" aria-label="Theme"></button></div>
+</header>
+<main id="top">
+  <div class="hero">
+    <div>
+      <span class="eb" data-i="eb"></span>
+      <h1><em data-i="h1">Digital Evidence Lab</em></h1>
+      <p class="lead" data-i="lead"></p>
+      <div class="row" style="margin-bottom:18px"><a class="btn" href="#seal" data-i="c1"></a><a class="btn alt" href="#case" data-i="c2"></a></div>
+      <ul class="pts"><li data-i="p1"></li><li data-i="p2"></li><li data-i="p3"></li></ul>
+    </div>
+    <div class="art2" id="heroS" aria-hidden="true"><div class="fc a gl">SHA-256 ✓</div><div class="fc b gl">🧾 VXE-7F3A91C2</div><div class="fc c gl">⏱ UTC</div></div>
+  </div>
+  <div class="tape" aria-hidden="true"><span id="tp"></span></div>
+  <section id="seal">
+    <h2 data-i="s1h"></h2><p class="sub" data-i="s1s"></p>
+    <div class="lab gl">
+      <div class="dzw">
+        <div class="dz" id="dz" tabindex="0" role="button"><div><i>🧬</i><b data-i="dzt"></b><small data-i="dzs"></small></div><input type="file" id="fi" multiple hidden></div>
+        <div class="hx" id="hx" aria-hidden="true"></div>
+        <div class="vf"><h4 data-i="vh"></h4><input type="text" id="vh" maxlength="80" data-ph="vp" spellcheck="false" autocomplete="off"><div class="row"><button class="btn alt" id="vb" type="button" data-i="vb"></button><input type="file" id="vfi" hidden></div><div class="vr" id="vr" aria-live="polite"></div></div>
+      </div>
+      <div class="rp" id="rp">
+        <div class="idle" id="idle"><div id="idleS"></div><span data-i="idle"></span></div>
+        <div class="fl" id="fl"></div>
+        <div class="sum hid" id="sum"><small data-i="rid"></small><div class="id" id="rid"></div><small><span data-i="rt"></span>: <span id="rtm" dir="ltr"></span> · <span id="rnum"></span> <span data-i="rn"></span></small>
+          <div class="row" style="margin-top:12px"><button class="btn" id="dlb" type="button" data-i="dl"></button><button class="btn alt" id="prb" type="button" data-i="pr"></button><a class="btn alt" href="#case" id="ucb" data-i="uc"></a></div></div>
+        <p class="warn" data-i="wn"></p>
+      </div>
+    </div>
+  </section>
+  <section id="protocol">
+    <h2 data-i="s2h"></h2><p class="sub" data-i="s2s"></p>
+    <div class="tabs" id="tabs" role="group"></div>
+    <div class="pn"><div class="gl y"><h4 data-i="do"></h4><ul id="ys"></ul></div><div class="gl n"><h4 data-i="dont"></h4><ul id="ns"></ul></div></div>
+    <div class="pt"><a class="btn" href="#case" id="gcb" data-i="gc"></a></div>
+  </section>
+  <section id="case">
+    <h2 data-i="s3h"></h2><p class="sub" data-i="s3s"></p>
+    <div class="cs gl">
+      <div class="tl" id="tl"></div>
+      <div class="fm"><div><label for="fd" data-i="f1"></label><input type="date" id="fd"></div><div><label for="fw" data-i="f2"></label><input type="text" id="fw" maxlength="100" data-ph="ph"></div><div class="w"><label for="ft" data-i="f3"></label><textarea id="ft" maxlength="800"></textarea></div></div>
+      <label class="inc hid" id="incw"><input type="checkbox" id="inc" checked><span data-i="inc"></span></label>
+      <p class="err" id="err" aria-live="polite"></p>
+      <div class="row"><button class="btn" id="go" type="button" data-i="go"></button></div>
+    </div>
+  </section>
+  <section style="padding-top:8px"><div class="pl3"><div class="gl"><b data-i="v1"></b><span data-i="v1t"></span></div><div class="gl"><b data-i="v2"></b><span data-i="v2t"></span></div><div class="gl"><b data-i="v3"></b><span data-i="v3t"></span></div></div></section>
+</main>
+<footer><span dir="ltr">VYROXX IT SERVICES · Your Technology, Our Responsibility</span></footer>
+</div>
+<div id="ps" aria-hidden="true"></div>
+<script>
+(function(){
+var root=document.documentElement,LI={en:0,ar:1,fr:2,es:3},ci=0,lang="en";
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var D={"title": ["Digital Evidence Lab | VYROXX IT", "مختبر الأدلة الرقمية | VYROXX IT", "Laboratoire de Preuves Numériques | VYROXX IT", "Laboratorio de Pruebas Digitales | VYROXX IT"], "desc": ["Seal your digital evidence with a tamper-evident SHA-256 fingerprint, get a chain-of-custody receipt, follow the first-response protocol and open a forensic case. Files never leave your device.", "اختم أدلتك الرقمية ببصمة SHA-256 تكشف أي تعديل، واحصل على إيصال سلسلة حيازة، واتبع بروتوكول الاستجابة الأولى وافتح قضية جنائية رقمية. ملفاتك لا تغادر جهازك.", "Scellez vos preuves numériques avec une empreinte SHA-256 qui révèle toute modification, obtenez un reçu de chaîne de possession et ouvrez un dossier forensique. Vos fichiers ne quittent pas votre appareil.", "Sella tus pruebas digitales con una huella SHA-256 que revela cualquier cambio, obtén un recibo de cadena de custodia y abre un caso forense. Tus archivos no salen de tu dispositivo."], "back": ["Home", "الرئيسية", "Accueil", "Inicio"], "eb": ["DIGITAL FORENSICS · EVIDENCE · CUSTODY", "الأدلة الجنائية الرقمية · حفظ · حيازة", "FORENSIQUE NUMÉRIQUE · PREUVES · CUSTODE", "FORENSE DIGITAL · PRUEBAS · CUSTODIA"], "h1": ["Digital Evidence Lab", "مختبر الأدلة الرقمية", "Laboratoire de Preuves", "Laboratorio de Pruebas"], "lead": ["Blackmailed, hacked or scammed? Don’t lose the proof. Seal your files with a fingerprint that exposes any change, follow the first-response rules, then open a forensic case with our team. Your files never leave your device.", "تعرضت لابتزاز أو اختراق أو احتيال؟ لا تضيّع الدليل. اختم ملفاتك ببصمة تكشف أي تعديل، واتبع قواعد الاستجابة الأولى، ثم افتح قضية جنائية رقمية مع فريقنا. ملفاتك لا تغادر جهازك.", "Chantage, piratage ou arnaque ? Ne perdez pas la preuve. Scellez vos fichiers avec une empreinte qui révèle toute modification, suivez les règles de première réponse, puis ouvrez un dossier avec notre équipe. Vos fichiers ne quittent jamais votre appareil.", "¿Chantaje, hackeo o estafa? No pierdas la prueba. Sella tus archivos con una huella que revela cualquier cambio, sigue las reglas de primera respuesta y abre un caso con nuestro equipo. Tus archivos nunca salen de tu dispositivo."], "p1": ["Local SHA-256", "SHA-256 محلي", "SHA-256 local", "SHA-256 local"], "p2": ["Chain of custody", "سلسلة الحيازة", "Chaîne de possession", "Cadena de custodia"], "p3": ["Printable receipt", "إيصال قابل للطباعة", "Reçu imprimable", "Recibo imprimible"], "c1": ["Seal evidence", "اختم الدليل", "Sceller une preuve", "Sellar prueba"], "c2": ["Open a case", "افتح قضية", "Ouvrir un dossier", "Abrir un caso"], "tape": ["EVIDENCE · DO NOT ALTER · EVIDENCE · DO NOT ALTER · EVIDENCE · DO NOT ALTER · EVIDENCE · DO NOT ALTER · ", "", "", ""], "s1h": ["1 · Seal your evidence", "1 · اختم دليلك", "1 · Scellez votre preuve", "1 · Sella tu prueba"], "s1s": ["Drop screenshots, chats, videos or documents. Each file gets a unique visual seal and a SHA-256 fingerprint calculated inside your browser. If even one byte changes later, the fingerprint changes.", "أسقط لقطات الشاشة أو المحادثات أو الفيديوهات أو المستندات. يحصل كل ملف على ختم بصري فريد وبصمة SHA-256 تُحسب داخل متصفحك. لو تغيّر بايت واحد لاحقًا تتغير البصمة.", "Déposez captures, discussions, vidéos ou documents. Chaque fichier reçoit un sceau visuel unique et une empreinte SHA-256 calculée dans votre navigateur. Si un seul octet change, l’empreinte change.", "Suelta capturas, chats, vídeos o documentos. Cada archivo recibe un sello visual único y una huella SHA-256 calculada en tu navegador. Si cambia un solo byte, la huella cambia."], "dzt": ["Drop files here", "أسقط الملفات هنا", "Déposez les fichiers ici", "Suelta los archivos aquí"], "dzs": ["or tap to choose · up to 20 files", "أو اضغط للاختيار · حتى 20 ملفًا", "ou touchez pour choisir · jusqu’à 20 fichiers", "o toca para elegir · hasta 20 archivos"], "vh": ["Verify a file later", "تحقق من ملف لاحقًا", "Vérifier un fichier plus tard", "Verifica un archivo después"], "vp": ["Paste the SHA-256 from your receipt", "الصق بصمة SHA-256 من إيصالك", "Collez le SHA-256 de votre reçu", "Pega el SHA-256 de tu recibo"], "vb": ["Choose file to compare", "اختر الملف للمقارنة", "Choisir le fichier à comparer", "Elegir archivo a comparar"], "vok": ["✔ Identical: the file is unchanged since sealing.", "✔ مطابق: الملف لم يتغير منذ ختمه.", "✔ Identique : le fichier n’a pas changé depuis le scellage.", "✔ Idéntico: el archivo no ha cambiado desde el sellado."], "vno": ["✖ Different: this file is NOT the sealed one.", "✖ مختلف: هذا الملف ليس الملف المختوم.", "✖ Différent : ce fichier n’est PAS celui qui a été scellé.", "✖ Distinto: este archivo NO es el sellado."], "vbad": ["Paste a valid 64-character SHA-256 first.", "الصق أولًا بصمة SHA-256 صحيحة من 64 رمزًا.", "Collez d’abord un SHA-256 valide de 64 caractères.", "Pega primero un SHA-256 válido de 64 caracteres."], "idle": ["Your seals and receipt will appear here.", "ستظهر هنا أختامك والإيصال.", "Vos sceaux et votre reçu apparaîtront ici.", "Aquí aparecerán tus sellos y tu recibo."], "rid": ["Receipt ID", "رقم الإيصال", "N° du reçu", "N.º de recibo"], "rt": ["Sealed (UTC)", "وقت الختم (UTC)", "Scellé (UTC)", "Sellado (UTC)"], "rn": ["files", "ملفات", "fichiers", "archivos"], "dl": ["Download receipt", "نزّل الإيصال", "Télécharger le reçu", "Descargar recibo"], "pr": ["Print custody sheet", "اطبع ورقة الحيازة", "Imprimer la fiche de custode", "Imprimir hoja de custodia"], "uc": ["Use in my case ↓", "استعمله في قضيتي ↓", "Utiliser dans mon dossier ↓", "Usar en mi caso ↓"], "cp": ["Copy", "انسخ", "Copier", "Copiar"], "cpd": ["Copied ✓", "تم النسخ ✓", "Copié ✓", "Copiado ✓"], "wn": ["Honest limits: the seal proves a file hasn’t changed since it was sealed. It doesn’t prove who created it or when; the time shown is your device’s clock. Sending a case adds an independent server timestamp. Authorities and courts decide what counts as evidence.", "حدود صريحة: الختم يثبت أن الملف لم يتغير منذ ختمه، ولا يثبت من أنشأه أو متى؛ والوقت المعروض من ساعة جهازك. إرسال القضية يضيف ختمًا زمنيًا مستقلًا من الخادم. والسلطات والمحاكم هي التي تقرر ما يُعدّ دليلًا.", "Limites honnêtes : le sceau prouve qu’un fichier n’a pas changé depuis son scellage, pas qui l’a créé ni quand ; l’heure affichée est celle de votre appareil. L’envoi d’un dossier ajoute un horodatage serveur indépendant. Les autorités et tribunaux décident de la valeur probante.", "Límites honestos: el sello prueba que un archivo no ha cambiado desde que se selló, no quién lo creó ni cuándo; la hora es la de tu dispositivo. Enviar un caso añade una marca de tiempo independiente del servidor. Las autoridades y tribunales deciden qué vale como prueba."], "s2h": ["2 · First-response protocol", "2 · بروتوكول الاستجابة الأولى", "2 · Protocole de première réponse", "2 · Protocolo de primera respuesta"], "s2s": ["What you do in the first minutes decides whether the evidence survives. Pick your situation.", "ما تفعله في الدقائق الأولى يقرر هل ينجو الدليل. اختر حالتك.", "Ce que vous faites dans les premières minutes décide du sort des preuves. Choisissez votre situation.", "Lo que hagas en los primeros minutos decide si la prueba sobrevive. Elige tu situación."], "do": ["Do this", "افعل هذا", "Faites ceci", "Haz esto"], "dont": ["Never do this", "لا تفعل هذا أبدًا", "Ne faites jamais cela", "Nunca hagas esto"], "gc": ["Open a case for this", "افتح قضية لهذه الحالة", "Ouvrir un dossier pour ce cas", "Abrir un caso para esto"], "s3h": ["3 · Open a forensic case", "3 · افتح قضية جنائية رقمية", "3 · Ouvrir un dossier forensique", "3 · Abre un caso forense"], "s3s": ["Tell us what happened. Your summary and seal receipt are carried into our request form, where you add your contact details and send. Our team receives it with a server timestamp.", "أخبرنا بما حدث. يُنقل ملخصك وإيصال الختم إلى نموذج الطلب حيث تضيف بيانات التواصل وترسل. يصل الطلب إلى فريقنا مع ختم زمني من الخادم.", "Dites-nous ce qui s’est passé. Votre résumé et votre reçu sont reportés dans le formulaire de demande où vous ajoutez vos coordonnées. Notre équipe le reçoit avec un horodatage serveur.", "Cuéntanos qué pasó. Tu resumen y tu recibo pasan al formulario de solicitud, donde añades tus datos y envías. Nuestro equipo lo recibe con marca de tiempo del servidor."], "f1": ["When did it start?", "متى بدأ الأمر؟", "Depuis quand ?", "¿Cuándo empezó?"], "f2": ["Where did it happen? (platform / device)", "أين حدث؟ (المنصة / الجهاز)", "Où ? (plateforme / appareil)", "¿Dónde? (plataforma / dispositivo)"], "f3": ["What happened? (facts only)", "ماذا حدث؟ (الوقائع فقط)", "Que s’est-il passé ? (faits uniquement)", "¿Qué pasó? (solo hechos)"], "inc": ["Include my seal receipt", "أرفق إيصال الختم", "Joindre mon reçu de scellage", "Incluir mi recibo de sellado"], "go": ["Continue to request →", "تابع إلى الطلب ←", "Continuer vers la demande →", "Continuar a la solicitud →"], "e1": ["Choose your situation first.", "اختر حالتك أولًا.", "Choisissez d’abord votre situation.", "Elige primero tu situación."], "e2": ["Please describe what happened (at least 30 characters).", "صف ما حدث من فضلك (30 حرفًا على الأقل).", "Décrivez ce qui s’est passé (30 caractères minimum).", "Describe lo ocurrido (mínimo 30 caracteres)."], "v1": ["Stays on your device", "يبقى على جهازك", "Reste sur votre appareil", "Se queda en tu dispositivo"], "v1t": ["Hashing runs in your browser. We never receive your files unless you choose to hand them over.", "الحساب يتم في متصفحك. لا نستلم ملفاتك إلا إن اخترتَ تسليمها.", "Le calcul se fait dans votre navigateur. Nous ne recevons jamais vos fichiers sauf si vous les remettez.", "El cálculo ocurre en tu navegador. No recibimos tus archivos salvo que decidas entregarlos."], "v2": ["Independent timestamp", "ختم زمني مستقل", "Horodatage indépendant", "Marca de tiempo independiente"], "v2t": ["Your case is stored with the server’s time, not your device’s.", "تُحفظ قضيتك بوقت الخادم لا بوقت جهازك.", "Votre dossier est enregistré avec l’heure du serveur, pas celle de votre appareil.", "Tu caso se guarda con la hora del servidor, no la de tu dispositivo."], "v3": ["We never hack back", "لا نخترق ولا ننتقم", "Nous ne piratons jamais en retour", "Nunca hackeamos de vuelta"], "v3t": ["We preserve, analyze and guide you to the authorities. We only help with your own accounts and devices.", "نحفظ ونحلل ونوجّهك إلى الجهات المختصة. نساعد فقط في حساباتك وأجهزتك أنت.", "Nous préservons, analysons et vous orientons vers les autorités. Uniquement pour vos propres comptes et appareils.", "Preservamos, analizamos y te orientamos a las autoridades. Solo con tus propias cuentas y dispositivos."], "ph": ["Examples: Facebook · iPhone 13 · Gmail", "أمثلة: فيسبوك · آيفون · جيميل", "Exemples : Facebook · iPhone · Gmail", "Ejemplos: Facebook · iPhone · Gmail"]};
+var TY=[{"i": "💬", "s": "مواجهة الابتزاز والاحتيال الإلكتروني", "t": ["Blackmail & threats", "ابتزاز وتهديد", "Chantage et menaces", "Chantaje y amenazas"], "y": [["Screenshot the whole conversation with the username, profile link and dates before blocking.", "Save the original files, seal them here, and keep a safe copy offline."], ["صوّر المحادثة كاملة مع اسم المستخدم ورابط الحساب والتواريخ قبل الحظر.", "احفظ الملفات الأصلية واختمها هنا واحتفظ بنسخة آمنة خارج الإنترنت."], ["Capturez toute la conversation avec le pseudo, le lien du profil et les dates avant de bloquer.", "Conservez les fichiers originaux, scellez-les ici et gardez une copie hors ligne."], ["Captura toda la conversación con el usuario, el enlace del perfil y las fechas antes de bloquear.", "Guarda los archivos originales, séllalos aquí y conserva una copia sin conexión."]], "n": [["Don’t pay and don’t send anything more: it never ends the threat.", "Don’t delete the chat or the account used to contact you."], ["لا تدفع ولا ترسل شيئًا إضافيًا: الدفع لا ينهي التهديد أبدًا.", "لا تحذف المحادثة ولا الحساب الذي تواصل معك."], ["Ne payez pas et n’envoyez rien de plus : cela ne met jamais fin à la menace.", "Ne supprimez ni la discussion ni le compte utilisé."], ["No pagues ni envíes nada más: pagar nunca termina la amenaza.", "No borres el chat ni la cuenta con la que te contactaron."]]}, {"i": "🔓", "s": "الاستجابة للاختراق وإزالة البرمجيات الخبيثة", "t": ["Hacked account or device", "حساب أو جهاز مخترق", "Compte ou appareil piraté", "Cuenta o dispositivo hackeado"], "y": [["Note the time you lost access and keep every alert or email from the platform.", "Change the password from a clean device and sign out all sessions."], ["دوّن وقت فقدان الوصول واحتفظ بكل تنبيه أو بريد من المنصة.", "غيّر كلمة المرور من جهاز نظيف وأنهِ كل الجلسات."], ["Notez l’heure de la perte d’accès et gardez chaque alerte ou e-mail de la plateforme.", "Changez le mot de passe depuis un appareil sain et fermez toutes les sessions."], ["Anota la hora en que perdiste el acceso y guarda cada alerta o correo de la plataforma.", "Cambia la clave desde un dispositivo limpio y cierra todas las sesiones."]], "n": [["Don’t reinstall or reset the device yet: logs and traces would be lost.", "Don’t message or negotiate with the intruder."], ["لا تُعد تثبيت الجهاز ولا تصفّره الآن: ستضيع السجلات والآثار.", "لا تراسل المخترق ولا تفاوضه."], ["Ne réinstallez pas et ne réinitialisez pas l’appareil : journaux et traces seraient perdus.", "Ne contactez pas et ne négociez pas avec l’intrus."], ["No reinstales ni restablezcas el dispositivo aún: se perderían registros y rastros.", "No escribas ni negocies con el intruso."]]}, {"i": "💸", "s": "مواجهة الابتزاز والاحتيال الإلكتروني", "t": ["Online fraud", "احتيال إلكتروني", "Fraude en ligne", "Fraude online"], "y": [["Keep bank receipts, transaction IDs, phone numbers, links and chats, and seal them.", "Call your bank at once and ask to block or recall the transfer."], ["احتفظ بإيصالات البنك وأرقام العمليات والهواتف والروابط والمحادثات واختمها.", "اتصل بمصرفك فورًا واطلب إيقاف التحويل أو استرجاعه."], ["Gardez reçus bancaires, numéros d’opération, numéros de téléphone, liens et discussions, et scellez-les.", "Appelez votre banque tout de suite pour bloquer ou rappeler le virement."], ["Guarda recibos del banco, ID de operación, teléfonos, enlaces y chats, y séllalos.", "Llama a tu banco ya y pide bloquear o recuperar la transferencia."]], "n": [["Don’t delete the messages or the link to the fake page.", "Don’t pay any “fee” to get your money back."], ["لا تحذف الرسائل ولا رابط الصفحة المزيفة.", "لا تدفع أي «رسوم» لاسترجاع أموالك."], ["Ne supprimez ni les messages ni le lien de la fausse page.", "Ne payez aucun « frais » pour récupérer votre argent."], ["No borres los mensajes ni el enlace de la página falsa.", "No pagues ninguna «tasa» para recuperar tu dinero."]]}, {"i": "🕵️", "s": "كشف برامج التجسس وفحص الأجهزة", "t": ["Spying or tracking", "تجسس وتتبّع", "Espionnage ou traçage", "Espionaje o rastreo"], "y": [["Note when the odd behaviour started: battery, heat, data use, unknown apps.", "Switch to airplane mode and avoid sensitive use of the device."], ["دوّن متى بدأ السلوك الغريب: البطارية أو السخونة أو استهلاك البيانات أو تطبيقات مجهولة.", "فعّل وضع الطيران وتجنب الاستعمال الحساس للجهاز."], ["Notez quand le comportement étrange a commencé : batterie, chaleur, données, applis inconnues.", "Passez en mode avion et évitez les usages sensibles."], ["Anota cuándo empezó el comportamiento raro: batería, calor, datos, apps desconocidas.", "Activa el modo avión y evita usos sensibles del dispositivo."]], "n": [["Don’t factory-reset it: the traces would be erased.", "Don’t confront the person you suspect before securing evidence."], ["لا تعد ضبط المصنع: ستُمحى الآثار.", "لا تواجه من تشك فيه قبل تأمين الأدلة."], ["Ne le réinitialisez pas : les traces seraient effacées.", "N’affrontez pas la personne soupçonnée avant d’avoir sécurisé les preuves."], ["No lo restablezcas de fábrica: se borrarían los rastros.", "No confrontes a quien sospechas antes de asegurar las pruebas."]]}, {"i": "🗑️", "s": "استعادة البيانات", "t": ["Deleted or lost data", "بيانات محذوفة أو مفقودة", "Données supprimées ou perdues", "Datos borrados o perdidos"], "y": [["Switch the device off or stop using it so deleted data isn’t overwritten.", "Bring the original disk, phone or card, not a copy."], ["أوقف الجهاز أو توقف عن استعماله حتى لا تُكتب بيانات فوق المحذوفة.", "احضر القرص أو الهاتف أو البطاقة الأصلية وليس نسخة."], ["Éteignez l’appareil ou cessez de l’utiliser pour ne pas écraser les données supprimées.", "Apportez le disque, téléphone ou carte d’origine, pas une copie."], ["Apaga el dispositivo o deja de usarlo para no sobrescribir lo borrado.", "Trae el disco, móvil o tarjeta original, no una copia."]], "n": [["Don’t install recovery software on the same disk.", "Don’t format, reset or “clean” it."], ["لا تثبّت برنامج استعادة على نفس القرص.", "لا تهيّئه ولا تصفّره ولا «تنظّفه»."], ["N’installez pas de logiciel de récupération sur le même disque.", "Ne le formatez, réinitialisez ou « nettoyez » pas."], ["No instales software de recuperación en el mismo disco.", "No lo formatees, restablezcas ni «limpies»."]]}, {"i": "🎭", "s": "مواجهة الابتزاز والاحتيال الإلكتروني", "t": ["Fake profile or impersonation", "حساب مزيف أو انتحال", "Faux profil ou usurpation", "Perfil falso o suplantación"], "y": [["Capture the fake profile’s link, name, posts and dates, then seal the captures.", "Report the profile through the platform’s official tool."], ["التقط رابط الحساب المزيف واسمه ومنشوراته وتواريخها ثم اختم اللقطات.", "بلّغ عن الحساب عبر أداة المنصة الرسمية."], ["Capturez le lien, le nom, les publications et les dates du faux profil, puis scellez les captures.", "Signalez le profil via l’outil officiel de la plateforme."], ["Captura el enlace, nombre, publicaciones y fechas del perfil falso y sella las capturas.", "Denuncia el perfil con la herramienta oficial de la plataforma."]], "n": [["Don’t reply to or argue with the fake account.", "Don’t spread the profile link before documenting it."], ["لا ترد على الحساب المزيف ولا تجادله.", "لا تنشر رابط الحساب قبل توثيقه."], ["Ne répondez pas au faux compte et ne débattez pas.", "Ne diffusez pas le lien avant de l’avoir documenté."], ["No respondas ni discutas con la cuenta falsa.", "No difundas el enlace antes de documentarlo."]]}];
+function T(k){var a=D[k];return a?(a[ci]||a[0]):""}
+/* ---- incremental SHA-256 ---- */
+var K=[],H0=[];(function(){var n=2,c=0;while(c<64){var p=1;for(var j=2;j*j<=n;j++)if(n%j===0){p=0;break}if(p){if(c<8)H0.push(Math.floor((Math.pow(n,.5)%1)*4294967296)|0);K.push(Math.floor((Math.pow(n,1/3)%1)*4294967296)|0);c++}n++}})();
+function Sha(){this.h=H0.slice();this.b=new Uint8Array(64);this.n=0;this.l=0;this.w=new Int32Array(64)}
+Sha.prototype.blk=function(d,o){var w=this.w,h=this.h,i,s0,s1,a=h[0],b=h[1],c=h[2],e=h[4],f=h[5],g=h[6],hh=h[7],dd=h[3],t1,t2;
+ for(i=0;i<16;i++)w[i]=d[o+4*i]<<24|d[o+4*i+1]<<16|d[o+4*i+2]<<8|d[o+4*i+3];
+ for(;i<64;i++){s0=(w[i-15]>>>7|w[i-15]<<25)^(w[i-15]>>>18|w[i-15]<<14)^(w[i-15]>>>3);s1=(w[i-2]>>>17|w[i-2]<<15)^(w[i-2]>>>19|w[i-2]<<13)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+ for(i=0;i<64;i++){s1=(e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7);t1=(hh+s1+((e&f)^(~e&g))+K[i]+w[i])|0;s0=(a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10);t2=(s0+((a&b)^(a&c)^(b&c)))|0;hh=g;g=f;f=e;e=(dd+t1)|0;dd=c;c=b;b=a;a=(t1+t2)|0}
+ h[0]=(h[0]+a)|0;h[1]=(h[1]+b)|0;h[2]=(h[2]+c)|0;h[3]=(h[3]+dd)|0;h[4]=(h[4]+e)|0;h[5]=(h[5]+f)|0;h[6]=(h[6]+g)|0;h[7]=(h[7]+hh)|0};
+Sha.prototype.up=function(d){var i=0,n=d.length;this.l+=n;if(this.n){while(i<n&&this.n<64)this.b[this.n++]=d[i++];if(this.n===64){this.blk(this.b,0);this.n=0}}
+ for(;i+64<=n;i+=64)this.blk(d,i);while(i<n)this.b[this.n++]=d[i++];return this};
+Sha.prototype.fin=function(){var l=this.l,i=this.n,b=this.b;b[i++]=128;if(i>56){while(i<64)b[i++]=0;this.blk(b,0);i=0}while(i<56)b[i++]=0;
+ var hi=Math.floor(l/536870912),lo=(l<<3)>>>0;b[56]=hi>>>24&255;b[57]=hi>>>16&255;b[58]=hi>>>8&255;b[59]=hi&255;b[60]=lo>>>24;b[61]=lo>>>16&255;b[62]=lo>>>8&255;b[63]=lo&255;this.blk(b,0);
+ var o=new Uint8Array(32);for(i=0;i<8;i++){o[4*i]=this.h[i]>>>24;o[4*i+1]=this.h[i]>>>16&255;o[4*i+2]=this.h[i]>>>8&255;o[4*i+3]=this.h[i]&255}return o};
+function hex(u){var s="";for(var i=0;i<u.length;i++)s+=(u[i]<16?"0":"")+u[i].toString(16);return s}
+function sha(str){return hex(new Sha().up(new TextEncoder().encode(str)).fin())}
+function unhex(h){var u=new Uint8Array(32);for(var i=0;i<32;i++)u[i]=parseInt(h.substr(i*2,2),16);return u}
+/* ---- sigil ---- */
+function sigil(by){var s='<svg class="sg" viewBox="-60 -60 120 120" aria-hidden="true"><circle class="sr" r="55"/><g class="bars">',i,a,r2;
+ for(i=0;i<32;i++){a=i*Math.PI/16;r2=26+4+by[i]/255*22;s+='<line x1="'+(Math.cos(a)*26).toFixed(1)+'" y1="'+(Math.sin(a)*26).toFixed(1)+'" x2="'+(Math.cos(a)*r2).toFixed(1)+'" y2="'+(Math.sin(a)*r2).toFixed(1)+'" stroke="var(--'+(by[i]&1?"accent":"hot")+')" stroke-opacity="'+(.4+by[i]/430).toFixed(2)+'" stroke-width="2.6" stroke-linecap="round"/>'}
+ s+='</g><circle class="si" r="21"/><polygon class="po" points="';for(i=0;i<8;i++){a=i*Math.PI/4;r2=7+by[i+8]/255*11;s+=(Math.cos(a)*r2).toFixed(1)+","+(Math.sin(a)*r2).toFixed(1)+" "}return s+'"/></svg>'}
+var DEMO=unhex(sha("VYROXX-FORENSIC-LAB"));
+/* ---- state ---- */
+var R=null,sel=-1,busy=false;
+function fmt(n){return n<1024?n+" B":(n<1048576?(n/1024).toFixed(1)+" KB":(n<1073741824?(n/1048576).toFixed(1)+" MB":(n/1073741824).toFixed(2)+" GB"))}
+async function hashFile(f,onp){var s=new Sha(),o=0,C=4194304;while(o<f.size||(f.size===0&&o===0)){var buf=new Uint8Array(await f.slice(o,o+C).arrayBuffer());s.up(buf);o+=C;if(onp)onp(Math.min(1,f.size?o/f.size:1),s.h);if(!f.size)break;await new Promise(function(r){setTimeout(r,0)})}return s.fin()}
+function showHx(h){$("hx").textContent=h?h.map(function(x){return(x>>>0).toString(16).padStart(8,"0")}).join(" "):""}
+async function seal(files){
+ if(busy)return;busy=true;files=[].slice.call(files,0,20);if(!files.length){busy=false;return}
+ $("idle").classList.add("hid");$("sum").classList.add("hid");var fl=$("fl");fl.innerHTML="";R=null;var out=[];
+ for(var k=0;k<files.length;k++){var f=files[k],c=el("div","fcd"),sg=el("div"),tx=el("div"),nm=el("b",null,f.name),sm=el("small",null,fmt(f.size)+" · "+(f.type||"file")),cd=el("code",null,"…"),bar=el("div","bar"),bi=el("i");bar.appendChild(bi);tx.appendChild(nm);tx.appendChild(sm);tx.appendChild(cd);tx.appendChild(bar);c.appendChild(sg);c.appendChild(tx);fl.appendChild(c);
+  var by=await hashFile(f,function(p,h){bi.style.width=(p*100)+"%";showHx(h)}),hx=hex(by);sg.innerHTML=sigil(by);cd.textContent=hx;bar.style.display="none";
+  var cb=el("button","btn alt",T("cp"));cb.type="button";cb.style.cssText="padding:4px 12px;font-size:12px;margin-top:6px";(function(b,t){b.onclick=function(){try{navigator.clipboard.writeText(t)}catch(e){}b.textContent=T("cpd");setTimeout(function(){b.textContent=T("cp")},1500)}})(cb,hx);tx.appendChild(cb);
+  out.push({name:f.name,size:f.size,type:f.type||"",mod:f.lastModified?new Date(f.lastModified).toISOString():"",sha:hx})}
+ var now=new Date(),utc=now.toISOString().replace(/\.\d+Z$/,"Z"),canon=out.slice().sort(function(a,b){return a.sha<b.sha?-1:1}).map(function(x){return x.sha+":"+x.size+":"+x.name}).join("\n")+"\n"+utc,rh=sha(canon);
+ R={id:"VXE-"+rh.slice(0,12).toUpperCase(),utc:utc,local:now.toString(),files:out};showHx(null);
+ $("rid").textContent=R.id;$("rtm").textContent=utc;$("rnum").textContent=out.length;$("sum").classList.remove("hid");$("incw").classList.remove("hid");busy=false}
+function receiptTxt(){var L=["VYROXX IT · DIGITAL EVIDENCE SEAL","Receipt ID: "+R.id,"Sealed (UTC): "+R.utc,"Sealed (device clock): "+R.local,"Files: "+R.files.length,"-----------------------------------------"];
+ R.files.forEach(function(f,i){L.push((i+1)+". "+f.name,"   Size: "+f.size+" bytes","   Type: "+(f.type||"-"),"   Last modified: "+(f.mod||"-"),"   SHA-256: "+f.sha,"")});
+ L.push("-----------------------------------------","This seal shows the files were unchanged when sealed. The time comes from the device clock.","Verify at https://vyroxxit.github.io/forensic.html (Verify a file later).");return L.join("\r\n")}
+$("dlb").onclick=function(){if(!R)return;var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([receiptTxt()],{type:"text/plain;charset=utf-8"}));a.download=R.id+".txt";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
+$("prb").onclick=function(){if(!R)return;var ps=$("ps"),h='<h1>VYROXX IT · '+esc(T("h1"))+'</h1><p><b>'+esc(R.id)+'</b><br><small>UTC: '+esc(R.utc)+' · Device: '+esc(R.local)+'</small></p><table><tr><th>#</th><th>File</th><th>Size</th><th>SHA-256</th></tr>';
+ R.files.forEach(function(f,i){h+="<tr><td>"+(i+1)+"</td><td>"+esc(f.name)+"</td><td>"+f.size+"</td><td dir='ltr'>"+f.sha+"</td></tr>"});
+ h+='</table><p><small>Chain of custody</small></p><table><tr><th>Date / time</th><th>Handed by</th><th>Received by</th><th>Purpose / storage</th></tr><tr><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td></tr></table><div class="sig"><div>Collected by (name, signature)</div><div>Witness (name, signature)</div></div><p><small>This seal shows the files were unchanged when sealed; the time is the device clock. vyroxxit.github.io/forensic.html</small></p>';
+ ps.setAttribute("dir",lang==="ar"?"rtl":"ltr");ps.innerHTML=h;window.print()};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var dz=$("dz"),fi=$("fi");
+dz.onclick=function(){fi.click()};dz.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fi.click()}};
+fi.onchange=function(){seal(fi.files);fi.value=""};
+["dragenter","dragover"].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add("ov")})});
+["dragleave","drop"].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove("ov")})});
+dz.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files)seal(e.dataTransfer.files)});
+$("vb").onclick=function(){var v=$("vh").value.trim().toLowerCase();var r=$("vr");if(!/^[0-9a-f]{64}$/.test(v)){r.className="vr no";r.textContent=T("vbad");return}$("vfi").click()};
+$("vfi").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;var v=$("vh").value.trim().toLowerCase(),r=$("vr");r.className="vr";r.textContent="…";var h=hex(await hashFile(f,function(p,s){showHx(s)}));showHx(null);var ok=h===v;r.className="vr "+(ok?"ok":"no");r.textContent=T(ok?"vok":"vno")};
+/* ---- protocol + case ---- */
+function drawTabs(){var tb=$("tabs");tb.innerHTML="";TY.forEach(function(t,i){var b=el("button");b.type="button";b.appendChild(el("span",null,t.i));b.appendChild(el("span",null,t.t[ci]));b.setAttribute("aria-pressed",String(i===(sel<0?0:sel)));b.onclick=function(){sel=i;drawTabs();drawTiles()};tb.appendChild(b)});
+ var t=TY[sel<0?0:sel];var y=$("ys"),n=$("ns");y.innerHTML="";n.innerHTML="";t.y[ci].forEach(function(x){y.appendChild(el("li",null,x))});t.n[ci].forEach(function(x){n.appendChild(el("li",null,x))})}
+function drawTiles(){var tl=$("tl");tl.innerHTML="";TY.forEach(function(t,i){var b=el("button");b.type="button";b.appendChild(el("i",null,t.i));b.appendChild(el("b",null,t.t[ci]));b.setAttribute("aria-pressed",String(i===sel));b.onclick=function(){sel=i;$("err").textContent="";drawTiles();drawTabs()};tl.appendChild(b)})}
+$("gcb").onclick=function(){if(sel<0)sel=0;drawTiles()};
+$("ucb").onclick=function(){$("inc").checked=true};
+$("go").onclick=function(){var er=$("err");er.textContent="";if(sel<0){er.textContent=T("e1");return}var tx=$("ft").value.trim();if(tx.length<30){er.textContent=T("e2");$("ft").focus();return}
+ var t=TY[sel],m="[DIGITAL FORENSICS CASE] Type: "+t.t[0]+" | Started: "+($("fd").value||"-")+" | Where: "+($("fw").value.trim().replace(/\|/g,"/")||"-")+"\n"+tx;
+ if(R&&$("inc").checked){m+="\n\n--- Evidence seal "+R.id+" (UTC "+R.utc+") ---";var room=1950-m.length,shown=0;for(var i=0;i<R.files.length;i++){var ln="\n"+(i+1)+") "+R.files[i].name.slice(0,40)+" · "+R.files[i].size+" B · "+R.files[i].sha;if(ln.length>room-30)break;m+=ln;room-=ln.length;shown++}if(shown<R.files.length)m+="\n+"+(R.files.length-shown)+" more files (see receipt)"}
+ try{sessionStorage.setItem("vx-prefill",JSON.stringify({m:m.slice(0,2000)}))}catch(e){}
+ location.href="request.html?svc="+encodeURIComponent(t.s)};
+function setLang(l){
+ if(!LI.hasOwnProperty(l))l="en";lang=l;ci=LI[l];root.lang=l;root.dir=l==="ar"?"rtl":"ltr";store("vx-lang",l);
+ document.title=T("title");var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",T("desc"));
+ document.querySelectorAll("[data-i]").forEach(function(e){var k=e.getAttribute("data-i");if(D[k])e.textContent=T(k)});
+ document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=T(e.getAttribute("data-ph"))});
+ document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l?"true":"false")});
+ var tp=D.tape[0];$("tp").textContent=tp+tp;drawTabs();drawTiles()}
+$("heroS").insertAdjacentHTML("afterbegin",sigil(DEMO));$("idleS").innerHTML=sigil(DEMO);
+var themeBtn=$("theme");
+function setTheme(m){root.setAttribute("data-theme",m);themeBtn.textContent=m==="dark"?"🔮":(m==="legend"?"👾":(m==="hacker"?"☀️":"🌙"));store("vx-theme",m)}
+themeBtn.onclick=function(){var c=root.getAttribute("data-theme");setTheme(c==="light"?"dark":(c==="dark"?"legend":(c==="legend"?"hacker":"light")))};
+var sysDark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches,th=load("vx-theme");
+setTheme(th==="light"||th==="dark"||th==="legend"||th==="hacker"?th:(sysDark?"dark":"light"));
+document.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){setLang(b.getAttribute("data-lang"))}});
+var sl=load("vx-lang");if(!LI.hasOwnProperty(sl)){var nl=(navigator.language||"en").slice(0,2);sl=LI.hasOwnProperty(nl)?nl:"en"}
+setLang(sl);
+})();
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})</script>
+</body>
+</html>
