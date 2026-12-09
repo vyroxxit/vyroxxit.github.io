@@ -318,6 +318,7 @@ $("pdfBtn").onclick=function(){if(window.vxLast&&SVI>=0)window.vxLast.service=na
 $("again").onclick=function(){$("msg").value="";$("cnt").textContent="0";$("c1").checked=$("c2").checked=false;SVI=-1;Q="";$("q").value="";drawSvc();$("done").hidden=true;$("f").hidden=false;$("rail").hidden=false;T0=Date.now();go(0)};
 var sl=get("vx-lang");setLang(U[sl]?sl:"en",false);
 try{var qp=new URLSearchParams(location.search),qs=qp.get("s"),qv=qp.get("svc");if(SV&&qv){var ix=SV.ar.findIndex(function(x){return x[0]===qv});SVI=ix>-1?ix:SV.en.length;drawSvc()}else if(/^\d+$/.test(qs||"")){SVI=Math.min(+qs,SV?SV.en.length:0);drawSvc()}}catch(e){}
+try{var pf=sessionStorage.getItem("vx-prefill");if(pf){sessionStorage.removeItem("vx-prefill");var po=JSON.parse(pf);if(po&&typeof po.m==="string"){$("msg").value=po.m.slice(0,2000);$("cnt").textContent=$("msg").value.length}}}catch(e){}
 })();
 </script>
 <script type="module">

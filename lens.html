@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script src="legal.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1519">
+<meta name="description" content="Paste a suspicious message, link or offer and Lens shows the red flags, the type of scam and what to do next. Free, private, runs on your device.">
+<link rel="canonical" href="https://vyroxxit.github.io/lens.html">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VYROXX IT">
+<meta property="og:title" content="VYROXX Lens | Scam &amp; Fraud Checker">
+<meta property="og:description" content="Paste a suspicious message or link and see the red flags, the scam type and what to do. Free and private.">
+<meta property="og:url" content="https://vyroxxit.github.io/lens.html">
+<meta property="og:image" content="https://vyroxxit.github.io/og-image.jpg">
+<title>VYROXX Lens | Scam &amp; Fraud Checker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F4F3;--surface:#FFFFFF;--ink:#12263A;--muted:#52667A;--line:#D3DDDD;--accent:#0F8B8D;--on-accent:#FFFFFF;--hot:#D9482B;--ok:#1C9B63;--warn:#D98E04;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1519;--surface:#142228;--ink:#E6EFEF;--muted:#9BB1B5;--line:#24383E;--accent:#3CC4C4;--on-accent:#0C1519;--hot:#FF7A59;--ok:#3DDC97;--warn:#FFC24B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1519;--surface:#142228;--ink:#E6EFEF;--muted:#9BB1B5;--line:#24383E;--accent:#3CC4C4;--on-accent:#0C1519;--hot:#FF7A59;--ok:#3DDC97;--warn:#FFC24B;color-scheme:dark}
+:root[data-theme="legend"]{--bg:#0B0716;--surface:#150E26;--ink:#F3E9D2;--muted:#BBAAD8;--line:#3A2A5E;--accent:#F5B83D;--on-accent:#1A1024;--hot:#FF6B94;--ok:#5DE6A8;--warn:#F5B83D;color-scheme:dark}
+:root[data-theme="hacker"]{--bg:#000;--surface:#04100A;--ink:#B8FFC8;--muted:#4FC26E;--line:#0F5A24;--accent:#00FF41;--on-accent:#00170A;--hot:#FF2E63;--ok:#00FF41;--warn:#FFD400;color-scheme:dark}
+:root[data-theme="legend"] body{background:radial-gradient(1100px 560px at 88% -8%,rgba(245,184,61,.15),transparent 60%),radial-gradient(900px 600px at 0% 25%,rgba(124,77,255,.24),transparent 60%),var(--bg)}
+:root[data-theme="legend"] h1,:root[data-theme="legend"] h2{background:linear-gradient(90deg,#FFE29A,#F5B83D 45%,#E58BFF);-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.08em}
+:root[data-theme="hacker"] body{background:repeating-linear-gradient(0deg,rgba(0,255,65,.05) 0 1px,transparent 1px 3px),radial-gradient(900px 500px at 50% -10%,rgba(0,255,65,.12),transparent 65%),#000}
+:root[data-theme="hacker"] h1,:root[data-theme="hacker"] h2{color:var(--accent);text-shadow:0 0 10px rgba(0,255,65,.6)}
+:root[data-theme="hacker"] .btn{border-radius:4px}
+:root[data-theme="hacker"] .panel,:root[data-theme="hacker"] .pb,:root[data-theme="hacker"] .rule,:root[data-theme="hacker"] .cta-c,:root[data-theme="hacker"] .aid-box,:root[data-theme="hacker"] .fl,:root[data-theme="hacker"] .res{border-radius:6px}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.amb{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 420px at 12% -4%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),radial-gradient(560px 420px at 96% 30%,color-mix(in srgb,var(--hot) 9%,transparent),transparent 70%)}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
+.logo{font-weight:700;font-size:20px;text-decoration:none;direction:ltr;white-space:nowrap}
+.logo b{color:var(--accent)}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button,.theme{font:inherit;font-size:14px;border:0;background:transparent;color:var(--muted);padding:5px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.theme{border:1.5px solid var(--line);border-radius:8px;font-size:16px;line-height:1.5;align-self:stretch;display:grid;place-items:center;min-width:2.5em;padding:0}
+.acc{font-size:14px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:5px 11px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--ink)));color:var(--on-accent);padding:14px 28px;border-radius:999px;text-decoration:none;white-space:nowrap;box-shadow:0 12px 28px -12px var(--accent);transition:transform .2s,box-shadow .2s,background .2s}
+[dir="rtl"] .btn{background:linear-gradient(225deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--ink)))}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px -10px var(--accent)}
+.btn.alt{background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--ink);box-shadow:none;border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line))}
+.btn.alt:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.hot{background:linear-gradient(135deg,var(--hot),color-mix(in srgb,var(--hot) 70%,#000))}
+.btn.sm{padding:9px 18px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:progress;transform:none}
+h1,h2,h3{line-height:1.35;margin:0}
+section{padding:46px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);padding:4px 14px;border-radius:99px}
+[dir="rtl"] .eyebrow{letter-spacing:0}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
+.sh{margin:0 0 26px;max-width:46em}
+.sh h2{font-size:clamp(26px,3.4vw,38px);margin:12px 0 8px}
+.sh p{margin:0;color:var(--muted)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:30px 0 20px;overflow-x:clip}
+html{overflow-x:clip}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:800;letter-spacing:.02em;margin:16px 0 6px;text-align:start;padding-block:.05em;white-space:nowrap}
+.hero h1 b{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--hot) 70%,var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="hacker"] .hero h1 b,:root[data-theme="legend"] .hero h1 b{-webkit-text-fill-color:currentColor;background:none;color:inherit}
+.tag{font-size:clamp(19px,2.3vw,26px);font-weight:700;margin:0 0 14px;color:var(--ink)}
+.lead{color:var(--muted);margin:0 0 20px;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}
+.chip{font-size:14px;padding:3px 14px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--muted)}
+.chip::before{content:"✓";color:var(--ok);margin-inline-end:7px;font-weight:700}
+.hero-act{display:flex;flex-wrap:wrap;gap:12px}
+.hero-art{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:1}
+.l-glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 34%,transparent),transparent 68%)}
+.l-rings{position:absolute;inset:0;width:100%;height:100%}
+.l-rings .r1{transform-origin:50% 50%;animation:spin 46s linear infinite}
+.l-rings .r2{transform-origin:50% 50%;animation:spin 30s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.l-sweep{position:absolute;inset:11%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,color-mix(in srgb,var(--accent) 45%,transparent));-webkit-mask:radial-gradient(circle,transparent 38%,#000 40%);mask:radial-gradient(circle,transparent 38%,#000 40%);animation:spin 5.5s linear infinite}
+.l-core{position:absolute;inset:31%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--surface) 70%,var(--accent)),var(--surface));border:2px solid color-mix(in srgb,var(--accent) 60%,var(--line));box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 10%,transparent),0 26px 50px -18px var(--accent)}
+.l-core svg{width:56%;height:56%;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.l-orbit{position:absolute;inset:0;animation:spin 26s linear infinite}
+.l-b{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1.5px solid var(--line);box-shadow:0 10px 24px -10px rgba(0,0,0,.4);animation:spin 26s linear infinite reverse}
+.l-b.b1{left:50%;top:2%;border-color:var(--hot)}
+.l-b.b2{left:93%;top:66%;border-color:var(--warn)}
+.l-b.b3{left:10%;top:70%;border-color:var(--ok)}
+.l-msg{position:absolute;width:44%;padding:11px 13px;border-radius:14px;background:color-mix(in srgb,var(--surface) 90%,transparent);border:1px solid var(--line);box-shadow:0 18px 34px -18px rgba(0,0,0,.45);display:grid;gap:7px;animation:flt 6s ease-in-out infinite alternate}
+.l-msg i{display:block;height:7px;border-radius:4px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.l-msg i.w{width:70%}.l-msg i.x{width:48%}
+.l-msg i.f{background:var(--hot);width:55%;box-shadow:0 0 10px color-mix(in srgb,var(--hot) 60%,transparent)}
+.l-msg.m1{inset-inline-start:-4%;top:6%}
+.l-msg.m2{inset-inline-end:-4%;bottom:4%;animation-delay:-3s}
+@keyframes flt{to{transform:translateY(-9px)}}
+/* rules strip */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rule{position:relative;padding:20px 20px 18px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 70%)}
+[dir="rtl"] .rule{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 70%)}
+.rule .gi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);margin-bottom:10px}
+.rule h3{font-size:19px;margin:0 0 4px}
+.rule p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+/* analyzer */
+.panel{position:relative;overflow:hidden;isolation:isolate;padding:clamp(20px,3.4vw,38px);border-radius:26px;border:1.5px solid transparent;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 60%) padding-box,linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 12%,var(--line)) 55%,var(--accent)) border-box}
+[dir="rtl"] .panel{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 60%) padding-box,linear-gradient(225deg,var(--accent),color-mix(in srgb,var(--accent) 12%,var(--line)) 55%,var(--accent)) border-box}
+.panel::before{content:"";position:absolute;z-index:-1;width:460px;height:460px;inset-inline-start:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 28%,transparent),transparent 68%)}
+.ta{position:relative;margin-top:6px}
+textarea{width:100%;min-height:190px;resize:vertical;font:inherit;font-size:17px;line-height:1.8;color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;transition:border-color .25s,box-shadow .25s}
+textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+textarea::placeholder{color:var(--muted);opacity:.7}
+.scan{position:absolute;inset:0;border-radius:18px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.ta.busy .scan{opacity:1}
+.scan::before{content:"";position:absolute;inset-inline:0;height:90px;top:-90px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 45%,transparent) 85%,var(--accent));animation:scanm 1.1s linear infinite}
+@keyframes scanm{to{transform:translateY(300px)}}
+.scan span{position:relative;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--surface) 88%,transparent);padding:6px 16px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 8px}
+.bar .lbl{color:var(--muted);font-size:15px}
+.exb{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);padding:3px 14px;border-radius:99px;transition:background .2s,color .2s,transform .2s}
+.exb:hover{background:var(--accent);color:var(--on-accent);transform:translateY(-1px)}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:center}
+.pv{display:flex;align-items:center;gap:9px;margin:16px 0 0;font-size:14px;color:var(--muted)}
+.pv::before{content:"";width:16px;height:16px;flex:none;background:var(--ok);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
+.err{color:var(--hot);font-weight:600;min-height:1.6em;margin:8px 0 0}
+/* results */
+.res{margin-top:26px;padding:clamp(18px,3vw,30px);border-radius:22px;border:1.5px solid color-mix(in srgb,var(--lvc,var(--accent)) 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--lvc,var(--accent)) 9%,var(--surface)),var(--surface) 65%);animation:rin .5s ease both}
+[dir="rtl"] .res{background:linear-gradient(225deg,color-mix(in srgb,var(--lvc,var(--accent)) 9%,var(--surface)),var(--surface) 65%)}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}}
+.res[hidden]{display:none}
+.top{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.gauge{position:relative;width:150px;height:150px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .bg{fill:none;stroke:color-mix(in srgb,var(--ink) 12%,transparent);stroke-width:11}
+.gauge .fg{fill:none;stroke:var(--lvc);stroke-width:11;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--lvc) 60%,transparent))}
+.gauge .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.gauge .n b{font-size:38px;color:var(--lvc)}
+.gauge .n small{color:var(--muted);font-size:13px}
+.verd .rk{font-size:14px;color:var(--muted);font-weight:600}
+.verd h3{font-size:clamp(24px,3vw,32px);color:var(--lvc);margin:2px 0 6px}
+.verd p{margin:0;color:var(--muted)}
+.tyc{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--lvc) 60%,var(--line));background:color-mix(in srgb,var(--lvc) 8%,transparent)}
+.tyc .ic{font-size:26px}
+.tyc small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.tyc b{display:block;line-height:1.4}
+.tyc a{font-size:14px;color:var(--accent);margin-inline-start:auto;white-space:nowrap}
+.blk{margin-top:24px}
+.blk>h4{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:10px}
+.blk>h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.msg{white-space:pre-wrap;word-break:break-word;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent);line-height:2}
+.msg mark{background:color-mix(in srgb,var(--warn) 30%,transparent);color:inherit;border-radius:5px;padding:1px 3px;border-bottom:2px solid var(--warn);cursor:help}
+.msg mark.d{background:color-mix(in srgb,var(--hot) 26%,transparent);border-bottom-color:var(--hot)}
+.fls{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent);animation:rin .5s ease both;animation-delay:calc(var(--d,0)*70ms)}
+.fl .ic{font-size:24px;grid-row:span 3}
+.fl b{line-height:1.4}
+.fl p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+.fl q{font-size:13px;color:var(--ink);direction:auto;unicode-bidi:plaintext;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 8px;border-radius:6px;justify-self:start;quotes:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv{font-size:12px;font-weight:700;padding:1px 10px;border-radius:99px;margin-inline-start:8px;vertical-align:middle;border:1px solid}
+.sv.s1{color:var(--warn);border-color:var(--warn)}.sv.s2{color:var(--warn);border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}.sv.s3{color:var(--hot);border-color:var(--hot);background:color-mix(in srgb,var(--hot) 14%,transparent)}
+.lks{display:grid;gap:10px}
+.lk{padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent)}
+.lk code{direction:ltr;unicode-bidi:isolate;display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;word-break:break-all}
+.lk code b{color:var(--hot)}
+.lk.ok code b{color:var(--ok)}
+.lk ul{margin:8px 0 0;padding-inline-start:20px;color:var(--muted);font-size:15px;line-height:1.7}
+.lk .okt{margin:6px 0 0;color:var(--ok);font-size:15px}
+.nums{display:flex;flex-wrap:wrap;gap:8px}
+.nums code{direction:ltr;unicode-bidi:isolate;font-size:15px;padding:3px 12px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent)}
+.tip{margin:10px 0 0;color:var(--muted);font-size:15px}
+.nx{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.nx li{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--lvc) 9%,transparent);border:1px solid color-mix(in srgb,var(--lvc) 30%,var(--line))}
+.nx li::before{content:"➜";color:var(--lvc);font-weight:700;flex:none}
+[dir="rtl"] .nx li::before{content:"⬅"}
+.ra{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.disc{margin:18px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+/* playbook */
+.pbs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pb{position:relative;display:flex;flex-direction:column;padding:22px;border-radius:22px;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 70%);transition:transform .25s,border-color .25s,box-shadow .25s;scroll-margin-top:90px}
+[dir="rtl"] .pb{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 70%)}
+.pb:hover,.pb.hl{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 38px -22px var(--accent)}
+.pb .ic{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:26px;margin-bottom:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 26%,transparent),color-mix(in srgb,var(--accent) 6%,transparent));border:1px solid color-mix(in srgb,var(--accent) 42%,transparent)}
+.pb h3{font-size:19px;margin:0 0 8px}
+.pb p{margin:0 0 12px;color:var(--muted);font-size:15.5px;line-height:1.75}
+.pb h5{margin:auto 0 6px;font-size:13px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+[dir="rtl"] .pb h5{letter-spacing:0}
+.pb ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.pb li{font-size:15px;line-height:1.65;padding-inline-start:26px;position:relative}
+.pb li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:16px;height:16px;border-radius:50%;background:var(--ok);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.pb .try{margin-top:14px;align-self:flex-start}
+/* first aid */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.tab{font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--surface) 80%,transparent);border:1.5px solid var(--line);padding:8px 18px;border-radius:99px;transition:background .2s,border-color .2s,color .2s}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.aid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+.aid-box{padding:clamp(18px,3vw,28px);border-radius:22px;border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 70%)}
+[dir="rtl"] .aid-box{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 70%)}
+.prog{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.prog .tr{flex:1;height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.prog .tr i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .5s ease}
+[dir="rtl"] .prog .tr i{background:linear-gradient(270deg,var(--accent),var(--ok))}
+.prog span{font-size:14px;color:var(--muted);white-space:nowrap}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.steps label{display:flex;gap:14px;align-items:flex-start;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 82%,transparent);cursor:pointer;transition:border-color .2s,background .2s}
+.steps label:hover{border-color:var(--accent)}
+.steps input{position:absolute;opacity:0;pointer-events:none}
+.steps .bx{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid color-mix(in srgb,var(--accent) 60%,var(--line));display:grid;place-items:center;transition:background .2s,border-color .2s;margin-top:2px}
+.steps .bx::after{content:"";width:12px;height:12px;background:var(--on-accent);opacity:0;transform:scale(.4);transition:opacity .2s,transform .2s;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.steps input:checked+.bx{background:var(--accent);border-color:var(--accent)}
+.steps input:checked+.bx::after{opacity:1;transform:none}
+.steps input:checked~span{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.steps input:focus-visible+.bx{outline:3px solid var(--accent);outline-offset:3px}
+.fin{margin:16px 0 0;padding:12px 16px;border-radius:14px;color:var(--ok);font-weight:700;background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.fin[hidden]{display:none}
+.rst{margin-top:14px}
+.side{display:grid;gap:16px}
+.side h4{margin:0 0 10px;font-size:18px}
+.side p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+.em{display:grid;gap:9px}
+.em a{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--hot) 55%,var(--line));background:color-mix(in srgb,var(--hot) 8%,transparent);transition:background .2s,color .2s}
+.em a:hover{background:var(--hot);color:#fff}
+.em a.eb{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.em a.eb:hover{background:var(--accent);color:var(--on-accent)}
+/* cta */
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cta-c{position:relative;overflow:hidden;padding:clamp(22px,3.4vw,36px);border-radius:24px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface) 70%)}
+[dir="rtl"] .cta-c{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface) 70%)}
+.cta-c.hotc{border-color:color-mix(in srgb,var(--hot) 40%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--hot) 10%,var(--surface)),var(--surface) 70%)}
+[dir="rtl"] .cta-c.hotc{background:linear-gradient(225deg,color-mix(in srgb,var(--hot) 10%,var(--surface)),var(--surface) 70%)}
+.cta-c h3{font-size:clamp(21px,2.4vw,27px);margin:0 0 8px}
+.cta-c p{margin:0 0 18px;color:var(--muted)}
+footer{padding:34px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:20px}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.hero-art{order:-1;width:min(76%,320px)}.rules{grid-template-columns:repeat(2,1fr)}.pbs{grid-template-columns:repeat(2,1fr)}.aid{grid-template-columns:1fr}}
+@media (max-width:640px){.wrap{padding:0 16px}header{flex-wrap:wrap;row-gap:8px}.logo{font-size:18px}.tools{gap:6px}.acc{padding:5px 8px;font-size:13px}.seg button,.theme{padding:5px 8px}.rules,.pbs,.fls,.ctas{grid-template-columns:1fr}.top{grid-template-columns:1fr;justify-items:center;text-align:center}.verd{text-align:start;justify-self:stretch}.tyc{flex-wrap:wrap}.tyc a{margin-inline-start:0}.act .btn{flex:1 1 100%}.ra .btn{flex:1 1 100%}section{padding:34px 0}.hero-art{width:min(86%,300px)}}
+@media (min-width:1360px){html{zoom:1.1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script src="vx-site.js?v=1" defer></script>
+</head>
+<body>
+<div class="amb" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html">VYROXX <b>IT</b></a>
+    <div class="tools"><a class="acc" href="index.html" data-i="back">Home</a><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">ع</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="es">ES</button></div><button class="theme" id="theme" type="button" aria-label="Theme"></button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-txt">
+        <span class="eyebrow"><i></i><span data-i="eyebrow">SCAM &amp; FRAUD SHIELD</span></span>
+        <h1>VYROXX <b>LENS</b></h1>
+        <p class="tag" data-i="tag"></p>
+        <p class="lead" data-i="lead"></p>
+        <div class="chips"><span class="chip" data-i="chip1"></span><span class="chip" data-i="chip2"></span><span class="chip" data-i="chip3"></span></div>
+        <div class="hero-act"><a class="btn" href="#scan" data-i="cta1"></a><a class="btn alt" href="#playbook" data-i="cta2"></a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="l-glow"></div>
+        <svg class="l-rings" viewBox="0 0 340 340" fill="none"><g class="r1"><circle cx="170" cy="170" r="162" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 9" style="color:var(--accent)"/></g><g class="r2"><circle cx="170" cy="170" r="146" stroke-width="7" stroke-dasharray="1.5 11.7" style="stroke:var(--accent)" stroke-opacity=".45"/></g><circle cx="170" cy="170" r="128" stroke-width="1.2" style="stroke:var(--accent)" stroke-opacity=".35"/></svg>
+        <div class="l-sweep"></div>
+        <div class="l-orbit"><span class="l-b b1">⚠️</span><span class="l-b b2">🔗</span><span class="l-b b3">✅</span></div>
+        <div class="l-core"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M21 21l-5.2-5.2M10.5 7.5v6M7.5 10.5h6"/></svg></div>
+        <div class="l-msg m1"><i class="w"></i><i class="f"></i><i class="x"></i></div>
+        <div class="l-msg m2"><i class="f"></i><i class="w"></i><i class="x"></i></div>
+      </div>
+    </section>
+
+    <section style="padding-top:14px">
+      <div class="rules">
+        <div class="rule"><div class="gi">✋</div><h3 data-i="g1t"></h3><p data-i="g1d"></p></div>
+        <div class="rule"><div class="gi">🔎</div><h3 data-i="g2t"></h3><p data-i="g2d"></p></div>
+        <div class="rule"><div class="gi">🚫</div><h3 data-i="g3t"></h3><p data-i="g3d"></p></div>
+        <div class="rule"><div class="gi">📣</div><h3 data-i="g4t"></h3><p data-i="g4d"></p></div>
+      </div>
+    </section>
+
+    <section id="scan" style="scroll-margin-top:70px">
+      <div class="panel">
+        <div class="sh" style="margin-bottom:18px"><span class="eyebrow"><i></i><span>LENS</span></span><h2 data-i="an_h"></h2><p data-i="an_p"></p></div>
+        <div class="ta" id="ta">
+          <textarea id="inp" rows="6" maxlength="6000" data-clarity-mask="True" data-clarity-unmask="False" autocomplete="off" spellcheck="false"></textarea>
+          <div class="scan" aria-live="polite"><span id="scanTxt"></span></div>
+        </div>
+        <div class="bar"><span class="lbl" data-i="an_ex"></span><button type="button" class="exb" data-ex="1" data-i="ex1n"></button><button type="button" class="exb" data-ex="2" data-i="ex2n"></button><button type="button" class="exb" data-ex="3" data-i="ex3n"></button><button type="button" class="exb" data-ex="4" data-i="ex4n"></button></div>
+        <div class="act"><button type="button" class="btn" id="go" data-i="an_btn"></button><button type="button" class="btn alt" id="clr" data-i="an_clear"></button></div>
+        <p class="err" id="err" role="alert"></p>
+        <p class="pv" data-i="pv"></p>
+        <div class="res" id="out" hidden data-clarity-mask="True"></div>
+      </div>
+    </section>
+
+    <section id="playbook" style="scroll-margin-top:70px">
+      <div class="sh"><span class="eyebrow"><i></i><span>PLAYBOOK</span></span><h2 data-i="pb_h"></h2><p data-i="pb_p"></p></div>
+      <div class="pbs" id="pbs"></div>
+    </section>
+
+    <section id="aid" style="scroll-margin-top:70px">
+      <div class="sh"><span class="eyebrow"><i></i><span>FIRST AID</span></span><h2 data-i="aid_h"></h2><p data-i="aid_p"></p></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="aid">
+        <div class="aid-box">
+          <div class="prog"><div class="tr"><i id="pbar"></i></div><span id="ptxt"></span></div>
+          <ul class="steps" id="steps"></ul>
+          <p class="fin" id="fin" hidden data-i="aid_done"></p>
+          <button type="button" class="btn alt sm rst" id="rst" data-i="aid_reset"></button>
+        </div>
+        <div class="side">
+          <div class="aid-box"><h4 data-i="em_h"></h4><div class="em"><a href="tel:19"><span data-i="em_19"></span><span aria-hidden="true">📞</span></a><a href="tel:177"><span data-i="em_177"></span><span aria-hidden="true">📞</span></a><a href="tel:2511"><span data-i="em_2511"></span><span aria-hidden="true">📞</span></a><a class="eb" href="https://www.e-blagh.ma" target="_blank" rel="noopener noreferrer"><span data-i="em_eb"></span><span aria-hidden="true">↗</span></a></div></div>
+          <div class="aid-box"><h4 data-i="help_h"></h4><p data-i="help_p"></p><a class="btn sm" href="request.html" data-i="help_b"></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="ctas">
+        <div class="cta-c"><h3 data-i="cta_h"></h3><p data-i="cta_p"></p><a class="btn" href="request.html" data-i="cta_b1"></a></div>
+        <div class="cta-c hotc"><h3 data-i="cta2_h"></h3><p data-i="cta2_p"></p><a class="btn hot" href="report.html" data-i="cta_b2"></a></div>
+      </div>
+    </section>
+  </main>
+  <footer><span dir="ltr">VYROXX IT SERVICES · Your Technology, Our Responsibility</span><span><a href="legal.html" data-i="legal" style="text-decoration:underline"></a></span></footer>
+</div>
+<script>
+var T={"en":{"title":"VYROXX Lens | Scam & Fraud Checker","desc":"Paste a suspicious message, link or offer and Lens shows the red flags, the type of scam and what to do next. Free, private, runs on your device.","back":"Home","eyebrow":"SCAM & FRAUD SHIELD","tag":"See the scam before it sees you.","lead":"Got a strange message, link, job offer or “urgent” call? Paste it in. Lens reads it like a fraud investigator: it flags the pressure tricks, checks the links, names the type of scam and tells you exactly what to do. Everything happens on your device, nothing is uploaded.","chip1":"Runs on your device","chip2":"Nothing uploaded","chip3":"Free","cta1":"Scan a message","cta2":"Common scams","g1t":"Stop","g1d":"Scammers need you to rush. Slow down.","g2t":"Verify","g2d":"Call the real number from the official website.","g3t":"Never pay first","g3d":"Real jobs, prizes and loans don’t charge fees upfront.","g4t":"Report","g4d":"Tell the authorities and warn people you know.","an_h":"Paste anything suspicious","an_p":"SMS, WhatsApp, email, a link, a job offer, a call script, a social media DM… in Arabic, French, English or Spanish.","ph":"Paste the message or link here…","an_btn":"Analyze with Lens","an_clear":"Clear","an_ex":"Try an example:","ex1n":"Bank alert","ex2n":"Prize","ex3n":"New number","ex4n":"Job offer","ex1":"URGENT: your bank account will be suspended within 24 hours. Verify your identity now and send the verification code you received: http://bank-secure-login.xyz/verify","ex2":"Congratulations! You have won 50,000 MAD in our weekly draw. To claim your prize, pay a small delivery fee through a cash transfer agency and message us on WhatsApp. Tell no one.","ex3":"Hi mom, this is my new number, my old phone broke. Please save it. I need your help urgently, can you send me 3000 MAD today? I’ll explain later.","ex4":"We are hiring! Work from home, earn 800 MAD per day, no experience needed. Work visa to Canada available. Pay the 1,500 MAD registration fee to start. Contact us on Telegram.","st1":"Reading the message…","st2":"Hunting pressure tricks…","st3":"Inspecting links and numbers…","st4":"Building the verdict…","pv":"Analysis runs only in your browser. Your text never leaves your device.","empty":"Paste some text or a link first.","res_risk":"Risk level","lv0":"No strong red flags","lv1":"Be careful","lv2":"Suspicious","lv3":"Very likely a scam","lv0d":"Lens didn’t find clear scam signals. That does not prove it’s safe: if money, codes or personal data are involved, verify through an official channel.","lv1d":"A few warning signs. Don’t click, pay or share anything until you verify with the real sender.","lv2d":"Several classic scam tricks together. Treat it as a scam until proven otherwise.","lv3d":"This matches how scams work. Don’t reply, don’t click, don’t pay. Block and report.","res_type":"Looks like","res_more":"See how this scam works","res_flags":"Red flags found","res_msg":"Your message, highlighted","res_links":"Links found","res_nums":"Phone numbers found","nums_tip":"Never call back a number from the message. Use the number on the official website.","link_ok":"Nothing obviously wrong with the address itself","res_next":"What to do now","nx_low":["If money, codes or personal data are involved, check through an official channel.","Never share a verification code or password with anyone.","If you’re unsure, ask someone you trust before acting."],"nx_hi":["Don’t click any link and don’t reply.","Don’t send money, codes, passwords or ID photos.","Block the sender and report the account in the app.","Report to the authorities and warn people close to you."],"res_copy":"Copy summary","copied":"Copied ✓","res_eb":"Report on E-Blagh","res_help":"Ask VYROXX for help","res_aid":"I already fell for it","disc":"Lens is an automatic helper based on known scam patterns. It can miss things or raise false alarms. It does not replace your judgment or an official check.","sv1":"Mild","sv2":"Medium","sv3":"Serious","lk_short":"Shortened link: it hides where it really leads.","lk_ip":"Uses a raw IP address instead of a real name.","lk_puny":"Look-alike characters in the name (punycode).","lk_tld":"Cheap, risky ending (.xyz, .top…) often used in scams.","lk_look":"Contains a well-known name but is not its official address.","lk_sub":"Too many parts or hyphens, a common disguise.","lk_kw":"Words like login, verify or claim in the address.","lk_at":"Contains “@”, which can disguise the real site.","lk_http":"Not encrypted (http).","pb_h":"The scams to know","pb_p":"Nine patterns behind most online fraud. Learn them once and you’ll spot them everywhere.","pb_do":"What to do","pb_try":"Test it in Lens","aid_h":"I already fell for it: first aid","aid_p":"Stay calm. Speed matters, but it’s fixable. Pick what happened and tick each step. Your progress stays on this device.","aid_1":"I shared a password or code","aid_2":"I sent money","aid_3":"I gave remote access or installed an app","aid_4":"I’m being blackmailed","aid_prog":"{a} of {b} steps done","aid_reset":"Reset","aid_done":"All done. Well done for acting fast.","em_h":"Emergency contacts","em_19":"Police 19","em_177":"Gendarmerie 177","em_2511":"Child protection 2511","em_eb":"E-Blagh (DGSN)","help_h":"Need hands-on help?","help_p":"VYROXX can secure your accounts and clean your devices, on site in Fes or remotely.","help_b":"Send your problem","cta_h":"Not sure? Don’t guess.","cta_p":"Send us what you received or ask us to check your accounts and devices. We reply fast.","cta_b1":"Ask VYROXX","cta_b2":"Report dangerous content","foot":"VYROXX IT SERVICES · Your Technology, Our Responsibility","cta2_h":"Saw something dangerous online?","cta2_p":"Terrorism, threats, violence against children, blackmail: report it, we review every report seriously.","legal":"Legal & privacy","r_urg_t":"Pressure and urgency","r_urg_d":"Scammers rush you so you don’t think or check.","r_thr_t":"Threats or penalties","r_thr_d":"Fake fines, police or court threats are used to scare you into paying.","r_cred_t":"Asks for codes, passwords or card data","r_cred_d":"No real bank or company asks you to send a code, password or card details.","r_prize_t":"“You won” prize or lottery","r_prize_d":"You can’t win a draw you never entered.","r_windfall_t":"Huge money from nowhere","r_windfall_d":"Inheritances, frozen funds and millions are the classic advance-fee bait.","r_job_t":"Too-easy job, visa or remote work","r_job_d":"Fake recruiters promise easy money or a visa to get your fees and data.","r_loan_t":"Instant loan with no checks","r_loan_d":"Loans that need no guarantee but ask for a fee first are a scam.","r_invest_t":"Crypto, trading or investment pitch","r_invest_d":"Unsolicited investment offers are the most common money-draining scam.","r_guarantee_t":"Guaranteed profit or “double your money”","r_guarantee_d":"No real investment is risk-free. Guarantees are bait.","r_fee_t":"Asks you to pay a fee first","r_fee_d":"Real jobs, prizes, loans and parcels don’t need a fee in advance.","r_pay_t":"Untraceable payment method","r_pay_d":"Gift cards, crypto and cash agencies are chosen because the money can’t be recovered.","r_family_t":"“New number” family emergency","r_family_d":"A relative “with a new phone” asking for money is a very common trick.","r_secret_t":"Asks you to keep it secret","r_secret_d":"Secrecy stops family and friends from warning you.","r_chan_t":"Pushes you to WhatsApp or Telegram","r_chan_d":"Moving you to a private chat avoids platform protections.","r_remote_t":"Asks for remote access to your device","r_remote_d":"AnyDesk or TeamViewer let a stranger see and control your screen and bank apps.","r_virus_t":"“Your device is infected” alarm","r_virus_d":"Fake virus alerts are used to sell you fake support.","r_deliv_t":"Parcel or customs notice","r_deliv_d":"Fake delivery messages ask for a small fee or your card data.","r_blackmail_t":"Blackmail or intimate-photo threat","r_blackmail_d":"Never pay: payment only leads to more demands. Keep the evidence.","r_market_t":"Marketplace buyer or seller trick","r_market_d":"Pay-in-advance links, couriers and cheques are the usual fake-buyer scheme.","r_brand_t":"Claims to be a bank, telecom or authority","r_brand_d":"Scammers borrow trusted names. Check by calling the official number.","r_link_t":"Contains a link","r_link_d":"Links in unexpected messages are the main way accounts get stolen.","r_linkbad_t":"Suspicious link address","r_linkbad_d":"The address itself shows signs used by fake sites (see Links below).","r_style_t":"Shouting style","r_style_d":"Excess capitals, exclamation marks or emojis are common in mass scams.","ty_phish_n":"Fake bank, telecom or government notice","ty_phish_h":"A message pretends to be your bank, operator or an agency, warns of a problem and sends you to a fake site to steal your login, card or codes.","ty_phish_s":["Don’t click: open your bank’s app or type its address yourself.","Never share a code, PIN or password, even with “staff”.","Call the number printed on your card or on the official site."],"ty_prize_n":"Fake prize, lottery or inheritance","ty_prize_h":"You “won” or “inherited” a big sum, but must first pay fees, taxes or a delivery cost. The prize never exists.","ty_prize_s":["You can’t win a contest you never entered. Ignore it.","Never pay anything to receive money.","Block the sender and report the account."],"ty_job_n":"Fake job, visa or loan offer","ty_job_h":"A tempting job abroad, easy remote work or an instant loan, but you must pay a fee, buy a kit or hand over your ID first.","ty_job_s":["Real employers and lenders never charge you to be hired or approved.","Check the company on its official website, not via the message.","Never send ID photos or bank details to unverified recruiters."],"ty_invest_n":"Crypto, trading or “guaranteed profit”","ty_invest_h":"A friendly “advisor” shows fake profits on a fake platform, lets you withdraw a little, then pushes you to invest more until you can’t withdraw.","ty_invest_s":["No real investment guarantees profit. Walk away.","Use only licensed platforms you found yourself.","Never install apps or send crypto because someone told you to."],"ty_family_n":"“New number” family emergency","ty_family_h":"Someone writes “Hi mom/dad, it’s my new number” and quickly asks for urgent money. It’s a stranger using a stolen photo.","ty_family_s":["Call your relative on their old number or ask someone close.","Ask a question only the real person can answer.","Never send money before a voice or video check."],"ty_delivery_n":"Fake parcel or customs fee","ty_delivery_h":"A text says your parcel is stuck and asks for a small fee through a link. The page steals your card data.","ty_delivery_s":["Check the tracking number on the carrier’s real website.","Never pay a “fee” through a link in a message.","If you paid by card, call your bank to block the card."],"ty_support_n":"Fake tech support","ty_support_h":"A pop-up or caller says your device is hacked and asks you to install a remote tool, then drains your bank account.","ty_support_s":["Hang up. Real support never calls you first.","Never install a remote-control app for a stranger.","Already did it? Disconnect the internet and use the first-aid steps below."],"ty_blackmail_n":"Blackmail and intimate-photo threats","ty_blackmail_h":"Someone threatens to publish private photos or videos (real or fake) unless you pay. Paying only brings more demands.","ty_blackmail_s":["Don’t pay and don’t negotiate. Block the account.","Keep screenshots, links and numbers as evidence.","Report it. You are the victim, not the one at fault."],"ty_market_n":"Fake buyer or seller on marketplaces","ty_market_h":"A “buyer” wants to pay in advance via a special link or courier, or a “seller” asks for a deposit. The link steals your card or the goods never come.","ty_market_s":["Meet in person or use the platform’s own payment.","Never open a payment link sent by the other side.","Don’t pay a deposit for goods you haven’t seen."],"aid_1_s":["Change the password now, from a device you trust.","Sign out of all other devices and sessions.","Turn on two-step verification (an authenticator app is best).","Change the same password anywhere else you used it.","Check that recovery email, phone and forwarding rules haven’t been changed.","Warn your contacts if the account was used to message them."],"aid_2_s":["Stop sending any more money, whatever they promise.","Call your bank or transfer service right now and ask to block or recall the payment.","Keep proof: screenshots, receipts, numbers, links, names.","Report to the Police (19), Gendarmerie (177) or E-Blagh.","Block and report the account on the platform where it happened.","Beware of “recovery agents” who contact victims afterwards: it’s a second scam."],"aid_3_s":["Disconnect the device from the internet (Wi-Fi and mobile data).","Uninstall the remote tool and any app you don’t recognize.","From another device, change your passwords, starting with email and banking.","Call your bank if a banking app was open or you shared card details.","Run a security scan, or reset the device if you’re unsure.","Ask a professional to check it (VYROXX can help)."],"aid_4_s":["Don’t pay and don’t reply. Payment only brings more demands.","Do not delete the chat: keep screenshots, links, usernames and numbers.","Block the account, then tighten your privacy settings and passwords.","Report it to the platform and to the Police (19) or E-Blagh.","If a minor is involved, call child protection (2511).","It is not your fault. Talk to someone you trust."]},"ar":{"title":"VYROXX Lens | فاحص الاحتيال والنصب","desc":"الصق رسالة أو رابطًا أو عرضًا مريبًا وستُظهر لك Lens علامات الخطر ونوع النصب وما يجب فعله. مجانية وخاصة وتعمل على جهازك.","back":"الرئيسية","eyebrow":"درع الاحتيال والنصب","tag":"اكشف النصب قبل أن يصل إليك.","lead":"وصلتك رسالة غريبة أو رابط أو عرض عمل أو مكالمة «عاجلة»؟ الصقها هنا. تقرأها Lens كما يقرأها محقق احتيال: تكشف حيل الضغط، وتفحص الروابط، وتسمّي نوع النصب، وتخبرك بما يجب فعله بالضبط. كل شيء يحدث على جهازك ولا يُرفع منه شيء.","chip1":"تعمل على جهازك","chip2":"لا يُرفع شيء","chip3":"مجانية","cta1":"افحص رسالة","cta2":"أشهر أساليب النصب","g1t":"توقّف","g1d":"النصّاب يحتاج أن تستعجل. تمهّل.","g2t":"تحقّق","g2d":"اتصل بالرقم الرسمي من الموقع الرسمي.","g3t":"لا تدفع أولًا","g3d":"الوظائف والجوائز والقروض الحقيقية لا تطلب رسومًا مسبقة.","g4t":"بلّغ","g4d":"أبلغ الجهات المختصة وحذّر من تعرفهم.","an_h":"الصق أي شيء مريب","an_p":"رسالة SMS أو واتساب أو بريد أو رابط أو عرض عمل أو نص مكالمة أو رسالة خاصة… بالعربية أو الفرنسية أو الإنجليزية أو الإسبانية.","ph":"الصق الرسالة أو الرابط هنا…","an_btn":"حلّل بواسطة Lens","an_clear":"مسح","an_ex":"جرّب مثالًا:","ex1n":"تنبيه بنكي","ex2n":"جائزة","ex3n":"رقم جديد","ex4n":"عرض عمل","ex1":"عاجل: سيتم تجميد حسابك البنكي خلال 24 ساعة. أكّد هويتك الآن وأرسل رمز التحقق الذي وصلك عبر الرابط: http://bank-secure-login.xyz/verify","ex2":"مبروك! ربحت 50000 درهم في سحبنا الأسبوعي. لاستلام جائزتك ادفع رسوم توصيل بسيطة عبر وكالة تحويل الأموال وراسلنا على واتساب. لا تخبر أحدًا.","ex3":"مرحبا ماما، هذا رقمي الجديد لأن هاتفي القديم انكسر. احفظيه من فضلك. أحتاج مساعدتك بشكل عاجل، هل تحولين لي 3000 درهم اليوم؟ سأشرح لاحقًا.","ex4":"نوظّف الآن! اعمل من البيت واربح 800 درهم يوميًا بدون خبرة. تتوفر تأشيرة عمل إلى كندا. ادفع رسوم التسجيل 1500 درهم للبدء. تواصل معنا عبر تيليجرام.","st1":"قراءة الرسالة…","st2":"البحث عن حيل الضغط…","st3":"فحص الروابط والأرقام…","st4":"إعداد الحكم النهائي…","pv":"التحليل يتم داخل متصفحك فقط. نصّك لا يغادر جهازك.","empty":"الصق نصًا أو رابطًا أولًا.","res_risk":"مستوى الخطر","lv0":"لا علامات خطر قوية","lv1":"احذر","lv2":"مشبوهة","lv3":"احتيال شبه مؤكد","lv0d":"لم تجد Lens إشارات احتيال واضحة. هذا لا يعني أنها آمنة: إن كان الأمر يتعلق بمال أو رموز أو بيانات شخصية فتحقّق عبر قناة رسمية.","lv1d":"ظهرت بعض علامات التحذير. لا تنقر ولا تدفع ولا تشارك شيئًا قبل أن تتحقق من المرسل الحقيقي.","lv2d":"اجتمعت عدة حيل احتيال معروفة. اعتبرها نصبًا إلى أن يثبت العكس.","lv3d":"هذا يطابق طريقة عمل النصب. لا ترد ولا تنقر ولا تدفع. احظر وبلّغ.","res_type":"يشبه","res_more":"اعرف كيف يعمل هذا النصب","res_flags":"علامات الخطر المكتشفة","res_msg":"رسالتك مع إبراز المواضع المريبة","res_links":"الروابط الموجودة","res_nums":"أرقام الهاتف الموجودة","nums_tip":"لا تتصل أبدًا بالرقم الوارد في الرسالة. استعمل الرقم المنشور في الموقع الرسمي.","link_ok":"لا شيء مريب واضح في العنوان نفسه","res_next":"ماذا تفعل الآن","nx_low":["إن كان الأمر يتعلق بمال أو رموز أو بيانات شخصية فتحقّق عبر قناة رسمية.","لا تشارك رمز تحقق أو كلمة مرور مع أحد أبدًا.","إن لم تكن متأكدًا فاسأل شخصًا تثق به قبل أي خطوة."],"nx_hi":["لا تنقر أي رابط ولا ترد.","لا ترسل مالًا ولا رموزًا ولا كلمات مرور ولا صور هوية.","احظر المرسل وبلّغ عن الحساب في التطبيق.","بلّغ الجهات المختصة وحذّر المقرّبين منك."],"res_copy":"انسخ الملخص","copied":"تم النسخ ✓","res_eb":"بلّغ عبر إبلاغ","res_help":"اطلب مساعدة VYROXX","res_aid":"وقعت في الفخ بالفعل","disc":"Lens مساعد آلي يعتمد على أنماط نصب معروفة. قد يفوته شيء أو يُنذر خطأً. هو لا يغني عن حكمك الشخصي ولا عن التحقق الرسمي.","sv1":"خفيفة","sv2":"متوسطة","sv3":"خطيرة","lk_short":"رابط مختصر: يُخفي الوجهة الحقيقية.","lk_ip":"يستعمل عنوان IP خامًا بدل اسم موقع حقيقي.","lk_puny":"أحرف مموّهة تشبه غيرها في الاسم (punycode).","lk_tld":"امتداد رخيص كثير الاستعمال في النصب (.xyz و.top…).","lk_look":"يحتوي اسمًا معروفًا لكنه ليس عنوانه الرسمي.","lk_sub":"أجزاء وشرطات كثيرة، وهذا تمويه شائع.","lk_kw":"كلمات مثل login وverify وclaim في العنوان.","lk_at":"يحتوي «@» وقد يُخفي الموقع الحقيقي.","lk_http":"غير مشفّر (http).","pb_h":"أساليب النصب التي يجب أن تعرفها","pb_p":"تسعة أنماط تقف خلف معظم الاحتيال عبر الإنترنت. تعلّمها مرة واحدة وستكشفها في كل مكان.","pb_do":"ماذا تفعل","pb_try":"جرّبها في Lens","aid_h":"وقعت في الفخ؟ إسعاف أولي","aid_p":"ابقَ هادئًا. السرعة مهمة، لكن الأمر قابل للإصلاح. اختر ما حدث وضع علامة على كل خطوة. يبقى تقدّمك على هذا الجهاز.","aid_1":"شاركت كلمة مرور أو رمزًا","aid_2":"أرسلت مالًا","aid_3":"منحت تحكمًا عن بعد أو ثبّتّ تطبيقًا","aid_4":"أتعرض للابتزاز","aid_prog":"أُنجزت {a} من {b} خطوات","aid_reset":"إعادة ضبط","aid_done":"اكتملت الخطوات. أحسنت بسرعة تصرفك.","em_h":"جهات الطوارئ","em_19":"الشرطة 19","em_177":"الدرك الملكي 177","em_2511":"حماية الطفل 2511","em_eb":"منصة إبلاغ (DGSN)","help_h":"تحتاج مساعدة تقنية مباشرة؟","help_p":"تستطيع VYROXX تأمين حساباتك وتنظيف أجهزتك، حضوريًا في فاس أو عن بعد.","help_b":"أرسل مشكلتك","cta_h":"غير متأكد؟ لا تخمّن.","cta_p":"أرسل لنا ما وصلك أو اطلب منا فحص حساباتك وأجهزتك. نردّ بسرعة.","cta_b1":"اسأل VYROXX","cta_b2":"أبلغ عن محتوى خطير","foot":"VYROXX IT SERVICES · تقنيتك، مسؤوليتنا","cta2_h":"هل رأيت محتوى خطيرًا على الإنترنت؟","cta2_p":"الإرهاب والتهديد والعنف ضد الأطفال والابتزاز: بلّغ عنه ونراجع كل بلاغ بجدية.","legal":"الشروط والخصوصية","r_urg_t":"ضغط واستعجال","r_urg_d":"النصّاب يستعجلك كي لا تفكّر ولا تتحقق.","r_thr_t":"تهديد أو عقوبة","r_thr_d":"غرامات وهمية وتهديد بالشرطة أو المحكمة لإخافتك ودفعك للدفع.","r_cred_t":"يطلب رموزًا أو كلمات مرور أو بيانات بطاقة","r_cred_d":"لا بنك ولا شركة حقيقية تطلب منك إرسال رمز أو كلمة مرور أو بيانات بطاقتك.","r_prize_t":"جائزة أو سحب «ربحت»","r_prize_d":"لا يمكنك الفوز بسحب لم تشارك فيه.","r_windfall_t":"مبالغ ضخمة من العدم","r_windfall_d":"الميراث والأموال المجمدة والملايين طُعم كلاسيكي لنصب الرسوم المسبقة.","r_job_t":"وظيفة أو تأشيرة أو عمل عن بعد سهل جدًا","r_job_d":"مُوظِّفون وهميون يعدون بمال سهل أو تأشيرة ليأخذوا رسومك وبياناتك.","r_loan_t":"قرض فوري بلا شروط","r_loan_d":"قرض بلا ضمانات لكنه يطلب رسومًا أولًا هو نصب.","r_invest_t":"عرض استثمار أو تداول أو عملات رقمية","r_invest_d":"عروض الاستثمار التي تصلك دون طلب من أكثر أساليب النصب استنزافًا للمال.","r_guarantee_t":"ربح مضمون أو «ضاعف أموالك»","r_guarantee_d":"لا استثمار حقيقي بلا مخاطرة. الضمان طُعم.","r_fee_t":"يطلب رسومًا مسبقة","r_fee_d":"الوظائف والجوائز والقروض والطرود الحقيقية لا تتطلب رسومًا مقدمة.","r_pay_t":"وسيلة دفع يصعب تتبّعها","r_pay_d":"بطاقات الهدايا والعملات الرقمية ووكالات التحويل تُختار لأن المال لا يُسترد.","r_family_t":"«رقم جديد» وطوارئ عائلية","r_family_d":"قريب «بهاتف جديد» يطلب مالًا حيلة شائعة جدًا.","r_secret_t":"يطلب منك كتمان الأمر","r_secret_d":"السرية تمنع أهلك وأصدقاءك من تحذيرك.","r_chan_t":"يسحبك إلى واتساب أو تيليجرام","r_chan_d":"النقل إلى محادثة خاصة يتجاوز حماية المنصات.","r_remote_t":"يطلب التحكم بجهازك عن بعد","r_remote_d":"برامج مثل AnyDesk وTeamViewer تتيح لغريب رؤية شاشتك والتحكم بها وبتطبيقاتك البنكية.","r_virus_t":"إنذار «جهازك مصاب»","r_virus_d":"تنبيهات الفيروسات الوهمية تُستعمل لبيعك دعمًا فنيًا مزيفًا.","r_deliv_t":"إشعار طرد أو جمارك","r_deliv_d":"رسائل التوصيل المزيفة تطلب رسومًا صغيرة أو بيانات بطاقتك.","r_blackmail_t":"ابتزاز أو تهديد بنشر صور خاصة","r_blackmail_d":"لا تدفع أبدًا: الدفع يجلب مزيدًا من المطالب. احتفظ بالأدلة.","r_market_t":"حيلة مشترٍ أو بائع في المنصات","r_market_d":"روابط دفع مسبقة ومندوبو شحن وشيكات هي خطة المشتري الوهمي المعتادة.","r_brand_t":"ينتحل اسم بنك أو شركة اتصالات أو جهة رسمية","r_brand_d":"النصّابون يستعيرون أسماءً موثوقة. تحقق بالاتصال على الرقم الرسمي.","r_link_t":"يحتوي رابطًا","r_link_d":"الروابط في الرسائل غير المتوقعة هي الطريقة الأولى لسرقة الحسابات.","r_linkbad_t":"عنوان رابط مشبوه","r_linkbad_d":"العنوان نفسه يحمل علامات تُستعمل في المواقع المزيفة (انظر الروابط أدناه).","r_style_t":"أسلوب صراخ","r_style_d":"الإكثار من الحروف الكبيرة وعلامات التعجب والإيموجي شائع في رسائل النصب الجماعية.","ty_phish_n":"إشعار مزيف من بنك أو شركة اتصالات أو جهة حكومية","ty_phish_h":"رسالة تنتحل صفة بنكك أو مشغّلك أو إدارة رسمية، تحذّر من مشكلة وتحوّلك إلى موقع مزيف لسرقة بيانات دخولك أو بطاقتك أو رموزك.","ty_phish_s":["لا تنقر: افتح تطبيق البنك أو اكتب عنوانه بنفسك.","لا تشارك رمزًا أو رقمًا سريًا أو كلمة مرور، حتى مع «موظف».","اتصل بالرقم المطبوع على بطاقتك أو في الموقع الرسمي."],"ty_prize_n":"جائزة أو سحب أو ميراث وهمي","ty_prize_h":"«ربحت» أو «ورثت» مبلغًا كبيرًا، لكن عليك أولًا دفع رسوم أو ضرائب أو تكلفة توصيل. الجائزة غير موجودة أصلًا.","ty_prize_s":["لا يمكنك الفوز بمسابقة لم تشارك فيها. تجاهلها.","لا تدفع أي مبلغ مقابل استلام مال.","احظر المرسل وبلّغ عن الحساب."],"ty_job_n":"عرض عمل أو تأشيرة أو قرض مزيف","ty_job_h":"وظيفة مغرية في الخارج أو عمل سهل عن بعد أو قرض فوري، لكن عليك أولًا دفع رسوم أو شراء حقيبة أو تسليم وثيقة هويتك.","ty_job_s":["أصحاب العمل والمقرضون الحقيقيون لا يأخذون منك مالًا مقابل توظيفك أو الموافقة على قرضك.","تحقق من الشركة في موقعها الرسمي لا عبر الرسالة.","لا ترسل صور الهوية أو البيانات البنكية لمُوظِّف غير موثوق."],"ty_invest_n":"عملات رقمية أو تداول أو «ربح مضمون»","ty_invest_h":"«مستشار» ودود يعرض أرباحًا وهمية على منصة مزيفة، ويسمح لك بسحب مبلغ صغير، ثم يدفعك لاستثمار أكثر حتى لا تستطيع السحب.","ty_invest_s":["لا استثمار حقيقي يضمن الربح. ابتعد.","استعمل فقط منصات مرخّصة وصلت إليها بنفسك.","لا تثبّت تطبيقات ولا ترسل عملات رقمية لأن أحدًا طلب ذلك."],"ty_family_n":"طوارئ عائلية بـ«رقم جديد»","ty_family_h":"يكتب لك شخص «مرحبا ماما/بابا، هذا رقمي الجديد» ثم يطلب مالًا بسرعة. إنه غريب يستعمل صورة مسروقة.","ty_family_s":["اتصل بقريبك على رقمه القديم أو اسأل أحد المقرّبين.","اطرح سؤالًا لا يجيبه إلا الشخص الحقيقي.","لا ترسل مالًا قبل التحقق بصوت أو فيديو."],"ty_delivery_n":"طرد أو رسوم جمارك مزيفة","ty_delivery_h":"رسالة تقول إن طردك عالق وتطلب رسومًا صغيرة عبر رابط. الصفحة تسرق بيانات بطاقتك.","ty_delivery_s":["تحقق من رقم التتبع في الموقع الحقيقي لشركة الشحن.","لا تدفع «رسومًا» عبر رابط في رسالة.","إن دفعت بالبطاقة فاتصل ببنكك لإيقافها."],"ty_support_n":"دعم فني مزيف","ty_support_h":"نافذة منبثقة أو متصل يقول إن جهازك مخترق ويطلب تثبيت برنامج تحكم عن بعد، ثم يفرّغ حسابك البنكي.","ty_support_s":["أنهِ المكالمة. الدعم الحقيقي لا يتصل بك أولًا.","لا تثبّت برنامج تحكم عن بعد لغريب.","فعلت ذلك؟ افصل الإنترنت واتبع خطوات الإسعاف أدناه."],"ty_blackmail_n":"الابتزاز والتهديد بنشر صور خاصة","ty_blackmail_h":"يهدد شخص بنشر صور أو فيديوهات خاصة (حقيقية أو مفبركة) ما لم تدفع. الدفع لا يجلب إلا المزيد من المطالب.","ty_blackmail_s":["لا تدفع ولا تتفاوض. احظر الحساب.","احتفظ بلقطات الشاشة والروابط والأرقام كأدلة.","بلّغ. أنت الضحية ولست المخطئ."],"ty_market_n":"مشترٍ أو بائع وهمي في منصات البيع","ty_market_h":"«مشترٍ» يريد الدفع مسبقًا عبر رابط خاص أو مندوب شحن، أو «بائع» يطلب عربونًا. الرابط يسرق بطاقتك أو لا تصل البضاعة أبدًا.","ty_market_s":["قابل الطرف الآخر شخصيًا أو استعمل وسيلة الدفع الخاصة بالمنصة.","لا تفتح رابط دفع يرسله لك الطرف الآخر.","لا تدفع عربونًا لبضاعة لم تشاهدها."],"aid_1_s":["غيّر كلمة المرور الآن من جهاز تثق به.","سجّل الخروج من كل الأجهزة والجلسات الأخرى.","فعّل التحقق بخطوتين (تطبيق المصادقة هو الأفضل).","غيّر كلمة المرور نفسها في أي مكان آخر استعملتها فيه.","تأكد أن بريد الاسترداد والهاتف وقواعد التحويل لم تُغيَّر.","نبّه جهات اتصالك إن استُعمل الحساب لمراسلتهم."],"aid_2_s":["توقف عن إرسال أي مبلغ آخر مهما وعدوك.","اتصل ببنكك أو بخدمة التحويل فورًا واطلب إيقاف العملية أو استرجاعها.","احتفظ بالأدلة: لقطات الشاشة والإيصالات والأرقام والروابط والأسماء.","بلّغ الشرطة (19) أو الدرك الملكي (177) أو منصة إبلاغ.","احظر الحساب وبلّغ عنه في المنصة التي حدث فيها الأمر.","احذر من «وكلاء الاسترداد» الذين يتصلون بالضحايا لاحقًا: إنه نصب ثانٍ."],"aid_3_s":["افصل الجهاز عن الإنترنت (واي فاي وبيانات الهاتف).","احذف برنامج التحكم عن بعد وأي تطبيق لا تعرفه.","من جهاز آخر غيّر كلمات مرورك بدءًا ببريدك وحساباتك البنكية.","اتصل ببنكك إن كان تطبيق بنكي مفتوحًا أو شاركت بيانات بطاقتك.","شغّل فحصًا أمنيًا، أو أعد ضبط الجهاز إن لم تكن متأكدًا.","اطلب من مختص فحصه (تستطيع VYROXX مساعدتك)."],"aid_4_s":["لا تدفع ولا ترد. الدفع لا يجلب إلا مزيدًا من المطالب.","لا تحذف المحادثة: احتفظ بلقطات الشاشة والروابط وأسماء الحسابات والأرقام.","احظر الحساب ثم شدّد إعدادات الخصوصية وكلمات المرور.","بلّغ المنصة والشرطة (19) أو منصة إبلاغ.","إن كان قاصر طرفًا في الأمر فاتصل بحماية الطفل (2511).","ليس خطؤك. تحدّث مع شخص تثق به."]},"fr":{"title":"VYROXX Lens | Détecteur d’arnaques","desc":"Collez un message, un lien ou une offre suspects : Lens montre les signaux d’alerte, le type d’arnaque et quoi faire. Gratuit, privé, sur votre appareil.","back":"Accueil","eyebrow":"BOUCLIER ANTI-ARNAQUES","tag":"Repérez l’arnaque avant qu’elle ne vous repère.","lead":"Un message étrange, un lien, une offre d’emploi ou un appel « urgent » ? Collez-le ici. Lens le lit comme un enquêteur : elle repère les pressions, vérifie les liens, identifie le type d’arnaque et vous dit quoi faire. Tout se passe sur votre appareil : rien n’est envoyé.","chip1":"Sur votre appareil","chip2":"Rien n’est envoyé","chip3":"Gratuit","cta1":"Analyser un message","cta2":"Arnaques courantes","g1t":"Stop","g1d":"L’arnaqueur veut que vous vous pressiez. Ralentissez.","g2t":"Vérifiez","g2d":"Appelez le vrai numéro depuis le site officiel.","g3t":"Ne payez pas d’abord","g3d":"Les vrais emplois, prix et prêts ne demandent pas de frais d’avance.","g4t":"Signalez","g4d":"Prévenez les autorités et vos proches.","an_h":"Collez tout ce qui est suspect","an_p":"SMS, WhatsApp, e-mail, lien, offre d’emploi, script d’appel, message privé… en arabe, français, anglais ou espagnol.","ph":"Collez ici le message ou le lien…","an_btn":"Analyser avec Lens","an_clear":"Effacer","an_ex":"Essayez un exemple :","ex1n":"Alerte bancaire","ex2n":"Gain","ex3n":"Nouveau numéro","ex4n":"Offre d’emploi","ex1":"URGENT : votre compte bancaire sera suspendu sous 24h. Confirmez votre identité maintenant et communiquez le code de vérification reçu : http://bank-secure-login.xyz/verify","ex2":"Félicitations ! Vous avez gagné 50 000 MAD à notre tirage hebdomadaire. Pour recevoir votre prix, payez de petits frais de livraison via une agence de transfert d’argent et écrivez-nous sur WhatsApp. N’en parlez à personne.","ex3":"Salut maman, c’est mon nouveau numéro, mon ancien téléphone est cassé. Enregistre-le. J’ai besoin de ton aide d’urgence, peux-tu m’envoyer 3000 MAD aujourd’hui ? Je t’expliquerai plus tard.","ex4":"Nous recrutons ! Travaillez depuis chez vous et gagnez 800 MAD par jour, sans expérience. Visa de travail pour le Canada disponible. Payez 1 500 MAD de frais d’inscription pour commencer. Contactez-nous sur Telegram.","st1":"Lecture du message…","st2":"Détection des pressions…","st3":"Inspection des liens et numéros…","st4":"Préparation du verdict…","pv":"L’analyse s’exécute uniquement dans votre navigateur. Votre texte ne quitte jamais votre appareil.","empty":"Collez d’abord un texte ou un lien.","res_risk":"Niveau de risque","lv0":"Pas de signal fort","lv1":"Prudence","lv2":"Suspect","lv3":"Arnaque très probable","lv0d":"Lens n’a pas trouvé de signaux clairs. Cela ne prouve pas que c’est sûr : si de l’argent, des codes ou des données personnelles sont en jeu, vérifiez par un canal officiel.","lv1d":"Quelques signaux d’alerte. Ne cliquez, ne payez et ne partagez rien avant d’avoir vérifié auprès de l’expéditeur réel.","lv2d":"Plusieurs ruses d’arnaque classiques réunies. Considérez-le comme une arnaque jusqu’à preuve du contraire.","lv3d":"Cela correspond au fonctionnement d’une arnaque. Ne répondez pas, ne cliquez pas, ne payez pas. Bloquez et signalez.","res_type":"Ressemble à","res_more":"Voir comment fonctionne cette arnaque","res_flags":"Signaux d’alerte détectés","res_msg":"Votre message, surligné","res_links":"Liens trouvés","res_nums":"Numéros trouvés","nums_tip":"Ne rappelez jamais le numéro du message. Utilisez celui du site officiel.","link_ok":"Rien d’évidemment anormal dans l’adresse elle-même","res_next":"Que faire maintenant","nx_low":["Si de l’argent, des codes ou des données personnelles sont en jeu, vérifiez par un canal officiel.","Ne communiquez jamais un code de vérification ni un mot de passe.","En cas de doute, demandez à une personne de confiance avant d’agir."],"nx_hi":["Ne cliquez sur aucun lien et ne répondez pas.","N’envoyez ni argent, ni codes, ni mots de passe, ni photos de pièce d’identité.","Bloquez l’expéditeur et signalez le compte dans l’appli.","Signalez aux autorités et prévenez vos proches."],"res_copy":"Copier le résumé","copied":"Copié ✓","res_eb":"Signaler sur E-Blagh","res_help":"Demander l’aide de VYROXX","res_aid":"J’ai déjà été piégé","disc":"Lens est un assistant automatique basé sur des schémas d’arnaque connus. Il peut se tromper ou donner de fausses alertes. Il ne remplace ni votre jugement ni une vérification officielle.","sv1":"Faible","sv2":"Moyen","sv3":"Grave","lk_short":"Lien raccourci : il masque la vraie destination.","lk_ip":"Utilise une adresse IP brute au lieu d’un vrai nom.","lk_puny":"Caractères trompeurs dans le nom (punycode).","lk_tld":"Extension bon marché souvent utilisée dans les arnaques (.xyz, .top…).","lk_look":"Contient un nom connu mais n’est pas son adresse officielle.","lk_sub":"Trop de sous-domaines ou de tirets : déguisement courant.","lk_kw":"Mots comme login, verify ou claim dans l’adresse.","lk_at":"Contient « @ » qui peut masquer le vrai site.","lk_http":"Non chiffré (http).","pb_h":"Les arnaques à connaître","pb_p":"Neuf schémas derrière la plupart des fraudes en ligne. Apprenez-les une fois, vous les verrez partout.","pb_do":"Que faire","pb_try":"Testez dans Lens","aid_h":"J’ai été piégé : premiers secours","aid_p":"Restez calme. La vitesse compte, mais ça se rattrape. Choisissez ce qui s’est passé et cochez chaque étape. Votre progression reste sur cet appareil.","aid_1":"J’ai donné un mot de passe ou un code","aid_2":"J’ai envoyé de l’argent","aid_3":"J’ai donné un accès à distance ou installé une appli","aid_4":"On me fait du chantage","aid_prog":"{a} étapes sur {b} faites","aid_reset":"Réinitialiser","aid_done":"Tout est fait. Bravo d’avoir réagi vite.","em_h":"Contacts d’urgence","em_19":"Police 19","em_177":"Gendarmerie 177","em_2511":"Protection de l’enfance 2511","em_eb":"E-Blagh (DGSN)","help_h":"Besoin d’une aide technique ?","help_p":"VYROXX peut sécuriser vos comptes et nettoyer vos appareils, sur place à Fès ou à distance.","help_b":"Envoyez votre problème","cta_h":"Un doute ? Ne devinez pas.","cta_p":"Envoyez-nous ce que vous avez reçu ou demandez-nous de vérifier vos comptes et appareils. Nous répondons vite.","cta_b1":"Demander à VYROXX","cta_b2":"Signaler un contenu dangereux","foot":"VYROXX IT SERVICES · Votre technologie, notre responsabilité","cta2_h":"Vous avez vu un contenu dangereux en ligne ?","cta2_p":"Terrorisme, menaces, violences contre les enfants, chantage : signalez-le, nous examinons chaque signalement sérieusement.","legal":"Mentions légales","r_urg_t":"Pression et urgence","r_urg_d":"L’arnaqueur vous presse pour que vous ne réfléchissiez ni ne vérifiiez.","r_thr_t":"Menaces ou sanctions","r_thr_d":"Fausses amendes ou menaces judiciaires pour vous faire peur et vous faire payer.","r_cred_t":"Demande codes, mots de passe ou données de carte","r_cred_d":"Aucune vraie banque ni entreprise ne vous demande un code, un mot de passe ou vos données de carte.","r_prize_t":"Gain ou loterie « vous avez gagné »","r_prize_d":"On ne gagne pas un tirage auquel on n’a pas participé.","r_windfall_t":"Grosse somme tombée du ciel","r_windfall_d":"Héritages, fonds bloqués et millions : l’appât classique des frais d’avance.","r_job_t":"Emploi, visa ou télétravail trop facile","r_job_d":"De faux recruteurs promettent de l’argent facile ou un visa pour vos frais et vos données.","r_loan_t":"Prêt immédiat sans conditions","r_loan_d":"Un prêt sans garantie qui demande d’abord des frais est une arnaque.","r_invest_t":"Offre crypto, trading ou investissement","r_invest_d":"Les offres d’investissement non sollicitées sont l’arnaque la plus coûteuse.","r_guarantee_t":"Gain garanti ou « doublez votre argent »","r_guarantee_d":"Aucun vrai placement n’est sans risque. La garantie est un appât.","r_fee_t":"Demande des frais d’avance","r_fee_d":"Les vrais emplois, prix, prêts et colis n’exigent pas de frais préalables.","r_pay_t":"Moyen de paiement intraçable","r_pay_d":"Cartes cadeaux, crypto et agences de transfert : l’argent ne se récupère pas.","r_family_t":"Urgence familiale « nouveau numéro »","r_family_d":"Un proche « avec un nouveau téléphone » qui demande de l’argent est une ruse très courante.","r_secret_t":"Demande de garder le secret","r_secret_d":"Le secret empêche vos proches de vous mettre en garde.","r_chan_t":"Vous pousse vers WhatsApp ou Telegram","r_chan_d":"Passer en discussion privée contourne les protections des plateformes.","r_remote_t":"Demande l’accès à distance à votre appareil","r_remote_d":"AnyDesk ou TeamViewer permettent à un inconnu de voir et contrôler votre écran et vos applis bancaires.","r_virus_t":"Alerte « votre appareil est infecté »","r_virus_d":"De fausses alertes virus servent à vous vendre un faux support.","r_deliv_t":"Avis de colis ou de douane","r_deliv_d":"Les faux avis de livraison demandent de petits frais ou vos données de carte.","r_blackmail_t":"Chantage ou menace de diffuser des photos intimes","r_blackmail_d":"Ne payez jamais : cela entraîne d’autres demandes. Gardez les preuves.","r_market_t":"Ruse acheteur ou vendeur en ligne","r_market_d":"Liens de paiement d’avance, transporteurs et chèques : le montage classique du faux acheteur.","r_brand_t":"Se fait passer pour une banque, un opérateur ou une autorité","r_brand_d":"Les arnaqueurs empruntent des noms de confiance. Vérifiez en appelant le numéro officiel.","r_link_t":"Contient un lien","r_link_d":"Les liens dans des messages inattendus sont la principale porte d’entrée des vols de comptes.","r_linkbad_t":"Adresse de lien suspecte","r_linkbad_d":"L’adresse porte des signes typiques des faux sites (voir Liens ci-dessous).","r_style_t":"Style criard","r_style_d":"Majuscules, points d’exclamation et émojis en excès : fréquents dans les arnaques de masse.","ty_phish_n":"Faux message de banque, d’opérateur ou d’administration","ty_phish_h":"Un message se fait passer pour votre banque, votre opérateur ou une administration, annonce un problème et vous envoie vers un faux site pour voler identifiants, carte ou codes.","ty_phish_s":["Ne cliquez pas : ouvrez l’appli de votre banque ou tapez l’adresse vous-même.","Ne communiquez jamais code, PIN ou mot de passe, même à un « conseiller ».","Appelez le numéro au dos de votre carte ou sur le site officiel."],"ty_prize_n":"Faux gain, loterie ou héritage","ty_prize_h":"Vous avez « gagné » ou « hérité » d’une grosse somme, mais devez d’abord payer frais, taxes ou livraison. Le gain n’existe pas.","ty_prize_s":["On ne gagne pas un concours sans y avoir participé. Ignorez.","Ne payez jamais pour recevoir de l’argent.","Bloquez l’expéditeur et signalez le compte."],"ty_job_n":"Faux emploi, visa ou prêt","ty_job_h":"Un emploi tentant à l’étranger, du télétravail facile ou un prêt immédiat, mais il faut d’abord payer des frais, acheter un kit ou envoyer sa pièce d’identité.","ty_job_s":["Un vrai employeur ou prêteur ne fait jamais payer pour embaucher ou accorder un prêt.","Vérifiez l’entreprise sur son site officiel, pas via le message.","N’envoyez jamais pièce d’identité ni coordonnées bancaires à un recruteur non vérifié."],"ty_invest_n":"Crypto, trading ou « gain garanti »","ty_invest_h":"Un « conseiller » sympathique montre de faux profits sur une fausse plateforme, vous laisse retirer un peu, puis vous pousse à investir plus jusqu’à ce que le retrait soit impossible.","ty_invest_s":["Aucun vrai placement ne garantit un gain. Partez.","N’utilisez que des plateformes agréées trouvées par vous-même.","N’installez pas d’appli ni n’envoyez de crypto parce que quelqu’un le demande."],"ty_family_n":"Urgence familiale « nouveau numéro »","ty_family_h":"Quelqu’un écrit « Salut maman/papa, c’est mon nouveau numéro » puis demande vite de l’argent. C’est un inconnu avec une photo volée.","ty_family_s":["Appelez votre proche sur son ancien numéro ou demandez à quelqu’un de proche.","Posez une question dont seule la vraie personne connaît la réponse.","N’envoyez rien avant une vérification par la voix ou en vidéo."],"ty_delivery_n":"Faux colis ou frais de douane","ty_delivery_h":"Un SMS dit que votre colis est bloqué et demande de petits frais via un lien. La page vole vos données de carte.","ty_delivery_s":["Vérifiez le suivi sur le vrai site du transporteur.","Ne payez jamais de « frais » via un lien reçu.","Si vous avez payé par carte, appelez votre banque pour la bloquer."],"ty_support_n":"Faux support technique","ty_support_h":"Une fenêtre ou un appelant dit que votre appareil est piraté et demande d’installer un outil à distance, puis vide votre compte bancaire.","ty_support_s":["Raccrochez. Le vrai support ne vous appelle jamais en premier.","N’installez jamais d’outil de contrôle à distance pour un inconnu.","Déjà fait ? Coupez Internet et suivez les premiers secours ci-dessous."],"ty_blackmail_n":"Chantage et menaces de photos intimes","ty_blackmail_h":"Quelqu’un menace de publier des photos ou vidéos privées (vraies ou truquées) si vous ne payez pas. Payer n’amène que d’autres demandes.","ty_blackmail_s":["Ne payez pas, ne négociez pas. Bloquez le compte.","Gardez captures, liens et numéros comme preuves.","Signalez. Vous êtes la victime, pas le fautif."],"ty_market_n":"Faux acheteur ou vendeur en ligne","ty_market_h":"Un « acheteur » veut payer d’avance via un lien ou un transporteur spécial, ou un « vendeur » demande un acompte. Le lien vole votre carte ou la marchandise n’arrive jamais.","ty_market_s":["Rencontrez-vous en personne ou utilisez le paiement de la plateforme.","N’ouvrez jamais un lien de paiement envoyé par l’autre partie.","Ne versez pas d’acompte pour un article que vous n’avez pas vu."],"aid_1_s":["Changez le mot de passe maintenant, depuis un appareil de confiance.","Déconnectez tous les autres appareils et sessions.","Activez la validation en deux étapes (une appli d’authentification est idéale).","Changez ce mot de passe partout où vous l’utilisiez.","Vérifiez que l’e-mail et le téléphone de récupération et les règles de redirection n’ont pas changé.","Prévenez vos contacts si le compte a servi à leur écrire."],"aid_2_s":["Cessez d’envoyer de l’argent, quoi qu’on vous promette.","Appelez votre banque ou le service de transfert tout de suite pour bloquer ou rappeler le paiement.","Conservez les preuves : captures, reçus, numéros, liens, noms.","Signalez à la Police (19), à la Gendarmerie (177) ou sur E-Blagh.","Bloquez et signalez le compte sur la plateforme concernée.","Méfiez-vous des « agents de récupération » qui contactent les victimes ensuite : c’est une seconde arnaque."],"aid_3_s":["Déconnectez l’appareil d’Internet (Wi-Fi et données mobiles).","Désinstallez l’outil à distance et toute appli inconnue.","Depuis un autre appareil, changez vos mots de passe, en commençant par e-mail et banque.","Appelez votre banque si une appli bancaire était ouverte ou si vous avez donné votre carte.","Lancez une analyse de sécurité ou réinitialisez l’appareil en cas de doute.","Faites vérifier par un professionnel (VYROXX peut vous aider)."],"aid_4_s":["Ne payez pas et ne répondez pas. Payer n’amène que d’autres demandes.","Ne supprimez pas la conversation : gardez captures, liens, pseudos et numéros.","Bloquez le compte, puis renforcez vos paramètres de confidentialité et mots de passe.","Signalez à la plateforme et à la Police (19) ou sur E-Blagh.","Si un mineur est concerné, appelez la protection de l’enfance (2511).","Ce n’est pas votre faute. Parlez-en à une personne de confiance."]},"es":{"title":"VYROXX Lens | Detector de estafas","desc":"Pega un mensaje, enlace u oferta sospechosos y Lens muestra las señales de alerta, el tipo de estafa y qué hacer. Gratis, privado y en tu dispositivo.","back":"Inicio","eyebrow":"ESCUDO ANTIESTAFAS","tag":"Detecta la estafa antes de que te detecte a ti.","lead":"¿Un mensaje raro, un enlace, una oferta de empleo o una llamada «urgente»? Pégalo aquí. Lens lo lee como un investigador: detecta las presiones, revisa los enlaces, identifica el tipo de estafa y te dice qué hacer. Todo ocurre en tu dispositivo: no se sube nada.","chip1":"En tu dispositivo","chip2":"No se sube nada","chip3":"Gratis","cta1":"Analizar un mensaje","cta2":"Estafas comunes","g1t":"Detente","g1d":"El estafador quiere que te apures. Frena.","g2t":"Verifica","g2d":"Llama al número real del sitio oficial.","g3t":"No pagues primero","g3d":"Los empleos, premios y préstamos reales no piden pagos por adelantado.","g4t":"Denuncia","g4d":"Avisa a las autoridades y a tu entorno.","an_h":"Pega cualquier cosa sospechosa","an_p":"SMS, WhatsApp, correo, enlace, oferta de empleo, guion de llamada, mensaje privado… en árabe, francés, inglés o español.","ph":"Pega aquí el mensaje o el enlace…","an_btn":"Analizar con Lens","an_clear":"Borrar","an_ex":"Prueba un ejemplo:","ex1n":"Alerta bancaria","ex2n":"Premio","ex3n":"Número nuevo","ex4n":"Oferta de empleo","ex1":"URGENTE: su cuenta bancaria será suspendida en 24 horas. Verifique su identidad ahora y envíe el código de verificación recibido: http://bank-secure-login.xyz/verify","ex2":"¡Felicidades! Has ganado 50.000 MAD en nuestro sorteo semanal. Para reclamar tu premio, paga una pequeña tasa de envío en una agencia de transferencias y escríbenos por WhatsApp. No se lo digas a nadie.","ex3":"Hola mamá, este es mi nuevo número, se me rompió el teléfono. Guárdalo. Necesito tu ayuda urgente, ¿puedes enviarme 3000 MAD hoy? Te explico luego.","ex4":"¡Contratamos! Trabaja desde casa y gana 800 MAD al día, sin experiencia. Visa de trabajo a Canadá disponible. Paga 1.500 MAD de gastos de inscripción para empezar. Escríbenos por Telegram.","st1":"Leyendo el mensaje…","st2":"Buscando presiones…","st3":"Revisando enlaces y números…","st4":"Preparando el veredicto…","pv":"El análisis se hace solo en tu navegador. Tu texto nunca sale de tu dispositivo.","empty":"Pega primero un texto o un enlace.","res_risk":"Nivel de riesgo","lv0":"Sin señales fuertes","lv1":"Precaución","lv2":"Sospechoso","lv3":"Estafa muy probable","lv0d":"Lens no encontró señales claras. Eso no prueba que sea seguro: si hay dinero, códigos o datos personales, verifica por un canal oficial.","lv1d":"Algunas señales de alerta. No hagas clic, pagues ni compartas nada hasta verificar con el remitente real.","lv2d":"Varios trucos clásicos de estafa juntos. Trátalo como una estafa hasta que se demuestre lo contrario.","lv3d":"Esto encaja con cómo funcionan las estafas. No respondas, no hagas clic, no pagues. Bloquea y denuncia.","res_type":"Se parece a","res_more":"Ver cómo funciona esta estafa","res_flags":"Señales de alerta detectadas","res_msg":"Tu mensaje, resaltado","res_links":"Enlaces encontrados","res_nums":"Números encontrados","nums_tip":"Nunca llames al número del mensaje. Usa el del sitio oficial.","link_ok":"Nada evidentemente raro en la propia dirección","res_next":"Qué hacer ahora","nx_low":["Si hay dinero, códigos o datos personales, verifica por un canal oficial.","Nunca compartas un código de verificación ni una contraseña.","Si dudas, pregunta a alguien de confianza antes de actuar."],"nx_hi":["No hagas clic en ningún enlace ni respondas.","No envíes dinero, códigos, contraseñas ni fotos del documento.","Bloquea al remitente y denuncia la cuenta en la app.","Denuncia a las autoridades y avisa a tu entorno."],"res_copy":"Copiar resumen","copied":"Copiado ✓","res_eb":"Denunciar en E-Blagh","res_help":"Pedir ayuda a VYROXX","res_aid":"Ya caí en la trampa","disc":"Lens es un asistente automático basado en patrones de estafa conocidos. Puede fallar o dar falsas alarmas. No sustituye tu criterio ni una verificación oficial.","sv1":"Leve","sv2":"Medio","sv3":"Grave","lk_short":"Enlace acortado: oculta el destino real.","lk_ip":"Usa una dirección IP en bruto en lugar de un nombre real.","lk_puny":"Caracteres engañosos en el nombre (punycode).","lk_tld":"Extensión barata muy usada en estafas (.xyz, .top…).","lk_look":"Contiene un nombre conocido pero no es su dirección oficial.","lk_sub":"Demasiados subdominios o guiones: disfraz común.","lk_kw":"Palabras como login, verify o claim en la dirección.","lk_at":"Contiene «@», que puede ocultar el sitio real.","lk_http":"Sin cifrar (http).","pb_h":"Las estafas que debes conocer","pb_p":"Nueve patrones detrás de casi todo el fraude online. Apréndelos una vez y los verás en todas partes.","pb_do":"Qué hacer","pb_try":"Pruébalo en Lens","aid_h":"Ya caí: primeros auxilios","aid_p":"Mantén la calma. La rapidez importa, pero tiene solución. Elige lo que pasó y marca cada paso. Tu progreso se queda en este dispositivo.","aid_1":"Compartí una contraseña o un código","aid_2":"Envié dinero","aid_3":"Di acceso remoto o instalé una app","aid_4":"Me están chantajeando","aid_prog":"{a} de {b} pasos hechos","aid_reset":"Reiniciar","aid_done":"Todo hecho. Bien por actuar rápido.","em_h":"Contactos de emergencia","em_19":"Policía 19","em_177":"Gendarmería 177","em_2511":"Protección infantil 2511","em_eb":"E-Blagh (DGSN)","help_h":"¿Necesitas ayuda técnica?","help_p":"VYROXX puede asegurar tus cuentas y limpiar tus dispositivos, en Fez o a distancia.","help_b":"Envía tu problema","cta_h":"¿Dudas? No adivines.","cta_p":"Envíanos lo que recibiste o pídenos revisar tus cuentas y dispositivos. Respondemos rápido.","cta_b1":"Preguntar a VYROXX","cta_b2":"Denunciar contenido peligroso","foot":"VYROXX IT SERVICES · Tu tecnología, nuestra responsabilidad","cta2_h":"¿Viste contenido peligroso en Internet?","cta2_p":"Terrorismo, amenazas, violencia contra menores, chantaje: denúncialo, revisamos cada denuncia con seriedad.","legal":"Aviso legal y privacidad","r_urg_t":"Presión y urgencia","r_urg_d":"El estafador te apura para que no pienses ni verifiques.","r_thr_t":"Amenazas o sanciones","r_thr_d":"Falsas multas o amenazas judiciales para asustarte y que pagues.","r_cred_t":"Pide códigos, contraseñas o datos de tarjeta","r_cred_d":"Ningún banco ni empresa real te pide un código, contraseña o datos de tarjeta.","r_prize_t":"Premio o lotería «has ganado»","r_prize_d":"No puedes ganar un sorteo en el que no participaste.","r_windfall_t":"Mucho dinero caído del cielo","r_windfall_d":"Herencias, fondos bloqueados y millones: el cebo clásico del pago por adelantado.","r_job_t":"Empleo, visa o teletrabajo demasiado fácil","r_job_d":"Falsos reclutadores prometen dinero fácil o una visa para quedarse con tus pagos y datos.","r_loan_t":"Préstamo inmediato sin requisitos","r_loan_d":"Un préstamo sin garantías que pide una tasa primero es una estafa.","r_invest_t":"Oferta de cripto, trading o inversión","r_invest_d":"Las ofertas de inversión no solicitadas son la estafa que más dinero se lleva.","r_guarantee_t":"Ganancia garantizada o «duplica tu dinero»","r_guarantee_d":"Ninguna inversión real está libre de riesgo. La garantía es un cebo.","r_fee_t":"Pide un pago por adelantado","r_fee_d":"Los empleos, premios, préstamos y paquetes reales no exigen pagos previos.","r_pay_t":"Método de pago imposible de rastrear","r_pay_d":"Tarjetas regalo, cripto y agencias de envío: el dinero no se recupera.","r_family_t":"Emergencia familiar con «número nuevo»","r_family_d":"Un familiar «con teléfono nuevo» que pide dinero es un truco muy común.","r_secret_t":"Te pide guardar el secreto","r_secret_d":"El secreto evita que tu familia y amigos te avisen.","r_chan_t":"Te empuja a WhatsApp o Telegram","r_chan_d":"Pasar a un chat privado evita las protecciones de las plataformas.","r_remote_t":"Pide acceso remoto a tu dispositivo","r_remote_d":"AnyDesk o TeamViewer permiten a un extraño ver y controlar tu pantalla y tus apps bancarias.","r_virus_t":"Alarma «tu dispositivo está infectado»","r_virus_d":"Las falsas alertas de virus sirven para venderte un falso soporte.","r_deliv_t":"Aviso de paquete o aduana","r_deliv_d":"Los falsos avisos de envío piden una pequeña tasa o tus datos de tarjeta.","r_blackmail_t":"Chantaje o amenaza con fotos íntimas","r_blackmail_d":"No pagues nunca: solo traerá más exigencias. Guarda las pruebas.","r_market_t":"Truco de comprador o vendedor online","r_market_d":"Enlaces de pago adelantado, mensajeros y cheques: el montaje típico del falso comprador.","r_brand_t":"Dice ser un banco, operador o autoridad","r_brand_d":"Los estafadores usan nombres de confianza. Verifica llamando al número oficial.","r_link_t":"Contiene un enlace","r_link_d":"Los enlaces en mensajes inesperados son la vía principal para robar cuentas.","r_linkbad_t":"Dirección de enlace sospechosa","r_linkbad_d":"La dirección tiene señales típicas de sitios falsos (ver Enlaces abajo).","r_style_t":"Estilo gritón","r_style_d":"Exceso de mayúsculas, exclamaciones o emojis es habitual en estafas masivas.","ty_phish_n":"Falso aviso de banco, operador o administración","ty_phish_h":"Un mensaje se hace pasar por tu banco, operador u organismo, avisa de un problema y te lleva a un sitio falso para robar tus accesos, tarjeta o códigos.","ty_phish_s":["No hagas clic: abre la app de tu banco o escribe la dirección tú mismo.","Nunca compartas un código, PIN o contraseña, ni con «personal».","Llama al número de tu tarjeta o del sitio oficial."],"ty_prize_n":"Falso premio, lotería o herencia","ty_prize_h":"Has «ganado» o «heredado» una gran suma, pero debes pagar antes tasas, impuestos o envío. El premio no existe.","ty_prize_s":["No puedes ganar un concurso en el que no participaste. Ignóralo.","Nunca pagues para recibir dinero.","Bloquea al remitente y denuncia la cuenta."],"ty_job_n":"Falsa oferta de empleo, visa o préstamo","ty_job_h":"Un empleo tentador en el extranjero, teletrabajo fácil o un préstamo inmediato, pero antes debes pagar una tasa, comprar un kit o enviar tu documento de identidad.","ty_job_s":["Un empleador o prestamista real nunca cobra por contratarte o aprobarte.","Verifica la empresa en su sitio oficial, no por el mensaje.","Nunca envíes fotos del documento ni datos bancarios a un reclutador no verificado."],"ty_invest_n":"Cripto, trading o «ganancia garantizada»","ty_invest_h":"Un «asesor» amable muestra ganancias falsas en una plataforma falsa, te deja retirar un poco y luego te empuja a invertir más hasta que no puedes retirar.","ty_invest_s":["Ninguna inversión real garantiza ganancias. Aléjate.","Usa solo plataformas autorizadas que hayas encontrado tú.","No instales apps ni envíes cripto porque alguien te lo pida."],"ty_family_n":"Emergencia familiar con «número nuevo»","ty_family_h":"Alguien escribe «Hola mamá/papá, este es mi número nuevo» y pronto pide dinero urgente. Es un extraño con una foto robada.","ty_family_s":["Llama a tu familiar a su número antiguo o pregunta a alguien cercano.","Haz una pregunta que solo la persona real sepa responder.","No envíes dinero antes de verificar por voz o videollamada."],"ty_delivery_n":"Falso paquete o tasa de aduana","ty_delivery_h":"Un SMS dice que tu paquete está retenido y pide una pequeña tasa con un enlace. La página roba los datos de tu tarjeta.","ty_delivery_s":["Comprueba el seguimiento en la web real del transportista.","Nunca pagues una «tasa» desde un enlace recibido.","Si pagaste con tarjeta, llama a tu banco para bloquearla."],"ty_support_n":"Falso soporte técnico","ty_support_h":"Una ventana o un llamante dice que tu dispositivo está hackeado y pide instalar una herramienta remota; luego vacía tu cuenta bancaria.","ty_support_s":["Cuelga. El soporte real nunca te llama primero.","Nunca instales una herramienta de control remoto para un extraño.","¿Ya lo hiciste? Desconecta Internet y sigue los primeros auxilios de abajo."],"ty_blackmail_n":"Chantaje y amenazas con fotos íntimas","ty_blackmail_h":"Alguien amenaza con publicar fotos o vídeos privados (reales o falsos) si no pagas. Pagar solo trae más exigencias.","ty_blackmail_s":["No pagues ni negocies. Bloquea la cuenta.","Guarda capturas, enlaces y números como pruebas.","Denuncia. Tú eres la víctima, no el culpable."],"ty_market_n":"Falso comprador o vendedor online","ty_market_h":"Un «comprador» quiere pagar por adelantado con un enlace o mensajero especial, o un «vendedor» pide un depósito. El enlace roba tu tarjeta o la mercancía nunca llega.","ty_market_s":["Quedad en persona o usa el pago de la propia plataforma.","Nunca abras un enlace de pago enviado por la otra parte.","No pagues un depósito por algo que no has visto."],"aid_1_s":["Cambia la contraseña ahora, desde un dispositivo de confianza.","Cierra sesión en todos los demás dispositivos.","Activa la verificación en dos pasos (mejor con app autenticadora).","Cambia esa contraseña en todos los sitios donde la usabas.","Comprueba que el correo y teléfono de recuperación y las reglas de reenvío no cambiaron.","Avisa a tus contactos si la cuenta se usó para escribirles."],"aid_2_s":["Deja de enviar dinero, prometan lo que prometan.","Llama ya a tu banco o servicio de envío para bloquear o recuperar el pago.","Guarda las pruebas: capturas, recibos, números, enlaces, nombres.","Denuncia a la Policía (19), la Gendarmería (177) o E-Blagh.","Bloquea y denuncia la cuenta en la plataforma donde ocurrió.","Cuidado con los «agentes de recuperación» que contactan a las víctimas después: es una segunda estafa."],"aid_3_s":["Desconecta el dispositivo de Internet (Wi-Fi y datos móviles).","Desinstala la herramienta remota y cualquier app que no reconozcas.","Desde otro dispositivo, cambia tus contraseñas, empezando por correo y banca.","Llama a tu banco si había una app bancaria abierta o diste datos de tarjeta.","Haz un análisis de seguridad o restablece el dispositivo si dudas.","Pide a un profesional que lo revise (VYROXX puede ayudarte)."],"aid_4_s":["No pagues ni respondas. Pagar solo trae más exigencias.","No borres el chat: guarda capturas, enlaces, usuarios y números.","Bloquea la cuenta y refuerza tu privacidad y contraseñas.","Denuncia a la plataforma y a la Policía (19) o E-Blagh.","Si hay un menor, llama a protección de la infancia (2511).","No es tu culpa. Habla con alguien de confianza."]}};
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var root=document.documentElement;
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+var lang="en",lastRes=null;
+function tr(k){var t=T[lang];return(t&&t[k]!==undefined)?t[k]:T.en[k]}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* ---- normalization with index map ---- */
+function normMap(src){
+  var out=[],map=[];
+  for(var i=0;i<src.length;i++){
+    var d=src[i].normalize("NFD");
+    for(var j=0;j<d.length;j++){
+      var ch=d[j],code=ch.charCodeAt(0);
+      if((code>=0x300&&code<=0x36f)||(code>=0x64b&&code<=0x65f)||code===0x670||code===0x640)continue;
+      if(code>=0x660&&code<=0x669)ch=String(code-0x660);
+      else if(code>=0x6f0&&code<=0x6f9)ch=String(code-0x6f0);
+      else{
+        ch=ch.toLowerCase();if(ch.length>1)ch=ch[0];
+        if(ch==="ى")ch="ي";else if(ch==="ة")ch="ه";else if(ch==="ؤ")ch="و";else if(ch==="ئ")ch="ي";else if(ch==="أ"||ch==="إ"||ch==="آ")ch="ا";
+      }
+      out.push(ch);map.push(i);
+    }
+  }
+  return{s:out.join(""),map:map};
+}
+function N(s){return normMap(s).s}
+function wb(r){return new RegExp("(?<![a-z0-9])(?:"+N(r.source)+")(?![a-z0-9])","g")}
+function rx(r){return new RegExp(N(r.source),"g")}
+/* ---- rules ---- */
+var RULES=[
+{id:"urg",w:10,res:[wb(/urgen[a-z]*|immediately|immediatement|inmediatamente|right now|asap|within \d+ ?(h|hours?|heures?|horas?)|sous \d+ ?h|en \d+ ?horas|final (notice|warning|reminder)|last (warning|chance|reminder)|dernier (avertissement|rappel|delai|avis)|ultimo (aviso|dia)|act now|expires? (today|soon|in)|limited time|offre limitee|oferta limitada|dans les plus brefs delais|will be (suspended|blocked|closed|terminated|deleted|cancelled)|sera (suspendu|bloque|ferme|desactive|supprime)|sera(n)? (suspendid|bloquead|cancelad)|suspendu|suspended|suspendid[oa]/),rx(/عاجل|فورا|حالا|على الفور|في اسرع وقت|اخر (تحذير|انذار|فرصه|مهله|موعد)|خلال \d+ ?ساع|خلال ساعات|قبل (انتهاء|فوات)|سيتم (ايقاف|تجميد|حظر|تعطيل|الغاء|حذف|اغلاق)|تم (تعليق|ايقاف|تجميد|تقييد) (حسابك|بطاقتك|خدمتك)/)]},
+{id:"thr",w:12,res:[wb(/amende|fine of|penalty|arrest(ed|ation)?|warrant|mandat d|convocation|poursuites|legal action|lawsuit|court|tribunal|huissier|saisie|seizure|police|gendarmerie|interpol|multa|embargo|demanda judicial|policia|guardia civil/),rx(/غرامه|مخالفه|محضر|استدعاء|مذكره (توقيف|احضار)|دعوي قضائيه|المحكمه|النيابه|الشرطه|الدرك|الانتربول|سجن|اعتقال|ملاحقه قانونيه/)]},
+{id:"cred",w:22,res:[wb(/password|passcode|pin code|pin|verification code|security code|confirmation code|one[- ]time (code|password)|otp|cvv|cvc|card (number|details|info)|bank details|login (details|credentials)|credentials|mot de passe|code (de )?(verification|confirmation|securite|sms|recu)|numero de carte|coordonnees bancaires|identifiants|contrasena|codigo de (verificacion|seguridad|confirmacion)|numero de tarjeta|datos bancarios|verif(y|ier|icar|ique|ica) (your|votre|vos|tu|tus|su|sus)[a-z ]{0,20}(account|identity|details|compte|identite|cuenta|identidad|datos|informations)|confirm(er|ez|a|e)? (your|votre|tu|su)[a-z ]{0,15}(account|identity|compte|identite|cuenta|identidad)|update (your )?(billing|payment|account|details|information)|mettre a jour (vos|votre)[a-z ]{0,20}(informations|donnees|compte|carte)|actualiza(r)? (tus|tu|su|sus)[a-z ]{0,15}(datos|cuenta|tarjeta)/),rx(/رمز (التحقق|التاكيد|الامان|الدخول)|كلمه (المرور|السر)|الرقم السري|رقم (البطاقه|الحساب)|بيانات (البطاقه|الحساب|البنك|الدخول)|كود (التحقق|التفعيل)|(ارسل|ادخل|زودنا|شارك|اعطني|اعطنا|اكتب|اكد|تاكيد|تحديث) [^.\n]{0,25}(رمز|كود|كلمه|الرقم السري|بيانات|معلومات|هويتك|حسابك)/)]},
+{id:"prize",w:14,res:[wb(/congratulations|felicitations|felicidades|you('ve| have) (just )?won|vous avez gagne|has ganado|winner|gagnant|ganador|lottery|loterie|loteria|jackpot|prizes?|giveaway|tirage au sort|sorteo|premios?|you (have been|were|are) selected|vous avez ete (selectionne|choisi)|has sido (seleccionad|elegid)|claim your|reclama tu|reclamez/),rx(/مبروك|تهانينا|ربحت|فزت|لقد فزت|جائزه|في سحبنا|سحب (اسبوعي|شهري|يومي|كبير)|قرعه|يانصيب|هديه (مجانيه|قيمه)|تم اختيارك|الفائز/)]},
+{id:"windfall",w:12,res:[wb(/inheritance|heritage|heritier|herencia|heredero|unclaimed|fonds (non reclames|bloques)|dormant account|compte (dormant|inactif)|deceased|late (father|husband|client)|defunt|fallecido|millions?|millones|barrister|next of kin|beneficiary|beneficiaire|beneficiario/),rx(/ميراث|تركه|وريث|ارث|مليون|مليار|المرحوم|المتوفي|حساب مجمد|مستفيد/)]},
+{id:"job",w:12,res:[wb(/recrutement|offre d.?emploi|nous recrutons|we are hiring|hiring|job offer|vacancy|work from home|remote job|teletravail|travail a domicile|emploi a domicile|travaillez (depuis|de chez)|depuis chez vous|trabajo desde casa|trabaja desde casa|oferta de (trabajo|empleo)|contratamos|contrato de trabajo|contrat de travail|work (permit|visa)|visa (de travail|offer|to|pour|para|available|disponible)|permis de travail|visado de trabajo|carte de sejour|canada|australia|australie|dubai|qatar|emirats|golfe|gulf|monthly salary|salaire (eleve|mensuel)|no experience|sans experience|sin experiencia|earn [a-z0-9 ,.]{0,20} (per|a) (day|week|month|hour)|gagnez [a-z0-9 ,.]{0,20}par (jour|semaine|mois)|gana [a-z0-9 ,.]{0,20}al dia/),rx(/وظيفه|توظيف|نوظف|فرصه عمل|عمل (من|عن) (البيت|المنزل|بعد)|اعمل من البيت|عقد عمل|تاشيره|فيزا|هجره|كندا|استراليا|دبي|قطر|السعوديه|الخليج|راتب (شهري|مرتفع|عالي|مغري)|عمل (جزئي|اضافي)|بدون خبره|اربح [^.\n]{0,20}(يوميا|اسبوعيا|شهريا)/)]},
+{id:"loan",w:8,res:[wb(/loan|pret (immediat|rapide|sans|personnel)|credit (rapide|sans)|prestamo|credito (rapido|inmediato)|sans (garantie|justificatif)|sin (aval|garantia)|no (credit check|collateral)/),rx(/قرض|تمويل (فوري|سريع)|بدون (ضمان|كفيل|فوائد)/)]},
+{id:"invest",w:8,res:[wb(/bitcoin|btc|ethereum|usdt|crypto(currency|monnaie|moneda)?s?|forex|trading|trader|binance|nft|broker|investment|investissement|inversion|dividends?|rendement|rentabilite|rentabilidad|profits?|benefices?|ganancias|passive income|revenu passif|ingresos pasivos/),rx(/استثمار|بيتكوين|عملات رقميه|عمله رقميه|كريبتو|فوركس|تداول|منصه (استثمار|تداول)|ارباح|عائد|دخل (سلبي|اضافي|يومي)|محفظه رقميه/)]},
+{id:"guarantee",w:10,res:[wb(/guaranteed|garanti(e|s|es)?|garantizad[oa]s?|risk[- ]free|sans risque|sin riesgo|double your|doublez|duplica|multiply your|quick profits?|gains? rapides?|ganancias rapidas|easy money|argent facile|dinero facil/),rx(/مضمون|ضمان الربح|بدون مخاطر|بدون خساره|ضاعف|مضاعفه|اضعاف|ربح سريع|ربح يومي|ارباح يوميه|مال سهل|بدون راس مال/)]},
+{id:"fee",w:16,res:[wb(/(fee|fees|frais|tasa|tasas|gastos|charges?) [a-z ’'-]{0,20}(dossier|inscription|traitement|livraison|douane|registration|processing|customs|delivery|handling|shipping|envio|aduana|gestion|admin|insurance|assurance|seguro|activation|deblocage|release|unlock)|(dossier|inscription|traitement|livraison|douane|registration|processing|customs|delivery|handling|shipping|envio|aduana|gestion|activation|admin(istration)?) (fee|fees|frais|tasa|tasas|gastos)|pay(er|ez)? (a |the |des |les |some )?(small |petits? )?(fee|frais|fees)|pag(a|ar|ue) (una )?(pequena )?tasa|tasa de (envio|aduana|gestion)|small fee|petits? frais|gastos de (inscripcion|envio|gestion)/),rx(/رسوم (التسجيل|الملف|الشحن|الجمارك|التوصيل|التحويل|اداريه|تامين|فك|بسيطه|رمزيه)|مصاريف (الملف|الشحن|التوصيل|الجمارك|التسجيل|الاداره)|دفع (مبلغ|رسوم)|تامين (الملف|استرداد)|ادفع رسوم/)]},
+{id:"pay",w:14,res:[wb(/gift ?cards?|itunes|google play|steam|paysafe(card)?|cartes? cadeau|tarjetas? regalo|western union|moneygram|ria money|remitly|wafacash|cash ?plus|wafa cash|crypto wallet|wallet address|binance pay|usdt|bitcoin|btc|bank transfer|send (me|the|us) (some )?(money|funds)|envoyer? (moi )?(de l.?argent|la somme|le montant)|envoyez? (moi )?(de l.?argent|la somme|le montant)|envia(r|me)? (el |me )?(dinero|pago)|enviame|cash transfer|transfer agency|agence de transfert|agencia de (transferencias|envios)|virement (immediat|urgent)|peux-tu m.?envoyer|can you send me|could you send me|puedes enviarme/),rx(/بطاقه (هديه|هدايا|شحن|رصيد)|شحن رصيد|رصيد (هاتف|الهاتف)|تحويل (اموال|مبلغ|الي|فوري|عاجل)|وكاله تحويل|ارسل (لي )?(مبلغ|المال|فلوس|الفلوس|المبلغ)|حول (لي|الي)|هل (تحول|ترسل)(ين)? لي|محفظه (رقميه|بيتكوين)|ويسترن|موني ?جرام|وافا ?كاش|كاش ?بلوس/)]},
+{id:"family",w:16,res:[wb(/nouveau numero|new number|nuevo numero|numero jdid|nmra jdida|raqm jdid|ancien (numero|telephone|portable)|old (phone|number)|telefono (viejo|anterior|roto)|perdu mon (telephone|portable|tel)|casse mon (telephone|portable)|lost my (phone|sim)|my phone (broke|is broken|was stolen)|se me (rompio|perdio|cayo)|mon telephone est (casse|perdu)|c.?est (moi|ton fils|ta fille)|soy yo/),rx(/رقمي الجديد|رقم جديد|هاتفي القديم|تلفوني القديم|انكسر هاتفي|تعطل هاتفي|ضاع هاتفي|انا (ابنك|ابنتك|اخوك)/)]},
+{id:"secret",w:8,res:[wb(/don.?t tell|do not tell|keep (this|it) (secret|private|between us)|confidential|between us|ne (le )?dis(ez)? (a personne|rien)|reste entre nous|secret absolu|strictement confidentiel|no (se lo )?(digas|cuentes)|entre nosotros|tell no one|n.?en parlez a personne|no se lo digas a nadie/),rx(/لا تخبر|لا تقل لاحد|لا تعلم احدا|سري (للغايه|جدا)|بيننا (فقط)?|ابقي(ه)? (الامر )?سري|لا تشارك(ه)? مع/)]},
+{id:"chan",w:10,res:[wb(/(contact|contactez|ecris|ecrivez|ecrire|message|write|text|add|chat|escribe|escribeme|escribenos|rejoins|join|rejoignez|unete)[a-z ’'-]{0,25}(whatsapp|telegram|signal)/),rx(/(تواصل|راسل|كلم|ضيف|انضم|اضف|ابعث)[^.\n]{0,25}(واتس ?اب|تيليجرام|تيليغرام|تلغرام|تلجرام)/)]},
+{id:"remote",w:16,res:[wb(/anydesk|teamviewer|ultraviewer|rustdesk|quick ?support|supremo|ammyy|remote (access|control|support|desktop)|prise en main|acces a distance|acceso remoto|control remoto|escritorio remoto/),rx(/التحكم عن بعد|الوصول عن بعد|برنامج (التحكم|الدعم)/)]},
+{id:"virus",w:10,res:[wb(/virus|malware|trojan|infecte|infected|infectad[oa]|hacked|pirate|hackead[oa]|compromised|compromis|microsoft support|apple support|support technique|technical support|soporte tecnico/),rx(/جهازك (مصاب|مخترق|معرض)|تم اختراق|فيروس|اختراق|دعم (فني|مايكروسوفت)/)]},
+{id:"deliv",w:5,res:[wb(/colis|livraison|delivery|parcel|package|paquete|shipment|shipping|customs|douane|aduana|dhl|aramex|chronopost|amana|ups|fedex|poste maroc|barid|tracking|suivi de colis|envio/),rx(/طرد|شحنه|توصيل|الجمارك|بريد المغرب|امانه|ارامكس|تتبع الشحنه/)]},
+{id:"blackmail",w:22,res:[wb(/(i|we) (have|recorded|hacked|saw)[a-z ]{0,40}(video|videos|photos?|webcam|camera|pictures|nude|intimate)|j.?ai (vos|tes|des) (photos|videos)|nous avons (vos|tes) (photos|videos)|sinon je (publie|diffuse|envoie)|i will (publish|expose|share|leak)|tengo (tus|sus) (fotos|videos)|sextortion|extortion|chantage|blackmail|your (webcam|camera)/),rx(/ابتزاز|فضيحه|صورك|صور(ك|ها) (الخاصه|الحساسه)|فيديو(هات)? (خاص|لك|لكم)|سانشر|سافضحك|ساقوم بنشر|ساعمم|سارسل (الصور|الفيديو)/)]},
+{id:"market",w:8,res:[wb(/avito|ouedkniss|jumia|marketplace|leboncoin|olx|ebay|vinted|wallapop|craigslist|(my|mon|ma) (agent|courier|transporteur|shipper)|pay(ment)? (in advance|d.?avance|upfront)|paiement (d.?avance|securise)|lien de paiement|payment link|overpa(y|id|yment)|trop[- ]?percu|pago (por adelantado|anticipado)|i will send (you )?(a )?(check|cheque)|je vous envoie un cheque|enlace de pago/),rx(/ارسل (لك )?(شيك|حواله)|(مندوب|ناقل|شركه شحن) (سياتي|سيستلم|سيحضر)|دفع (مقدم|مسبق|مقدما)|رابط (دفع|الدفع)|عربون/)]},
+{id:"brand",w:6,cond:true,res:[wb(/cih|attijari(wafa)?|bmce|bank of africa|bankofafrica|barid ?bank|al barid|credit agricole|societe generale|inwi|maroc telecom|orange|cnss|dgi|impots|tresor|tgr|ancfcc|dgsn|amazon|paypal|netflix|facebook|instagram|binance|dhl|aramex|microsoft|apple|jumia|marjane|your bank|votre banque|su banco|tu banco|bank account|compte bancaire|cuenta bancaria/),rx(/البنك|بنكك|بنكي|اتصالات المغرب|انوي|اورنج|الضمان الاجتماعي|الصندوق الوطني|الضرائب|المديريه العامه|الخزينه|بريد المغرب|فيسبوك|امازون|باي ?بال|نتفليكس/)]}
+];
+var KIN=/(mom|mum|maman|mama|dad|papa|papi|hermano|frere|sister|soeur|hermana|ماما|بابا|امي|ابي|اخي|اختي)/;
+var KINN=new RegExp(N(KIN.source));
+/* ---- link analysis ---- */
+var SHORT={"bit.ly":1,"tinyurl.com":1,"t.co":1,"cutt.ly":1,"is.gd":1,"rb.gy":1,"shorturl.at":1,"ow.ly":1,"buff.ly":1,"rebrand.ly":1,"tiny.cc":1,"s.id":1,"lnkd.in":1,"goo.gl":1,"v.gd":1,"bl.ink":1,"t.ly":1,"wa.link":1};
+var BADTLD={xyz:1,top:1,click:1,link:1,site:1,online:1,shop:1,live:1,vip:1,icu:1,cc:1,tk:1,ml:1,ga:1,cf:1,gq:1,ru:1,buzz:1,cyou:1,rest:1,sbs:1,cfd:1};
+var SLD={co:1,com:1,gov:1,org:1,net:1,ac:1,edu:1};
+var BR=[["paypal",["paypal"]],["amazon",["amazon"]],["facebook",["facebook","fb"]],["instagram",["instagram"]],["whatsapp",["whatsapp"]],["netflix",["netflix"]],["apple",["apple","icloud"]],["microsoft",["microsoft","live","office","outlook"]],["google",["google","goo"]],["binance",["binance"]],["dhl",["dhl"]],["aramex",["aramex"]],["inwi",["inwi"]],["maroctelecom",["iam","maroctelecom"]],["orange",["orange"]],["cnss",["cnss"]],["cih",["cihbank","cih"]],["attijari",["attijariwafabank","attijariwafa","attijari"]],["bmce",["bmcebank","bmce","bankofafrica"]],["bankofafrica",["bankofafrica","bmcebank"]],["albarid",["albaridbank"]],["poste",["poste"]]];
+var ALLOW=/^(googleusercontent|googleapis|googlevideo|googleadservices|googlesyndication|googletagmanager|gstatic|ggpht|amazonaws|amazonpay|microsoftonline|microsoftstore|fbcdn|cdninstagram|fbsbx)$/;
+var LW={short:14,ip:18,puny:16,tld:10,look:22,sub:8,kw:6,at:14,http:5};
+var LINKRE=/(?:https?:\/\/|www\.)[^\s<>"'،؛)\]]+|(?<![@\w.-])(?:[a-z0-9-]+\.)+(?:com|net|org|ma|info|xyz|top|click|link|site|online|shop|live|vip|icu|cc|tk|ml|ga|cf|gq|ru|biz|co|me|ly|app|page|buzz|cyou|rest|sbs|cfd|dev|io)(?:\/[^\s<>"'،؛)\]]*)?(?![a-z0-9@])/gi;
+function analyzeLink(raw){
+  var u=raw.replace(/[.,;:!?)"'»]+$/,""),hasScheme=/^https?:\/\//i.test(u),flags=[],host="",url;
+  try{url=new URL(hasScheme?u:"http://"+u);host=url.hostname.toLowerCase()}catch(e){return{raw:u,host:u,flags:[],score:0}}
+  var labels=host.split("."),tld=labels[labels.length-1],reg,label;
+  if(tld.length===2&&SLD[labels[labels.length-2]]&&labels.length>=3){label=labels[labels.length-3];reg=labels.slice(-3).join(".")}
+  else{label=labels[labels.length-2]||host;reg=labels.slice(-2).join(".")}
+  if(SHORT[reg])flags.push("short");
+  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||host.indexOf(":")>-1)flags.push("ip");
+  if(host.indexOf("xn--")>-1)flags.push("puny");
+  if(BADTLD[tld])flags.push("tld");
+  var bi=-1;
+  for(var i=0;i<BR.length;i++){if(new RegExp("(^|[^a-z0-9])"+BR[i][0]).test(host)){bi=i;break}}
+  if(bi>-1&&BR[bi][1].indexOf(label)<0&&!ALLOW.test(label))flags.push("look");
+  if(labels.length>=5||(host.match(/-/g)||[]).length>=3)flags.push("sub");
+  var hay=(host+url.pathname).toLowerCase();
+  if(/(login|log-in|signin|sign-in|verify|verif|secure|account|update|confirm|wallet|bonus|claim|gift|reward|otp|auth|billing|payment|suspend|unlock|recover)/.test(hay)&&flags.indexOf("look")<0)flags.push("kw");
+  if(hasScheme&&/^https?:\/\/[^\/]*@/i.test(u))flags.push("at");
+  if(hasScheme&&url.protocol==="http:")flags.push("http");
+  var sc=0;flags.forEach(function(f){sc+=LW[f]});
+  return{raw:u,host:host,reg:reg,flags:flags,score:sc};
+}
+/* ---- types ---- */
+var TYPES=[["phish",{cred:1,brand:1,thr:1,urg:1,linkbad:1,link:1}],["prize",{prize:1.2,windfall:1,fee:1,cred:1}],["job",{job:1.2,loan:1,fee:1,chan:1}],["invest",{invest:1.2,guarantee:1,chan:1,pay:1}],["family",{family:1.3,pay:1,secret:1}],["delivery",{deliv:1.2,fee:1,link:1,brand:1}],["support",{remote:1.3,virus:1.2}],["blackmail",{blackmail:1.5,pay:1}],["market",{market:1.3,pay:1,chan:1,link:1}]];
+var ICONS={urg:"⏱️",thr:"⚖️",cred:"🔑",prize:"🎁",windfall:"💰",job:"💼",loan:"🏦",invest:"📈",guarantee:"🎯",fee:"💸",pay:"🧾",family:"👪",secret:"🤫",chan:"💬",remote:"🖥️",virus:"🦠",deliv:"📦",blackmail:"🕵️",market:"🛒",brand:"🏛️",link:"🔗",linkbad:"🕸️",style:"📢"};
+var TICON={phish:"🎣",prize:"🎁",job:"💼",invest:"📈",family:"👨‍👩‍👧",delivery:"📦",support:"🖥️",blackmail:"🕵️",market:"🛒"};
+/* ---- analysis ---- */
+function analyze(raw){
+  var nm=normMap(raw),s=nm.s,map=nm.map,hits={},ranges=[];
+  function add(id,w,a,b,dang){ranges.push({a:a,b:b,id:id,d:dang})}
+  RULES.forEach(function(r){
+    var ms=[];
+    r.res.forEach(function(re){re.lastIndex=0;var m,c=0;while((m=re.exec(s))&&c<8){if(!m[0].length){re.lastIndex++;continue}ms.push({a:map[m.index],b:map[m.index+m[0].length-1]+1});c++}});
+    if(ms.length)hits[r.id]={w:r.w,ms:ms};
+  });
+  if(hits.family&&KINN.test(s))hits.family.w+=4;
+  var links=[],m;LINKRE.lastIndex=0;
+  while((m=LINKRE.exec(raw))){
+    var li=analyzeLink(m[0]);li.a=m.index;li.b=m.index+li.raw.length;links.push(li);
+    if(links.length>=6)break;
+  }
+  if(links.length){
+    hits.link={w:6,ms:links.map(function(l){return{a:l.a,b:l.b}})};
+    var mx=0;links.forEach(function(l){if(l.score>mx)mx=l.score});
+    if(mx>=10)hits.linkbad={w:Math.min(30,mx),ms:[]};
+  }
+  if(hits.brand&&!(hits.urg||hits.thr||hits.cred||hits.fee||hits.pay||hits.virus||links.some(function(l){return l.flags.length})))delete hits.brand;
+  var letters=raw.replace(/[^A-Za-z]/g,""),upper=raw.replace(/[^A-Z]/g,""),emo=(raw.match(/\p{Extended_Pictographic}/gu)||[]).length;
+  if((letters.length>=15&&upper.length/letters.length>.45)||/!{3,}/.test(raw)||emo>=5)hits.style={w:4,ms:[]};
+  var total=0;Object.keys(hits).forEach(function(k){total+=hits[k].w});
+  var H=function(k){return!!hits[k]};
+  if(H("urg")&&H("cred"))total+=12;
+  if(H("thr")&&H("pay"))total+=10;
+  if(H("prize")&&(H("fee")||H("cred")))total+=12;
+  if(H("job")&&H("fee"))total+=14;
+  if(H("invest")&&H("guarantee"))total+=10;
+  if(H("link")&&H("urg"))total+=6;
+  if(H("family")&&H("pay"))total+=14;
+  if(H("family")&&H("urg"))total+=6;
+  if(H("deliv")&&(H("fee")||H("link")))total+=8;
+  if(H("remote")&&H("virus"))total+=12;
+  if(H("blackmail")&&H("pay"))total+=10;
+  total=Math.min(100,Math.round(total));
+  var level=total>=55?3:(total>=32?2:(total>=12?1:0));
+  var best=null,bs=0;
+  TYPES.forEach(function(t){var sc=0;Object.keys(t[1]).forEach(function(k){if(hits[k])sc+=hits[k].w*t[1][k]});if(sc>bs){bs=sc;best=t[0]}});
+  if(!(bs>=30||(level>=2&&bs>=14)))best=null;
+  Object.keys(hits).forEach(function(k){hits[k].ms.forEach(function(x){ranges.push({a:x.a,b:x.b,id:k,d:hits[k].w>=14})})});
+  var nums=[],tmp=raw;
+  links.forEach(function(l){tmp=tmp.slice(0,l.a)+new Array(l.b-l.a+1).join(" ")+tmp.slice(l.b)});
+  tmp=tmp.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-0x660}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-0x6f0});
+  var nre=/(?:\+|00)?\d[\d\s().-]{7,}\d/g,nmm;
+  while((nmm=nre.exec(tmp))){var t=nmm[0].trim();if(t.replace(/\D/g,"").length>=9&&nums.indexOf(t)<0)nums.push(t);if(nums.length>=5)break}
+  return{raw:raw,score:total,level:level,type:best,hits:hits,links:links,nums:nums,ranges:ranges};
+}
+/* ---- render results ---- */
+var LVC=["var(--ok)","var(--warn)","color-mix(in srgb,var(--warn) 45%,var(--hot))","var(--hot)"];
+function sev(w){return w>=16?3:(w>=9?2:1)}
+function highlight(res){
+  var r=res.ranges.filter(function(x){return x.id!=="link"||true}).sort(function(a,b){return a.a-b.a||b.b-a.b}),out=[],pos=0;
+  var merged=[];
+  r.forEach(function(x){var l=merged[merged.length-1];if(l&&x.a<l.b){if(x.b>l.b)l.b=x.b;if(x.d)l.d=true}else merged.push({a:x.a,b:x.b,id:x.id,d:x.d})});
+  merged.forEach(function(x){
+    out.push(esc(res.raw.slice(pos,x.a)));
+    out.push('<mark class="'+(x.d?"d":"")+'" title="'+esc(tr("r_"+x.id+"_t")||"")+'">'+esc(res.raw.slice(x.a,x.b))+"</mark>");
+    pos=x.b;
+  });
+  out.push(esc(res.raw.slice(pos)));
+  return out.join("");
+}
+function linkHtml(l){
+  var host=esc(l.host),tld=l.host.split(".").pop(),shown=l.raw.length>90?l.raw.slice(0,90)+"…":l.raw;
+  var cls=l.flags.length?"":" ok",h='<div class="lk'+cls+'"><code>'+esc(shown).replace(host,"<b>"+host+"</b>")+"</code>";
+  if(l.flags.length){h+="<ul>"+l.flags.map(function(f){return"<li>"+esc(tr("lk_"+({short:"short",ip:"ip",puny:"puny",tld:"tld",look:"look",sub:"sub",kw:"kw",at:"at",http:"http"})[f]))+"</li>"}).join("")+"</ul>"}
+  else h+='<p class="okt">✓ '+esc(tr("link_ok"))+"</p>";
+  return h+"</div>";
+}
+function render(res){
+  lastRes=res;var o=$("out"),lv=res.level;
+  o.style.setProperty("--lvc",LVC[lv]);
+  var ids=Object.keys(res.hits).filter(function(k){return res.hits[k].w>0}).sort(function(a,b){return res.hits[b].w-res.hits[a].w});
+  var h='<div class="top"><div class="gauge"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="gfg" cx="60" cy="60" r="52"/></svg><div class="n"><b>'+res.score+'</b><small>/100</small></div></div>';
+  h+='<div class="verd"><div class="rk">'+esc(tr("res_risk"))+'</div><h3>'+esc(tr("lv"+lv))+'</h3><p>'+esc(tr("lv"+lv+"d"))+'</p>';
+  if(res.type)h+='<div class="tyc"><span class="ic">'+TICON[res.type]+'</span><div><small>'+esc(tr("res_type"))+'</small><b>'+esc(tr("ty_"+res.type+"_n"))+'</b></div><a href="#pb-'+res.type+'" data-pb="'+res.type+'">'+esc(tr("res_more"))+'</a></div>';
+  h+="</div></div>";
+  if(ids.length&&res.ranges.length)h+='<div class="blk"><h4>'+esc(tr("res_msg"))+'</h4><div class="msg" dir="auto">'+highlight(res)+"</div></div>";
+  if(ids.length){
+    h+='<div class="blk"><h4>'+esc(tr("res_flags"))+'</h4><div class="fls">';
+    ids.forEach(function(k,i){
+      var x=res.hits[k],q=x.ms.length?res.raw.slice(x.ms[0].a,x.ms[0].b):"";if(q.length>48)q=q.slice(0,48)+"…";
+      var s=sev(x.w);
+      h+='<div class="fl" style="--d:'+i+'"><span class="ic">'+(ICONS[k]||"⚠️")+'</span><b>'+esc(tr("r_"+k+"_t"))+'<span class="sv s'+s+'">'+esc(tr("sv"+s))+'</span></b><p>'+esc(tr("r_"+k+"_d"))+"</p>"+(q&&k!=="link"?"<q>"+esc(q)+"</q>":"")+"</div>";
+    });
+    h+="</div></div>";
+  }
+  if(res.links.length)h+='<div class="blk"><h4>'+esc(tr("res_links"))+'</h4><div class="lks">'+res.links.map(linkHtml).join("")+"</div></div>";
+  if(res.nums.length)h+='<div class="blk"><h4>'+esc(tr("res_nums"))+'</h4><div class="nums">'+res.nums.map(function(n){return"<code>"+esc(n)+"</code>"}).join("")+'</div><p class="tip">'+esc(tr("nums_tip"))+"</p></div>";
+  var steps=lv>=1?tr("nx_hi").slice():tr("nx_low").slice();
+  if(res.type&&lv>=1){var ts=tr("ty_"+res.type+"_s");if(ts)steps=ts.concat(steps.slice(-2))}
+  h+='<div class="blk"><h4>'+esc(tr("res_next"))+'</h4><ul class="nx">'+steps.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>";
+  h+='<div class="ra"><button type="button" class="btn alt sm" id="cpy">'+esc(tr("res_copy"))+'</button>';
+  if(lv>=1)h+='<a class="btn sm hot" href="https://www.e-blagh.ma" target="_blank" rel="noopener noreferrer">'+esc(tr("res_eb"))+'</a><a class="btn alt sm" href="#aid">'+esc(tr("res_aid"))+"</a>";
+  h+='<a class="btn alt sm" href="request.html">'+esc(tr("res_help"))+"</a></div>";
+  h+='<p class="disc">'+esc(tr("disc"))+"</p></div>";
+  o.hidden=false;o.innerHTML=h;
+  var fg=$("gfg");requestAnimationFrame(function(){requestAnimationFrame(function(){fg.style.strokeDashoffset=String(326.7*(1-res.score/100))})});
+  $("cpy").onclick=function(){copySummary(this)};
+  o.querySelectorAll("[data-pb]").forEach(function(a){a.onclick=function(e){e.preventDefault();var t=$("pb-"+a.getAttribute("data-pb"));if(t){t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.add("hl");setTimeout(function(){t.classList.remove("hl")},2200)}}});
+  o.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+function copySummary(btn){
+  var r=lastRes;if(!r)return;
+  var L=["VYROXX Lens: "+tr("lv"+r.level)+" ("+r.score+"/100)"];
+  if(r.type)L.push(tr("res_type")+": "+tr("ty_"+r.type+"_n"));
+  Object.keys(r.hits).forEach(function(k){L.push("• "+tr("r_"+k+"_t"))});
+  r.links.forEach(function(l){L.push("🔗 "+l.host+(l.flags.length?" ⚠":""))});
+  L.push("https://vyroxxit.github.io/lens.html");
+  var txt=L.join("\n"),done=function(){var o=btn.textContent;btn.textContent=tr("copied");setTimeout(function(){btn.textContent=tr("res_copy")},1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){});
+  else{var t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){}t.remove()}
+}
+/* ---- run ---- */
+var busy=false;
+function run(){
+  if(busy)return;
+  var v=$("inp").value.trim();$("err").textContent="";
+  if(!v){$("err").textContent=tr("empty");$("inp").focus();return}
+  busy=true;$("go").disabled=true;
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,ta=$("ta"),st=["st1","st2","st3","st4"],i=0;
+  var fin=function(){ta.classList.remove("busy");render(analyze(v));busy=false;$("go").disabled=false};
+  if(reduce){fin();return}
+  ta.classList.add("busy");$("scanTxt").textContent=tr(st[0]);
+  var iv=setInterval(function(){i++;if(i<st.length)$("scanTxt").textContent=tr(st[i]);else{clearInterval(iv);fin()}},320);
+}
+/* ---- playbook ---- */
+var PB=["phish","prize","job","invest","family","delivery","support","blackmail","market"],EXMAP={phish:1,prize:2,family:3,job:4};
+function buildPB(){
+  $("pbs").innerHTML=PB.map(function(id){
+    var s=tr("ty_"+id+"_s");
+    return'<article class="pb" id="pb-'+id+'"><div class="ic" aria-hidden="true">'+TICON[id]+'</div><h3>'+esc(tr("ty_"+id+"_n"))+"</h3><p>"+esc(tr("ty_"+id+"_h"))+'</p><h5>'+esc(tr("pb_do"))+"</h5><ul>"+s.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>"+(EXMAP[id]?'<button type="button" class="btn alt sm try" data-ex="'+EXMAP[id]+'">'+esc(tr("pb_try"))+"</button>":"")+"</article>";
+  }).join("");
+  document.querySelectorAll(".pb .try").forEach(function(b){b.onclick=function(){loadEx(b.getAttribute("data-ex"),true)}});
+}
+function loadEx(n,go){
+  $("inp").value=tr("ex"+n);$("err").textContent="";
+  if(go){$("scan").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(run,450)}
+}
+/* ---- first aid ---- */
+var aidKey="1",AIDST={};
+function loadAid(){try{AIDST=JSON.parse(load("vx-lens-aid")||"{}")}catch(e){AIDST={}}}
+function saveAid(){store("vx-lens-aid",JSON.stringify(AIDST))}
+function buildTabs(){
+  $("tabs").innerHTML=["1","2","3","4"].map(function(k){return'<button type="button" class="tab" data-k="'+k+'" aria-pressed="'+(k===aidKey)+'">'+esc(tr("aid_"+k))+"</button>"}).join("");
+  document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){aidKey=b.getAttribute("data-k");buildTabs();buildSteps()}});
+}
+function buildSteps(){
+  var st=tr("aid_"+aidKey+"_s"),done=AIDST[aidKey]||[];
+  $("steps").innerHTML=st.map(function(x,i){return'<li><label><input type="checkbox" data-i="'+i+'"'+(done[i]?" checked":"")+'><span class="bx" aria-hidden="true"></span><span>'+esc(x)+"</span></label></li>"}).join("");
+  $("steps").querySelectorAll("input").forEach(function(c){c.onchange=function(){var a=AIDST[aidKey]||[];a[+c.getAttribute("data-i")]=c.checked;AIDST[aidKey]=a;saveAid();prog()}});
+  prog();
+}
+function prog(){
+  var st=tr("aid_"+aidKey+"_s"),a=AIDST[aidKey]||[],n=0;for(var i=0;i<st.length;i++)if(a[i])n++;
+  $("pbar").style.width=(n/st.length*100)+"%";$("ptxt").textContent=tr("aid_prog").replace("{a}",n).replace("{b}",st.length);$("fin").hidden=n!==st.length;
+}
+$("rst").onclick=function(){AIDST[aidKey]=[];saveAid();buildSteps()};
+/* ---- i18n / theme ---- */
+function setLang(l){
+  if(!T[l])l="en";lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+  document.title=tr("title");var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",tr("desc"));
+  document.querySelectorAll("[data-i]").forEach(function(e){var v=tr(e.getAttribute("data-i"));if(typeof v==="string")e.textContent=v});
+  $("inp").placeholder=tr("ph");
+  document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l?"true":"false")});
+  store("vx-lang",l);buildPB();buildTabs();buildSteps();
+  if(lastRes&&!$("out").hidden)render(lastRes);
+}
+document.querySelectorAll("[data-lang]").forEach(function(b){b.onclick=function(){setLang(b.getAttribute("data-lang"))}});
+var themeBtn=$("theme");
+function setTheme(m){root.setAttribute("data-theme",m);themeBtn.textContent=m==="dark"?"🔮":(m==="legend"?"👾":(m==="hacker"?"☀️":"🌙"));store("vx-theme",m)}
+themeBtn.onclick=function(){var c=root.getAttribute("data-theme");setTheme(c==="light"?"dark":(c==="dark"?"legend":(c==="legend"?"hacker":"light")))};
+var sysDark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches,th=load("vx-theme");
+setTheme(th==="light"||th==="dark"||th==="legend"||th==="hacker"?th:(sysDark?"dark":"light"));
+$("go").onclick=run;
+$("clr").onclick=function(){$("inp").value="";$("err").textContent="";$("out").hidden=true;lastRes=null;$("inp").focus()};
+document.querySelectorAll(".exb").forEach(function(b){b.onclick=function(){loadEx(b.getAttribute("data-ex"),false)}});
+$("inp").addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter")run()});
+loadAid();
+var nav=(navigator.language||"en").slice(0,2),sl=load("vx-lang");
+setLang(T[sl]?sl:(T[nav]?nav:"en"));
+window.__lens=window.__lens||{analyze:analyze};
+})();
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})</script>
+</body>
+</html>
