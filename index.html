@@ -527,16 +527,18 @@ html[dir=rtl] .rv-stars{justify-content:flex-end}
 @media (max-width:760px){.tp-sh{width:84px;height:84px}.tp-sh svg{width:52px;height:52px}.lo-pro.tp-cta .btn{justify-content:center}}
 /* -- FAQ: icon cards -- */
 .faq{gap:14px}
+.faq.fq-js{display:flex;align-items:flex-start;gap:14px}
+.fq-c{flex:1 1 0;min-width:0;display:grid;gap:14px;align-content:start}
 .faq details{position:relative;isolation:isolate;overflow:hidden;padding:0;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 70%);transition:border-color .25s,box-shadow .25s,transform .25s}
 [dir="rtl"] .faq details{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 70%)}
 .faq details::before{content:"";display:block;position:absolute;z-index:-1;inset-inline-start:18px;top:16px;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 26%,transparent),color-mix(in srgb,var(--accent) 6%,transparent));border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);transition:background .25s,border-color .25s}
 .faq details::after{content:"";position:absolute;inset-inline-start:28px;top:26px;width:22px;height:22px;background:var(--accent);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;transition:background .25s}
-.faq details:nth-child(1){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18'/%3E%3C/svg%3E")}
-.faq details:nth-child(2){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
-.faq details:nth-child(3){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
-.faq details:nth-child(4){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7.5 3v5.5c0 4.6-3.1 8.3-7.5 9.5-4.4-1.2-7.5-4.9-7.5-9.5V6L12 3z'/%3E%3Cpath d='M8.6 12.2l2.5 2.5 4.4-4.9'/%3E%3C/svg%3E")}
-.faq details:nth-child(5){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14'/%3E%3C/svg%3E")}
-.faq details:nth-child(6){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4M5 4h11l-2 4 2 4H5'/%3E%3C/svg%3E")}
+.faq details:nth-child(1),.faq details[data-fk="1"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18'/%3E%3C/svg%3E")}
+.faq details:nth-child(2),.faq details[data-fk="2"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+.faq details:nth-child(3),.faq details[data-fk="3"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
+.faq details:nth-child(4),.faq details[data-fk="4"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7.5 3v5.5c0 4.6-3.1 8.3-7.5 9.5-4.4-1.2-7.5-4.9-7.5-9.5V6L12 3z'/%3E%3Cpath d='M8.6 12.2l2.5 2.5 4.4-4.9'/%3E%3C/svg%3E")}
+.faq details:nth-child(5),.faq details[data-fk="5"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14'/%3E%3C/svg%3E")}
+.faq details:nth-child(6),.faq details[data-fk="6"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4M5 4h11l-2 4 2 4H5'/%3E%3C/svg%3E")}
 .faq summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:74px;padding:16px 18px;padding-inline-start:78px;font-size:17px;font-weight:600;cursor:pointer}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::before{display:none}
@@ -2279,6 +2281,14 @@ function r(l){var i=LI[l]==null?0:LI[l];[].forEach.call(document.querySelectorAl
 var o=window.vxSys;window.vxSys=function(l){if(o)o(l);r(l)};
 r(document.documentElement.lang||"en");
 })();
+</script>
+<script>
+(function(){var f=document.querySelector("#faq .faq");if(!f||!window.matchMedia)return;var d=[].slice.call(f.children),mq=window.matchMedia("(min-width:1241px)");
+d.forEach(function(x,i){x.setAttribute("data-fk",i+1)});
+function lay(){var two=mq.matches,has=!!f.querySelector(".fq-c");f.classList.toggle("fq-js",two);
+ if(two&&!has){var a=document.createElement("div"),b=document.createElement("div");a.className=b.className="fq-c";d.forEach(function(x,i){(i%2?b:a).appendChild(x)});f.appendChild(a);f.appendChild(b)}
+ else if(!two&&has){d.forEach(function(x){f.appendChild(x)});[].forEach.call(f.querySelectorAll(".fq-c"),function(c){c.parentNode.removeChild(c)})}}
+lay();if(mq.addEventListener)mq.addEventListener("change",lay);else if(mq.addListener)mq.addListener(lay)})();
 </script>
 </body>
 </html>
