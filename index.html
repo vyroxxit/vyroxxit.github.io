@@ -555,58 +555,46 @@ html[dir=rtl] .rv-stars{justify-content:flex-end}
 :root[data-theme="hacker"] .faq details::before{border-radius:6px}
 @media (max-width:520px){.faq summary{padding-inline-start:70px;font-size:16px}.faq details::before{inset-inline-start:14px}.faq details::after{inset-inline-start:24px}.faq details p{padding-inline-start:52px;margin-inline:14px}}
 @media (prefers-reduced-motion:reduce){.tp-beam,.tp-sh::before,.tp-sh::after,.faq details[open] p{animation:none}.faq details,.faq details:hover{transition:none;transform:none}}
-/* ===== Lens platform teaser ===== */
-.lnx{--ok:#1C9B63;--warn:#D98E04}
-:root[data-theme="dark"] .lnx{--ok:#3DDC97;--warn:#FFC24B}
-:root[data-theme="legend"] .lnx{--ok:#5DE6A8;--warn:#F5B83D}
-:root[data-theme="hacker"] .lnx{--ok:#00FF41;--warn:#FFD400}
-.lnx{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4vw,56px);align-items:center;padding:clamp(26px,4.4vw,58px);border-radius:30px;border:1.5px solid transparent;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,var(--surface)),color-mix(in srgb,var(--hot) 5%,var(--surface)) 62%,var(--surface)) padding-box,linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--hot) 55%,var(--line)) 50%,var(--accent)) border-box}
-[dir="rtl"] .lnx{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 13%,var(--surface)),color-mix(in srgb,var(--hot) 5%,var(--surface)) 62%,var(--surface)) padding-box,linear-gradient(225deg,var(--accent),color-mix(in srgb,var(--hot) 55%,var(--line)) 50%,var(--accent)) border-box}
-.lnx::before{content:"";position:absolute;z-index:-1;width:560px;height:560px;inset-inline-start:-180px;top:-260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 32%,transparent),transparent 68%)}
-.lnx-h{font-size:clamp(36px,5.2vw,60px);font-weight:800;margin:12px 0 4px;line-height:1.25;letter-spacing:.01em;padding-block:.04em}
-.lnx-h b{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--hot) 70%,var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}
-:root[data-theme="hacker"] .lnx-h b,:root[data-theme="legend"] .lnx-h b{-webkit-text-fill-color:currentColor;background:none;color:inherit}
-.lnx-t{font-size:clamp(18px,2vw,23px);font-weight:700;margin:0 0 10px}
-.lnx .sub{max-width:36em}
-.lnx-f{list-style:none;margin:18px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:9px}
-.lnx-f li{display:flex;align-items:center;gap:9px;padding:5px 15px 5px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));background:color-mix(in srgb,var(--accent) 9%,transparent);font-size:14.5px}
-.lnx-f b{font-weight:600}
-.lnx-act{display:flex;flex-wrap:wrap;gap:12px}
-.lnx-demo{position:relative;display:grid;place-items:center;min-height:330px;text-decoration:none;color:inherit}
-.lnx-ring{position:absolute;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--accent) 45%,transparent);animation:lnr 40s linear infinite}
-.lnx-ring.r1{width:330px;height:330px}
-.lnx-ring.r2{width:250px;height:250px;border-style:solid;border-color:color-mix(in srgb,var(--accent) 22%,transparent);animation-direction:reverse;animation-duration:28s}
-@keyframes lnr{to{transform:rotate(360deg)}}
-.lnx-win{position:relative;width:min(100%,330px);display:grid;gap:12px;padding:14px 16px 16px;border-radius:20px;background:color-mix(in srgb,var(--surface) 90%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));box-shadow:0 30px 60px -28px var(--accent),0 0 0 6px color-mix(in srgb,var(--accent) 7%,transparent)}
-.lnx-bar{display:flex;align-items:center;gap:6px}
-.lnx-bar i{display:block;flex:none;width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent)}
-.lnx-bar i:first-child{background:var(--hot)}.lnx-bar i:nth-child(2){background:var(--warn)}.lnx-bar i:nth-child(3){background:var(--ok)}
-.lnx-bar em{margin-inline-start:auto;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--accent);direction:ltr}
-.lnx-msg{position:relative;overflow:hidden;display:grid;gap:10px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line)}
-.ln-l{display:flex;gap:7px}
-.ln-l s{display:block;height:9px;border-radius:5px;background:color-mix(in srgb,var(--ink) 20%,transparent);text-decoration:none}
-.ln-l .w1{width:30%}.ln-l .w2{width:22%}.ln-l .w3{width:44%}
-.ln-l .f{width:26%;background:color-mix(in srgb,var(--hot) 70%,transparent);box-shadow:0 0 0 0 transparent;animation:lnf 8s ease-in-out infinite}
-.ln-l .f2{animation-delay:.7s}.ln-l .f3{animation-delay:1.4s}
-@keyframes lnf{0%,18%{background:color-mix(in srgb,var(--ink) 20%,transparent);box-shadow:none}28%,86%{background:var(--hot);box-shadow:0 0 12px color-mix(in srgb,var(--hot) 70%,transparent)}100%{background:color-mix(in srgb,var(--ink) 20%,transparent);box-shadow:none}}
-.lnx-laser{position:absolute;inset-inline:0;top:0;height:46px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 40%,transparent) 80%,var(--accent));animation:lnl 8s ease-in-out infinite;opacity:0}
-@keyframes lnl{0%{transform:translateY(-46px);opacity:0}4%{opacity:1}22%{transform:translateY(110px);opacity:1}26%,100%{transform:translateY(110px);opacity:0}}
-.lnx-pills{display:flex;flex-wrap:wrap;gap:7px}
-.lnx-pills b{font-size:12.5px;font-weight:600;padding:2px 11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--hot) 60%,transparent);background:color-mix(in srgb,var(--hot) 13%,transparent);opacity:0;transform:translateY(6px);animation:lnp 8s ease-out infinite}
-.lnx-pills .p2{animation-delay:.7s}.lnx-pills .p3{animation-delay:1.4s}
-@keyframes lnp{0%,24%{opacity:0;transform:translateY(6px)}32%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(6px)}}
-.lnx-meter{display:grid;gap:6px}
-.lnx-mt{display:block;height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
-.lnx-mt i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--ok),var(--warn),var(--hot));transform-origin:left center;transform:scaleX(.04);animation:lnm 8s ease-in-out infinite}
-[dir="rtl"] .lnx-mt i{transform-origin:right center;background:linear-gradient(270deg,var(--ok),var(--warn),var(--hot))}
-@keyframes lnm{0%,26%{transform:scaleX(.04)}44%,86%{transform:scaleX(.93)}100%{transform:scaleX(.04)}}
-.lnx-meter em{font-style:normal;font-weight:700;color:var(--hot);font-size:15px;opacity:0;animation:lnd 8s ease-out infinite}
-@keyframes lnd{0%,40%{opacity:0}48%,86%{opacity:1}96%,100%{opacity:0}}
-:root[data-theme="hacker"] .lnx{border-radius:6px}
-:root[data-theme="hacker"] .lnx-win,:root[data-theme="hacker"] .lnx-msg{border-radius:6px}
-@media (max-width:860px){.lnx{grid-template-columns:1fr}.lnx-demo{min-height:300px}.lnx-ring.r1{width:290px;height:290px}.lnx-ring.r2{width:220px;height:220px}}
-@media (max-width:520px){.lnx-act .btn{flex:1 1 100%}}
-@media (prefers-reduced-motion:reduce){.lnx-ring,.ln-l .f,.lnx-laser,.lnx-pills b,.lnx-mt i,.lnx-meter em{animation:none}.lnx-pills b,.lnx-meter em{opacity:1;transform:none}.lnx-mt i{transform:scaleX(.93)}.ln-l .f{background:var(--hot)}}
+/* ===== Haven hub teaser ===== */
+.hvx{--ok:#1C9B63;--warn:#D98E04}
+:root[data-theme="dark"] .hvx{--ok:#3DDC97;--warn:#FFC24B}
+:root[data-theme="legend"] .hvx{--ok:#5DE6A8;--warn:#F5B83D}
+:root[data-theme="hacker"] .hvx{--ok:#00FF41;--warn:#FFD400}
+.hvx{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,4vw,54px);align-items:center;padding:clamp(26px,4.4vw,58px);border-radius:32px;border:1.5px solid transparent;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,var(--surface)),color-mix(in srgb,var(--hot) 5%,var(--surface)) 62%,var(--surface)) padding-box,linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--hot) 55%,var(--line)) 50%,var(--accent)) border-box}
+[dir="rtl"] .hvx{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 13%,var(--surface)),color-mix(in srgb,var(--hot) 5%,var(--surface)) 62%,var(--surface)) padding-box,linear-gradient(225deg,var(--accent),color-mix(in srgb,var(--hot) 55%,var(--line)) 50%,var(--accent)) border-box}
+.hvx::before{content:"";position:absolute;z-index:-1;width:560px;height:560px;inset-inline-start:-180px;top:-260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 68%)}
+.hvx-h{font-size:clamp(36px,5.2vw,62px);font-weight:800;margin:12px 0 4px;line-height:1.25;letter-spacing:.01em;padding-block:.04em}
+.hvx-h b{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--hot) 70%,var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="hacker"] .hvx-h b,:root[data-theme="legend"] .hvx-h b{-webkit-text-fill-color:currentColor;background:none;color:inherit}
+.hvx-t{font-size:clamp(18px,2vw,23px);font-weight:700;margin:0 0 10px}
+.hvx .sub{max-width:36em}
+.hvx-tiles{display:grid;gap:10px;margin:20px 0 22px}
+.hvx-tile{display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:18px;text-decoration:none;color:inherit;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,transparent),transparent);transition:transform .25s,border-color .25s,box-shadow .25s}
+[dir="rtl"] .hvx-tile{background:linear-gradient(225deg,color-mix(in srgb,var(--c) 10%,transparent),transparent)}
+.hvx-tile:hover{transform:translateX(4px);border-color:var(--c);box-shadow:0 14px 30px -18px var(--c)}
+[dir="rtl"] .hvx-tile:hover{transform:translateX(-4px)}
+.hvx-tile i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:23px;background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
+.hvx-tile b{display:block;line-height:1.4}
+.hvx-tile small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5}
+.hvx-tile.t1{--c:var(--accent)}.hvx-tile.t2{--c:var(--warn)}.hvx-tile.t3{--c:var(--hot)}
+.hvx-act{display:flex;flex-wrap:wrap;gap:12px}
+.hvx-art{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:1;display:block;color:inherit;text-decoration:none}
+.hvx-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hvx-svg .ra{transform-origin:200px 200px;animation:hvxs 60s linear infinite}
+.hvx-svg .rb{transform-origin:200px 200px;animation:hvxs 38s linear infinite reverse}
+.hvx-svg .ln{fill:none;stroke:var(--accent);stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:5 8;animation:hvxd 2.4s linear infinite}
+.hvx-svg .core{transform-origin:200px 200px;animation:hvxg 3.2s ease-in-out infinite}
+@keyframes hvxs{to{transform:rotate(360deg)}}
+@keyframes hvxd{to{stroke-dashoffset:-26}}
+@keyframes hvxg{50%{transform:scale(1.05)}}
+.hvx-n{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;font-size:27px;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--surface) 65%,var(--c)),var(--surface));border:2px solid var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 12%,transparent),0 18px 36px -14px var(--c);animation:hvxb 5s ease-in-out infinite alternate}
+.hvx-n.n1{left:50%;top:17%;--c:var(--accent)}.hvx-n.n2{left:18%;top:72%;--c:var(--warn);animation-delay:-1.6s}.hvx-n.n3{left:82%;top:72%;--c:var(--hot);animation-delay:-3.2s}
+@keyframes hvxb{to{transform:translateY(-8px)}}
+:root[data-theme="hacker"] .hvx{border-radius:6px}
+:root[data-theme="hacker"] .hvx-tile{border-radius:6px}
+@media (max-width:860px){.hvx{grid-template-columns:1fr}.hvx-art{width:min(80%,320px)}}
+@media (max-width:520px){.hvx-act .btn{flex:1 1 100%}.hvx-n{width:52px;height:52px;margin:-26px 0 0 -26px;font-size:22px}}
+@media (prefers-reduced-motion:reduce){.hvx-svg .ra,.hvx-svg .rb,.hvx-svg .ln,.hvx-svg .core,.hvx-n{animation:none}}
 
 /* -- How we work: journey path -- */
 .steps{--g:clamp(34px,4.4vw,60px);grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:26px}
@@ -1092,118 +1080,21 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
       </div>
     </section>
 
-    <section id="lens">
-      <div class="lnx">
-        <div class="lnx-txt">
-          <span class="tp-eyebrow" data-i="ln_eb">NEW PLATFORM</span>
-          <h2 class="lnx-h">VYROXX <b>Lens</b></h2>
-          <p class="lnx-t" data-i="ln_t">Is it a scam? Find out in seconds.</p>
-          <p class="sub" data-i="ln_d">Paste a suspicious SMS, WhatsApp message, link or job offer. Lens flags the pressure tricks, inspects the links, names the type of scam and tells you what to do. Free, private, and nothing leaves your device.</p>
-          <ul class="lnx-f">
-            <li><span aria-hidden="true">🔎</span><b data-i="ln_f1">Message and link analysis</b></li>
-            <li><span aria-hidden="true">📚</span><b data-i="ln_f2">Playbook of common scams</b></li>
-            <li><span aria-hidden="true">🩹</span><b data-i="ln_f3">First aid if you were scammed</b></li>
-          </ul>
-          <div class="lnx-act"><a class="btn" href="lens.html#scan" data-i="ln_b1">Scan a message</a><a class="btn alt" href="lens.html#playbook" data-i="ln_b2">Common scams</a></div>
+    <section id="haven">
+      <div class="hvx">
+        <div class="hvx-txt">
+          <span class="tp-eyebrow" data-i="hv_eb">DIGITAL SAFETY HUB</span>
+          <h2 class="hvx-h">VYROXX <b>Haven</b></h2>
+          <p class="hvx-t" data-i="hv_tag">Check it. Strengthen it. Prove it.</p>
+          <p class="sub" data-i="hv_lead">Three free tools, one safe place.</p>
+          <div class="hvx-tiles">
+            <a class="hvx-tile t1" href="haven.html#lens"><i aria-hidden="true">🔎</i><span><b data-i="hv_n1">VYROXX Lens</b><small data-i="hv_s1">Scam and fraud checker</small></span></a>
+            <a class="hvx-tile t2" href="haven.html#fortress"><i aria-hidden="true">🏰</i><span><b data-i="hv_n2">Digital Fortress</b><small data-i="hv_s2">Security score and fixes</small></span></a>
+            <a class="hvx-tile t3" href="haven.html#lab"><i aria-hidden="true">🧬</i><span><b data-i="hv_n3">Digital Evidence Lab</b><small data-i="hv_s3">Seal digital evidence</small></span></a>
+          </div>
+          <div class="hvx-act"><a class="btn" href="haven.html" data-i="hv_cta">Enter Haven</a></div>
         </div>
-        <a class="lnx-demo" href="lens.html#scan" aria-hidden="true" tabindex="-1">
-          <span class="lnx-ring r1"></span><span class="lnx-ring r2"></span>
-          <span class="lnx-win">
-            <span class="lnx-bar"><i></i><i></i><i></i><em>LENS</em></span>
-            <span class="lnx-msg"><span class="ln-l"><s class="w1"></s><s class="f f1"></s><s class="w2"></s></span><span class="ln-l"><s class="w3"></s><s class="f f2"></s></span><span class="ln-l"><s class="w2"></s><s class="f f3"></s><s class="w1"></s></span><span class="lnx-laser"></span></span>
-            <span class="lnx-pills"><b class="p1" data-i="ln_p1">Urgency</b><b class="p2" data-i="ln_p2">Suspicious link</b><b class="p3" data-i="ln_p3">Asks for a code</b></span>
-            <span class="lnx-meter"><span class="lnx-mt"><i></i></span><em data-i="ln_dm">Very likely a scam</em></span>
-          </span>
-        </a>
-      </div>
-    </section>
-
-    <section id="fortress" class="fo" aria-labelledby="foT">
-      <style>
-.fo{padding:30px 0}
-.fo-box{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:30px;align-items:center;padding:46px;border-radius:32px;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));background:linear-gradient(225deg,color-mix(in srgb,var(--surface) 90%,var(--warn,var(--accent))),var(--surface));box-shadow:0 40px 80px -48px var(--accent)}
-[dir="rtl"] .fo-box{background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 90%,var(--warn,var(--accent))),var(--surface))}
-.fo-box::before{content:"";position:absolute;z-index:-1;inset-inline-start:-120px;bottom:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 28%,transparent),transparent 66%)}
-.fo-box::after{content:"";position:absolute;z-index:-1;inset-inline-end:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--hot) 20%,transparent),transparent 66%)}
-.fo h2{font-size:clamp(34px,5.4vw,58px);line-height:1.25;margin:0 0 12px;padding-block:.1em}
-.fo h2 em{font-style:normal;background:linear-gradient(120deg,var(--accent),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.12em}
-.fo .sub{margin:0 0 20px;max-width:34em}
-.fo-pts{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px;padding:0;list-style:none}
-.fo-pts li{font-size:14px;font-weight:700;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent)}
-.fo-pts li::before{content:"✓ ";color:var(--accent)}
-.fo-act{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.fo-act .btn{white-space:nowrap}
-.fo-lnk{font-weight:700;text-decoration:none;color:var(--accent);white-space:nowrap}
-.fo-lnk:hover{text-decoration:underline}
-.fo-art{position:relative;justify-self:center;width:min(400px,86vw)}
-.fo-art .fz{display:block;width:100%;height:auto;overflow:visible;direction:ltr;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--accent) 60%,transparent))}
-.fo-art .b{fill:color-mix(in srgb,var(--accent) 22%,var(--surface));stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
-.fo-art .m{fill:none;stroke:var(--accent);stroke-width:8;stroke-dasharray:12 6}
-.fo-art .d{fill:var(--bg);stroke:var(--accent);stroke-width:2}
-.fo-art .w{fill:var(--warn,var(--accent))}.fo-art .fg{fill:var(--hot)}.fo-art .gr{stroke:var(--line);stroke-width:2;fill:none}
-.fo-art .au{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 9;transform-origin:120px 112px;animation:fort 40s linear infinite}
-.fo-art .sp{fill:var(--warn,var(--accent))}
-@keyframes fort{to{transform:rotate(1turn)}}
-.fo-fc{position:absolute;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:14px;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;direction:ltr;white-space:nowrap;background:color-mix(in srgb,var(--surface) 80%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));animation:fofl 5s ease-in-out infinite}
-.fo-fc.a{top:6%;inset-inline-start:-3%}.fo-fc.b{bottom:16%;inset-inline-end:-3%;animation-delay:-2s}.fo-fc.c{top:42%;inset-inline-start:-6%;animation-delay:-3.4s}
-@keyframes fofl{50%{transform:translateY(-9px)}}
-@media (max-width:900px){.fo-box{grid-template-columns:1fr;padding:28px 22px}}
-@media (prefers-reduced-motion:reduce){.fo-art .au,.fo-fc{animation:none}}
-</style>
-      <div class="fo-box">
-        <div class="fo-art" aria-hidden="true"><svg class="fz" viewBox="0 0 240 205"><ellipse cx="120" cy="190" rx="105" ry="9" class="gr"/><rect class="b" x="40" y="124" width="160" height="62"/><path class="m" d="M42 118H198"/><rect class="b" x="22" y="96" width="36" height="90"/><rect class="b" x="182" y="96" width="36" height="90"/><path class="m" d="M24 90H56M184 90H216"/><rect class="b" x="92" y="58" width="56" height="128"/><path class="m" d="M94 52H146"/><path class="d" d="M106 186v-28a14 14 0 0 1 28 0v28z"/><path d="M120 52V22" stroke="var(--accent)" stroke-width="3"/><path class="fg" d="M120 22l30 9-30 9z"/><rect class="w" x="114" y="80" width="12" height="18" rx="6"/><rect class="w" x="34" y="116" width="10" height="14" rx="5"/><rect class="w" x="196" y="116" width="10" height="14" rx="5"/><circle class="au" cx="120" cy="112" r="108"/><path class="sp" d="M28 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM214 34l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4zM204 8l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></svg><div class="fo-fc a">🔐 2FA ✓</div><div class="fo-fc b">💾 BACKUP ✓</div><div class="fo-fc c">📶 WPA3</div></div>
-        <div>
-          <span class="tp-eyebrow" data-fo="eb">NEW PLATFORM</span>
-          <h2 id="foT"><em data-fo="h">Digital Fortress</em></h2>
-          <p class="sub" data-fo="p"></p>
-          <ul class="fo-pts"><li data-fo="c1"></li><li data-fo="c2"></li><li data-fo="c3"></li></ul>
-          <div class="fo-act"><a class="btn" href="fortress.html" data-fo="cta"></a><a class="fo-lnk" href="fortress.html#sos" data-fo="cta2"></a></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="lab" class="lb" aria-labelledby="lbT">
-      <style>
-.lb{padding:30px 0}
-.lb-box{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:64px 46px 46px;border-radius:32px;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 90%,var(--hot)),var(--surface));box-shadow:0 40px 80px -48px var(--hot)}
-[dir="rtl"] .lb-box{background:linear-gradient(225deg,color-mix(in srgb,var(--surface) 90%,var(--hot)),var(--surface))}
-.lb-box::before{content:"";position:absolute;z-index:-1;inset-inline-end:-140px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 26%,transparent),transparent 66%)}
-.lb-tape{position:absolute;top:0;inset-inline:0;height:26px;overflow:hidden;background:repeating-linear-gradient(-45deg,var(--warn,#F5B83D) 0 18px,#14110a 18px 36px);direction:ltr}
-.lb-tape span{display:inline-block;white-space:nowrap;margin-top:6px;padding:2px 0;background:#14110a;color:var(--warn,#F5B83D);font:700 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.3em;animation:lbtp 30s linear infinite}
-@keyframes lbtp{to{transform:translateX(-50%)}}
-.lb h2{font-size:clamp(32px,5vw,54px);line-height:1.25;margin:0 0 12px;padding-block:.1em}
-.lb h2 em{font-style:normal;background:linear-gradient(120deg,var(--accent),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.12em}
-.lb .sub{margin:0 0 20px;max-width:34em}
-.lb-pts{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px;padding:0;list-style:none}
-.lb-pts li{font-size:14px;font-weight:700;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent)}
-.lb-pts li::before{content:"✓ ";color:var(--accent)}
-.lb-act{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.lb-act .btn{white-space:nowrap}
-.lb-lnk{font-weight:700;text-decoration:none;color:var(--accent);white-space:nowrap}
-.lb-lnk:hover{text-decoration:underline}
-.lb-art{position:relative;justify-self:center;width:min(340px,80vw);aspect-ratio:1}
-.lb-art .sg{display:block;width:100%;height:100%;overflow:visible;direction:ltr;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--accent) 55%,transparent))}
-.lb-art .sr{fill:none;stroke:var(--accent);stroke-width:.7;stroke-dasharray:1.5 3.5;animation:lbrot 50s linear infinite}
-.lb-art .si{fill:color-mix(in srgb,var(--accent) 16%,var(--surface));stroke:var(--accent);stroke-width:.8}
-.lb-art .po{fill:color-mix(in srgb,var(--hot) 35%,transparent);stroke:var(--hot);stroke-width:.8;stroke-linejoin:round}
-.lb-art .bars{animation:lbrot 90s linear infinite reverse}
-@keyframes lbrot{to{transform:rotate(1turn)}}
-.lb-fc{position:absolute;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:14px;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;direction:ltr;white-space:nowrap;background:color-mix(in srgb,var(--surface) 80%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));animation:lbfl 5s ease-in-out infinite}
-.lb-fc.a{top:4%;inset-inline-start:-4%}.lb-fc.b{bottom:6%;inset-inline-end:-4%;animation-delay:-2s}.lb-fc.c{top:46%;inset-inline-end:-8%;animation-delay:-3.4s;color:var(--ok,var(--accent))}
-@keyframes lbfl{50%{transform:translateY(-9px)}}
-@media (max-width:900px){.lb-box{grid-template-columns:1fr;padding:56px 22px 28px}}
-@media (prefers-reduced-motion:reduce){.lb-tape span,.lb-art .sr,.lb-art .bars,.lb-fc{animation:none}}
-</style>
-      <div class="lb-box">
-        <div class="lb-tape" aria-hidden="true"><span>EVIDENCE · DO NOT ALTER · EVIDENCE · DO NOT ALTER · EVIDENCE · DO NOT ALTER · EVIDENCE · DO NOT ALTER · EVIDENCE · DO NOT ALTER · EVIDENCE · DO NOT ALTER · </span></div>
-        <div>
-          <span class="tp-eyebrow" data-lb="eb">NEW PLATFORM</span>
-          <h2 id="lbT"><em data-lb="h">Digital Evidence Lab</em></h2>
-          <p class="sub" data-lb="p"></p>
-          <ul class="lb-pts"><li data-lb="c1"></li><li data-lb="c2"></li><li data-lb="c3"></li></ul>
-          <div class="lb-act"><a class="btn" href="forensic.html#seal" data-lb="cta"></a><a class="lb-lnk" href="forensic.html#case" data-lb="cta2"></a></div>
-        </div>
-        <div class="lb-art" id="lbArt" aria-hidden="true"><div class="lb-fc a">SHA-256 ✓</div><div class="lb-fc b">🧾 VXE-7F3A91C2</div><div class="lb-fc c">⏱ UTC</div></div>
+        <a class="hvx-art" href="haven.html" aria-hidden="true" tabindex="-1"><svg class="hvx-svg" viewBox="0 0 400 400" fill="none" aria-hidden="true"><defs><radialGradient id="hvxg"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".42"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="196" fill="url(#hvxg)"/><g class="ra"><circle cx="200" cy="200" r="186" style="stroke:var(--accent)" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 9"/></g><g class="rb"><circle cx="200" cy="200" r="160" style="stroke:var(--accent)" stroke-opacity=".38" stroke-width="7" stroke-dasharray="1.5 11.7"/></g><circle cx="200" cy="200" r="128" style="stroke:var(--accent)" stroke-opacity=".3" stroke-width="1.2"/><path class="ln" d="M200 200V68"/><path class="ln" d="M200 200L74 290"/><path class="ln" d="M200 200L326 290"/><g class="core"><path d="M200 146l44 18v34c0 29-19 50-44 58-25-8-44-29-44-58v-34z" style="fill:color-mix(in srgb,var(--accent) 24%,var(--surface));stroke:var(--accent)" stroke-width="2.2" stroke-linejoin="round"/><path d="M182 200l13 13 24-28" style="stroke:var(--accent)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span class="hvx-n n1">🔎</span><span class="hvx-n n2">🏰</span><span class="hvx-n n3">🧬</span></a>
       </div>
     </section>
 
@@ -1345,7 +1236,7 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
     <span data-i="city">Fez, Morocco</span>
     <a href="portfolio.html" data-i="nav10" style="text-decoration:underline">Portfolio</a>
     <a href="arsenal.html" style="text-decoration:underline">VYROXX Arsenal</a>
-    <a href="lens.html" style="text-decoration:underline">VYROXX Lens</a>
+    <a href="haven.html" style="text-decoration:underline">VYROXX Haven</a>
     <a href="report.html" data-i="rp_link" style="text-decoration:underline">Report serious online content</a>
     <span class="flinks" aria-label="Social"><a href="https://wa.me/212646126501" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" style="--c:#1F9D55"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></a><a href="https://www.instagram.com/vyroxx_it/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" style="--c:#C13584"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.facebook.com/profile.php?id=61576004765268" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" style="--c:#1877F2"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></a><a class="gm" href="mailto:vyroxxvx@gmail.com" aria-label="Gmail" title="Gmail" style="--c:#D9482B"><svg class="i" aria-hidden="true"><use href="#i-ml"/></svg></a></span>
   </footer>
@@ -1802,7 +1693,7 @@ document.querySelectorAll(".gm").forEach(function(a){a.onclick=function(e){if(!/
   if(d.banks&&d.banks.length){var n=document.createElement("p");n.className="su-ref";n.setAttribute("data-i","su_ref");n.textContent="Please include your name or request number in the transfer reference.";bx.appendChild(n);bk.hidden=false;has=true;bk.onclick=function(){bx.hidden=!bx.hidden}}
   document.getElementById("support").hidden=!has;
 })();
-Object.assign(T.en,{nav10:"Portfolio"});Object.assign(T.ar,{nav10:"أعمالنا"});Object.assign(T.fr,{nav10:"Réalisations"});Object.assign(T.es,{nav10:"Proyectos"});Object.assign(T.en,{ct_fol:"Follow us"});Object.assign(T.ar,{ct_fol:"تابعنا"});Object.assign(T.fr,{ct_fol:"Suivez-nous"});Object.assign(T.es,{ct_fol:"Síguenos"});Object.assign(T.en,{"ln_eb": "NEW PLATFORM", "ln_t": "Is it a scam? Find out in seconds.", "ln_d": "Paste a suspicious SMS, WhatsApp message, link or job offer. Lens flags the pressure tricks, inspects the links, names the type of scam and tells you what to do. Free, private, and nothing leaves your device.", "ln_f1": "Message and link analysis", "ln_f2": "Playbook of common scams", "ln_f3": "First aid if you were scammed", "ln_b1": "Scan a message", "ln_b2": "Common scams", "ln_p1": "Urgency", "ln_p2": "Suspicious link", "ln_p3": "Asks for a code", "ln_dm": "Very likely a scam"});Object.assign(T.ar,{"ln_eb": "منصة جديدة", "ln_t": "هل هي عملية نصب؟ اكتشف ذلك في ثوانٍ.", "ln_d": "الصق رسالة SMS أو واتساب أو رابطًا أو عرض عمل مريبًا. تكشف Lens حيل الضغط، وتفحص الروابط، وتسمّي نوع النصب، وتخبرك بما يجب فعله. مجانية وخاصة ولا يغادر شيء جهازك.", "ln_f1": "تحليل الرسائل والروابط", "ln_f2": "دليل أشهر أساليب النصب", "ln_f3": "إسعاف أولي إن وقعت في الفخ", "ln_b1": "افحص رسالة", "ln_b2": "أشهر أساليب النصب", "ln_p1": "استعجال", "ln_p2": "رابط مشبوه", "ln_p3": "يطلب رمزًا", "ln_dm": "احتيال شبه مؤكد"});Object.assign(T.fr,{"ln_eb": "NOUVELLE PLATEFORME", "ln_t": "Est-ce une arnaque ? Réponse en quelques secondes.", "ln_d": "Collez un SMS, un message WhatsApp, un lien ou une offre d’emploi suspects. Lens repère les pressions, inspecte les liens, identifie le type d’arnaque et vous dit quoi faire. Gratuit, privé, et rien ne quitte votre appareil.", "ln_f1": "Analyse des messages et des liens", "ln_f2": "Guide des arnaques courantes", "ln_f3": "Premiers secours si vous avez été piégé", "ln_b1": "Analyser un message", "ln_b2": "Arnaques courantes", "ln_p1": "Urgence", "ln_p2": "Lien suspect", "ln_p3": "Demande un code", "ln_dm": "Arnaque très probable"});Object.assign(T.es,{"ln_eb": "NUEVA PLATAFORMA", "ln_t": "¿Es una estafa? Lo sabrás en segundos.", "ln_d": "Pega un SMS, mensaje de WhatsApp, enlace u oferta de empleo sospechosos. Lens detecta las presiones, revisa los enlaces, identifica el tipo de estafa y te dice qué hacer. Gratis, privado y nada sale de tu dispositivo.", "ln_f1": "Análisis de mensajes y enlaces", "ln_f2": "Guía de estafas comunes", "ln_f3": "Primeros auxilios si caíste", "ln_b1": "Analizar un mensaje", "ln_b2": "Estafas comunes", "ln_p1": "Urgencia", "ln_p2": "Enlace sospechoso", "ln_p3": "Pide un código", "ln_dm": "Estafa muy probable"});
+Object.assign(T.en,{nav10:"Portfolio"});Object.assign(T.ar,{nav10:"أعمالنا"});Object.assign(T.fr,{nav10:"Réalisations"});Object.assign(T.es,{nav10:"Proyectos"});Object.assign(T.en,{ct_fol:"Follow us"});Object.assign(T.ar,{ct_fol:"تابعنا"});Object.assign(T.fr,{ct_fol:"Suivez-nous"});Object.assign(T.es,{ct_fol:"Síguenos"});Object.assign(T.en,{"hv_eb": "DIGITAL SAFETY HUB", "hv_tag": "Check it. Strengthen it. Prove it.", "hv_lead": "Three free tools in one safe place: spot scams before they reach you, measure and harden your security, and seal your digital evidence if something goes wrong. Private, and everything runs on your device.", "hv_n1": "VYROXX Lens", "hv_n2": "Digital Fortress", "hv_n3": "Digital Evidence Lab", "hv_s1": "Scam and fraud checker", "hv_s2": "Security score and fixes", "hv_s3": "Seal digital evidence", "hv_cta": "Enter Haven"});Object.assign(T.ar,{"hv_eb": "مركز الأمان الرقمي", "hv_tag": "افحص. حصّن. أثبت.", "hv_lead": "ثلاث أدوات مجانية في مكان واحد آمن: اكشف النصب قبل أن يصل إليك، وقِس أمانك وحصّنه، واختم أدلتك الرقمية إن حدث ما يسوء. خاصة، وكل شيء يعمل على جهازك.", "hv_n1": "VYROXX Lens", "hv_n2": "الحصن الرقمي", "hv_n3": "مختبر الأدلة الرقمية", "hv_s1": "فاحص الاحتيال والنصب", "hv_s2": "درجة الأمان والإصلاحات", "hv_s3": "ختم الأدلة الرقمية", "hv_cta": "ادخل Haven"});Object.assign(T.fr,{"hv_eb": "CENTRE DE SÉCURITÉ NUMÉRIQUE", "hv_tag": "Vérifiez. Renforcez. Prouvez.", "hv_lead": "Trois outils gratuits dans un seul refuge : repérez les arnaques avant qu’elles vous atteignent, mesurez et renforcez votre sécurité, scellez vos preuves numériques si quelque chose tourne mal. Privé, et tout se passe sur votre appareil.", "hv_n1": "VYROXX Lens", "hv_n2": "Forteresse Numérique", "hv_n3": "Laboratoire de Preuves", "hv_s1": "Détecteur d’arnaques", "hv_s2": "Score de sécurité et correctifs", "hv_s3": "Sceller les preuves numériques", "hv_cta": "Entrer dans Haven"});Object.assign(T.es,{"hv_eb": "CENTRO DE SEGURIDAD DIGITAL", "hv_tag": "Verifica. Refuerza. Demuestra.", "hv_lead": "Tres herramientas gratuitas en un solo refugio: detecta las estafas antes de que lleguen, mide y refuerza tu seguridad y sella tus pruebas digitales si algo sale mal. Privado, y todo ocurre en tu dispositivo.", "hv_n1": "VYROXX Lens", "hv_n2": "Fortaleza Digital", "hv_n3": "Laboratorio de Pruebas", "hv_s1": "Detector de estafas", "hv_s2": "Puntuación de seguridad y mejoras", "hv_s3": "Sellar pruebas digitales", "hv_cta": "Entrar en Haven"});
 Object.assign(T.en,{"pf_eb": "PORTFOLIO", "pf_h": "Work we’re proud of", "pf_sub": "Selected web, cybersecurity and IT projects, delivered with care for individuals and businesses.", "pf_all": "View the full portfolio", "pf_ctah": "Want to see more?", "pf_ctap": "Browse every project by category: web, cybersecurity, IT support and business.", "pf_web": "Web & apps", "pf_security": "Cybersecurity", "pf_support": "IT support", "pf_business": "Business", "pf_sample": "Sample", "pf_out": "Outcome"});Object.assign(T.ar,{"pf_eb": "أعمالنا", "pf_h": "أعمال نفتخر بها", "pf_sub": "مختارات من مشاريع الويب والأمن السيبراني والدعم التقني، أنجزناها بعناية لأفراد وشركات.", "pf_all": "عرض كل الأعمال", "pf_ctah": "تريد رؤية المزيد؟", "pf_ctap": "تصفّح كل المشاريع حسب القسم: ويب، أمن سيبراني، دعم تقني، وشركات.", "pf_web": "ويب وتطبيقات", "pf_security": "الأمن السيبراني", "pf_support": "الدعم التقني", "pf_business": "الشركات", "pf_sample": "مثال", "pf_out": "النتيجة"});Object.assign(T.fr,{"pf_eb": "RÉALISATIONS", "pf_h": "Des réalisations dont nous sommes fiers", "pf_sub": "Une sélection de projets web, de cybersécurité et d’informatique, réalisés avec soin pour des particuliers et des entreprises.", "pf_all": "Voir toutes les réalisations", "pf_ctah": "Envie d’en voir plus ?", "pf_ctap": "Parcourez tous les projets par catégorie : web, cybersécurité, support informatique et entreprises.", "pf_web": "Web et apps", "pf_security": "Cybersécurité", "pf_support": "Support informatique", "pf_business": "Entreprises", "pf_sample": "Exemple", "pf_out": "Résultat"});Object.assign(T.es,{"pf_eb": "PROYECTOS", "pf_h": "Trabajos de los que estamos orgullosos", "pf_sub": "Una selección de proyectos web, de ciberseguridad y de TI, realizados con esmero para particulares y empresas.", "pf_all": "Ver todos los proyectos", "pf_ctah": "¿Quieres ver más?", "pf_ctap": "Explora todos los proyectos por categoría: web, ciberseguridad, soporte TI y empresas.", "pf_web": "Web y apps", "pf_security": "Ciberseguridad", "pf_support": "Soporte TI", "pf_business": "Empresas", "pf_sample": "Ejemplo", "pf_out": "Resultado"});
 Object.assign(T.en,{"pf_support": "IT Support & Maintenance", "pf_web": "Web & App Development", "pf_security": "Cybersecurity", "pf_live": "Live"});Object.assign(T.ar,{"pf_support": "الدعم التقني والصيانة", "pf_web": "تطوير الويب والتطبيقات", "pf_security": "الأمن السيبراني", "pf_live": "يعمل فعليًا"});Object.assign(T.fr,{"pf_support": "Support & maintenance informatique", "pf_web": "Développement web et applications", "pf_security": "Cybersécurité", "pf_live": "En ligne"});Object.assign(T.es,{"pf_support": "Soporte y mantenimiento TI", "pf_web": "Desarrollo web y de aplicaciones", "pf_security": "Ciberseguridad", "pf_live": "En vivo"});
 function vxPortfolio(l){
@@ -2251,35 +2142,6 @@ function build(){S.forEach(function(p){
 window.vxSys=function(l){var i=LI[l]==null?0:LI[l];lang=l;if(!built)build();ups.forEach(function(f){f(i)});
  [].forEach.call(host.querySelectorAll("[data-m]"),function(n){var a=M[n.getAttribute("data-m")];if(a)n.textContent=a[i]})};
 window.vxSys(lang);
-})();
-</script>
-<script>
-(function(){
-var D={eb:["NEW PLATFORM","منصة جديدة","NOUVELLE PLATEFORME","NUEVA PLATAFORMA"],
-h:["Digital Fortress","الحصن الرقمي","Forteresse Numérique","Fortaleza Digital"],
-p:["How strong is your digital life? Answer 16 quick questions, watch your fortress rise stone by stone, and get your security score with the 3 fixes that matter most. Free and private.","ما مدى قوة حياتك الرقمية؟ أجب عن 16 سؤالًا سريعًا وشاهد حصنك يرتفع حجرًا حجرًا، واحصل على درجة أمانك وأهم 3 إصلاحات. مجاني وخاص.","Votre vie numérique est-elle solide ? Répondez à 16 questions, regardez votre forteresse s’élever pierre après pierre et obtenez votre score avec les 3 correctifs essentiels. Gratuit et privé.","¿Qué tan fuerte es tu vida digital? Responde 16 preguntas, mira crecer tu fortaleza piedra a piedra y obtén tu puntuación con las 3 mejoras clave. Gratis y privado."],
-c1:["16 questions","16 سؤالًا","16 questions","16 preguntas"],c2:["3 minutes","3 دقائق","3 minutes","3 minutos"],c3:["100% private","خاص 100%","100 % privé","100 % privado"],
-cta:["Build my fortress","ابنِ حصني","Bâtir ma forteresse","Construir mi fortaleza"],cta2:["Hacked? First 10 minutes →","اخترق حسابك؟ أول 10 دقائق ←","Piraté ? Les 10 premières minutes →","¿Hackeado? Primeros 10 minutos →"]};
-var LI={en:0,ar:1,fr:2,es:3};
-function r(l){var i=LI[l]==null?0:LI[l];[].forEach.call(document.querySelectorAll("#fortress [data-fo]"),function(n){var a=D[n.getAttribute("data-fo")];if(a)n.textContent=a[i]})}
-var o=window.vxSys;window.vxSys=function(l){if(o)o(l);r(l)};
-r(document.documentElement.lang||"en");
-})();
-</script>
-<script>
-(function(){
-var D={eb:["NEW PLATFORM","منصة جديدة","NOUVELLE PLATEFORME","NUEVA PLATAFORMA"],
-h:["Digital Evidence Lab","مختبر الأدلة الرقمية","Laboratoire de Preuves Numériques","Laboratorio de Pruebas Digitales"],
-p:["Blackmailed, hacked or scammed? Don’t lose the proof. Seal your files with a fingerprint that exposes any change, follow the first-response rules, then open a forensic case with our team. Your files never leave your device.","تعرضت لابتزاز أو اختراق أو احتيال؟ لا تضيّع الدليل. اختم ملفاتك ببصمة تكشف أي تعديل، واتبع قواعد الاستجابة الأولى، ثم افتح قضية جنائية رقمية مع فريقنا. ملفاتك لا تغادر جهازك.","Chantage, piratage ou arnaque ? Ne perdez pas la preuve. Scellez vos fichiers avec une empreinte qui révèle toute modification, suivez les règles de première réponse puis ouvrez un dossier avec notre équipe. Vos fichiers ne quittent jamais votre appareil.","¿Chantaje, hackeo o estafa? No pierdas la prueba. Sella tus archivos con una huella que revela cualquier cambio, sigue las reglas de primera respuesta y abre un caso con nuestro equipo. Tus archivos nunca salen de tu dispositivo."],
-c1:["Local SHA-256 seal","ختم SHA-256 محلي","Sceau SHA-256 local","Sello SHA-256 local"],c2:["Chain of custody","سلسلة الحيازة","Chaîne de possession","Cadena de custodia"],c3:["Open a case","افتح قضية","Ouvrir un dossier","Abrir un caso"],
-cta:["Seal my evidence","اختم دليلي","Sceller ma preuve","Sellar mi prueba"],cta2:["Open a forensic case →","افتح قضية جنائية رقمية ←","Ouvrir un dossier forensique →","Abrir un caso forense →"]};
-var LI={en:0,ar:1,fr:2,es:3},BY=[104, 239, 54, 100, 134, 143, 183, 54, 63, 66, 141, 236, 174, 9, 5, 197, 81, 158, 191, 208, 53, 198, 243, 153, 9, 38, 33, 7, 95, 48, 138, 207];
-function sg(){var s='<svg class="sg" viewBox="-60 -60 120 120"><circle class="sr" r="55"/><g class="bars">',i,a,r;for(i=0;i<32;i++){a=i*Math.PI/16;r=30+BY[i]/255*22;s+='<line x1="'+(Math.cos(a)*26).toFixed(1)+'" y1="'+(Math.sin(a)*26).toFixed(1)+'" x2="'+(Math.cos(a)*r).toFixed(1)+'" y2="'+(Math.sin(a)*r).toFixed(1)+'" stroke="var(--'+(BY[i]&1?"accent":"hot")+')" stroke-opacity="'+(.4+BY[i]/430).toFixed(2)+'" stroke-width="2.6" stroke-linecap="round"/>'}
-s+='</g><circle class="si" r="21"/><polygon class="po" points="';for(i=0;i<8;i++){a=i*Math.PI/4;r=7+BY[i+8]/255*11;s+=(Math.cos(a)*r).toFixed(1)+","+(Math.sin(a)*r).toFixed(1)+" "}return s+'"/></svg>'}
-var art=document.getElementById("lbArt");if(art)art.insertAdjacentHTML("afterbegin",sg());
-function r(l){var i=LI[l]==null?0:LI[l];[].forEach.call(document.querySelectorAll("#lab [data-lb]"),function(n){var a=D[n.getAttribute("data-lb")];if(a)n.textContent=a[i]})}
-var o=window.vxSys;window.vxSys=function(l){if(o)o(l);r(l)};
-r(document.documentElement.lang||"en");
 })();
 </script>
 <script>

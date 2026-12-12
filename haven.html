@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script src="legal.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1519">
+<meta name="description" content="Three free tools in one place: spot scams, test and harden your security, and seal digital evidence. Private, runs on your device.">
+<link rel="canonical" href="https://vyroxxit.github.io/haven.html">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VYROXX IT">
+<meta property="og:title" content="VYROXX Haven | Your Digital Safe Haven">
+<meta property="og:description" content="Spot scams, test your security and seal digital evidence. Three free, private tools in one place.">
+<meta property="og:url" content="https://vyroxxit.github.io/haven.html">
+<meta property="og:image" content="https://vyroxxit.github.io/og-image.jpg">
+<title>VYROXX Haven | Your Digital Safe Haven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F4F3;--surface:#FFFFFF;--ink:#12263A;--muted:#52667A;--line:#D3DDDD;--accent:#0F8B8D;--on-accent:#FFFFFF;--hot:#D9482B;--ok:#1C9B63;--warn:#D98E04;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1519;--surface:#142228;--ink:#E6EFEF;--muted:#9BB1B5;--line:#24383E;--accent:#3CC4C4;--on-accent:#0C1519;--hot:#FF7A59;--ok:#3DDC97;--warn:#FFC24B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1519;--surface:#142228;--ink:#E6EFEF;--muted:#9BB1B5;--line:#24383E;--accent:#3CC4C4;--on-accent:#0C1519;--hot:#FF7A59;--ok:#3DDC97;--warn:#FFC24B;color-scheme:dark}
+:root[data-theme="legend"]{--bg:#0B0716;--surface:#150E26;--ink:#F3E9D2;--muted:#BBAAD8;--line:#3A2A5E;--accent:#F5B83D;--on-accent:#1A1024;--hot:#FF6B94;--ok:#5DE6A8;--warn:#F5B83D;color-scheme:dark}
+:root[data-theme="hacker"]{--bg:#000;--surface:#04100A;--ink:#B8FFC8;--muted:#4FC26E;--line:#0F5A24;--accent:#00FF41;--on-accent:#00170A;--hot:#FF2E63;--ok:#00FF41;--warn:#FFD400;color-scheme:dark}
+:root[data-theme="legend"] body{background:radial-gradient(1100px 560px at 88% -8%,rgba(245,184,61,.15),transparent 60%),radial-gradient(900px 600px at 0% 25%,rgba(124,77,255,.24),transparent 60%),var(--bg)}
+:root[data-theme="legend"] h1,:root[data-theme="legend"] h2{background:linear-gradient(90deg,#FFE29A,#F5B83D 45%,#E58BFF);-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.08em}
+:root[data-theme="hacker"] body{background:repeating-linear-gradient(0deg,rgba(0,255,65,.05) 0 1px,transparent 1px 3px),radial-gradient(900px 500px at 50% -10%,rgba(0,255,65,.12),transparent 65%),#000}
+:root[data-theme="hacker"] h1,:root[data-theme="hacker"] h2{color:var(--accent);text-shadow:0 0 10px rgba(0,255,65,.6)}
+:root[data-theme="hacker"] .btn{border-radius:4px}
+:root[data-theme="hacker"] .panel,:root[data-theme="hacker"] .pb,:root[data-theme="hacker"] .rule,:root[data-theme="hacker"] .cta-c,:root[data-theme="hacker"] .aid-box,:root[data-theme="hacker"] .fl,:root[data-theme="hacker"] .res{border-radius:6px}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.amb{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 420px at 12% -4%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),radial-gradient(560px 420px at 96% 30%,color-mix(in srgb,var(--hot) 9%,transparent),transparent 70%)}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
+.logo{font-weight:700;font-size:20px;text-decoration:none;direction:ltr;white-space:nowrap}
+.logo b{color:var(--accent)}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button,.theme{font:inherit;font-size:14px;border:0;background:transparent;color:var(--muted);padding:5px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.theme{border:1.5px solid var(--line);border-radius:8px;font-size:16px;line-height:1.5;align-self:stretch;display:grid;place-items:center;min-width:2.5em;padding:0}
+.acc{font-size:14px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:5px 11px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--ink)));color:var(--on-accent);padding:14px 28px;border-radius:999px;text-decoration:none;white-space:nowrap;box-shadow:0 12px 28px -12px var(--accent);transition:transform .2s,box-shadow .2s,background .2s}
+[dir="rtl"] .btn{background:linear-gradient(225deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--ink)))}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px -10px var(--accent)}
+.btn.alt{background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--ink);box-shadow:none;border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line))}
+.btn.alt:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.hot{background:linear-gradient(135deg,var(--hot),color-mix(in srgb,var(--hot) 70%,#000))}
+.btn.sm{padding:9px 18px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:progress;transform:none}
+h1,h2,h3{line-height:1.35;margin:0}
+section{padding:46px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);padding:4px 14px;border-radius:99px}
+[dir="rtl"] .eyebrow{letter-spacing:0}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
+.sh{margin:0 0 26px;max-width:46em}
+.sh h2{font-size:clamp(26px,3.4vw,38px);margin:12px 0 8px}
+.sh p{margin:0;color:var(--muted)}
+/* ===== Haven hub ===== */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}
+.chip{font-size:14px;padding:3px 14px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--muted)}
+.chip::before{content:"✓";color:var(--ok);margin-inline-end:7px;font-weight:700}
+.hv-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:26px 0 10px;overflow-x:clip}
+html{overflow-x:clip}
+.hv-hero h1{font-size:clamp(40px,6vw,70px);font-weight:800;letter-spacing:.02em;margin:16px 0 6px;text-align:start;padding-block:.05em;white-space:nowrap}
+.hv-hero h1 b{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--hot) 70%,var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="hacker"] .hv-hero h1 b,:root[data-theme="legend"] .hv-hero h1 b{-webkit-text-fill-color:currentColor;background:none;color:inherit}
+.tag{font-size:clamp(20px,2.5vw,28px);font-weight:700;margin:0 0 14px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:34em}
+.hero-act{display:flex;flex-wrap:wrap;gap:12px}
+/* orbit art */
+.hv-art{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:1}
+.hv-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hv-svg .ra{transform-origin:200px 200px;animation:spin 60s linear infinite}
+.hv-svg .rb{transform-origin:200px 200px;animation:spin 38s linear infinite reverse}
+.hv-svg .ln{fill:none;stroke:var(--accent);stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:5 8;animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hv-svg .core{animation:glow 3.2s ease-in-out infinite;transform-origin:200px 200px}
+@keyframes glow{50%{transform:scale(1.05)}}
+.hv-n{position:absolute;display:grid;justify-items:center;gap:6px;transform:translate(-50%,-50%);text-decoration:none;color:var(--ink);animation:bob 5s ease-in-out infinite alternate}
+.hv-n .ni{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--surface) 65%,var(--c)),var(--surface));border:2px solid var(--c);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 12%,transparent),0 20px 40px -16px var(--c);transition:transform .25s,box-shadow .25s}
+.hv-n:hover .ni{transform:scale(1.1);box-shadow:0 0 0 9px color-mix(in srgb,var(--c) 18%,transparent),0 24px 46px -14px var(--c)}
+.hv-n b{font-size:14px;font-weight:700;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));padding:1px 12px;border-radius:99px;white-space:nowrap}
+.hv-n.n1{left:50%;top:14%;--c:var(--accent)}
+.hv-n.n2{left:17%;top:71%;--c:var(--warn);animation-delay:-1.6s}
+.hv-n.n3{left:83%;top:71%;--c:var(--hot);animation-delay:-3.2s}
+@keyframes bob{to{transform:translate(-50%,calc(-50% - 8px))}}
+/* portals */
+.hv-sec{padding:30px 0}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pt{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;text-align:start;font:inherit;color:inherit;cursor:pointer;padding:0;border-radius:26px;border:1.5px solid color-mix(in srgb,var(--c) 32%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--c) 11%,var(--surface)),var(--surface) 62%);transition:transform .3s,border-color .3s,box-shadow .3s}
+.pt:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 26px 50px -26px var(--c)}
+.pt[aria-selected="true"]{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent),0 30px 56px -24px var(--c)}
+.pt[data-p="lens"]{--c:var(--accent)}.pt[data-p="fortress"]{--c:var(--warn)}.pt[data-p="lab"]{--c:var(--hot)}
+.pt-art{position:relative;height:168px;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid color-mix(in srgb,var(--c) 28%,var(--line));background:radial-gradient(circle at 50% 120%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%),repeating-linear-gradient(90deg,color-mix(in srgb,var(--c) 9%,transparent) 0 1px,transparent 1px 26px),repeating-linear-gradient(0deg,color-mix(in srgb,var(--c) 9%,transparent) 0 1px,transparent 1px 26px)}
+.pt-body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.pt-tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--c);padding:2px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
+[dir="rtl"] .pt-tag{letter-spacing:0}
+.pt h3{font-size:22px;margin:0}
+.pt p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.75}
+.pt ul{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.pt li{font-size:13px;padding:2px 11px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,transparent);color:var(--ink)}
+.pt-go{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--c)}
+.pt-go i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--c);color:var(--on-accent);transition:transform .3s}
+.pt:hover .pt-go i{transform:translateY(3px)}
+.pt[aria-selected="true"] .pt-go i{transform:rotate(180deg)}
+.pt .t-open{display:inline}.pt .t-opened{display:none}
+.pt[aria-selected="true"] .t-open{display:none}.pt[aria-selected="true"] .t-opened{display:inline}
+/* mini scenes */
+.sc-lens{position:relative;width:180px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 18px 34px -16px var(--c);display:grid;gap:8px;overflow:hidden}
+.sc-lens i{display:block;height:8px;border-radius:5px;background:color-mix(in srgb,var(--ink) 20%,transparent)}
+.sc-lens i.f{background:var(--hot);box-shadow:0 0 10px color-mix(in srgb,var(--hot) 70%,transparent)}
+.sc-lens i.w{width:62%}.sc-lens i.x{width:40%}.sc-lens i.y{width:78%}
+.sc-lens::after{content:"";position:absolute;inset-inline:0;top:0;height:34px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c) 40%,transparent) 80%,var(--c));animation:lz 3.6s ease-in-out infinite;opacity:0}
+@keyframes lz{0%{transform:translateY(-34px);opacity:0}8%{opacity:1}70%{transform:translateY(96px);opacity:1}80%,100%{transform:translateY(96px);opacity:0}}
+.sc-fort{width:170px;height:120px;overflow:visible}
+.sc-fort .st{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c);stroke-width:2;stroke-linejoin:round}
+.sc-fort .gt{fill:var(--c);opacity:.85;animation:gtp 3s ease-in-out infinite}
+@keyframes gtp{50%{opacity:.35}}
+.sc-fort .fl{fill:var(--hot)}
+.sc-fort .win{fill:var(--c);opacity:.7}
+.sc-lab{width:132px;height:132px;overflow:visible}
+.sc-lab .hx{fill:color-mix(in srgb,var(--c) 14%,var(--surface));stroke:var(--c);stroke-width:2.4;stroke-linejoin:round;transform-origin:66px 66px;animation:spin 40s linear infinite}
+.sc-lab .rg{fill:none;stroke:var(--c);stroke-opacity:.7;stroke-width:1.6;stroke-linecap:round}
+.sc-lab text{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;fill:var(--c);letter-spacing:.06em}
+.tape{position:absolute;inset-inline:-30px;bottom:14px;height:22px;transform:rotate(-5deg);background:repeating-linear-gradient(135deg,var(--c) 0 14px,color-mix(in srgb,var(--c) 15%,#000) 14px 28px);opacity:.85;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.3em;color:#fff;direction:ltr}
+/* stage */
+.stg{scroll-margin-top:14px}
+.win{position:relative;border-radius:26px;border:1.5px solid color-mix(in srgb,var(--sc,var(--accent)) 50%,var(--line));background:color-mix(in srgb,var(--surface) 70%,transparent);box-shadow:0 40px 80px -40px var(--sc,var(--accent));overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.win-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--sc,var(--accent)) 14%,var(--surface)),var(--surface))}
+[dir="rtl"] .win-bar{background:linear-gradient(270deg,color-mix(in srgb,var(--sc,var(--accent)) 14%,var(--surface)),var(--surface))}
+.win-bar .dots{display:flex;gap:6px}
+.win-bar .dots i{width:11px;height:11px;border-radius:50%;display:block}
+.win-bar .dots i:nth-child(1){background:var(--hot)}.win-bar .dots i:nth-child(2){background:var(--warn)}.win-bar .dots i:nth-child(3){background:var(--ok)}
+.win-bar .ttl{font-weight:700;font-size:15px;margin-inline-start:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-bar .sp{flex:1}
+.wb{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--bg) 60%,transparent);border:1px solid color-mix(in srgb,var(--sc,var(--accent)) 50%,var(--line));padding:4px 14px;border-radius:99px;white-space:nowrap;transition:background .2s,color .2s}
+.wb:hover{background:var(--sc,var(--accent));color:var(--on-accent)}
+.win-body{position:relative;min-height:420px}
+.hv-f{display:none}
+.hv-f.on{display:block}
+.hv-f iframe{display:block;width:100%;height:700px;border:0;background:transparent;opacity:0;transition:opacity .35s}
+.hv-f iframe.rd{opacity:1}
+.ld{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--muted);font-weight:600;background:var(--bg);z-index:2;transition:opacity .3s}
+.ld.off{opacity:0;pointer-events:none}
+.ld i{width:44px;height:44px;border-radius:50%;border:4px solid color-mix(in srgb,var(--sc,var(--accent)) 25%,transparent);border-top-color:var(--sc,var(--accent));animation:spin .9s linear infinite}
+.ld.err i{display:none}
+#ldB{display:none}
+.ld.err #ldB{display:inline-flex}
+.btn.sm{padding:9px 18px;font-size:15px}
+/* cta */
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cta-c{position:relative;overflow:hidden;padding:clamp(22px,3.4vw,36px);border-radius:24px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface) 70%)}
+[dir="rtl"] .cta-c{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface) 70%)}
+.cta-c.hotc{border-color:color-mix(in srgb,var(--hot) 40%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--hot) 10%,var(--surface)),var(--surface) 70%)}
+[dir="rtl"] .cta-c.hotc{background:linear-gradient(225deg,color-mix(in srgb,var(--hot) 10%,var(--surface)),var(--surface) 70%)}
+.cta-c h3{font-size:clamp(21px,2.4vw,27px);margin:0 0 8px}
+.cta-c p{margin:0 0 18px;color:var(--muted)}
+.btn.hot{background:linear-gradient(135deg,var(--hot),color-mix(in srgb,var(--hot) 70%,#000))}
+footer{padding:34px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:20px}
+:root[data-theme="hacker"] .pt,:root[data-theme="hacker"] .win,:root[data-theme="hacker"] .cta-c{border-radius:6px}
+@media (max-width:980px){.hv-hero{grid-template-columns:1fr}.hv-art{order:-1;width:min(82%,360px)}.pts{grid-template-columns:1fr}.pt{flex-direction:row}.pt-art{width:38%;height:auto;min-height:190px;border-bottom:0;border-inline-end:1px solid color-mix(in srgb,var(--c) 28%,var(--line))}}
+@media (max-width:640px){.wrap{padding:0 16px}header{flex-wrap:wrap;row-gap:8px}.logo{font-size:18px}.tools{gap:6px}.acc{padding:5px 8px;font-size:13px}.seg button,.theme{padding:5px 8px}.pt{flex-direction:column}.pt-art{width:auto;border-inline-end:0;border-bottom:1px solid color-mix(in srgb,var(--c) 28%,var(--line));min-height:0;height:150px}.ctas{grid-template-columns:1fr}.win-bar .ttl{display:none}.win-bar .dots{display:none}.hv-hero h1{font-size:clamp(34px,10vw,52px)}.hv-n .ni{width:56px;height:56px;font-size:24px}.hv-n b{font-size:12px;padding:1px 9px}.hero-act .btn{flex:1 1 100%}}
+@media (min-width:1360px){html{zoom:1.1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script src="vx-site.js?v=1" defer></script>
+</head>
+<body>
+<div class="amb" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html">VYROXX <b>IT</b></a>
+    <div class="tools"><a class="acc" href="index.html" data-i="back">Home</a><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">ع</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="es">ES</button></div><button class="theme" id="theme" type="button" aria-label="Theme"></button></div>
+  </header>
+  <main>
+    <section class="hv-hero">
+      <div>
+        <span class="eyebrow"><i></i><span data-i="eyebrow"></span></span>
+        <h1>VYROXX <b>HAVEN</b></h1>
+        <p class="tag" data-i="tag"></p>
+        <p class="lead" data-i="lead"></p>
+        <div class="chips"><span class="chip" data-i="chip1"></span><span class="chip" data-i="chip2"></span><span class="chip" data-i="chip3"></span></div>
+        <div class="hero-act"><a class="btn" href="#portals" data-i="cta1"></a><a class="btn alt" href="request.html" data-i="cta2"></a></div>
+      </div>
+      <div class="hv-art">
+        <svg class="hv-svg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+          <defs><radialGradient id="hvg"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".42"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="200" cy="200" r="196" fill="url(#hvg)"/>
+          <g class="ra"><circle cx="200" cy="200" r="186" style="stroke:var(--accent)" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 9"/></g>
+          <g class="rb"><circle cx="200" cy="200" r="160" style="stroke:var(--accent)" stroke-opacity=".38" stroke-width="7" stroke-dasharray="1.5 11.7"/></g>
+          <circle cx="200" cy="200" r="128" style="stroke:var(--accent)" stroke-opacity=".3" stroke-width="1.2"/>
+          <path class="ln" d="M200 200V68"/><path class="ln" d="M200 200L74 290"/><path class="ln" d="M200 200L326 290"/>
+          <g class="core"><path d="M200 146l44 18v34c0 29-19 50-44 58-25-8-44-29-44-58v-34z" style="fill:color-mix(in srgb,var(--accent) 24%,var(--surface));stroke:var(--accent)" stroke-width="2.2" stroke-linejoin="round"/><path d="M182 200l13 13 24-28" style="stroke:var(--accent)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </svg>
+        <a class="hv-n n1" href="#lens" data-go="lens"><span class="ni">🔎</span><b data-i="nm_lens"></b></a>
+        <a class="hv-n n2" href="#fortress" data-go="fortress"><span class="ni">🏰</span><b data-i="nm_fort"></b></a>
+        <a class="hv-n n3" href="#lab" data-go="lab"><span class="ni">🧬</span><b data-i="nm_lab"></b></a>
+      </div>
+    </section>
+
+    <section class="hv-sec" id="portals">
+      <div class="pts" role="tablist">
+        <button type="button" class="pt" role="tab" data-p="lens" aria-selected="false">
+          <div class="pt-art"><div class="sc-lens"><i class="w"></i><i class="f"></i><i class="y"></i><i class="x"></i><i class="f w"></i></div></div>
+          <div class="pt-body"><span class="pt-tag" data-i="tg_lens"></span><h3 data-i="nm_lens"></h3><p data-i="d_lens"></p><ul><li data-i="l1"></li><li data-i="l2"></li><li data-i="l3"></li></ul><div class="pt-go"><span><span class="t-open" data-i="open"></span><span class="t-opened" data-i="opened"></span></span><i>↓</i></div></div>
+        </button>
+        <button type="button" class="pt" role="tab" data-p="fortress" aria-selected="false">
+          <div class="pt-art"><svg class="sc-fort" viewBox="0 0 170 120" aria-hidden="true"><path class="st" d="M14 108V44h14v-10h10v10h10V44h14v64z"/><path class="st" d="M122 108V44h14v-10h10v10h10V44h14v64z" transform="translate(-8 0)"/><path class="st" d="M62 108V58h46v50z"/><path class="st" d="M62 58V46h8v6h8v-6h8v6h8v-6h8v6h6V58z"/><path class="gt" d="M77 108V86a8 8 0 0 1 16 0v22z"/><rect class="win" x="24" y="62" width="7" height="12" rx="3"/><rect class="win" x="130" y="62" width="7" height="12" rx="3"/><path d="M85 46V22" stroke="var(--c)" stroke-width="2"/><path class="fl" d="M85 22l17 6-17 6z"/></svg></div>
+          <div class="pt-body"><span class="pt-tag" data-i="tg_fort"></span><h3 data-i="nm_fort"></h3><p data-i="d_fort"></p><ul><li data-i="f1"></li><li data-i="f2"></li><li data-i="f3"></li></ul><div class="pt-go"><span><span class="t-open" data-i="open"></span><span class="t-opened" data-i="opened"></span></span><i>↓</i></div></div>
+        </button>
+        <button type="button" class="pt" role="tab" data-p="lab" aria-selected="false">
+          <div class="pt-art"><svg class="sc-lab" viewBox="0 0 132 132" aria-hidden="true"><path class="hx" d="M66 8l50 29v58l-50 29-50-29V37z"/><circle class="rg" cx="66" cy="62" r="26"/><circle class="rg" cx="66" cy="62" r="17"/><path class="rg" d="M52 62a14 14 0 0 1 28 0M58 70a8 8 0 0 0 16 0"/><text x="66" y="108" text-anchor="middle">SHA-256</text></svg><span class="tape">EVIDENCE · EVIDENCE · EVIDENCE · EVIDENCE</span></div>
+          <div class="pt-body"><span class="pt-tag" data-i="tg_lab"></span><h3 data-i="nm_lab"></h3><p data-i="d_lab"></p><ul><li data-i="b1"></li><li data-i="b2"></li><li data-i="b3"></li></ul><div class="pt-go"><span><span class="t-open" data-i="open"></span><span class="t-opened" data-i="opened"></span></span><i>↓</i></div></div>
+        </button>
+      </div>
+    </section>
+
+    <section class="hv-sec stg" id="stage">
+      <div class="win" id="win">
+        <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl" id="stT"></span><span class="sp"></span><button type="button" class="wb" id="rl" data-i="st_reload"></button><a class="wb" id="full" href="lens.html" data-i="st_full"></a></div>
+        <div class="win-body">
+          <div class="ld" id="ld"><i></i><span id="ldT"></span><a class="btn sm" id="ldB" href="lens.html" data-i="st_full"></a></div>
+          <div id="frames"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hv-sec">
+      <div class="ctas">
+        <div class="cta-c"><h3 data-i="cta_h"></h3><p data-i="cta_p"></p><a class="btn" href="request.html" data-i="cta_b1"></a></div>
+        <div class="cta-c hotc"><h3 data-i="cta2_h"></h3><p data-i="cta2_p"></p><a class="btn hot" href="report.html" data-i="cta_b2"></a></div>
+      </div>
+    </section>
+  </main>
+  <footer><span dir="ltr">VYROXX IT SERVICES · Your Technology, Our Responsibility</span><span><a href="legal.html" style="text-decoration:underline">Legal</a></span></footer>
+</div>
+<script>
+var T={"en":{"title":"VYROXX Haven | Your Digital Safe Haven","desc":"Three free tools in one place: spot scams, test and harden your security, and seal digital evidence. Private, runs on your device.","back":"Home","eyebrow":"DIGITAL SAFETY HUB","tag":"Check it. Strengthen it. Prove it.","lead":"Three free tools, one safe place: spot scams before they reach you, measure and harden your security, and seal your digital evidence if something goes wrong. Everything runs on your device.","chip1":"Runs on your device","chip2":"Free","chip3":"No sign-up","cta1":"Choose a tool","cta2":"Need help?","nm_lens":"VYROXX Lens","nm_fort":"Digital Fortress","nm_lab":"Digital Evidence Lab","tg_lens":"CHECK","tg_fort":"STRENGTHEN","tg_lab":"PROVE","d_lens":"Is it a scam? Paste a message or link and see the red flags in seconds.","d_fort":"How strong is your security? 16 questions, a score and your 3 priority fixes.","d_lab":"Protect your proof. Seal files with a SHA-256 fingerprint and get a custody receipt.","l1":"Message & link analysis","l2":"Scam playbook","l3":"First aid","f1":"16 questions","f2":"Security score","f3":"3 priority fixes","b1":"SHA-256 seal","b2":"Custody receipt","b3":"Open a case","open":"Open","opened":"Opened","st_full":"Open full page","st_reload":"Reload","st_load":"Loading the tool…","st_fail":"Couldn’t load here. Open the full page.","cta_h":"Need a human?","cta_p":"Our team can secure your accounts, clean your devices or take over an incident.","cta_b1":"Send your problem","cta2_h":"Saw something dangerous online?","cta2_p":"Terrorism, threats, violence against children, blackmail: report it, we review every report seriously.","cta_b2":"Report dangerous content"},"ar":{"title":"VYROXX Haven | ملاذك الرقمي الآمن","desc":"ثلاث أدوات مجانية في مكان واحد: اكشف النصب، وقِس أمانك وحصّنه، واختم أدلتك الرقمية. خاصة وتعمل على جهازك.","back":"الرئيسية","eyebrow":"مركز الأمان الرقمي","tag":"افحص. حصّن. أثبت.","lead":"ثلاث أدوات مجانية في مكان واحد آمن: اكشف النصب قبل أن يصل إليك، وقِس أمانك وحصّنه، واختم أدلتك الرقمية إن حدث ما يسوء. كل شيء يعمل على جهازك.","chip1":"تعمل على جهازك","chip2":"مجانية","chip3":"بلا تسجيل","cta1":"اختر أداة","cta2":"تحتاج مساعدة؟","nm_lens":"VYROXX Lens","nm_fort":"الحصن الرقمي","nm_lab":"مختبر الأدلة الرقمية","tg_lens":"افحص","tg_fort":"حصّن","tg_lab":"أثبت","d_lens":"هل هي عملية نصب؟ الصق رسالة أو رابطًا وشاهد علامات الخطر في ثوانٍ.","d_fort":"ما مدى قوة أمانك؟ 16 سؤالًا ودرجة وأهم 3 إصلاحات.","d_lab":"احمِ أدلتك. اختم ملفاتك ببصمة SHA-256 واحصل على إيصال حيازة.","l1":"تحليل الرسائل والروابط","l2":"دليل أساليب النصب","l3":"إسعاف أولي","f1":"16 سؤالًا","f2":"درجة الأمان","f3":"أهم 3 إصلاحات","b1":"ختم SHA-256","b2":"إيصال حيازة","b3":"افتح قضية","open":"افتح","opened":"مفتوحة","st_full":"افتح الصفحة كاملة","st_reload":"إعادة تحميل","st_load":"جارٍ تحميل الأداة…","st_fail":"تعذّر التحميل هنا. افتح الصفحة كاملة.","cta_h":"تحتاج إنسانًا يساعدك؟","cta_p":"يستطيع فريقنا تأمين حساباتك وتنظيف أجهزتك أو التعامل مع حادثة.","cta_b1":"أرسل مشكلتك","cta2_h":"هل رأيت محتوى خطيرًا على الإنترنت؟","cta2_p":"الإرهاب والتهديد والعنف ضد الأطفال والابتزاز: بلّغ عنه ونراجع كل بلاغ بجدية.","cta_b2":"أبلغ عن محتوى خطير"},"fr":{"title":"VYROXX Haven | Votre refuge numérique","desc":"Trois outils gratuits au même endroit : repérez les arnaques, testez et renforcez votre sécurité, scellez vos preuves numériques. Privé, sur votre appareil.","back":"Accueil","eyebrow":"CENTRE DE SÉCURITÉ NUMÉRIQUE","tag":"Vérifiez. Renforcez. Prouvez.","lead":"Trois outils gratuits, un seul refuge : repérez les arnaques avant qu’elles vous atteignent, mesurez et renforcez votre sécurité, scellez vos preuves numériques si quelque chose tourne mal. Tout se passe sur votre appareil.","chip1":"Sur votre appareil","chip2":"Gratuit","chip3":"Sans inscription","cta1":"Choisir un outil","cta2":"Besoin d’aide ?","nm_lens":"VYROXX Lens","nm_fort":"Forteresse Numérique","nm_lab":"Laboratoire de Preuves","tg_lens":"VÉRIFIER","tg_fort":"RENFORCER","tg_lab":"PROUVER","d_lens":"Est-ce une arnaque ? Collez un message ou un lien et voyez les signaux d’alerte en quelques secondes.","d_fort":"Quelle est la solidité de votre sécurité ? 16 questions, un score et vos 3 correctifs prioritaires.","d_lab":"Protégez vos preuves. Scellez vos fichiers avec une empreinte SHA-256 et obtenez un reçu de garde.","l1":"Analyse messages et liens","l2":"Guide des arnaques","l3":"Premiers secours","f1":"16 questions","f2":"Score de sécurité","f3":"3 correctifs prioritaires","b1":"Sceau SHA-256","b2":"Reçu de garde","b3":"Ouvrir un dossier","open":"Ouvrir","opened":"Ouvert","st_full":"Ouvrir en pleine page","st_reload":"Recharger","st_load":"Chargement de l’outil…","st_fail":"Chargement impossible ici. Ouvrez la page complète.","cta_h":"Besoin d’un humain ?","cta_p":"Notre équipe peut sécuriser vos comptes, nettoyer vos appareils ou prendre en charge un incident.","cta_b1":"Envoyez votre problème","cta2_h":"Vous avez vu un contenu dangereux en ligne ?","cta2_p":"Terrorisme, menaces, violences contre les enfants, chantage : signalez-le, nous examinons chaque signalement sérieusement.","cta_b2":"Signaler un contenu dangereux"},"es":{"title":"VYROXX Haven | Tu refugio digital","desc":"Tres herramientas gratuitas en un solo lugar: detecta estafas, mide y refuerza tu seguridad y sella tus pruebas digitales. Privado, en tu dispositivo.","back":"Inicio","eyebrow":"CENTRO DE SEGURIDAD DIGITAL","tag":"Verifica. Refuerza. Demuestra.","lead":"Tres herramientas gratuitas, un solo refugio: detecta las estafas antes de que lleguen, mide y refuerza tu seguridad y sella tus pruebas digitales si algo sale mal. Todo ocurre en tu dispositivo.","chip1":"En tu dispositivo","chip2":"Gratis","chip3":"Sin registro","cta1":"Elegir una herramienta","cta2":"¿Necesitas ayuda?","nm_lens":"VYROXX Lens","nm_fort":"Fortaleza Digital","nm_lab":"Laboratorio de Pruebas","tg_lens":"VERIFICAR","tg_fort":"REFORZAR","tg_lab":"PROBAR","d_lens":"¿Es una estafa? Pega un mensaje o enlace y mira las señales de alerta en segundos.","d_fort":"¿Qué tan fuerte es tu seguridad? 16 preguntas, una puntuación y tus 3 mejoras prioritarias.","d_lab":"Protege tus pruebas. Sella archivos con una huella SHA-256 y obtén un recibo de custodia.","l1":"Análisis de mensajes y enlaces","l2":"Guía de estafas","l3":"Primeros auxilios","f1":"16 preguntas","f2":"Puntuación de seguridad","f3":"3 mejoras prioritarias","b1":"Sello SHA-256","b2":"Recibo de custodia","b3":"Abrir un caso","open":"Abrir","opened":"Abierto","st_full":"Abrir en página completa","st_reload":"Recargar","st_load":"Cargando la herramienta…","st_fail":"No se pudo cargar aquí. Abre la página completa.","cta_h":"¿Necesitas a una persona?","cta_p":"Nuestro equipo puede asegurar tus cuentas, limpiar tus dispositivos o gestionar un incidente.","cta_b1":"Envía tu problema","cta2_h":"¿Viste contenido peligroso en Internet?","cta2_p":"Terrorismo, amenazas, violencia contra menores, chantaje: denúncialo, revisamos cada denuncia con seriedad.","cta_b2":"Denunciar contenido peligroso"}};
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var root=document.documentElement;
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+var lang="en";
+function tr(k){var t=T[lang];return(t&&t[k]!==undefined)?t[k]:T.en[k]}
+var PL={lens:{src:"lens.html",nm:"nm_lens",c:"var(--accent)"},fortress:{src:"fortress.html",nm:"nm_fort",c:"var(--warn)"},lab:{src:"forensic.html",nm:"nm_lab",c:"var(--hot)"}};
+var FILE2KEY={"lens.html":"lens","fortress.html":"fortress","forensic.html":"lab"};
+var frames={},cur=null,timers={};
+var EMBED_CSS="header,footer,.amb,#vxb{display:none!important}html,body{background:transparent!important;overflow:hidden!important;min-height:0!important}";
+function theme(){return root.getAttribute("data-theme")||"light"}
+function pageKey(w){try{var p=w.location.pathname.split("/").pop();return FILE2KEY[p]||null}catch(e){return null}}
+function scrollSub(k,id){
+  var f=frames[k];if(!f||!id)return;var d=f.el.contentDocument,t=d&&d.getElementById(id);if(!t)return;
+  var y=f.el.getBoundingClientRect().top+t.getBoundingClientRect().top+window.pageYOffset-16;
+  window.scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+function showFail(){var ld=$("ld");ld.classList.remove("off");ld.classList.add("err");$("ldT").textContent=tr("st_fail")}
+function tryWire(k,el){
+  var w,d,same=true;
+  try{w=el.contentWindow;d=w&&el.contentDocument}catch(e){return}
+  if(!w)return;
+  if(!d){if(el.__ld&&cur===k)showFail();return}                 /* blocked frame (e.g. X-Frame-Options): no accessible document */
+  if(d.__hvw)return;
+  try{if(w.location.href==="about:blank")return;same=w.location.origin===location.origin}catch(e){same=false}
+  if(!same){if(cur===k)showFail();return}
+  if(d.readyState==="loading"||!d.body||!d.body.children.length)return;   /* usable as soon as the DOM is parsed: never wait for window "load" (analytics/fonts can delay it forever) */
+  d.__hvw=true;
+  try{wire(k,el)}catch(e){var f=frames[k];if(f){f.ready=true;el.classList.add("rd");if(cur===k)$("ld").classList.add("off")}}
+}
+function wire(k,el){
+  var w=el.contentWindow,d=el.contentDocument;if(!w||!d||!d.body)return;
+  var pk=pageKey(w);
+  if(!pk){location.href=w.location.href;return}           /* a platform navigated elsewhere (e.g. request.html): leave the hub */
+  if(pk!==k){var u=w.location.href;el.src=PL[k].src;openTab(pk,(u.split("#")[1]||""),true);return}
+  var st=d.createElement("style");st.textContent=EMBED_CSS;d.head.appendChild(st);
+  d.documentElement.setAttribute("data-theme",theme());
+  if(d.documentElement.lang!==lang){var b=d.querySelector('[data-lang="'+lang+'"]');if(b)b.click()}
+  d.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented)return;
+    var h=a.getAttribute("href")||"";
+    if(a.target==="_blank"||/^(tel:|mailto:|javascript:)/i.test(h))return;
+    if(h.charAt(0)==="#"){e.preventDefault();scrollSub(k,h.slice(1));return}
+    var m=h.match(/^(?:\.\/)?(lens\.html|fortress\.html|forensic\.html)(?:#(.*))?$/);
+    e.preventDefault();
+    if(m){openTab(FILE2KEY[m[1]],m[2]||"",true)}
+    else{location.href=a.href}
+  },true);
+  var f=frames[k];
+  function fit(){var h=Math.ceil(d.documentElement.getBoundingClientRect().height);if(h>200&&Math.abs(h-(parseInt(el.style.height)||0))>1)el.style.height=h+"px"}
+  f.fit=fit;fit();
+  try{var ro=new w.ResizeObserver(fit);ro.observe(d.documentElement);ro.observe(d.body)}catch(e){setInterval(fit,700)}
+  clearTimeout(timers[k]);
+  el.classList.add("rd");f.ready=true;
+  if(cur===k){$("ld").classList.add("off");$("ld").classList.remove("err")}
+  if(f.sub){var s=f.sub;f.sub="";setTimeout(function(){scrollSub(k,s)},250)}
+}
+function mk(k){
+  var box=document.createElement("div");box.className="hv-f";box.id="f-"+k;
+  var el=document.createElement("iframe");el.src=PL[k].src;el.title=tr(PL[k].nm);el.setAttribute("allow","clipboard-write");el.setAttribute("scrolling","no");el.style.height="700px";
+  el.addEventListener("load",function(){el.__ld=true;tryWire(k,el)});
+  setInterval(function(){tryWire(k,el)},200);
+  box.appendChild(el);$("frames").appendChild(box);
+  frames[k]={box:box,el:el,ready:false,sub:"",fit:null};
+}
+function openTab(k,sub,scroll){
+  if(!PL[k])k="lens";
+  cur=k;
+  document.querySelectorAll(".pt").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-p")===k?"true":"false")});
+  if(!frames[k])mk(k);
+  var f=frames[k];f.sub=sub||"";
+  Object.keys(frames).forEach(function(x){frames[x].box.classList.toggle("on",x===k)});
+  $("win").style.setProperty("--sc",PL[k].c);
+  $("stT").textContent=tr(PL[k].nm);$("full").setAttribute("href",PL[k].src);$("ldB").setAttribute("href",PL[k].src);
+  var ld=$("ld");ld.classList.remove("err");$("ldT").textContent=tr("st_load");
+  if(f.ready){ld.classList.add("off");if(f.fit)setTimeout(f.fit,30);if(f.sub){var s=f.sub;f.sub="";setTimeout(function(){scrollSub(k,s)},120)}}
+  else{ld.classList.remove("off");clearTimeout(timers[k]);timers[k]=setTimeout(function(){if(!frames[k].ready&&cur===k)showFail()},15000)}
+  try{history.replaceState(null,"","#"+k)}catch(e){}
+  if(scroll!==false){var r=$("stage").getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)window.scrollTo({top:r.top+pageYOffset-10,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+}
+$("rl").onclick=function(){var f=frames[cur];if(!f)return;f.ready=false;f.el.classList.remove("rd");$("ld").classList.remove("off","err");$("ldT").textContent=tr("st_load");f.el.src=PL[cur].src};
+document.querySelectorAll(".pt").forEach(function(b){b.onclick=function(){openTab(b.getAttribute("data-p"),"",true)}});
+document.querySelectorAll("[data-go]").forEach(function(a){a.onclick=function(e){e.preventDefault();openTab(a.getAttribute("data-go"),"",true)}});
+/* i18n / theme */
+function setLang(l){
+  if(!T[l])l="en";lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+  document.title=tr("title");var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",tr("desc"));
+  document.querySelectorAll("[data-i]").forEach(function(e){var v=tr(e.getAttribute("data-i"));if(typeof v==="string")e.textContent=v});
+  document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l?"true":"false")});
+  store("vx-lang",l);
+  if(cur){$("stT").textContent=tr(PL[cur].nm);$("ldT").textContent=$("ld").classList.contains("err")?tr("st_fail"):tr("st_load")}
+  Object.keys(frames).forEach(function(k){var f=frames[k];f.el.title=tr(PL[k].nm);try{var d=f.el.contentDocument;if(d&&d.documentElement.lang!==l){var b=d.querySelector('[data-lang="'+l+'"]');if(b)b.click()}}catch(e){}});
+}
+document.querySelectorAll(".seg [data-lang]").forEach(function(b){b.onclick=function(){setLang(b.getAttribute("data-lang"))}});
+var themeBtn=$("theme");
+function setTheme(m){
+  root.setAttribute("data-theme",m);themeBtn.textContent=m==="dark"?"🔮":(m==="legend"?"👾":(m==="hacker"?"☀️":"🌙"));store("vx-theme",m);
+  Object.keys(frames).forEach(function(k){try{frames[k].el.contentDocument.documentElement.setAttribute("data-theme",m)}catch(e){}});
+}
+themeBtn.onclick=function(){var c=root.getAttribute("data-theme");setTheme(c==="light"?"dark":(c==="dark"?"legend":(c==="legend"?"hacker":"light")))};
+var sysDark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches,th=load("vx-theme");
+setTheme(th==="light"||th==="dark"||th==="legend"||th==="hacker"?th:(sysDark?"dark":"light"));
+var nav=(navigator.language||"en").slice(0,2),sl=load("vx-lang");
+setLang(T[sl]?sl:(T[nav]?nav:"en"));
+function fromHash(){var h=(location.hash||"").slice(1),p=h.split("-");if(PL[p[0]]){openTab(p[0],p[1]||"",false)}}
+window.addEventListener("hashchange",fromHash);
+if(PL[(location.hash||"").slice(1).split("-")[0]])fromHash();else openTab("lens","",false);
+})();
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})</script>
+</body>
+</html>
