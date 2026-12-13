@@ -141,6 +141,15 @@ details.cu .rqb details.rq{margin-top:8px}
 @keyframes flsh{0%,60%{box-shadow:0 0 0 3px var(--accent),0 0 34px var(--accent)}100%{box-shadow:none}}
 .bm{width:100%;margin-top:6px}
 details.rq,details.cu,#repList .req{scroll-margin-top:92px}
+.cu .lead{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px;background:color-mix(in srgb,var(--c,var(--accent)) 16%,transparent);color:var(--c,var(--accent));border:1px solid color-mix(in srgb,var(--c,var(--accent)) 40%,transparent)}
+.stars{color:var(--warn,#f5b83d);letter-spacing:1px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.amt{font:700 16px/1.2 ui-monospace,Menlo,Consolas,monospace;direction:ltr;white-space:nowrap;color:var(--ink)}
+.sumbox{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.sumc{flex:1 1 150px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.sumc small{display:block;color:var(--muted);font-size:12.5px}
+.sumc b{display:block;font:700 21px/1.35 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:start}
+.day .tt{margin-inline-start:auto;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;color:var(--ink)}
+.rvt{margin:0 0 12px;white-space:pre-wrap;line-height:1.8}
 @media (max-width:640px){details.rq>summary,details.cu>summary{flex-wrap:wrap}.when{order:6}.cmd kbd{display:none}}
 @media (prefers-reduced-motion:reduce){.rqb,.flash{animation:none}}
 
@@ -332,15 +341,15 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         <input id="uSearch" type="search" autocomplete="off"><div class="flt" id="uFilters"></div>
         <div id="usersList"></div>
       </div>
-      <div id="tab_reviews" hidden><div id="revList"></div></div>
-      <div id="tab_reports" hidden><div class="tabs" id="rpTabs"></div><div id="repList"></div></div>
+      <div id="tab_reviews" hidden><div class="flt" id="vFilters"></div><div id="revList"></div></div>
+      <div id="tab_reports" hidden><div class="tabs" id="rpTabs"></div><div class="flt" id="xFilters"></div><div id="repList"></div></div>
       <div id="tab_pay" hidden><div id="payList"></div></div>
       <div id="tab_staff" hidden>
         <h3 class="sub" data-i="st_add_h">إضافة موظف</h3>
         <label for="stEmail" data-i="st_email">بريد Gmail للموظف</label>
         <input id="stEmail" dir="ltr" type="email" placeholder="name@gmail.com" autocomplete="off">
         <div class="muted" data-i="st_hint">اختر صلاحيات الموظف:</div>
-        <div class="perms" id="stNewPerms"></div>
+        <div class="flt" id="stTpl"></div><div class="perms" id="stNewPerms"></div>
         <p class="msg" id="stMsg" role="status"></p>
         <button class="btn" id="stAdd" type="button" data-i="st_add">إضافة الموظف</button>
         <h3 class="sub" style="margin-top:22px" data-i="st_list">الموظفون الحاليون</h3>
@@ -444,10 +453,14 @@ Object.assign(T.ar,{"ad_ph": "ابحث برقم التتبع أو اسم الم�
 Object.assign(T.en,{"ad_ph": "Search: tracking no. VX-…, @username, name, email or phone", "ad_none": "No matching results", "ad_req": "Requests", "ad_cus": "Customers", "ad_rep": "Reports", "ad_more": "Show more", "ad_less": "Hide", "ad_all": "All", "ad_new": "Newest first", "ad_old": "Oldest first", "ad_copy": "Copy", "ad_wa": "WhatsApp", "ad_ulogin": "Last login", "ad_ureqs": "Most requests", "ad_uname": "Name A–Z", "ad_uban": "Banned", "ad_shown": "Showing"});
 Object.assign(T.fr,{"ad_ph": "Rechercher : n° de suivi VX-…, @pseudo, nom, e-mail ou téléphone", "ad_none": "Aucun résultat", "ad_req": "Demandes", "ad_cus": "Clients", "ad_rep": "Signalements", "ad_more": "Voir plus", "ad_less": "Masquer", "ad_all": "Tout", "ad_new": "Plus récents d’abord", "ad_old": "Plus anciens d’abord", "ad_copy": "Copier", "ad_wa": "WhatsApp", "ad_ulogin": "Dernière connexion", "ad_ureqs": "Plus de demandes", "ad_uname": "Nom A–Z", "ad_uban": "Bannis", "ad_shown": "Affichés"});
 Object.assign(T.es,{"ad_ph": "Buscar: n.º VX-…, @usuario, nombre, correo o teléfono", "ad_none": "Sin resultados", "ad_req": "Solicitudes", "ad_cus": "Clientes", "ad_rep": "Denuncias", "ad_more": "Ver más", "ad_less": "Ocultar", "ad_all": "Todo", "ad_new": "Más recientes primero", "ad_old": "Más antiguos primero", "ad_copy": "Copiar", "ad_wa": "WhatsApp", "ad_ulogin": "Último acceso", "ad_ureqs": "Más solicitudes", "ad_uname": "Nombre A–Z", "ad_uban": "Bloqueados", "ad_shown": "Mostrando"});
+Object.assign(T.ar,{"ad_ref": "المرجع", "ad_paidat": "تاريخ الدفع", "ad_month": "هذا الشهر", "ad_30d": "آخر 30 يومًا", "ad_perms": "صلاحيات", "ad_tpl_h": "قوالب سريعة:", "ad_tpl_support": "دعم", "ad_tpl_fin": "محاسبة", "ad_tpl_mod": "إشراف", "ad_tpl_full": "عمليات كاملة", "ad_tpl_all": "كل الصلاحيات", "ad_rev": "الآراء"});
+Object.assign(T.en,{"ad_ref": "Reference", "ad_paidat": "Paid on", "ad_month": "This month", "ad_30d": "Last 30 days", "ad_perms": "Permissions", "ad_tpl_h": "Quick templates:", "ad_tpl_support": "Support", "ad_tpl_fin": "Finance", "ad_tpl_mod": "Moderation", "ad_tpl_full": "Full operations", "ad_tpl_all": "All permissions", "ad_rev": "Reviews"});
+Object.assign(T.fr,{"ad_ref": "Référence", "ad_paidat": "Payé le", "ad_month": "Ce mois-ci", "ad_30d": "30 derniers jours", "ad_perms": "Permissions", "ad_tpl_h": "Modèles rapides :", "ad_tpl_support": "Support", "ad_tpl_fin": "Finance", "ad_tpl_mod": "Modération", "ad_tpl_full": "Opérations complètes", "ad_tpl_all": "Toutes les permissions", "ad_rev": "Avis"});
+Object.assign(T.es,{"ad_ref": "Referencia", "ad_paidat": "Pagado el", "ad_month": "Este mes", "ad_30d": "Últimos 30 días", "ad_perms": "Permisos", "ad_tpl_h": "Plantillas rápidas:", "ad_tpl_support": "Soporte", "ad_tpl_fin": "Finanzas", "ad_tpl_mod": "Moderación", "ad_tpl_full": "Operaciones completas", "ad_tpl_all": "Todos los permisos", "ad_rev": "Reseñas"});
 const root=document.documentElement,tb=$("theme");
 let lang="en",user=null,mine=null,adm=null,usr=null,stf=null,rev=null,rep=null,rpsub="new",perms={},isOwner=false,tab="req",rsub="reg",usub="reg";
 const openK=new Set();
-let rflt={st:"all",pay:"all",day:"all",sort:"new",n:30},uflt={sort:"login"};rsub="all";
+let rflt={st:"all",pay:"all",day:"all",sort:"new",n:30},uflt={sort:"login"},vflt={st:"pend",sort:"new",n:30},xflt={urg:false,sort:"new",n:30},pflt={m:"all",c:"all",p:"all",sort:"new",n:30};rsub="all";
 const isGuest=r=>!r.uid||r.guest===true;
 const tt=()=>T[lang];
 const LEGACY={"الأمن السيبراني":"حماية الحسابات والأجهزة"};
@@ -512,6 +525,7 @@ function renderNewPerms(){
   const cur={};
   document.querySelectorAll("#stNewPerms input").forEach(x=>{if(!x.disabled)cur[x.dataset.perm]=x.checked});
   $("stNewPerms").innerHTML=permsHtml(cur,'data-new="1"');
+  const t=tt(),tp=$("stTpl");if(tp)tp.innerHTML='<span class="muted">'+esc(t.ad_tpl_h)+'</span>'+[["support",t.ad_tpl_support],["fin",t.ad_tpl_fin],["mod",t.ad_tpl_mod],["full",t.ad_tpl_full],["all",t.ad_tpl_all]].map(x=>'<button type="button" class="chip" data-tpl="'+x[0]+'">'+esc(x[1])+'</button>').join("");
 }
 const ms=x=>x&&x.toDate?x.toDate().getTime():(x&&x.seconds?x.seconds*1000:(typeof x==="number"?x:null));
 const fmtd=m=>m?new Date(m).toLocaleString(LOC[lang]):"";
@@ -519,14 +533,26 @@ const docData=r=>({code:r.code,service:svName(r.service),name:r.name,phone:r.pho
 function renderPay(){
   const box=$("payList");if(!box)return;
   if(!(can("viewRequests")&&(isOwner||can("editPayment")))){box.innerHTML="";return}
-  const t=tt();
-  if(!adm){box.innerHTML='<p class="muted">'+t.loading+'</p>';return}
-  const ps=adm.filter(r=>r.paid===true).sort((a,b)=>(ms(b.paidAt)||0)-(ms(a.paidAt)||0)),tot={};
-  ps.forEach(r=>{if(typeof r.payAmount==="number"){const c=r.payCur||"MAD";tot[c]=(tot[c]||0)+r.payAmount}});
-  box.innerHTML='<div class="req"><b>'+esc(t.pay_total)+'</b>: '+(Object.keys(tot).map(c=>'<span class="badge done" dir="ltr">'+esc(tot[c].toLocaleString(LOC[lang])+" "+c)+'</span>').join(" ")||"—")+' · '+ps.length+' '+esc(t.pay_n)+' <button type="button" class="btn alt sm" id="payCsv">CSV</button></div>'
-  +(ps.map(r=>'<div class="req"><b>'+esc(svName(r.service))+'</b> · <span dir="ltr">'+esc(r.code)+'</span> · <small>'+esc(fmtd(ms(r.paidAt)))+'</small><br>'
-    +'<span class="badge done" dir="ltr">'+esc(typeof r.payAmount==="number"?r.payAmount.toLocaleString(LOC[lang])+" "+(r.payCur||"MAD"):"—")+'</span> <span class="badge">'+esc(t["pm_"+r.payMethod]||"—")+'</span>'
-    +'<br><small>'+esc(r.name)+' · <span dir="ltr">'+esc(r.email)+'</span>'+(r.payRef?' · <span dir="ltr">'+esc(r.payRef)+'</span>':'')+' · '+esc(t.pay_by)+' <span dir="ltr">'+esc(r.paidBy||"")+'</span></small></div>').join("")||'<p class="muted">'+esc(t.pay_none)+'</p>');
+  const t=tt();if(!adm){box.innerHTML='<p class="muted">'+t.loading+'</p>';return}
+  const f=pflt,all=adm.filter(r=>r.paid===true).sort((a,b)=>(ms(b.paidAt)||0)-(ms(a.paidAt)||0)),cur=r=>r.payCur||"MAD",mo=new Date();mo.setDate(1);mo.setHours(0,0,0,0);
+  const inP=r=>{const m=ms(r.paidAt)||0;return f.p==="all"||(f.p==="month"?m>=mo.getTime():m>=Date.now()-30*864e5)};
+  const base=all.filter(inP),mt=k=>base.filter(r=>r.payMethod===k).length,cs=[...new Set(all.map(cur))];
+  let rows=base.filter(r=>(f.m==="all"||r.payMethod===f.m)&&(f.c==="all"||cur(r)===f.c));if(f.sort==="old")rows=rows.slice().reverse();
+  const fmt=(n,c)=>n.toLocaleString(LOC[lang],{maximumFractionDigits:2})+" "+c,sum=rs=>{const o={};rs.forEach(r=>{if(typeof r.payAmount==="number")o[cur(r)]=(o[cur(r)]||0)+r.payAmount});return o};
+  const tot=sum(rows),ch=(k,v,label,n)=>'<button type="button" class="chip" data-pf="'+k+':'+v+'" aria-pressed="'+(f[k]===v)+'">'+esc(label)+(n!=null?' <span dir="ltr">'+n+'</span>':'')+'</button>';
+  let h='<div class="sumbox">'+(Object.keys(tot).map(c=>'<div class="sumc"><small>'+esc(t.pay_total)+' · '+esc(c)+'</small><b>'+esc(fmt(tot[c],c))+'</b></div>').join("")||'<div class="sumc"><small>'+esc(t.pay_total)+'</small><b>—</b></div>')+'<div class="sumc"><small>'+esc(t.pay_n)+'</small><b>'+rows.length+'</b></div></div>';
+  h+='<div class="flt">'+ch("p","all",t.ad_all,null)+ch("p","month",t.ad_month,null)+ch("p","30d",t.ad_30d,null)+'<i></i>'+ch("m","all",t.ad_all,base.length)+["bank","paypal","cash","other"].map(k=>ch("m",k,t["pm_"+k]||k,mt(k))).join("")+(cs.length>1?'<i></i>'+cs.map(c=>ch("c",c,c,null)).join(""):"")+'<span class="sp"></span><button type="button" class="chip" data-psort="1">⇅ '+esc(f.sort==="old"?t.ad_old:t.ad_new)+'</button><button type="button" class="btn alt sm" id="payCsv">CSV</button></div>';
+  if(!rows.length){box.innerHTML=h+'<p class="muted">'+esc(t.pay_none)+'</p>';return}
+  const IC={bank:"🏦",paypal:"🅿",cash:"💵",other:"•"};let last="",grp=[];
+  const flush=()=>{};
+  const shown=rows.slice(0,f.n),gsum={};shown.forEach(r=>{const m=ms(r.paidAt)||0,d=new Date(m),k=d.getFullYear()+"-"+d.getMonth();(gsum[k]=gsum[k]||[]).push(r)});
+  shown.forEach(r=>{const m=ms(r.paidAt)||0,d=new Date(m),k=d.getFullYear()+"-"+d.getMonth();
+    if(k!==last){last=k;const sm=sum(gsum[k]);h+='<div class="day">'+esc(d.toLocaleDateString(LOC[lang],{month:"long",year:"numeric"}))+'<span class="tt">'+esc(Object.keys(sm).map(c=>fmt(sm[c],c)).join(" · "))+'</span></div>'}
+    const amt=typeof r.payAmount==="number"?fmt(r.payAmount,cur(r)):"—";
+    const body=rF(t.rq_l_code,rL(r.code)+cpBtn(r.code))+rF(t.rq_l_name,esc(r.name||"—"))+rF(t.rq_l_email,rL(r.email)+mailBtn(r.email)+cpBtn(r.email))+rF(t.rq_l_phone,rL(r.phone)+waBtn(r.phone))+rF(t.ad_ref,r.payRef?rL(r.payRef)+cpBtn(r.payRef):"—")+rF(t.ad_paidat,esc(fmtd(m)))+rF(t.pay_by,rL(r.paidBy||""));
+    h+=fold("y:"+r.id,lead(IC[r.payMethod]||"•","var(--accent)"),esc(r.name||"—"),esc(svName(r.service))+' · <bdi dir="ltr">'+esc(r.code||"")+'</bdi>','<span class="amt">'+esc(amt)+'</span><span class="badge">'+esc(t["pm_"+r.payMethod]||"—")+'</span>',rel(m),body)});
+  if(rows.length>f.n)h+='<button type="button" class="btn alt bm" data-pmore="1">'+esc(t.ad_more)+' ('+(rows.length-f.n)+')</button>';
+  box.innerHTML=h;
 }
 function exportCsv(){
   const safe=v=>{let s=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
@@ -548,14 +574,23 @@ function renderTabs(){
   ["req","users","reviews","reports","pay","staff"].forEach(k=>{$("tab_"+k).hidden=k!==tab});
 }
 function renderRev(){
-  const box=$("revList");if(!box)return;const t=tt();
-  if(!can("moderateReviews")){box.innerHTML="";return}
-  const list=rev||[],st=n=>{n=Math.max(0,Math.min(5,n|0));return "★".repeat(n)+"☆".repeat(5-n)};
-  const card=r=>'<div class="req"><b>'+esc(st(r.rating))+'</b> <span class="badge '+(r.approved===true?'done':'new')+'">'+esc(r.approved===true?t.rv_pub:t.rv_pend)+'</span><br><small><span dir="ltr">'+esc(r.id)+'</span> · '+esc(svName(r.service))+' · '+esc(r.place==="remote"?t.rv_remote:t.rv_fes)+' · '+esc(r.name?(r.showName?r.name:r.name+" ("+t.rv_hidden+")"):"—")+' · '+esc(when(r))+'</small><p>'+esc(r.text)+'</p>'
-    +(r.approved===true?'<button type="button" class="btn alt sm" data-rv="unpub" data-id="'+esc(r.id)+'">'+esc(t.rv_unpub)+'</button> ':'<button type="button" class="btn sm" data-rv="pub" data-id="'+esc(r.id)+'">'+esc(t.rv_approve)+'</button> ')
-    +'<button type="button" class="btn alt sm" data-rv="del" data-id="'+esc(r.id)+'">'+esc(t.rv_del)+'</button></div>';
-  const pend=list.filter(r=>r.approved!==true),pub=list.filter(r=>r.approved===true),none='<p class="muted">'+esc(t.rv_none)+'</p>';
-  box.innerHTML='<h3 class="sub">'+esc(t.rv_pend)+' ('+pend.length+')</h3>'+(pend.map(card).join("")||none)+'<h3 class="sub">'+esc(t.rv_pub)+' ('+pub.length+')</h3>'+(pub.map(card).join("")||none);
+  const box=$("revList"),fb=$("vFilters");if(!box)return;const t=tt();
+  if(!can("moderateReviews")){box.innerHTML="";if(fb)fb.innerHTML="";return}
+  if(!rev){box.innerHTML='<p class="muted">'+esc(t.loading)+'</p>';return}
+  const f=vflt,list=rev.slice().sort((a,b)=>(ms(b.createdAt)||0)-(ms(a.createdAt)||0));
+  const nP=list.filter(r=>r.approved!==true).length,nB=list.length-nP,pubs=list.filter(r=>r.approved===true&&(r.rating|0)>0),avg=pubs.length?pubs.reduce((x,r)=>x+(r.rating|0),0)/pubs.length:0;
+  const stars=n=>{n=Math.max(0,Math.min(5,n|0));return "★".repeat(n)+"☆".repeat(5-n)};
+  let rows=list.filter(r=>f.st==="all"||(f.st==="pend"?r.approved!==true:r.approved===true));if(f.sort==="old")rows.reverse();
+  const ch=(v,label,n)=>'<button type="button" class="chip" data-vf="st:'+v+'" aria-pressed="'+(f.st===v)+'">'+esc(label)+' <span dir="ltr">'+n+'</span></button>';
+  fb.innerHTML=ch("pend",t.rv_pend,nP)+ch("pub",t.rv_pub,nB)+ch("all",t.ad_all,list.length)+'<span class="sp"></span>'+(avg?'<span class="chip" style="cursor:default" dir="ltr"><span class="stars">★</span> '+avg.toFixed(1)+' / 5</span>':'')+'<button type="button" class="chip" data-vsort="1">⇅ '+esc(f.sort==="old"?t.ad_old:t.ad_new)+'</button>';
+  if(!rows.length){box.innerHTML='<p class="muted">'+esc(t.rv_none)+'</p>';return}
+  let h=rows.slice(0,f.n).map(r=>{const pub=r.approved===true,who=r.name?(r.showName?r.name:r.name+" ("+t.rv_hidden+")"):"—";
+    const body='<small class="muted"><span dir="ltr">'+esc(r.id)+'</span> · '+esc(svName(r.service))+' · '+esc(r.place==="remote"?t.rv_remote:t.rv_fes)+' · '+esc(when(r))+'</small><p class="rvt">'+esc(r.text)+'</p>'
+      +(pub?'<button type="button" class="btn alt sm" data-rv="unpub" data-id="'+esc(r.id)+'">'+esc(t.rv_unpub)+'</button> ':'<button type="button" class="btn sm" data-rv="pub" data-id="'+esc(r.id)+'">'+esc(t.rv_approve)+'</button> ')
+      +'<button type="button" class="btn alt sm" data-rv="del" data-id="'+esc(r.id)+'">'+esc(t.rv_del)+'</button>';
+    return fold("v:"+r.id,lead('<span dir="ltr">'+(r.rating|0)+'★</span>',pub?"var(--accent)":"var(--hot)"),esc(who),'<span class="stars">'+esc(stars(r.rating))+'</span> · '+esc(String(r.text||"").slice(0,70)),'<span class="badge '+(pub?'done':'new')+'">'+esc(pub?t.rv_pub:t.rv_pend)+'</span>',rel(ms(r.createdAt)),body)}).join("");
+  if(rows.length>f.n)h+='<button type="button" class="btn alt bm" data-vmore="1">'+esc(t.ad_more)+' ('+(rows.length-f.n)+')</button>';
+  box.innerHTML=h;
 }
 function renderRep(){
   const box=$("repList"),tb=$("rpTabs");if(!box)return;const t=tt();
@@ -565,14 +600,16 @@ function renderRep(){
   tb.innerHTML=subBtns("rpTabs","rpsub",rpsub,ST.map(s=>[s,t["rp_"+s]+" ("+cnt(s)+")"]).concat([["all",t.rp_all+" ("+rep.length+")"]]));
   const list=(rpsub==="all"?rep:rep.filter(r=>(r.status||"new")===rpsub)).slice().sort((x,y)=>(y.urgent===true)-(x.urgent===true));
   const lk=u=>/^https?:\/\//i.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer nofollow" dir="ltr">'+esc(u)+'</a>':esc(u);
-    const card=r=>{
+    const card=(r,inner)=>{
     const st=r.status||"new",links=String(r.links||"").split("\n").filter(Boolean);
     const F=(k,v)=>'<div class="rpf"><span class="rpl">'+esc(k)+':</span><span class="rpv">'+v+'</span></div>';
     const S=x=>'<div class="rps">'+esc(x)+'</div>';
     const dash='—',ltr=x=>x?'<span dir="ltr">'+esc(x)+'</span>':dash;
     const dt=v=>v&&v.toDate?esc(v.toDate().toLocaleString(LOC[lang])):dash;
-    let h='<div class="req"><b>'+esc(L.c[r.category]||r.category)+'</b> · <span dir="ltr">'+esc(r.id)+'</span> <span class="badge '+(st==="closed"||st==="referred"?"done":"new")+'">'+esc(t["rp_"+st])+'</span>';
-    if(r.urgent===true)h+=' <span class="badge urg">'+esc(t.rp_urgent)+'</span>';
+    let h;
+    if(inner)h='<div class="rqb">';
+    else{h='<div class="req"><b>'+esc(L.c[r.category]||r.category)+'</b> · <span dir="ltr">'+esc(r.id)+'</span> <span class="badge '+(st==="closed"||st==="referred"?"done":"new")+'">'+esc(t["rp_"+st])+'</span>';
+    if(r.urgent===true)h+=' <span class="badge urg">'+esc(t.rp_urgent)+'</span>';}
     h+=S(t.rp_s_det);
     h+=F(t.rp_l_ref,ltr(r.id));
     h+=F(t.rp_l_type,esc(L.c[r.category]||r.category));
@@ -602,7 +639,14 @@ function renderRep(){
     if(isOwner)h+='<button type="button" class="btn alt sm danger" data-rpdel="'+esc(r.id)+'">'+esc(t.rp_del)+'</button>';
     return h+'</div>';
   };
-  box.innerHTML=list.map(card).join("")||'<p class="muted">'+esc(t.rp_none)+'</p>';
+  const f=xflt,nU=list.filter(r=>r.urgent===true).length;
+  let rows=list.filter(r=>!f.urg||r.urgent===true).slice().sort((x,y)=>{const u=(y.urgent===true)-(x.urgent===true);if(u)return u;const d=(ms(y.createdAt)||0)-(ms(x.createdAt)||0);return f.sort==="old"?-d:d});
+  $("xFilters").innerHTML='<button type="button" class="chip" data-xf="1" aria-pressed="'+f.urg+'">'+esc(t.rp_urgent)+' <span dir="ltr">'+nU+'</span></button><span class="sp"></span><button type="button" class="chip" data-xsort="1">⇅ '+esc(f.sort==="old"?t.ad_old:t.ad_new)+'</button><span class="muted" dir="ltr">'+t.ad_shown+' '+Math.min(rows.length,f.n)+' / '+rows.length+'</span>';
+  if(!rows.length){box.innerHTML='<p class="muted">'+esc(t.rp_none)+'</p>';return}
+  let h=rows.slice(0,f.n).map(r=>{const st=r.status||"new",urg=r.urgent===true;
+    return fold("p:"+r.id,lead("⚑",urg?"var(--hot)":"var(--accent)"),esc(L.c[r.category]||r.category),esc(L.p[r.platform]||r.platform||"")+' · <bdi dir="ltr">'+esc(r.id)+'</bdi>',(urg?'<span class="badge urg">'+esc(t.rp_urgent)+'</span>':'')+'<span class="badge '+(st==="closed"||st==="referred"?"done":"new")+'">'+esc(t["rp_"+st])+'</span>',rel(ms(r.createdAt)),card(r,true),'data-pid="'+esc(r.id)+'"')}).join("");
+  if(rows.length>f.n)h+='<button type="button" class="btn alt bm" data-xmore="1">'+esc(t.ad_more)+' ('+(rows.length-f.n)+')</button>';
+  box.innerHTML=h;
 }
 const rF=(k,v)=>'<div class="rpf"><span class="rpl">'+esc(k)+':</span><span class="rpv">'+v+'</span></div>';
 const rS=x=>'<div class="rps">'+esc(x)+'</div>';
@@ -707,6 +751,7 @@ function renderKpis(){
     it.push(["today",adm.filter(r=>(ms(r.createdAt)||0)>=T0).length,dayLabel(Date.now()),"var(--accent)"]);
     it.push(["done",adm.filter(r=>r.status==="done").length,t.st.done,"var(--accent)"])}
   if((can("viewUsers")||can("banUsers"))&&usr)it.push(["cust",usr.length,t.ad_cus,"var(--accent)"]);
+  if(can("moderateReviews")&&rev)it.push(["rev",rev.filter(x=>x.approved!==true).length,t.ad_rev,"var(--hot)"]);
   if(can("viewReports")&&rep)it.push(["rep",rep.filter(x=>(x.status||"new")==="new").length,t.ad_rep,"var(--hot)"]);
   box.innerHTML=it.map(x=>'<button type="button" class="kpi" style="--c:'+x[3]+'" data-kpi="'+x[0]+'"><b dir="ltr">'+x[1]+'</b><span>'+esc(x[2])+'</span></button>').join("");
 }
@@ -738,8 +783,12 @@ function jumpTo(kind,id){
   $("gres").hidden=true;
   if(kind==="r"){const i=(adm||[]).findIndex(x=>x.id===id);if(i<0)return;tab="req";rsub="all";rflt={st:"all",pay:"all",day:"all",sort:"new",n:Math.max(30,i+1)};openK.add("r:"+id);renderAdmin();requestAnimationFrame(()=>focusEl('#tab_req [data-rid="'+id+'"]'))}
   else if(kind==="u"){tab="users";usub="reg";$("uSearch").value="";uflt.sort="login";openK.add("c:"+id);renderAdmin();requestAnimationFrame(()=>focusEl('#tab_users [data-k="c:'+id+'"]'))}
-  else if(kind==="p"){tab="reports";rpsub="all";renderAdmin();requestAnimationFrame(()=>{const b=document.querySelector('#repList [data-rpsave="'+id.replace(/"/g,"")+'"]');focusEl(b&&b.closest(".req"))})}
+  else if(kind==="p"){tab="reports";rpsub="all";xflt={urg:false,sort:"new",n:Math.max(30,(rep||[]).length)};openK.add("p:"+id);renderAdmin();requestAnimationFrame(()=>focusEl('#repList [data-pid="'+id.replace(/"/g,"")+'"]'))}
 }
+
+const iniL=n=>(String(n||"?").trim().charAt(0)||"?").toUpperCase();
+const fold=(key,lead,title,sub,chips,when,body,attr)=>{const t=tt();return '<details class="cu" data-k="'+esc(key)+'"'+(attr?' '+attr:'')+(openK.has(key)?" open":"")+'><summary>'+lead+'<span class="who"><b>'+title+'</b><small>'+sub+'</small></span><span class="chips">'+chips+'</span>'+(when?'<span class="when">'+esc(when)+'</span>':'')+'<span class="more"><span class="mo">'+esc(t.ad_more)+'</span><span class="le">'+esc(t.ad_less)+'</span></span></summary><div class="rqb">'+body+'</div></details>'};
+const lead=(txt,c)=>'<span class="lead" style="--c:'+c+'">'+txt+'</span>';
 const subBtns=(id,key,cur,items)=>items.map(x=>'<button type="button" class="tabbtn" data-'+key+'="'+x[0]+'" aria-pressed="'+(x[0]===cur)+'">'+esc(x[1])+'</button>').join("");
 function renderAdmin(){
   if(!user||$("adminBox").hidden)return;
@@ -793,9 +842,10 @@ function renderAdmin(){
   }
   if(isOwner){
     if(!stf)$("staffList").innerHTML='<p class="muted">'+t.loading+'</p>';
-    else $("staffList").innerHTML=stf.map(m=>
-      '<div class="req"><b dir="ltr">'+esc(m.email||m.id)+'</b><div class="perms">'+permsHtml(m,'data-email="'+esc(m.id)+'"')+'</div>'
-      +'<button type="button" class="btn alt sm" data-rm="'+esc(m.id)+'">'+esc(t.st_remove)+'</button></div>').join("")||'<p class="muted">'+t.st_none+'</p>';
+    else $("staffList").innerHTML=stf.map(m=>{const em=m.email||m.id,on=PK.filter(k=>m[k]===true),n=m.all===true?PK.length-1:on.length;
+      const chips=(m.all===true?'<span class="badge done">'+esc(t.p_all)+'</span>':'')+["control","contracts"].filter(k=>m[k]===true).map(k=>'<span class="badge">'+esc(t["p_"+k])+'</span>').join("")+'<span class="badge">'+esc(t.ad_perms)+' '+n+'</span>';
+      const sub=m.all===true?esc(t.p_all):esc(on.filter(k=>k!=="all").slice(0,3).map(k=>t["p_"+k]).join(" · "))||"—";
+      return fold("s:"+m.id,'<span class="av">'+esc(iniL(em))+'</span>','<bdi dir="ltr">'+esc(em)+'</bdi>',sub,chips,"",'<div class="perms">'+permsHtml(m,'data-email="'+esc(m.id)+'"')+'</div><button type="button" class="btn alt sm" data-rm="'+esc(m.id)+'">'+esc(t.st_remove)+'</button>')}).join("")||'<p class="muted">'+t.st_none+'</p>';
   }
 }
 function setLang(l){
@@ -1083,7 +1133,18 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
       else if(k==="today"){tab="req";rsub="all";rflt=Object.assign(base,{day:"today"})}
       else if(k==="cust"){tab="users";usub="reg"}
       else if(k==="rep"){tab="reports";rpsub="new"}
+      else if(k==="rev"){tab="reviews";vflt.st="pend";vflt.n=30}
       renderAdmin();return}
+    if(d.vf){const i=d.vf.indexOf(":");vflt[d.vf.slice(0,i)]=d.vf.slice(i+1);vflt.n=30;e.stopPropagation();renderRev();return}
+    if(d.vsort){vflt.sort=vflt.sort==="old"?"new":"old";e.stopPropagation();renderRev();return}
+    if(d.vmore){vflt.n+=30;e.stopPropagation();renderRev();return}
+    if(d.xf){xflt.urg=!xflt.urg;xflt.n=30;e.stopPropagation();renderRep();return}
+    if(d.xsort){xflt.sort=xflt.sort==="old"?"new":"old";e.stopPropagation();renderRep();return}
+    if(d.xmore){xflt.n+=30;e.stopPropagation();renderRep();return}
+    if(d.pf){const i=d.pf.indexOf(":"),k=d.pf.slice(0,i),v=d.pf.slice(i+1);pflt[k]=(k!=="p"&&pflt[k]===v)?"all":v;pflt.n=30;e.stopPropagation();renderPay();return}
+    if(d.psort){pflt.sort=pflt.sort==="old"?"new":"old";e.stopPropagation();renderPay();return}
+    if(d.pmore){pflt.n+=30;e.stopPropagation();renderPay();return}
+    if(d.tpl){e.stopPropagation();const TP={support:["viewRequests","editRequests","viewUsers"],fin:["viewRequests","editPayment"],mod:["moderateReviews","viewReports","editReports"],full:["viewRequests","editRequests","editPayment","viewUsers","moderateReviews","viewReports","editReports"],all:["all"]},cur={};TP[d.tpl].forEach(k=>cur[k]=true);$("stNewPerms").innerHTML=permsHtml(cur,'data-new="1"');return}
     if(d.g){e.stopPropagation();const i=d.g.indexOf(":");jumpTo(d.g.slice(0,i),d.g.slice(i+1));return}
   },true);
   {const gq=$("gq");
