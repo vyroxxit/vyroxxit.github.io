@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script src="legal.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1519">
+<meta name="description" content="A safe, simulated hacking range: eight hands-on labs. Learn to attack so you can defend. Free, runs in your browser.">
+<link rel="canonical" href="https://vyroxxit.github.io/cyberrange.html">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VYROXX IT">
+<meta property="og:title" content="VYROXX Cyber Range | Hands-on Security Training">
+<meta property="og:description" content="Eight simulated hacking labs: SQL injection, XSS, IDOR, JWT, recon, crypto, log analysis and Linux. Free and safe.">
+<meta property="og:url" content="https://vyroxxit.github.io/cyberrange.html">
+<meta property="og:image" content="https://vyroxxit.github.io/og-image.jpg">
+<title>VYROXX Cyber Range | Hands-on Security Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F4F3;--surface:#FFFFFF;--ink:#12263A;--muted:#52667A;--line:#D3DDDD;--accent:#0F8B8D;--on-accent:#FFFFFF;--hot:#D9482B;--ok:#1C9B63;--warn:#D98E04;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1519;--surface:#142228;--ink:#E6EFEF;--muted:#9BB1B5;--line:#24383E;--accent:#3CC4C4;--on-accent:#0C1519;--hot:#FF7A59;--ok:#3DDC97;--warn:#FFC24B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1519;--surface:#142228;--ink:#E6EFEF;--muted:#9BB1B5;--line:#24383E;--accent:#3CC4C4;--on-accent:#0C1519;--hot:#FF7A59;--ok:#3DDC97;--warn:#FFC24B;color-scheme:dark}
+:root[data-theme="legend"]{--bg:#0B0716;--surface:#150E26;--ink:#F3E9D2;--muted:#BBAAD8;--line:#3A2A5E;--accent:#F5B83D;--on-accent:#1A1024;--hot:#FF6B94;--ok:#5DE6A8;--warn:#F5B83D;color-scheme:dark}
+:root[data-theme="hacker"]{--bg:#000;--surface:#04100A;--ink:#B8FFC8;--muted:#4FC26E;--line:#0F5A24;--accent:#00FF41;--on-accent:#00170A;--hot:#FF2E63;--ok:#00FF41;--warn:#FFD400;color-scheme:dark}
+:root[data-theme="legend"] body{background:radial-gradient(1100px 560px at 88% -8%,rgba(245,184,61,.15),transparent 60%),radial-gradient(900px 600px at 0% 25%,rgba(124,77,255,.24),transparent 60%),var(--bg)}
+:root[data-theme="legend"] h1,:root[data-theme="legend"] h2{background:linear-gradient(90deg,#FFE29A,#F5B83D 45%,#E58BFF);-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.08em}
+:root[data-theme="hacker"] body{background:repeating-linear-gradient(0deg,rgba(0,255,65,.05) 0 1px,transparent 1px 3px),radial-gradient(900px 500px at 50% -10%,rgba(0,255,65,.12),transparent 65%),#000}
+:root[data-theme="hacker"] h1,:root[data-theme="hacker"] h2{color:var(--accent);text-shadow:0 0 10px rgba(0,255,65,.6)}
+:root[data-theme="hacker"] .btn{border-radius:4px}
+:root[data-theme="hacker"] .panel,:root[data-theme="hacker"] .pb,:root[data-theme="hacker"] .rule,:root[data-theme="hacker"] .cta-c,:root[data-theme="hacker"] .aid-box,:root[data-theme="hacker"] .fl,:root[data-theme="hacker"] .res{border-radius:6px}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.amb{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 420px at 12% -4%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),radial-gradient(560px 420px at 96% 30%,color-mix(in srgb,var(--hot) 9%,transparent),transparent 70%)}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
+.logo{font-weight:700;font-size:20px;text-decoration:none;direction:ltr;white-space:nowrap}
+.logo b{color:var(--accent)}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button,.theme{font:inherit;font-size:14px;border:0;background:transparent;color:var(--muted);padding:5px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.theme{border:1.5px solid var(--line);border-radius:8px;font-size:16px;line-height:1.5;align-self:stretch;display:grid;place-items:center;min-width:2.5em;padding:0}
+.acc{font-size:14px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:5px 11px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--ink)));color:var(--on-accent);padding:14px 28px;border-radius:999px;text-decoration:none;white-space:nowrap;box-shadow:0 12px 28px -12px var(--accent);transition:transform .2s,box-shadow .2s,background .2s}
+[dir="rtl"] .btn{background:linear-gradient(225deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--ink)))}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px -10px var(--accent)}
+.btn.alt{background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--ink);box-shadow:none;border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line))}
+.btn.alt:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.hot{background:linear-gradient(135deg,var(--hot),color-mix(in srgb,var(--hot) 70%,#000))}
+.btn.sm{padding:9px 18px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:progress;transform:none}
+h1,h2,h3{line-height:1.35;margin:0}
+section{padding:46px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);padding:4px 14px;border-radius:99px}
+[dir="rtl"] .eyebrow{letter-spacing:0}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
+.sh{margin:0 0 26px;max-width:46em}
+.sh h2{font-size:clamp(26px,3.4vw,38px);margin:12px 0 8px}
+.sh p{margin:0;color:var(--muted)}
+/* ===== Cyber Range ===== */
+[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}
+.chip{font-size:14px;padding:3px 14px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--muted)}
+.chip::before{content:"✓";color:var(--ok);margin-inline-end:7px;font-weight:700}
+html{overflow-x:clip}
+.rg-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:26px 0 10px;overflow-x:clip}
+.rg-hero h1{font-size:clamp(34px,5.4vw,62px);font-weight:800;letter-spacing:.02em;margin:16px 0 6px;text-align:start;padding-block:.05em}
+.rg-hero h1 b{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--hot) 70%,var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="hacker"] .rg-hero h1 b,:root[data-theme="legend"] .rg-hero h1 b{-webkit-text-fill-color:currentColor;background:none;color:inherit}
+.tag{font-size:clamp(20px,2.5vw,28px);font-weight:700;margin:0 0 14px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:35em}
+.hero-act{display:flex;flex-wrap:wrap;gap:12px}
+/* HUD art */
+.hud{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:1}
+.hud svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hud .r1{transform-origin:200px 200px;animation:spin 50s linear infinite}
+.hud .r2{transform-origin:200px 200px;animation:spin 32s linear infinite reverse}
+.hud .sw{transform-origin:200px 200px;animation:spin 5s linear infinite}
+.hud .blip{animation:blip 3s ease-in-out infinite}
+.hud .blip.b2{animation-delay:-1s}.hud .blip.b3{animation-delay:-2s}
+@keyframes blip{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
+.hud .blip{transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hud-term{position:absolute;inset-inline-start:-2%;bottom:3%;width:62%;padding:10px 12px;border-radius:12px;background:#07110d;border:1px solid color-mix(in srgb,var(--accent) 55%,#000);box-shadow:0 22px 40px -18px var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.7;color:#8dffb0;direction:ltr;text-align:left;overflow:hidden}
+.hud-term i{display:block;font-style:normal;white-space:nowrap;overflow:hidden;opacity:0;animation:ty 9s steps(1) infinite}
+.hud-term i:nth-child(2){animation-delay:1.1s}.hud-term i:nth-child(3){animation-delay:2.2s}.hud-term i:nth-child(4){animation-delay:3.3s}.hud-term i:nth-child(5){animation-delay:4.4s}
+.hud-term i b{color:#ff6b6b}
+@keyframes ty{0%{opacity:0}2%,86%{opacity:1}94%,100%{opacity:0}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:14px;margin-top:8px}
+.stat{padding:16px 18px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 70%)}
+[dir="rtl"] .stat{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 70%)}
+.stat small{display:block;color:var(--muted);font-size:13px}
+.stat b{font-size:clamp(22px,3vw,32px);line-height:1.3;color:var(--accent)}
+.stat .bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);margin-top:8px;overflow:hidden}
+.stat .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .6s ease}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.bdg{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 10px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent);font-size:14px;color:var(--muted);filter:grayscale(1);opacity:.6;transition:all .3s}
+.bdg.on{filter:none;opacity:1;color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));box-shadow:0 8px 20px -12px var(--accent)}
+.rg-sec{padding:30px 0}
+.fil{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}
+.fb{font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--surface) 80%,transparent);border:1.5px solid var(--line);padding:5px 16px;border-radius:99px;transition:background .2s,border-color .2s,color .2s}
+.fb:hover{border-color:var(--accent)}.fb[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lc{position:relative;display:flex;flex-direction:column;gap:10px;text-align:start;font:inherit;color:inherit;cursor:pointer;padding:20px 22px 20px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,var(--surface)),var(--surface) 62%);transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.lc:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 22px 44px -26px var(--c)}
+.lc[data-cat="web"]{--c:var(--accent)}.lc[data-cat="crypto"]{--c:var(--warn)}.lc[data-cat="forensics"]{--c:var(--hot)}.lc[data-cat="linux"]{--c:var(--ok)}
+.lc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.lc .top{display:flex;justify-content:space-between;align-items:flex-start}
+.lc h3{font-size:19px;margin:4px 0 0}
+.lc p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:6px}
+.tg{font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--c)}
+.tg.d1{--c:var(--ok)}.tg.d2{--c:var(--warn)}.tg.d3{--c:var(--hot)}
+.tg.pt{color:var(--ink);border-color:var(--line)}
+.lc .ok{position:absolute;inset-inline-end:14px;top:14px;display:none;padding:2px 12px;border-radius:99px;background:var(--ok);color:#06210f;font-weight:800;font-size:12.5px}
+.lc.done .ok{display:block}.lc.done{border-color:var(--ok)}
+.lc .go{font-weight:700;color:var(--c);display:flex;justify-content:space-between;align-items:center}
+/* lab view */
+.lv-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:8px 0 18px}
+.lv-head h2{font-size:clamp(24px,3.4vw,36px);margin:0}
+.lv{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:18px;align-items:start}
+.side{display:grid;gap:14px}
+.box{padding:18px 20px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 70%)}
+[dir="rtl"] .box{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 70%)}
+.box h4{margin:0 0 8px;font-size:17px}
+.box p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.8}
+.hl{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.hl li{padding:9px 13px;border-radius:12px;background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));font-size:15px;line-height:1.7}
+.fform{display:flex;gap:8px;margin-top:6px}
+.fform input{flex:1;min-width:0;font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.fform input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.fmsg{min-height:1.6em;margin:8px 0 0;font-weight:700}
+.fmsg.ok{color:var(--ok)}.fmsg.bad{color:var(--hot)}
+.simw{border-radius:22px;border:1.5px solid color-mix(in srgb,var(--accent) 40%,var(--line));background:color-mix(in srgb,var(--surface) 70%,transparent);overflow:hidden}
+.simw-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface))}
+[dir="rtl"] .simw-bar{background:linear-gradient(270deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface))}
+.simw-bar b{font-size:14px}.simw-bar small{color:var(--muted);font-size:12.5px}
+.sim{direction:ltr;text-align:left;padding:16px;min-height:380px;font-size:15px;line-height:1.6}
+/* sim components */
+.app{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.app-card,.app-dbg{padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.app-card h3{margin:0 0 4px;font-size:18px}
+.app-sub{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+.app-card label,.app-dbg label{display:block;font-size:13px;font-weight:600;margin:8px 0 0}
+.app input:not([type=checkbox]),.app textarea,.app select{width:100%;font:inherit;font-size:14.5px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:4px}
+.app input:focus,.app textarea:focus,.app select:focus{outline:0;border-color:var(--accent)}
+.abtn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:0;border-radius:9px;padding:8px 16px;color:var(--on-accent);background:var(--accent);transition:filter .2s,transform .2s}
+.abtn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.abtn.sm{padding:5px 12px;font-size:13px}
+.abtn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px}.row.wrap{flex-wrap:wrap}.grow{flex:1}
+.code,pre.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;background:#07110d;color:#9dffbd;border-radius:10px;padding:10px 12px;margin:8px 0 0;white-space:pre-wrap;word-break:break-all;overflow-x:auto}
+.code.area{width:100%;resize:vertical;border:1px solid #14301f}
+.code .bad{color:#ff8b8b}
+.code.plain{color:#dfffe9}
+.code.resp{min-height:84px}
+.msg{padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.6;margin-top:10px}
+.msg.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid var(--ok)}
+.msg.bad{background:color-mix(in srgb,var(--hot) 13%,transparent);border:1px solid var(--hot)}
+.flag{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:#06210f;background:#9dffbd;border-radius:6px;padding:1px 8px;margin-top:4px;user-select:all;word-break:break-all}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;margin:0!important}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw span{display:inline-block;flex:none;position:relative;width:34px;height:20px;border-radius:99px;background:color-mix(in srgb,var(--ink) 25%,transparent);transition:background .2s}
+.sw span::after{content:"";position:absolute;inset-inline-start:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span::after{transform:translateX(14px)}
+[dir="rtl"] .sw input:checked+span::after{transform:translateX(-14px)}
+.browser{min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;position:relative}
+.alertbox{position:absolute;inset-inline:12%;top:14%;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 50px -12px rgba(0,0,0,.55);z-index:3}
+.alertbox .am{margin:8px 0 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+.bw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.bw-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:color-mix(in srgb,var(--ink) 7%,var(--surface));border-bottom:1px solid var(--line)}
+.bw-dots{display:flex;gap:5px}.bw-dots i{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--ink) 30%,transparent);display:block}
+.bw-url{flex:1;min-width:0;font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.bw-host{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+.bw-sub{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13.5px}
+.bw-view{padding:16px;min-height:220px}
+.inv{max-width:420px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.inv-h{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:8px}
+.inv dl{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;margin:0}.inv dt{color:var(--muted)}.inv dd{margin:0;word-break:break-word}
+.err404{text-align:center;color:var(--muted);padding:24px 0}.err404 h3{margin:0 0 6px;font-size:34px;color:var(--hot)}
+.page h3{margin:0 0 6px}
+.term{background:#07110d;border:1px solid #14301f;border-radius:14px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;color:#9dffbd;height:420px;display:flex;flex-direction:column;cursor:text}
+.term-out{flex:1;overflow-y:auto;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.term-out .cmd{color:#e8fff0}
+.term-in{display:flex;gap:0;align-items:center;margin-top:6px}
+.term-in input{flex:1;background:transparent;border:0;outline:0;color:#e8fff0;font:inherit;caret-color:#9dffbd}
+.logv{max-height:340px;overflow:auto;white-space:pre;word-break:normal;font-size:11.5px}
+.logv mark{background:#ffe066;color:#111;border-radius:2px}
+.rg-cta{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:stretch}
+.cert{display:flex;flex-direction:column;gap:12px}
+.cert .row{margin:0}
+.cert input{font:inherit;color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-width:220px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.cta-c{position:relative;overflow:hidden;padding:clamp(22px,3.4vw,34px);border-radius:24px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface) 70%)}
+[dir="rtl"] .cta-c{background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface) 70%)}
+.cta-c h3{font-size:clamp(20px,2.4vw,26px);margin:0 0 8px}.cta-c p{margin:0 0 16px;color:var(--muted)}
+.rg-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:color-mix(in srgb,var(--bg) 82%,#000);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rg-modal[hidden]{display:none}
+.rg-card{width:min(560px,100%);padding:clamp(22px,4vw,34px);border-radius:26px;border:1.5px solid var(--accent);background:var(--surface);box-shadow:0 40px 90px -30px var(--accent)}
+.rg-card h3{font-size:26px;margin:0 0 8px}.rg-card p{color:var(--muted);margin:0 0 12px}
+.rg-card ul{margin:0 0 18px;padding-inline-start:22px}.rg-card li{margin:6px 0}
+footer{padding:34px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:20px}
+.lnk{font:inherit;font-size:14px;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+:root[data-theme="hacker"] .lc,:root[data-theme="hacker"] .box,:root[data-theme="hacker"] .simw,:root[data-theme="hacker"] .stat,:root[data-theme="hacker"] .cta-c,:root[data-theme="hacker"] .rg-card{border-radius:6px}
+@media (max-width:980px){.rg-hero{grid-template-columns:1fr}.hud{order:-1;width:min(80%,340px)}.grid{grid-template-columns:repeat(2,1fr)}.lv{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.rg-cta{grid-template-columns:1fr}.app{grid-template-columns:1fr}}
+@media (max-width:640px){.wrap{padding:0 16px}header{flex-wrap:wrap;row-gap:8px}.logo{font-size:18px}.tools{gap:6px}.acc{padding:5px 8px;font-size:13px}.seg button,.theme{padding:5px 8px}.grid{grid-template-columns:1fr}.hero-act .btn{flex:1 1 100%}.sim{padding:10px}.hud-term{width:76%;font-size:10.5px}.term{height:360px}}
+@media (min-width:1360px){html{zoom:1.1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hud-term i{opacity:1}}
+</style>
+<script src="vx-site.js?v=1" defer></script>
+</head>
+<body>
+<div class="amb" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html">VYROXX <b>IT</b></a>
+    <div class="tools"><a class="acc" href="index.html" data-i="back">Home</a><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">ع</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="es">ES</button></div><button class="theme" id="theme" type="button" aria-label="Theme"></button></div>
+  </header>
+  <main id="top">
+    <div id="vHome">
+      <section class="rg-hero">
+        <div>
+          <span class="eyebrow"><i></i><span data-i="eyebrow"></span></span>
+          <h1>VYROXX <b>CYBER RANGE</b></h1>
+          <p class="tag" data-i="tag"></p>
+          <p class="lead" data-i="lead"></p>
+          <div class="chips"><span class="chip" data-i="chip1"></span><span class="chip" data-i="chip2"></span><span class="chip" data-i="chip3"></span></div>
+          <div class="hero-act"><a class="btn" href="#labs" data-i="cta1"></a><button type="button" class="btn alt" id="rulesBtn" data-i="cta2"></button></div>
+        </div>
+        <div class="hud" aria-hidden="true">
+          <svg viewBox="0 0 400 400" fill="none">
+            <defs><radialGradient id="hg"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--accent)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity=".55"/></linearGradient></defs>
+            <circle cx="200" cy="200" r="196" fill="url(#hg)"/>
+            <g class="r1"><circle cx="200" cy="200" r="186" style="stroke:var(--accent)" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="2 8"/></g>
+            <g class="r2"><circle cx="200" cy="200" r="160" style="stroke:var(--accent)" stroke-opacity=".4" stroke-width="7" stroke-dasharray="1.5 11.7"/></g>
+            <circle cx="200" cy="200" r="120" style="stroke:var(--accent)" stroke-opacity=".35"/>
+            <circle cx="200" cy="200" r="80" style="stroke:var(--accent)" stroke-opacity=".3"/>
+            <circle cx="200" cy="200" r="40" style="stroke:var(--accent)" stroke-opacity=".3"/>
+            <path d="M200 8v384M8 200h384" style="stroke:var(--accent)" stroke-opacity=".28"/>
+            <g class="sw"><path d="M200 200L386 200A186 186 0 0 0 330 68Z" fill="url(#sg)" opacity=".85"/></g>
+            <circle class="blip" cx="290" cy="130" r="6" style="fill:var(--hot)"/><circle class="blip b2" cx="120" cy="250" r="6" style="fill:var(--warn)"/><circle class="blip b3" cx="250" cy="300" r="6" style="fill:var(--hot)"/>
+            <path d="M184 200h32M200 184v32" style="stroke:var(--accent)" stroke-width="2" stroke-linecap="round"/><circle cx="200" cy="200" r="14" style="stroke:var(--accent)" stroke-width="2"/>
+          </svg>
+          <div class="hud-term"><i>$ nmap -sV 10.13.37.0/24</i><i>21/tcp open ftp anon</i><i>$ curl ftp://10.13.37.25/</i><i>&gt; <b>FLAG</b> captured</i><i>$ █</i></div>
+        </div>
+      </section>
+
+      <section class="rg-sec" style="padding-top:8px">
+        <div class="stats">
+          <div class="stat"><small data-i="st_solved"></small><b id="sS">0</b></div>
+          <div class="stat"><small data-i="st_pts"></small><b id="sP">0</b></div>
+          <div class="stat"><small data-i="st_rank"></small><b id="sR"></b></div>
+          <div class="stat"><small id="sPT"></small><div class="bar"><i id="sB"></i></div><small data-i="priv" style="margin-top:8px"></small></div>
+        </div>
+        <div class="sh" style="margin:22px 0 0"><span class="eyebrow"><i></i><span data-i="badges_h"></span></span></div>
+        <div class="badges" id="bdg"></div>
+      </section>
+
+      <section class="rg-sec" id="labs" style="scroll-margin-top:70px">
+        <div class="sh"><h2 data-i="labs_h"></h2><p data-i="labs_p"></p></div>
+        <div class="fil" id="fil"></div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <section class="rg-sec">
+        <div class="rg-cta">
+          <div class="cta-c cert"><h3 data-i="cert_h"></h3><p id="certP"></p><div class="row wrap"><input id="certN" maxlength="40" autocomplete="off" data-clarity-mask="True" data-ph="cert_name"><button type="button" class="btn" id="certB" data-i="cert_btn" disabled></button></div><p class="app-sub" style="margin:0" id="certL"></p><p style="font-size:13px;margin:0" data-i="cert_note"></p></div>
+          <div class="cta-c"><h3 data-i="cta_h"></h3><p data-i="cta_p"></p><a class="btn" href="request.html" data-i="cta_b"></a></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="vLab" hidden>
+      <div class="lv-head"><a class="btn alt sm" href="#/" id="backL"></a><span id="lvMeta" class="meta" style="margin:0;padding:0"></span></div>
+      <div class="lv-head" style="margin-top:0"><span id="lvIc" style="font-size:36px"></span><h2 id="lvT"></h2></div>
+      <div class="lv">
+        <div class="side">
+          <div class="box"><h4 data-i="mission"></h4><p id="lvB"></p></div>
+          <div class="box"><h4 data-i="hints_h"></h4><p id="hintNone" class="app-sub" style="margin:0"></p><ul class="hl" id="hintL"></ul><div class="row"><button type="button" class="btn alt sm" id="hintB"></button></div></div>
+          <div class="box"><h4 data-i="flag_h"></h4><div class="fform"><input id="flI" autocomplete="off" spellcheck="false" data-ph="flag_ph"><button type="button" class="btn sm" id="flB" data-i="flag_btn"></button></div><p class="fmsg" id="flM" role="status"></p></div>
+          <div class="box" id="lsBox"><h4 data-i="lesson_h"></h4><p id="lsT"></p></div>
+          <div class="row"><a class="btn sm" id="nxtL" href="#/" hidden></a></div>
+        </div>
+        <div class="simw"><div class="simw-bar"><b data-i="sim_h"></b><small data-i="sim_note"></small></div><div class="sim" id="sim" dir="ltr"></div></div>
+      </div>
+    </div>
+  </main>
+  <footer><span dir="ltr">VYROXX IT SERVICES · Your Technology, Our Responsibility</span><span><button type="button" class="lnk" id="rstBtn" data-i="reset"></button></span></footer>
+</div>
+<div class="rg-modal" id="eth" hidden role="dialog" aria-modal="true" aria-labelledby="ethH"><div class="rg-card"><h3 id="ethH" data-i="eth_h"></h3><p data-i="eth_p"></p><ul><li data-i="eth_1"></li><li data-i="eth_2"></li><li data-i="eth_3"></li><li data-i="eth_4"></li></ul><div class="row wrap"><button type="button" class="btn" id="ethOk" data-i="eth_ok"></button><a class="btn alt" href="index.html" data-i="eth_no"></a></div></div></div>
+<script>
+var T={"en":{"title":"VYROXX Cyber Range | Hands-on Security Training","desc":"A safe, simulated hacking range: eight hands-on labs (SQL injection, XSS, IDOR, JWT, recon, crypto, log analysis, Linux). Learn to attack so you can defend. Free, runs in your browser.","back":"Home","eyebrow":"SIMULATED HACKING RANGE","tag":"Learn to attack. Learn to defend.","lead":"Eight hands-on labs where you break fake systems on purpose: bypass a login, steal a cookie, forge a token, read logs like a SOC analyst, work a Linux shell. Every target is simulated inside your browser, so it is 100% safe and legal.","chip1":"Safe simulation","chip2":"Runs in your browser","chip3":"Free","cta1":"Start training","cta2":"Rules of engagement","st_solved":"Labs solved","st_pts":"Points","st_rank":"Rank","rk0":"Rookie","rk1":"Analyst","rk2":"Operator","rk3":"Elite","of":"of","badges_h":"Badges","bd1":"First blood","bd2":"Web warrior","bd3":"Decoder","bd4":"SOC analyst","bd5":"Shell ninja","bd6":"Clean run","bd7":"Completionist","labs_h":"The labs","labs_p":"Pick a mission. Each lab is a mini fake system with a hidden flag. Break it, submit the flag, then learn how to fix it.","f_all":"All","f_web":"Web","f_crypto":"Crypto","f_forensics":"Forensics","f_linux":"Linux","d1":"Easy","d2":"Medium","d3":"Hard","pts":"pts","solved":"Solved","start":"Start","again":"Replay","all_labs":"All labs","mission":"Mission","hints_h":"Hints","hint_btn":"Reveal hint {n} (−{p} pts)","hint_none":"No hints used: full points.","flag_h":"Submit the flag","flag_ph":"VX{...}","flag_btn":"Submit","flag_ok":"Correct! +{p} points","flag_bad":"That is not the flag. Keep trying.","flag_empty":"Paste the flag you found in the simulation (it looks like VX{...}).","done":"Solved","lesson_h":"How to defend","lesson_lock":"Solve the lab to unlock the defense lesson.","sim_h":"Simulated target","sim_note":"Everything below is fake and runs only in your browser.","next":"Next lab","cert_h":"Certificate of completion","cert_p":"Solve at least {n} labs to unlock a personal certificate you can download and share.","cert_lock":"Solve {n} more lab(s) to unlock.","cert_name":"Your name","cert_btn":"Download certificate (PNG)","cert_note":"A self-issued training certificate. It is not an accredited certification.","cert_title":"VYROXX Cyber Range","cert_line1":"Certificate of completion","cert_line2":"This certifies that","cert_line3":"completed {n} hands-on security labs","cert_line4":"Rank: {r} · {p} points","eth_h":"Rules of engagement","eth_p":"This is a safe, simulated training ground. Everything runs in your browser and touches no real system. Before you start, you agree to:","eth_1":"Practice only on systems you own or have written permission to test.","eth_2":"Never use these techniques against real people, websites or companies.","eth_3":"Remember that unauthorized access is a crime in most countries.","eth_4":"Use what you learn to defend and to help others.","eth_ok":"I understand and agree","eth_no":"Leave","reset":"Reset progress","reset_c":"Delete all your progress on this device?","priv":"Your progress is saved only on this device.","cta_h":"Want the real thing, done safely?","cta_p":"VYROXX can audit your website or network with written authorization, and secure your accounts and devices.","cta_b":"Send your problem","c_web":"Web","c_crypto":"Crypto","c_forensics":"Forensics","c_linux":"Linux","foot":"VYROXX IT SERVICES · Your Technology, Our Responsibility","secure":"Secure mode"},"ar":{"title":"VYROXX Cyber Range | تدريب أمني عملي","desc":"ميدان تدريب آمن بالمحاكاة: ثمانية مختبرات عملية (حقن SQL وXSS وIDOR وJWT واستطلاع وتشفير وتحليل سجلات ولينكس). تعلّم الهجوم لتتقن الدفاع. مجاني ويعمل في متصفحك.","back":"الرئيسية","eyebrow":"ميدان اختراق تدريبي بالمحاكاة","tag":"تعلّم الهجوم. أتقن الدفاع.","lead":"ثمانية مختبرات عملية تكسر فيها أنظمة وهمية عن قصد: تجاوز تسجيل دخول، وسرقة كوكي، وتزوير توكن، وقراءة سجلات كمحلل SOC، والعمل في طرفية لينكس. كل الأهداف محاكاة داخل متصفحك، فهي آمنة وقانونية بالكامل.","chip1":"محاكاة آمنة","chip2":"تعمل في متصفحك","chip3":"مجانية","cta1":"ابدأ التدريب","cta2":"ميثاق الأخلاقيات","st_solved":"مختبرات محلولة","st_pts":"النقاط","st_rank":"الرتبة","rk0":"مبتدئ","rk1":"محلل","rk2":"مشغّل","rk3":"نخبة","of":"من","badges_h":"الشارات","bd1":"الدم الأول","bd2":"محارب الويب","bd3":"فاكّ الشيفرة","bd4":"محلل SOC","bd5":"نينجا الطرفية","bd6":"بلا تلميحات","bd7":"المكتمل","labs_h":"المختبرات","labs_p":"اختر مهمة. كل مختبر نظام وهمي صغير فيه علَم مخبّأ. اخترقه وسلّم العلَم ثم تعلّم كيف تصلحه.","f_all":"الكل","f_web":"ويب","f_crypto":"تشفير","f_forensics":"تحقيق رقمي","f_linux":"لينكس","d1":"سهل","d2":"متوسط","d3":"صعب","pts":"نقطة","solved":"محلول","start":"ابدأ","again":"أعد المحاولة","all_labs":"كل المختبرات","mission":"المهمة","hints_h":"التلميحات","hint_btn":"اكشف التلميح {n} (−{p} نقطة)","hint_none":"لم تستعمل تلميحات: النقاط كاملة.","flag_h":"سلّم العلَم","flag_ph":"VX{...}","flag_btn":"سلّم","flag_ok":"صحيح! +{p} نقطة","flag_bad":"هذا ليس العلَم. تابع المحاولة.","flag_empty":"الصق العلَم الذي وجدته في المحاكاة (شكله VX{...}).","done":"تم الحل","lesson_h":"كيف تدافع","lesson_lock":"حلّ المختبر لتفتح درس الدفاع.","sim_h":"الهدف المحاكى","sim_note":"كل ما في الأسفل وهمي ويعمل في متصفحك فقط.","next":"المختبر التالي","cert_h":"شهادة إتمام","cert_p":"حلّ {n} مختبرات على الأقل لتفتح شهادة شخصية يمكنك تنزيلها ومشاركتها.","cert_lock":"حلّ {n} مختبر(ات) إضافية للفتح.","cert_name":"اسمك","cert_btn":"نزّل الشهادة (PNG)","cert_note":"شهادة تدريب ذاتية الإصدار وليست اعتماداً رسمياً.","cert_title":"VYROXX Cyber Range","cert_line1":"شهادة إتمام تدريب","cert_line2":"تشهد هذه الوثيقة أن","cert_line3":"أتمّ {n} مختبرات أمنية عملية","cert_line4":"الرتبة: {r} · {p} نقطة","eth_h":"ميثاق الأخلاقيات","eth_p":"هذا ميدان تدريب آمن بالمحاكاة. كل شيء يعمل في متصفحك ولا يمس أي نظام حقيقي. قبل أن تبدأ أنت توافق على:","eth_1":"التدرب فقط على أنظمة تملكها أو لديك إذن كتابي باختبارها.","eth_2":"عدم استعمال هذه التقنيات ضد أشخاص أو مواقع أو شركات حقيقية.","eth_3":"تذكّر أن الوصول غير المصرّح به جريمة في معظم الدول.","eth_4":"استعمال ما تتعلمه للدفاع ولمساعدة الآخرين.","eth_ok":"فهمت وأوافق","eth_no":"مغادرة","reset":"إعادة ضبط التقدّم","reset_c":"حذف كل تقدّمك على هذا الجهاز؟","priv":"يُحفظ تقدّمك على هذا الجهاز فقط.","cta_h":"تريد الواقع، بأمان؟","cta_p":"تستطيع VYROXX فحص موقعك أو شبكتك بتفويض مكتوب، وتأمين حساباتك وأجهزتك.","cta_b":"أرسل مشكلتك","c_web":"ويب","c_crypto":"تشفير","c_forensics":"تحقيق رقمي","c_linux":"لينكس","foot":"VYROXX IT SERVICES · تقنيتك، مسؤوليتنا","secure":"الوضع الآمن"},"fr":{"title":"VYROXX Cyber Range | Entraînement sécurité pratique","desc":"Un terrain d’entraînement sûr et simulé : huit labs pratiques (injection SQL, XSS, IDOR, JWT, reconnaissance, crypto, analyse de journaux, Linux). Apprenez à attaquer pour mieux défendre. Gratuit, dans votre navigateur.","back":"Accueil","eyebrow":"TERRAIN DE HACKING SIMULÉ","tag":"Apprenez à attaquer. Apprenez à défendre.","lead":"Huit labs pratiques où vous cassez volontairement de faux systèmes : contourner une connexion, voler un cookie, falsifier un jeton, lire des journaux comme un analyste SOC, travailler dans un shell Linux. Chaque cible est simulée dans votre navigateur : 100 % sûr et légal.","chip1":"Simulation sûre","chip2":"Dans votre navigateur","chip3":"Gratuit","cta1":"Commencer","cta2":"Règles d’engagement","st_solved":"Labs résolus","st_pts":"Points","st_rank":"Rang","rk0":"Recrue","rk1":"Analyste","rk2":"Opérateur","rk3":"Élite","of":"sur","badges_h":"Badges","bd1":"Premier sang","bd2":"Guerrier du web","bd3":"Décodeur","bd4":"Analyste SOC","bd5":"Ninja du shell","bd6":"Sans indices","bd7":"Complétiste","labs_h":"Les labs","labs_p":"Choisissez une mission. Chaque lab est un mini système factice avec un drapeau caché. Cassez-le, soumettez le drapeau, puis apprenez à le corriger.","f_all":"Tous","f_web":"Web","f_crypto":"Crypto","f_forensics":"Forensique","f_linux":"Linux","d1":"Facile","d2":"Moyen","d3":"Difficile","pts":"pts","solved":"Résolu","start":"Commencer","again":"Rejouer","all_labs":"Tous les labs","mission":"Mission","hints_h":"Indices","hint_btn":"Révéler l’indice {n} (−{p} pts)","hint_none":"Aucun indice utilisé : points complets.","flag_h":"Soumettre le drapeau","flag_ph":"VX{...}","flag_btn":"Valider","flag_ok":"Correct ! +{p} points","flag_bad":"Ce n’est pas le drapeau. Continuez.","flag_empty":"Collez le drapeau trouvé dans la simulation (il ressemble à VX{...}).","done":"Résolu","lesson_h":"Comment se défendre","lesson_lock":"Résolvez le lab pour débloquer la leçon de défense.","sim_h":"Cible simulée","sim_note":"Tout ce qui suit est factice et ne tourne que dans votre navigateur.","next":"Lab suivant","cert_h":"Certificat de réussite","cert_p":"Résolvez au moins {n} labs pour débloquer un certificat personnel à télécharger et partager.","cert_lock":"Résolvez encore {n} lab(s) pour débloquer.","cert_name":"Votre nom","cert_btn":"Télécharger le certificat (PNG)","cert_note":"Certificat d’entraînement auto-délivré, pas une certification accréditée.","cert_title":"VYROXX Cyber Range","cert_line1":"Certificat de réussite","cert_line2":"Ce document atteste que","cert_line3":"a terminé {n} labs de sécurité pratiques","cert_line4":"Rang : {r} · {p} points","eth_h":"Règles d’engagement","eth_p":"Ceci est un terrain d’entraînement sûr et simulé. Tout se passe dans votre navigateur sans toucher aucun système réel. Avant de commencer, vous acceptez de :","eth_1":"Vous entraîner uniquement sur des systèmes qui vous appartiennent ou testés avec autorisation écrite.","eth_2":"Ne jamais utiliser ces techniques contre de vraies personnes, sites ou entreprises.","eth_3":"Vous souvenir que l’accès non autorisé est un délit dans la plupart des pays.","eth_4":"Utiliser ce que vous apprenez pour défendre et aider les autres.","eth_ok":"Je comprends et j’accepte","eth_no":"Quitter","reset":"Réinitialiser la progression","reset_c":"Supprimer toute votre progression sur cet appareil ?","priv":"Votre progression n’est enregistrée que sur cet appareil.","cta_h":"Envie de la réalité, en toute sécurité ?","cta_p":"VYROXX peut auditer votre site ou réseau avec autorisation écrite et sécuriser vos comptes et appareils.","cta_b":"Envoyez votre problème","c_web":"Web","c_crypto":"Crypto","c_forensics":"Forensique","c_linux":"Linux","foot":"VYROXX IT SERVICES · Votre technologie, notre responsabilité","secure":"Mode sécurisé"},"es":{"title":"VYROXX Cyber Range | Entrenamiento práctico de seguridad","desc":"Un campo de entrenamiento seguro y simulado: ocho laboratorios prácticos (inyección SQL, XSS, IDOR, JWT, reconocimiento, criptografía, análisis de registros, Linux). Aprende a atacar para defender. Gratis, en tu navegador.","back":"Inicio","eyebrow":"CAMPO DE HACKING SIMULADO","tag":"Aprende a atacar. Aprende a defender.","lead":"Ocho laboratorios prácticos donde rompes sistemas falsos a propósito: evadir un login, robar una cookie, falsificar un token, leer registros como analista SOC, trabajar en una terminal Linux. Cada objetivo está simulado en tu navegador: 100 % seguro y legal.","chip1":"Simulación segura","chip2":"En tu navegador","chip3":"Gratis","cta1":"Empezar","cta2":"Reglas de participación","st_solved":"Labs resueltos","st_pts":"Puntos","st_rank":"Rango","rk0":"Novato","rk1":"Analista","rk2":"Operador","rk3":"Élite","of":"de","badges_h":"Insignias","bd1":"Primera sangre","bd2":"Guerrero web","bd3":"Decodificador","bd4":"Analista SOC","bd5":"Ninja de la terminal","bd6":"Sin pistas","bd7":"Completista","labs_h":"Los laboratorios","labs_p":"Elige una misión. Cada laboratorio es un mini sistema falso con una bandera oculta. Rómpelo, envía la bandera y aprende a corregirlo.","f_all":"Todos","f_web":"Web","f_crypto":"Cripto","f_forensics":"Forense","f_linux":"Linux","d1":"Fácil","d2":"Medio","d3":"Difícil","pts":"pts","solved":"Resuelto","start":"Empezar","again":"Repetir","all_labs":"Todos los labs","mission":"Misión","hints_h":"Pistas","hint_btn":"Revelar pista {n} (−{p} pts)","hint_none":"Sin pistas: puntos completos.","flag_h":"Enviar la bandera","flag_ph":"VX{...}","flag_btn":"Enviar","flag_ok":"¡Correcto! +{p} puntos","flag_bad":"Esa no es la bandera. Sigue intentando.","flag_empty":"Pega la bandera que encontraste en la simulación (tiene la forma VX{...}).","done":"Resuelto","lesson_h":"Cómo defenderse","lesson_lock":"Resuelve el laboratorio para desbloquear la lección de defensa.","sim_h":"Objetivo simulado","sim_note":"Todo lo de abajo es falso y solo se ejecuta en tu navegador.","next":"Siguiente laboratorio","cert_h":"Certificado de finalización","cert_p":"Resuelve al menos {n} laboratorios para desbloquear un certificado personal que puedes descargar y compartir.","cert_lock":"Resuelve {n} laboratorio(s) más para desbloquear.","cert_name":"Tu nombre","cert_btn":"Descargar certificado (PNG)","cert_note":"Certificado de entrenamiento autoemitido, no una certificación acreditada.","cert_title":"VYROXX Cyber Range","cert_line1":"Certificado de finalización","cert_line2":"Se certifica que","cert_line3":"completó {n} laboratorios prácticos de seguridad","cert_line4":"Rango: {r} · {p} puntos","eth_h":"Reglas de participación","eth_p":"Este es un campo de entrenamiento seguro y simulado. Todo ocurre en tu navegador y no toca ningún sistema real. Antes de empezar aceptas:","eth_1":"Practicar solo en sistemas propios o con permiso escrito para probarlos.","eth_2":"No usar nunca estas técnicas contra personas, sitios web o empresas reales.","eth_3":"Recordar que el acceso no autorizado es delito en la mayoría de los países.","eth_4":"Usar lo aprendido para defender y ayudar a otros.","eth_ok":"Entiendo y acepto","eth_no":"Salir","reset":"Reiniciar progreso","reset_c":"¿Borrar todo tu progreso en este dispositivo?","priv":"Tu progreso se guarda solo en este dispositivo.","cta_h":"¿Quieres lo real, con seguridad?","cta_p":"VYROXX puede auditar tu sitio o red con autorización escrita y proteger tus cuentas y dispositivos.","cta_b":"Envía tu problema","c_web":"Web","c_crypto":"Cripto","c_forensics":"Forense","c_linux":"Linux","foot":"VYROXX IT SERVICES · Tu tecnología, nuestra responsabilidad","secure":"Modo seguro"}};
+</script>
+<script src="cyberrange-labs.js?v=1"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var root=document.documentElement,H=window.VXR_H,LABS=[];
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+var lang="en",KEY="vx-range-v1",S={seed:"",solved:{},hints:{},name:"",eth:0},filt="all",cur=null;
+function tr(k){var t=T[lang];return(t&&t[k]!==undefined)?t[k]:T.en[k]}
+function fmt(s,o){return String(s).replace(/\{(\w+)\}/g,function(m,k){return o[k]!==undefined?o[k]:m})}
+function saveS(){store(KEY,JSON.stringify(S))}
+function loadS(){var r;try{r=JSON.parse(load(KEY)||"null")}catch(e){r=null}if(r&&typeof r==="object")for(var k in r)S[k]=r[k];if(!S.seed){S.seed=Math.random().toString(36).slice(2)+Date.now().toString(36);saveS()}}
+function lt(l){return l.t[lang]||l.t.en}
+function flagFor(id){return"VX{"+id+"_"+("00000000"+(H.h53(S.seed+id)>>>0).toString(16)).slice(-8)+"}"}
+var PEN=[5,10,20];
+function hintsUsed(id){return Math.min(3,S.hints[id]||0)}
+function pointsFor(l){var p=l.pts,n=hintsUsed(l.id);for(var i=0;i<n;i++)p-=PEN[i];return Math.max(10,p)}
+function total(){var s=0;Object.keys(S.solved).forEach(function(k){s+=S.solved[k].pts});return s}
+function nSolved(){return Object.keys(S.solved).length}
+var MAXPTS=0;
+function rank(){var p=total();return p>=Math.floor(MAXPTS*.9)?3:(p>=Math.floor(MAXPTS*.58)?2:(p>=Math.floor(MAXPTS*.25)?1:0))}
+function badges(){
+  var sv=function(id){return!!S.solved[id]},web=LABS.filter(function(l){return l.cat==="web"}).every(function(l){return sv(l.id)});
+  return[nSolved()>=1,web,sv("crypto"),sv("soc"),sv("shell"),Object.keys(S.solved).filter(function(k){return S.solved[k].h===0}).length>=3,nSolved()===LABS.length];
+}
+/* ---------- home ---------- */
+function renderStats(){
+  $("sS").textContent=nSolved()+" / "+LABS.length;$("sP").textContent=total();$("sR").textContent=tr("rk"+rank());
+  $("sPT").textContent=tr("st_solved")+": "+nSolved()+" "+tr("of")+" "+LABS.length;$("sB").style.width=(LABS.length?nSolved()/LABS.length*100:0)+"%";
+  var ic=["🩸","🕸️","🧩","🕵️","💻","🧼","🏆"],b=badges();
+  $("bdg").innerHTML=ic.map(function(x,i){return'<span class="bdg'+(b[i]?" on":"")+'"><span aria-hidden="true">'+x+"</span>"+H.esc(tr("bd"+(i+1)))+"</span>"}).join("");
+  var need=4,left=Math.max(0,need-nSolved());
+  $("certP").textContent=fmt(tr("cert_p"),{n:need});
+  $("certL").textContent=left?fmt(tr("cert_lock"),{n:left}):"";
+  $("certB").disabled=left>0||!$("certN").value.trim();
+}
+function renderFil(){
+  var cats=["all","web","crypto","forensics","linux"];
+  $("fil").innerHTML=cats.map(function(c){return'<button type="button" class="fb" data-c="'+c+'" aria-pressed="'+(c===filt)+'">'+H.esc(tr("f_"+c))+"</button>"}).join("");
+  $("fil").querySelectorAll(".fb").forEach(function(b){b.onclick=function(){filt=b.getAttribute("data-c");renderFil();renderGrid()}});
+}
+function renderGrid(){
+  $("grid").innerHTML=LABS.filter(function(l){return filt==="all"||l.cat===filt}).map(function(l){
+    var x=lt(l),done=!!S.solved[l.id];
+    return'<button type="button" class="lc'+(done?" done":"")+'" data-cat="'+l.cat+'" data-id="'+l.id+'"><span class="ok">✓ '+H.esc(tr("solved"))+'</span><div class="top"><div class="ic" aria-hidden="true">'+l.icon+'</div></div><h3>'+H.esc(x.n)+"</h3><p>"+H.esc(x.b)+'</p><div class="meta"><span class="tg">'+H.esc(tr("c_"+l.cat))+'</span><span class="tg d'+l.diff+'">'+H.esc(tr("d"+l.diff))+'</span><span class="tg pt">'+l.pts+" "+H.esc(tr("pts"))+'</span></div><div class="go"><span>'+H.esc(done?tr("again"):tr("start"))+'</span><span aria-hidden="true">'+(lang==="ar"?"←":"→")+"</span></div></button>";
+  }).join("");
+  $("grid").querySelectorAll(".lc").forEach(function(b){b.onclick=function(){location.hash="#/lab/"+b.getAttribute("data-id")}});
+}
+/* ---------- lab view ---------- */
+function labById(id){for(var i=0;i<LABS.length;i++)if(LABS[i].id===id)return LABS[i];return null}
+function renderLabMeta(l){
+  $("lvMeta").innerHTML='<span class="tg" style="--c:var(--accent)">'+H.esc(tr("c_"+l.cat))+'</span><span class="tg d'+l.diff+'">'+H.esc(tr("d"+l.diff))+'</span><span class="tg pt">'+l.pts+" "+H.esc(tr("pts"))+"</span>";
+}
+function renderHints(l){
+  var x=lt(l),n=hintsUsed(l.id),ul=$("hintL");
+  ul.innerHTML=x.h.slice(0,n).map(function(h){return"<li>💡 "+H.esc(h)+"</li>"}).join("");
+  $("hintNone").textContent=n===0?tr("hint_none"):"";$("hintNone").style.display=n===0?"block":"none";
+  var b=$("hintB");if(n>=3||S.solved[l.id]){b.hidden=true}else{b.hidden=false;b.textContent=fmt(tr("hint_btn"),{n:n+1,p:PEN[n]})}
+}
+function renderLesson(l){var s=!!S.solved[l.id];$("lsT").textContent=s?lt(l).l:tr("lesson_lock");$("lsBox").style.opacity=s?1:.6}
+function renderNext(l){
+  var i=LABS.indexOf(l),nx=LABS[i+1],b=$("nxtL");
+  if(S.solved[l.id]&&nx){b.hidden=false;b.href="#/lab/"+nx.id;b.textContent=tr("next")+" → "+lt(nx).n}else b.hidden=true;
+}
+function openLab(id){
+  var l=labById(id);if(!l){location.hash="#/";return}
+  cur=l;$("vHome").hidden=true;$("vLab").hidden=false;window.scrollTo(0,0);
+  $("lvIc").textContent=l.icon;$("backL").textContent="← "+tr("all_labs");
+  $("flI").value="";$("flM").textContent="";$("flM").className="fmsg";
+  document.title=lt(l).n+" | VYROXX Cyber Range";
+  paintLab(l);
+  var sim=$("sim");sim.innerHTML="";
+  var flag=flagFor(l.id);
+  try{l.mount(sim,{flag:flag,seed:S.seed,lang:lang})}catch(e){sim.textContent="Lab error: "+e.message}
+}
+function paintLab(l){
+  var x=lt(l);$("lvT").textContent=x.n;$("lvB").textContent=x.b;renderLabMeta(l);renderHints(l);renderLesson(l);renderNext(l);
+  if(S.solved[l.id]){$("flM").textContent="✓ "+tr("done")+" (+"+S.solved[l.id].pts+")";$("flM").className="fmsg ok"}
+}
+function submit(){
+  if(!cur)return;var v=$("flI").value.trim(),m=$("flM");
+  if(!v){m.textContent=tr("flag_empty");m.className="fmsg bad";return}
+  if(S.solved[cur.id]){m.textContent="✓ "+tr("done");m.className="fmsg ok";return}
+  if(v===flagFor(cur.id)){
+    var p=pointsFor(cur);S.solved[cur.id]={pts:p,at:Date.now(),h:hintsUsed(cur.id)};saveS();
+    m.textContent=fmt(tr("flag_ok"),{p:p});m.className="fmsg ok";renderHints(cur);renderLesson(cur);renderNext(cur);
+  }else{m.textContent=tr("flag_bad");m.className="fmsg bad"}
+}
+/* ---------- router ---------- */
+function route(){
+  var h=location.hash||"#/",m=h.match(/^#\/lab\/([\w-]+)/);
+  if(m){openLab(m[1])}else{cur=null;$("vLab").hidden=true;$("vHome").hidden=false;document.title=tr("title");renderStats();renderGrid();if(/^#\/?$/.test(h))window.scrollTo(0,0)}
+}
+/* ---------- certificate ---------- */
+function drawCert(){
+  var name=$("certN").value.trim();if(!name)return;S.name=name;saveS();
+  var c=document.createElement("canvas");c.width=1600;c.height=1130;var g=c.getContext("2d"),rtl=lang==="ar";
+  var cs=getComputedStyle(root),acc=cs.getPropertyValue("--accent").trim()||"#0F8B8D",bg="#0C1519",fg="#E6EFEF";
+  var gr=g.createLinearGradient(0,0,1600,1130);gr.addColorStop(0,"#0C1519");gr.addColorStop(1,"#12303a");g.fillStyle=gr;g.fillRect(0,0,1600,1130);
+  g.strokeStyle="#3CC4C4";g.lineWidth=6;g.strokeRect(40,40,1520,1050);g.strokeStyle="rgba(60,196,196,.35)";g.lineWidth=2;g.strokeRect(64,64,1472,1002);
+  g.globalAlpha=.12;g.strokeStyle="#3CC4C4";for(var i=1;i<=5;i++){g.beginPath();g.arc(800,565,i*100,0,Math.PI*2);g.stroke()}g.globalAlpha=1;
+  g.direction=rtl?"rtl":"ltr";g.textAlign="center";g.textBaseline="middle";
+  var ff='"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif';
+  g.fillStyle="#3CC4C4";g.font="700 54px "+ff;g.fillText("VYROXX CYBER RANGE",800,170);
+  g.fillStyle=fg;g.font="700 84px "+ff;g.fillText(tr("cert_line1"),800,300);
+  g.fillStyle="#9BB1B5";g.font="400 38px "+ff;g.fillText(tr("cert_line2"),800,420);
+  g.fillStyle="#FFFFFF";var fs=104;g.font="700 "+fs+"px "+ff;while(g.measureText(name).width>1300&&fs>40){fs-=4;g.font="700 "+fs+"px "+ff}g.fillText(name,800,545);
+  g.strokeStyle="#3CC4C4";g.lineWidth=3;g.beginPath();g.moveTo(420,610);g.lineTo(1180,610);g.stroke();
+  g.fillStyle=fg;g.font="400 42px "+ff;g.fillText(fmt(tr("cert_line3"),{n:nSolved()}),800,700);
+  g.fillStyle="#3CC4C4";g.font="700 48px "+ff;g.fillText(fmt(tr("cert_line4"),{r:tr("rk"+rank()),p:total()}),800,790);
+  var d=new Date(),ds=d.toISOString().slice(0,10),id="VXR-"+(H.h53(S.seed+name+total()+ds)>>>0).toString(16).toUpperCase().slice(0,8);
+  g.fillStyle="#9BB1B5";g.font="400 30px "+ff;g.direction="ltr";g.fillText(ds+"  ·  "+id,800,930);
+  g.font="400 24px "+ff;g.fillText("Self-issued training certificate · vyroxxit.github.io/cyberrange.html",800,990);
+  c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="VYROXX-CyberRange-"+id+".png";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)});
+}
+/* ---------- i18n / theme ---------- */
+function setLang(l){
+  if(!T[l])l="en";lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(function(e){var v=tr(e.getAttribute("data-i"));if(typeof v==="string")e.textContent=v});
+  document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=tr(e.getAttribute("data-ph"))});
+  document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l?"true":"false")});
+  var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",tr("desc"));
+  store("vx-lang",l);renderStats();renderFil();renderGrid();
+  if(cur){paintLab(cur);$("backL").textContent="← "+tr("all_labs");document.title=lt(cur).n+" | VYROXX Cyber Range"}else document.title=tr("title");
+}
+var themeBtn=$("theme");
+function setTheme(m){root.setAttribute("data-theme",m);themeBtn.textContent=m==="dark"?"🔮":(m==="legend"?"👾":(m==="hacker"?"☀️":"🌙"));store("vx-theme",m)}
+function init(){
+  LABS=(window.VXR_LABS||[]).slice();MAXPTS=LABS.reduce(function(s,l){return s+l.pts},0);loadS();
+  document.querySelectorAll(".seg [data-lang]").forEach(function(b){b.onclick=function(){setLang(b.getAttribute("data-lang"))}});
+  themeBtn.onclick=function(){var c=root.getAttribute("data-theme");setTheme(c==="light"?"dark":(c==="dark"?"legend":(c==="legend"?"hacker":"light")))};
+  var sd=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches,th=load("vx-theme");
+  setTheme(th==="light"||th==="dark"||th==="legend"||th==="hacker"?th:(sd?"dark":"light"));
+  var nav=(navigator.language||"en").slice(0,2),sl=load("vx-lang");
+  $("certN").value=S.name||"";$("certN").addEventListener("input",renderStats);$("certB").onclick=drawCert;
+  $("flB").onclick=submit;$("flI").addEventListener("keydown",function(e){if(e.key==="Enter")submit()});
+  $("hintB").onclick=function(){if(!cur)return;S.hints[cur.id]=Math.min(3,hintsUsed(cur.id)+1);saveS();renderHints(cur)};
+  $("rstBtn").onclick=function(){if(confirm(tr("reset_c"))){S.solved={};S.hints={};saveS();renderStats();renderGrid();if(cur)openLab(cur.id)}};
+  $("rulesBtn").onclick=function(){$("eth").hidden=false;$("ethOk").focus()};
+  $("ethOk").onclick=function(){S.eth=1;saveS();$("eth").hidden=true};
+  setLang(T[sl]?sl:(T[nav]?nav:"en"));
+  window.addEventListener("hashchange",route);route();
+  if(!S.eth)$("eth").hidden=false;
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})</script>
+</body>
+</html>
