@@ -213,7 +213,25 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .ax-msg{min-height:1.4em;font-size:14px;margin:4px 0 10px;color:var(--hot);font-weight:500}.ax-msg.ok{color:#2fd27a}
 .ax-dup{margin:2px 0 12px;padding:14px 16px;border-radius:14px;border:1.5px solid #E8A317;background:color-mix(in srgb,#E8A317 12%,transparent)}.ax-dup p{margin:0 0 12px;font-weight:600;line-height:1.7}.ax-dup .ax-nav{flex-wrap:wrap}.ax-dup .ax-go{width:auto;flex:1 1 200px;padding:10px 16px;font-size:15px}.ax-dup .btn.alt{padding:10px 16px;font-size:14px}
 .ax-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:18px 0 12px}.ax-or::before,.ax-or::after{content:"";flex:1;height:1px;background:var(--line)}
-.ax-soc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ax-soc .btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px;border-radius:12px;white-space:nowrap}
+.ax-soc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.axs{position:relative;overflow:hidden;font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 10px;border-radius:14px;color:var(--ink);white-space:nowrap;border:1.5px solid var(--line);background:color-mix(in srgb,var(--surface) 82%,transparent);transition:transform .25s,border-color .25s,box-shadow .25s,background .25s;animation:axsin .55s cubic-bezier(.2,.8,.2,1) both}
+.axs:nth-child(2){animation-delay:.05s}.axs:nth-child(3){animation-delay:.1s}.axs:nth-child(4){animation-delay:.15s}.axs:nth-child(5){animation-delay:.2s}.axs:nth-child(6){animation-delay:.25s}
+@keyframes axsin{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.axs i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;flex:none;background:color-mix(in srgb,var(--b) 14%,transparent);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s}
+.axs svg{width:18px;height:18px;display:block;color:var(--ink)}
+.axs::after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(105deg,transparent 30%,color-mix(in srgb,var(--b) 28%,transparent) 50%,transparent 70%);transition:transform .7s;pointer-events:none}
+[dir="rtl"] .axs::after{transform:translateX(120%)}
+.axs:hover:not(:disabled),.axs:focus-visible{transform:translateY(-3px);border-color:var(--b);background:color-mix(in srgb,var(--b) 8%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--b) 55%,transparent),0 16px 30px -16px var(--b)}
+.axs:hover:not(:disabled) i{transform:scale(1.14) rotate(-8deg);background:color-mix(in srgb,var(--b) 22%,transparent)}
+.axs:hover:not(:disabled)::after{transform:translateX(120%)}
+[dir="rtl"] .axs:hover:not(:disabled)::after{transform:translateX(-120%)}
+.axs:active:not(:disabled){transform:translateY(-1px) scale(.98)}
+.axs:disabled{opacity:.55;cursor:wait}
+.axs.ld i{animation:axspin .8s linear infinite}
+@keyframes axspin{to{transform:rotate(1turn)}}
+@media (max-width:520px){.ax-soc{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.axs,.axs.ld i{animation:none}.axs::after{display:none}}
+:root[data-theme="hacker"] .axs{border-radius:4px}.ax-soc .btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px;border-radius:12px;white-space:nowrap}
 .ax-g,.ax-fb{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1}.ax-g{background:#fff;color:#4285F4}.ax-fb{background:#1877F2;color:#fff}
 .ax-sw{text-align:center;color:var(--muted);font-size:14px;margin:14px 0 0}
 .ax-h2{margin:0 0 8px;font-size:24px}.ax-vf{text-align:center}.ax-vf .ic{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))}.ax-vf .ic svg{width:34px;height:34px}
@@ -289,7 +307,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
           <p class="ax-sw"><a data-go="in" data-ax="t_in"></a></p>
         </form>
         <div class="ax-or"><span data-ax="or"></span></div>
-        <div class="ax-soc"><button class="btn alt" type="button" id="axG"><b class="ax-g">G</b><span>Google</span></button><button class="btn alt" type="button" id="axF"><b class="ax-fb">f</b><span>Facebook</span></button></div>
+        <div class="ax-soc" id="axSoc"><button class="axs" type="button" id="axG" style="--b:#4285F4" aria-label="Google"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 5.04c1.62 0 3.07.56 4.21 1.65l3.15-3.15C17.46 1.74 14.97.7 12 .7 7.7.7 3.99 3.17 2.18 6.76l3.67 2.85C6.72 7.2 9.15 5.04 12 5.04z"/><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.7 2.87c2.16-2 3.72-4.95 3.72-8.69z"/><path fill="#FBBC05" d="M5.85 14.41A7.2 7.2 0 0 1 5.46 12c0-.84.14-1.65.39-2.41L2.18 6.76A11.95 11.95 0 0 0 .7 12c0 1.93.46 3.75 1.28 5.36l3.87-2.95z"/><path fill="#34A853" d="M12 23.3c3.24 0 5.95-1.07 7.93-2.91l-3.7-2.87c-1.03.69-2.35 1.1-4.23 1.1-2.85 0-5.28-2.16-6.15-5.07l-3.87 2.95C3.8 20.83 7.58 23.3 12 23.3z"/></svg></i><span>Google</span></button><button class="axs" type="button" id="axF" style="--b:#1877F2" aria-label="Facebook"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.67 15.47l.53-3.47h-3.33V9.75c0-.95.47-1.88 1.96-1.88h1.52V4.92s-1.38-.24-2.69-.24c-2.75 0-4.54 1.66-4.54 4.67V12H7.05v3.47h3.07v8.43a12.2 12.2 0 0 0 3.75 0v-8.43h2.8z"/></svg></i><span>Facebook</span></button><button class="axs" type="button" id="axA" style="--b:var(--ink)" aria-label="Apple"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></i><span>Apple</span></button><button class="axs" type="button" id="axM" style="--b:#00A4EF" aria-label="Microsoft"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></i><span>Microsoft</span></button><button class="axs" type="button" id="axH" style="--b:var(--ink)" aria-label="GitHub"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></i><span>GitHub</span></button><button class="axs" type="button" id="axT" style="--b:var(--ink)" aria-label="X (Twitter)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></i><span>X (Twitter)</span></button></div>
       </div>
       <section id="axVf" class="ax-vf" hidden>
         <div class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></div>
@@ -373,7 +391,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="vx-doc.js?v=3" defer></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,GoogleAuthProvider,FacebookAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,FacebookAuthProvider,GithubAuthProvider,TwitterAuthProvider,OAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,addDoc,doc,setDoc,getDoc,getDocs,query,where,updateDoc,deleteDoc,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ====== عدّل هذا القسم فقط ====== */
@@ -987,9 +1005,22 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
   forms.fg.onsubmit=async ev=>{ev.preventDefault();const id=A("ax_fid").value.trim();if(!id){msg("axFgMsg",ax("e_req"));return}
     try{const em=await resolveEmail(id);if(em)await sendPasswordResetEmail(auth,em)}catch(e){if(e.code==="auth/too-many-requests"){msg("axFgMsg",ax("e_many"));return}}msg("axFgMsg",ax("fg_ok"),true)};
   /* ---- social ---- */
-  async function social(p){try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")signInWithRedirect(auth,p);else if(!/popup-closed|cancelled/.test(e.code||""))msg("axInMsg",errMsg(e))}}
-  A("axG").onclick=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});social(p)};
-  A("axF").onclick=()=>social(new FacebookAuthProvider());
+  async function social(p,btn){
+    const all=[...document.querySelectorAll("#axSoc .axs")];all.forEach(b=>b.disabled=true);if(btn)btn.classList.add("ld");
+    try{await signInWithPopup(auth,p)}
+    catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")signInWithRedirect(auth,p);else if(!/popup-closed|cancelled/.test(e.code||""))msg("axInMsg",errMsg(e))}
+    finally{all.forEach(b=>b.disabled=false);if(btn)btn.classList.remove("ld")}
+  }
+  const PROV={
+    axG:()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});return p},
+    axF:()=>new FacebookAuthProvider(),
+    axA:()=>{const p=new OAuthProvider("apple.com");p.addScope("email");p.addScope("name");return p},
+    axM:()=>{const p=new OAuthProvider("microsoft.com");p.setCustomParameters({prompt:"select_account"});p.addScope("openid");p.addScope("email");p.addScope("profile");return p},
+    axH:()=>{const p=new GithubAuthProvider();p.addScope("user:email");return p},
+    axT:()=>new TwitterAuthProvider()};
+  Object.keys(PROV).forEach(id=>{const b=A(id);if(b)b.onclick=()=>social(PROV[id](),b)});
+  Object.assign(AXD,{e_noemail:["هذه الطريقة لم تشارك بريدك الإلكتروني معنا ونحتاجه لإنشاء حسابك. استعمل طريقة أخرى","This provider didn’t share your email address, and we need it to create your account. Please use another method","Ce fournisseur n’a pas partagé votre e-mail, nécessaire à la création du compte. Utilisez une autre méthode","Este proveedor no compartió tu correo, necesario para crear la cuenta. Usa otro método"]});
+  window.axNoEmail=()=>{["axInMsg","axUpMsg"].forEach(i=>{if(A(i))msg(i,ax("e_noemail"))})};
   /* ---- email verification screen ---- */
   let poll=0,cool=0;
   async function checkVerified(manual){const u=auth.currentUser;if(!u)return;try{await u.reload();if(u.emailVerified){clearInterval(poll);await u.getIdToken(true);location.reload()}else if(manual)msg("axVfMsg",ax("vf_no"))}catch(e){}}
@@ -1016,6 +1047,7 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
     user=u;mine=null;adm=null;usr=null;stf=null;rev=null;rep=null;perms={};isOwner=false;
     $("auth").textContent=u?tt().logout:tt().login;
     $("banned").hidden=true;$("adminBox").hidden=true;
+    if(u&&!u.email){try{await signOut(auth)}catch(e){}window.axNoEmail&&window.axNoEmail();return}
     if(u&&!u.emailVerified&&u.email){$("guest").hidden=false;$("app").hidden=true;window.axVerify&&window.axVerify(u);return}
     window.axVerify&&window.axVerify(null);
     $("guest").hidden=!!u;$("app").hidden=!u;
