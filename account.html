@@ -227,6 +227,21 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 [dir="rtl"] .axs:hover:not(:disabled)::after{transform:translateX(-120%)}
 .axs:active:not(:disabled){transform:translateY(-1px) scale(.98)}
 .axs:disabled{opacity:.55;cursor:wait}
+.axs.hint{border-color:var(--b);animation:axh 1.4s ease-in-out infinite}
+@keyframes axh{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--b) 30%,transparent)}}
+.cidc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-6px 0 18px;padding:10px 16px;border-radius:14px;width:fit-content;max-width:100%;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 10%,transparent),color-mix(in srgb,var(--hot) 7%,transparent))}
+.cidc .cid-l{font-size:13px;color:var(--muted)}
+.cidc b{font:700 19px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--accent);direction:ltr}
+.cidc small{flex-basis:100%;color:var(--muted);font-size:12.5px}
+.axtoast{position:fixed;inset-inline:16px;bottom:22px;margin-inline:auto;width:fit-content;max-width:min(92vw,520px);z-index:99999;padding:12px 18px;border-radius:14px;background:var(--surface);color:var(--ink);border:1px solid var(--accent);box-shadow:0 20px 50px -20px #000,0 0 24px -6px var(--accent);font-size:15px;line-height:1.6;animation:axtin .35s ease both}
+.axtoast.out{opacity:0;transition:opacity .6s}
+@keyframes axtin{from{opacity:0;transform:translateY(14px)}}
+.ax-cp .cp-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.ax-cp .cp-av{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 22px/1 inherit;font-style:normal;background:linear-gradient(135deg,var(--accent),var(--hot));color:var(--on-accent)}
+.ax-cp .cp-id{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:9px 14px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--accent) 55%,var(--line));font-size:13.5px;color:var(--muted)}
+.ax-cp .cp-id b{font:700 16px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--accent);direction:ltr}
+.ax-cp .ax-h2{margin:0 0 2px}
+@media (prefers-reduced-motion:reduce){.axs.hint,.axtoast{animation:none}}
 .axs.ld i{animation:axspin .8s linear infinite}
 @keyframes axspin{to{transform:rotate(1turn)}}
 @media (max-width:520px){.ax-soc{grid-template-columns:1fr 1fr}}
@@ -267,7 +282,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <div class="ax-r">
       <div id="axMain">
         <div class="ax-tabs" id="axTabs" data-t="in" role="tablist"><i class="ax-ind"></i><button type="button" data-tab="in" data-ax="t_in"></button><button type="button" data-tab="up" data-ax="t_up"></button></div>
-        <form id="axIn" class="ax-f" novalidate>
+        <div class="ax-dup" id="axLk" role="alert" hidden><p id="axLkT" style="margin:0 0 6px"></p><p class="muted" id="axLkM" style="margin:0 0 10px"></p><button type="button" class="btn alt" id="axLkX" data-ax="lk_x"></button></div>
+          <form id="axIn" class="ax-f" novalidate>
           <div class="ax-fl" id="ax_id_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="ax_id" type="text" data-axp="id_ph" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
           <div class="ax-fl" id="ax_pw_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input id="ax_pw" type="password" data-axp="pw_ph" autocomplete="current-password"><button class="ax-eye" type="button" data-eye="ax_pw" aria-label="show"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
           <div class="ax-row"><a id="axForgot" data-ax="forgot"></a></div>
@@ -309,6 +325,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         <div class="ax-or"><span data-ax="or"></span></div>
         <div class="ax-soc" id="axSoc"><button class="axs" type="button" id="axG" style="--b:#4285F4" aria-label="Google"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 5.04c1.62 0 3.07.56 4.21 1.65l3.15-3.15C17.46 1.74 14.97.7 12 .7 7.7.7 3.99 3.17 2.18 6.76l3.67 2.85C6.72 7.2 9.15 5.04 12 5.04z"/><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.7 2.87c2.16-2 3.72-4.95 3.72-8.69z"/><path fill="#FBBC05" d="M5.85 14.41A7.2 7.2 0 0 1 5.46 12c0-.84.14-1.65.39-2.41L2.18 6.76A11.95 11.95 0 0 0 .7 12c0 1.93.46 3.75 1.28 5.36l3.87-2.95z"/><path fill="#34A853" d="M12 23.3c3.24 0 5.95-1.07 7.93-2.91l-3.7-2.87c-1.03.69-2.35 1.1-4.23 1.1-2.85 0-5.28-2.16-6.15-5.07l-3.87 2.95C3.8 20.83 7.58 23.3 12 23.3z"/></svg></i><span>Google</span></button><button class="axs" type="button" id="axF" style="--b:#1877F2" aria-label="Facebook"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.67 15.47l.53-3.47h-3.33V9.75c0-.95.47-1.88 1.96-1.88h1.52V4.92s-1.38-.24-2.69-.24c-2.75 0-4.54 1.66-4.54 4.67V12H7.05v3.47h3.07v8.43a12.2 12.2 0 0 0 3.75 0v-8.43h2.8z"/></svg></i><span>Facebook</span></button><button class="axs" type="button" id="axA" style="--b:var(--ink)" aria-label="Apple"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></i><span>Apple</span></button><button class="axs" type="button" id="axM" style="--b:#00A4EF" aria-label="Microsoft"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></i><span>Microsoft</span></button><button class="axs" type="button" id="axH" style="--b:var(--ink)" aria-label="GitHub"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></i><span>GitHub</span></button><button class="axs" type="button" id="axT" style="--b:var(--ink)" aria-label="X (Twitter)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></i><span>X (Twitter)</span></button></div>
       </div>
+      <section id="axCp" class="ax-cp" hidden><div class="cp-top"><i class="cp-av" id="cpAv"></i><div><h2 class="ax-h2" data-ax="cp_h"></h2><p class="muted" style="margin:0"><span data-ax="cp_p"></span> <b id="cpProv"></b> · <b id="cpMail" dir="ltr"></b></p></div></div><div class="cp-id"><span data-ax="cp_id"></span><b id="cpCid"></b></div><div class="ax-fl" id="cp_u_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="cp_u" type="text" data-axp="u_ph" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20"></div><p class="ax-hint" id="cp_u_h" data-ax="u_hint"></p><div class="ax-fl" id="cp_nm_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="cp_nm" type="text" data-axp="nm_ph" autocomplete="name" maxlength="120"></div><div class="ax-fl" id="cp_cc_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><select id="cp_cc"></select></div><div class="ax-fl" id="cp_ct_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><input id="cp_ct" type="text" data-axp="city_ph" autocomplete="address-level2" maxlength="80"></div><label class="ax-lb" for="cp_bd" data-ax="bd_l"></label><div class="ax-fl" id="cp_bd_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><input id="cp_bd" type="date" min="1900-01-01"></div><div class="ax-fl" id="cp_ph_w"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><input id="cp_ph" type="tel" data-axp="ph_ph" autocomplete="tel" maxlength="24" dir="ltr"></div><label class="ax-ck"><input type="checkbox" id="cp_tm"><span><span data-ax="terms_a"></span> <a href="legal.html" target="_blank" rel="noopener" data-ax="terms_l"></a></span></label><p class="ax-msg" id="cpMsg" role="alert"></p><button class="btn ax-go" type="button" id="cpGo" data-ax="cp_btn"></button><div class="ax-nav" style="margin-top:10px"><button class="btn alt" type="button" id="cpOut" data-ax="cp_out" style="flex:1"></button></div><p class="muted" style="font-size:13px;margin:12px 0 0" data-ax="cp_note"></p></section>
       <section id="axVf" class="ax-vf" hidden>
         <div class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></div>
         <h2 class="ax-h2" data-ax="vf_h"></h2>
@@ -322,6 +339,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
   <main id="app" hidden>
     <h1><span data-i="hi">مرحبًا،</span> <span id="hello"></span></h1>
+    <div class="cidc" id="cidc"><span class="cid-l" data-i="ad_cid"></span><b id="cidv"></b><button type="button" class="mini" id="cidCp" data-i="ad_copy"></button><small data-i="ad_cidnote"></small></div>
     <div class="grid">
       <div>
         <div class="card">
@@ -391,7 +409,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="vx-doc.js?v=3" defer></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,GoogleAuthProvider,FacebookAuthProvider,GithubAuthProvider,TwitterAuthProvider,OAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,FacebookAuthProvider,GithubAuthProvider,TwitterAuthProvider,OAuthProvider,linkWithCredential,fetchSignInMethodsForEmail,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,addDoc,doc,setDoc,getDoc,getDocs,query,where,updateDoc,deleteDoc,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ====== عدّل هذا القسم فقط ====== */
@@ -467,14 +485,18 @@ Object.assign(T.es,{b_first:"Primer pedido (precio simbólico)",b_free:"Servicio
  g_p3:"🎁 Registrarte te da: tu primer pedido a precio simbólico y un servicio gratis tras cada 5 pedidos completados. Pedir sin cuenta es posible, pero sin estas ofertas.",
  off_first:"🎉 Oferta de bienvenida: tu primer pedido a precio simbólico.",off_free:"🎁 Tienes un servicio gratis listo: tu próxima solicitud se registrará gratis."});
 
-Object.assign(T.ar,{"ad_ph": "ابحث برقم التتبع أو اسم المستخدم أو الاسم أو البريد أو الهاتف", "ad_none": "لا نتائج مطابقة", "ad_req": "الطلبات", "ad_cus": "العملاء", "ad_rep": "البلاغات", "ad_more": "عرض المزيد", "ad_less": "إخفاء", "ad_all": "الكل", "ad_new": "الأحدث أولًا", "ad_old": "الأقدم أولًا", "ad_copy": "نسخ", "ad_wa": "واتساب", "ad_ulogin": "آخر دخول", "ad_ureqs": "الأكثر طلبات", "ad_uname": "الاسم أ–ي", "ad_uban": "المحظورون", "ad_shown": "المعروض"});
-Object.assign(T.en,{"ad_ph": "Search: tracking no. VX-…, @username, name, email or phone", "ad_none": "No matching results", "ad_req": "Requests", "ad_cus": "Customers", "ad_rep": "Reports", "ad_more": "Show more", "ad_less": "Hide", "ad_all": "All", "ad_new": "Newest first", "ad_old": "Oldest first", "ad_copy": "Copy", "ad_wa": "WhatsApp", "ad_ulogin": "Last login", "ad_ureqs": "Most requests", "ad_uname": "Name A–Z", "ad_uban": "Banned", "ad_shown": "Showing"});
-Object.assign(T.fr,{"ad_ph": "Rechercher : n° de suivi VX-…, @pseudo, nom, e-mail ou téléphone", "ad_none": "Aucun résultat", "ad_req": "Demandes", "ad_cus": "Clients", "ad_rep": "Signalements", "ad_more": "Voir plus", "ad_less": "Masquer", "ad_all": "Tout", "ad_new": "Plus récents d’abord", "ad_old": "Plus anciens d’abord", "ad_copy": "Copier", "ad_wa": "WhatsApp", "ad_ulogin": "Dernière connexion", "ad_ureqs": "Plus de demandes", "ad_uname": "Nom A–Z", "ad_uban": "Bannis", "ad_shown": "Affichés"});
-Object.assign(T.es,{"ad_ph": "Buscar: n.º VX-…, @usuario, nombre, correo o teléfono", "ad_none": "Sin resultados", "ad_req": "Solicitudes", "ad_cus": "Clientes", "ad_rep": "Denuncias", "ad_more": "Ver más", "ad_less": "Ocultar", "ad_all": "Todo", "ad_new": "Más recientes primero", "ad_old": "Más antiguos primero", "ad_copy": "Copiar", "ad_wa": "WhatsApp", "ad_ulogin": "Último acceso", "ad_ureqs": "Más solicitudes", "ad_uname": "Nombre A–Z", "ad_uban": "Bloqueados", "ad_shown": "Mostrando"});
+Object.assign(T.ar,{"ad_ph": "ابحث برقم التتبع أو رقم العميل أو اسم المستخدم أو الاسم أو البريد أو الهاتف", "ad_none": "لا نتائج مطابقة", "ad_req": "الطلبات", "ad_cus": "العملاء", "ad_rep": "البلاغات", "ad_more": "عرض المزيد", "ad_less": "إخفاء", "ad_all": "الكل", "ad_new": "الأحدث أولًا", "ad_old": "الأقدم أولًا", "ad_copy": "نسخ", "ad_wa": "واتساب", "ad_ulogin": "آخر دخول", "ad_ureqs": "الأكثر طلبات", "ad_uname": "الاسم أ–ي", "ad_uban": "المحظورون", "ad_shown": "المعروض"});
+Object.assign(T.en,{"ad_ph": "Search: tracking no. VX-…, customer ID, @username, name, email or phone", "ad_none": "No matching results", "ad_req": "Requests", "ad_cus": "Customers", "ad_rep": "Reports", "ad_more": "Show more", "ad_less": "Hide", "ad_all": "All", "ad_new": "Newest first", "ad_old": "Oldest first", "ad_copy": "Copy", "ad_wa": "WhatsApp", "ad_ulogin": "Last login", "ad_ureqs": "Most requests", "ad_uname": "Name A–Z", "ad_uban": "Banned", "ad_shown": "Showing"});
+Object.assign(T.fr,{"ad_ph": "Rechercher : n° de suivi, n° client, @pseudo, nom, e-mail ou téléphone", "ad_none": "Aucun résultat", "ad_req": "Demandes", "ad_cus": "Clients", "ad_rep": "Signalements", "ad_more": "Voir plus", "ad_less": "Masquer", "ad_all": "Tout", "ad_new": "Plus récents d’abord", "ad_old": "Plus anciens d’abord", "ad_copy": "Copier", "ad_wa": "WhatsApp", "ad_ulogin": "Dernière connexion", "ad_ureqs": "Plus de demandes", "ad_uname": "Nom A–Z", "ad_uban": "Bannis", "ad_shown": "Affichés"});
+Object.assign(T.es,{"ad_ph": "Buscar: n.º de seguimiento, n.º de cliente, @usuario, nombre, correo o teléfono", "ad_none": "Sin resultados", "ad_req": "Solicitudes", "ad_cus": "Clientes", "ad_rep": "Denuncias", "ad_more": "Ver más", "ad_less": "Ocultar", "ad_all": "Todo", "ad_new": "Más recientes primero", "ad_old": "Más antiguos primero", "ad_copy": "Copiar", "ad_wa": "WhatsApp", "ad_ulogin": "Último acceso", "ad_ureqs": "Más solicitudes", "ad_uname": "Nombre A–Z", "ad_uban": "Bloqueados", "ad_shown": "Mostrando"});
 Object.assign(T.ar,{"ad_ref": "المرجع", "ad_paidat": "تاريخ الدفع", "ad_month": "هذا الشهر", "ad_30d": "آخر 30 يومًا", "ad_perms": "صلاحيات", "ad_tpl_h": "قوالب سريعة:", "ad_tpl_support": "دعم", "ad_tpl_fin": "محاسبة", "ad_tpl_mod": "إشراف", "ad_tpl_full": "عمليات كاملة", "ad_tpl_all": "كل الصلاحيات", "ad_rev": "الآراء"});
 Object.assign(T.en,{"ad_ref": "Reference", "ad_paidat": "Paid on", "ad_month": "This month", "ad_30d": "Last 30 days", "ad_perms": "Permissions", "ad_tpl_h": "Quick templates:", "ad_tpl_support": "Support", "ad_tpl_fin": "Finance", "ad_tpl_mod": "Moderation", "ad_tpl_full": "Full operations", "ad_tpl_all": "All permissions", "ad_rev": "Reviews"});
 Object.assign(T.fr,{"ad_ref": "Référence", "ad_paidat": "Payé le", "ad_month": "Ce mois-ci", "ad_30d": "30 derniers jours", "ad_perms": "Permissions", "ad_tpl_h": "Modèles rapides :", "ad_tpl_support": "Support", "ad_tpl_fin": "Finance", "ad_tpl_mod": "Modération", "ad_tpl_full": "Opérations complètes", "ad_tpl_all": "Toutes les permissions", "ad_rev": "Avis"});
 Object.assign(T.es,{"ad_ref": "Referencia", "ad_paidat": "Pagado el", "ad_month": "Este mes", "ad_30d": "Últimos 30 días", "ad_perms": "Permisos", "ad_tpl_h": "Plantillas rápidas:", "ad_tpl_support": "Soporte", "ad_tpl_fin": "Finanzas", "ad_tpl_mod": "Moderación", "ad_tpl_full": "Operaciones completas", "ad_tpl_all": "Todos los permisos", "ad_rev": "Reseñas"});
+Object.assign(T.ar,{"ad_cid": "رقم العميل", "ad_cidnote": "هو نفسه مهما كانت طريقة دخولك إلى حسابك"});
+Object.assign(T.en,{"ad_cid": "Customer ID", "ad_cidnote": "The same whichever way you sign in"});
+Object.assign(T.fr,{"ad_cid": "N° client", "ad_cidnote": "Le même quelle que soit la méthode de connexion"});
+Object.assign(T.es,{"ad_cid": "N.º de cliente", "ad_cidnote": "El mismo sin importar cómo inicies sesión"});
 const root=document.documentElement,tb=$("theme");
 let lang="en",user=null,mine=null,adm=null,usr=null,stf=null,rev=null,rep=null,rpsub="new",perms={},isOwner=false,tab="req",rsub="reg",usub="reg";
 const openK=new Set();
@@ -694,6 +716,7 @@ function reqCard(r,who,bm,inner){
   if(who){
     h+=rS(t.rq_s_cust);
     h+=rF(t.rq_l_name,esc(r.name));
+    if(!g&&r.uid)h+=rF(t.ad_cid,'<span dir="ltr">'+esc(custId(r.uid))+'</span>'+cpBtn(custId(r.uid)));
     h+=rF(t.rq_l_email,rL(r.email)+mailBtn(r.email)+cpBtn(r.email));
     h+=rF(t.rq_l_phone,rL(r.phone)+waBtn(r.phone)+cpBtn(r.phone));
     h+=rF(t.rq_l_type,esc(g?t.sub_guest:t.sub_reg));
@@ -779,8 +802,10 @@ function gfind(q0){
     if(code===q)sc=100;else if(q.length>=3&&code.includes(q))sc=70;
     else{if(NORM([r.name,r.email,svName(r.service),r.message].join(" ")).includes(q))sc=30;if(PH(raw).length>=6&&PH(r.phone).includes(PH(raw)))sc=Math.max(sc,40)}
     if(sc)out.r.push([sc,r])});
-  (usr||[]).forEach(u=>{const un=NORM(u.username);let sc=0;
-    if(un&&un===q)sc=100;else if(un&&un.includes(q))sc=70;
+  const qn=q.replace(/-/g,"");
+  (usr||[]).forEach(u=>{const un=NORM(u.username),idq=NORM(custId(u.id)).replace(/-/g,"");let sc=0;
+    if(idq===qn)sc=100;else if(qn.length>=4&&idq.includes(qn))sc=80;
+    else if(un&&un===q)sc=100;else if(un&&un.includes(q))sc=70;
     else{if(NORM([u.name,u.email,u.city].join(" ")).includes(q))sc=30;if(PH(raw).length>=6&&PH(u.phone).includes(PH(raw)))sc=Math.max(sc,40)}
     if(sc)out.u.push([sc,u])});
   if(can("viewReports"))(rep||[]).forEach(r=>{const id=NORM(r.id);let sc=0;if(id===q)sc=100;else if(q.length>=3&&id.includes(q))sc=70;else if(NORM([r.name,r.email].join(" ")).includes(q))sc=30;if(sc)out.p.push([sc,r])});
@@ -803,6 +828,28 @@ function jumpTo(kind,id){
   else if(kind==="u"){tab="users";usub="reg";$("uSearch").value="";uflt.sort="login";openK.add("c:"+id);renderAdmin();requestAnimationFrame(()=>focusEl('#tab_users [data-k="c:'+id+'"]'))}
   else if(kind==="p"){tab="reports";rpsub="all";xflt={urg:false,sort:"new",n:Math.max(30,(rep||[]).length)};openK.add("p:"+id);renderAdmin();requestAnimationFrame(()=>focusEl('#repList [data-pid="'+id.replace(/"/g,"")+'"]'))}
 }
+
+
+const custId=(()=>{
+/* ---- incremental SHA-256 ---- */
+var K=[],H0=[];(function(){var n=2,c=0;while(c<64){var p=1;for(var j=2;j*j<=n;j++)if(n%j===0){p=0;break}if(p){if(c<8)H0.push(Math.floor((Math.pow(n,.5)%1)*4294967296)|0);K.push(Math.floor((Math.pow(n,1/3)%1)*4294967296)|0);c++}n++}})();
+function Sha(){this.h=H0.slice();this.b=new Uint8Array(64);this.n=0;this.l=0;this.w=new Int32Array(64)}
+Sha.prototype.blk=function(d,o){var w=this.w,h=this.h,i,s0,s1,a=h[0],b=h[1],c=h[2],e=h[4],f=h[5],g=h[6],hh=h[7],dd=h[3],t1,t2;
+ for(i=0;i<16;i++)w[i]=d[o+4*i]<<24|d[o+4*i+1]<<16|d[o+4*i+2]<<8|d[o+4*i+3];
+ for(;i<64;i++){s0=(w[i-15]>>>7|w[i-15]<<25)^(w[i-15]>>>18|w[i-15]<<14)^(w[i-15]>>>3);s1=(w[i-2]>>>17|w[i-2]<<15)^(w[i-2]>>>19|w[i-2]<<13)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+ for(i=0;i<64;i++){s1=(e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7);t1=(hh+s1+((e&f)^(~e&g))+K[i]+w[i])|0;s0=(a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10);t2=(s0+((a&b)^(a&c)^(b&c)))|0;hh=g;g=f;f=e;e=(dd+t1)|0;dd=c;c=b;b=a;a=(t1+t2)|0}
+ h[0]=(h[0]+a)|0;h[1]=(h[1]+b)|0;h[2]=(h[2]+c)|0;h[3]=(h[3]+dd)|0;h[4]=(h[4]+e)|0;h[5]=(h[5]+f)|0;h[6]=(h[6]+g)|0;h[7]=(h[7]+hh)|0};
+Sha.prototype.up=function(d){var i=0,n=d.length;this.l+=n;if(this.n){while(i<n&&this.n<64)this.b[this.n++]=d[i++];if(this.n===64){this.blk(this.b,0);this.n=0}}
+ for(;i+64<=n;i+=64)this.blk(d,i);while(i<n)this.b[this.n++]=d[i++];return this};
+Sha.prototype.fin=function(){var l=this.l,i=this.n,b=this.b;b[i++]=128;if(i>56){while(i<64)b[i++]=0;this.blk(b,0);i=0}while(i<56)b[i++]=0;
+ var hi=Math.floor(l/536870912),lo=(l<<3)>>>0;b[56]=hi>>>24&255;b[57]=hi>>>16&255;b[58]=hi>>>8&255;b[59]=hi&255;b[60]=lo>>>24;b[61]=lo>>>16&255;b[62]=lo>>>8&255;b[63]=lo&255;this.blk(b,0);
+ var o=new Uint8Array(32);for(i=0;i<8;i++){o[4*i]=this.h[i]>>>24;o[4*i+1]=this.h[i]>>>16&255;o[4*i+2]=this.h[i]>>>8&255;o[4*i+3]=this.h[i]&255}return o};
+
+  const B32="0123456789ABCDEFGHJKMNPQRSTVWXYZ",cache={};
+  return uid=>{if(!uid)return"";if(cache[uid])return cache[uid];const h=new Sha().up(new TextEncoder().encode("vyroxx-customer|"+uid)).fin();let o="";for(let k=0;k<8;k++)o+=B32[h[k]&31];return cache[uid]="VX-U-"+o.slice(0,4)+"-"+o.slice(4)};
+})();
+const axToast=txt=>{const t=document.createElement("div");t.className="axtoast";t.setAttribute("role","status");t.textContent=txt;document.body.appendChild(t);setTimeout(()=>t.classList.add("out"),4200);setTimeout(()=>t.remove(),4900)};
+window.axToast=axToast;
 
 const iniL=n=>(String(n||"?").trim().charAt(0)||"?").toUpperCase();
 const fold=(key,lead,title,sub,chips,when,body,attr)=>{const t=tt();return '<details class="cu" data-k="'+esc(key)+'"'+(attr?' '+attr:'')+(openK.has(key)?" open":"")+'><summary>'+lead+'<span class="who"><b>'+title+'</b><small>'+sub+'</small></span><span class="chips">'+chips+'</span>'+(when?'<span class="when">'+esc(when)+'</span>':'')+'<span class="more"><span class="mo">'+esc(t.ad_more)+'</span><span class="le">'+esc(t.ad_less)+'</span></span></summary><div class="rqb">'+body+'</div></details>'};
@@ -852,10 +899,10 @@ function renderAdmin(){
       const cnt=u=>regR.filter(r=>r.uid===u.id).length;
       if(uf==="reqs")U=U.slice().sort((x,y)=>cnt(y)-cnt(x));else if(uf==="name")U=U.slice().sort((x,y)=>byName(x.name,y.name));else if(uf==="banned")U=U.filter(u=>u.banned===true);
       $("usersList").innerHTML=U.map(u=>{const rs=regR.filter(r=>r.uid===u.id);
-        const body=rS(t.rq_s_cust)+rF(t.rq_l_name,esc(u.name||"—"))+rF(t.rq_l_user,u.username?'<span dir="ltr">@'+esc(u.username)+'</span>'+cpBtn(u.username):'—')+rF(t.rq_l_email,rL(u.email)+mailBtn(u.email)+cpBtn(u.email))+rF(t.rq_l_phone,rL(u.phone)+waBtn(u.phone)+cpBtn(u.phone))+rF(t.rq_l_cc,rC(u.country))+rF(t.rq_l_city,esc(u.city||'—'))+rF(t.rq_l_birth,rB(u.birth))+rF(t.rq_l_type,esc(t.sub_reg))
+        const body=rS(t.rq_s_cust)+rF(t.rq_l_name,esc(u.name||"—"))+rF(t.ad_cid,'<span dir="ltr">'+esc(custId(u.id))+'</span>'+cpBtn(custId(u.id)))+rF(t.rq_l_user,u.username?'<span dir="ltr">@'+esc(u.username)+'</span>'+cpBtn(u.username):'—')+rF(t.rq_l_email,rL(u.email)+mailBtn(u.email)+cpBtn(u.email))+rF(t.rq_l_phone,rL(u.phone)+waBtn(u.phone)+cpBtn(u.phone))+rF(t.rq_l_cc,rC(u.country))+rF(t.rq_l_city,esc(u.city||'—'))+rF(t.rq_l_birth,rB(u.birth))+rF(t.rq_l_type,esc(t.sub_reg))
           +rF(t.rq_l_last,rD(u.lastLogin))+rF(t.rq_l_acc,u.banned?'<span class="badge new">'+esc(t.is_banned)+'</span>':esc(t.rq_active))+rF(t.rq_l_count,String(rs.length))
           +banBtn(u.id,u.email)+reqBox("u:"+u.id,rs);
-        return cuRow("c:"+u.id,ini(u.name),esc(u.name||"—"),(u.username?'<bdi dir="ltr">@'+esc(u.username)+'</bdi> · ':'')+'<bdi dir="ltr">'+esc(u.email||"")+'</bdi>',(u.banned?'<span class="badge new">'+esc(t.is_banned)+'</span>':'')+reqN(rs)+unp(rs),rel(ms(u.lastLogin)),body)}).join("")||'<p class="muted">'+t.u_none+'</p>';
+        return cuRow("c:"+u.id,ini(u.name),esc(u.name||"—"),(u.username?'<bdi dir="ltr">@'+esc(u.username)+'</bdi> · ':'')+'<bdi dir="ltr">'+esc(u.email||"")+'</bdi>','<span class="badge" dir="ltr">'+esc(custId(u.id))+'</span>'+(u.banned?'<span class="badge new">'+esc(t.is_banned)+'</span>':'')+reqN(rs)+unp(rs),rel(ms(u.lastLogin)),body)}).join("")||'<p class="muted">'+t.u_none+'</p>';
     }
   }
   if(isOwner){
@@ -936,9 +983,9 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
   const A=id=>document.getElementById(id),ax=k=>{const v=AXD[k];return v?(v[{ar:0,en:1,fr:2,es:3}[lang]]||v[1]):k};
   const msg=(id,t,ok)=>{const e=A(id);e.textContent=t||"";e.classList.toggle("ok",!!ok)};
   const mark=(id,s)=>{const w=A(id+"_w");if(w){w.classList.toggle("bad",s==="bad");w.classList.toggle("ok",s==="ok")}};
-  function fillCountries(){const s=A("ax_cc"),cur=s.value;let dn=null;try{dn=new Intl.DisplayNames([lang],{type:"region"})}catch(e){}
+  function fillCountries(){let dn=null;try{dn=new Intl.DisplayNames([lang],{type:"region"})}catch(e){}
     const o=CC.map(c=>[c,dn?(dn.of(c)||c):c]).sort((x,y)=>x[1].localeCompare(y[1],lang));
-    s.innerHTML='<option value="">'+ax("cc_ph")+'</option>'+o.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("");s.value=cur}
+    ["ax_cc","cp_cc"].forEach(id=>{const s=A(id);if(!s)return;const cur=s.value;s.innerHTML='<option value="">'+ax("cc_ph")+'</option>'+o.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("");s.value=cur})}
   function axApply(){document.querySelectorAll("[data-ax]").forEach(e=>{e.textContent=ax(e.dataset.ax)});document.querySelectorAll("[data-axp]").forEach(e=>{e.placeholder=ax(e.dataset.axp)});fillCountries();
     const v=window.__axVerifyUser;if(v)A("axVfMail").textContent=v.email||""}
   window.axApply=axApply;
@@ -1008,7 +1055,7 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
   async function social(p,btn){
     const all=[...document.querySelectorAll("#axSoc .axs")];all.forEach(b=>b.disabled=true);if(btn)btn.classList.add("ld");
     try{await signInWithPopup(auth,p)}
-    catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")signInWithRedirect(auth,p);else if(!/popup-closed|cancelled/.test(e.code||""))msg("axInMsg",errMsg(e))}
+    catch(e){if(e.code==="auth/account-exists-with-different-credential"&&await startLink(e,p))return;if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")signInWithRedirect(auth,p);else if(!/popup-closed|cancelled/.test(e.code||""))msg("axInMsg",errMsg(e))}
     finally{all.forEach(b=>b.disabled=false);if(btn)btn.classList.remove("ld")}
   }
   const PROV={
@@ -1021,6 +1068,67 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
   Object.keys(PROV).forEach(id=>{const b=A(id);if(b)b.onclick=()=>social(PROV[id](),b)});
   Object.assign(AXD,{e_noemail:["هذه الطريقة لم تشارك بريدك الإلكتروني معنا ونحتاجه لإنشاء حسابك. استعمل طريقة أخرى","This provider didn’t share your email address, and we need it to create your account. Please use another method","Ce fournisseur n’a pas partagé votre e-mail, nécessaire à la création du compte. Utilisez une autre méthode","Este proveedor no compartió tu correo, necesario para crear la cuenta. Usa otro método"]});
   window.axNoEmail=()=>{["axInMsg","axUpMsg"].forEach(i=>{if(A(i))msg(i,ax("e_noemail"))})};
+  Object.assign(AXD,{"lk_t": ["هذا البريد ({e}) لديه حساب بالفعل. سجّل الدخول بالطريقة التي استعملتها سابقًا وسنربط {p} بنفس حسابك تلقائيًا، فيبقى رقم عميلك نفسه.", "This email ({e}) already has an account. Sign in with the method you used before and we’ll link {p} to the same account, so your customer ID stays the same.", "Cet e-mail ({e}) a déjà un compte. Connectez-vous avec la méthode utilisée avant et nous lierons {p} au même compte : votre n° client reste le même.", "Este correo ({e}) ya tiene una cuenta. Inicia sesión con el método que usaste antes y vincularemos {p} a la misma cuenta, así tu n.º de cliente no cambia."], "lk_m": ["طرق الدخول المسجّلة:", "Sign-in methods on file:", "Méthodes enregistrées :", "Métodos registrados:"], "lk_x": ["إلغاء", "Cancel", "Annuler", "Cancelar"], "lk_ok": ["تم ربط {p} بحسابك ✓. يمكنك الدخول به لاحقًا", "{p} linked to your account ✓. You can use it next time", "{p} lié à votre compte ✓. Utilisable dès la prochaine fois", "{p} vinculado a tu cuenta ✓. Podrás usarlo la próxima vez"], "lk_unv": ["أكّد بريدك أولًا ثم كرّر الدخول بالطريقة الجديدة لربطها", "Confirm your email first, then sign in with the new method again to link it", "Confirmez d’abord votre e-mail, puis reconnectez-vous avec la nouvelle méthode pour la lier", "Confirma primero tu correo y vuelve a entrar con el nuevo método para vincularlo"], "cp_h": ["أكمل بياناتك لإنشاء حسابك", "Complete your details to create your account", "Complétez vos informations pour créer votre compte", "Completa tus datos para crear tu cuenta"], "cp_p": ["سجّلتَ الدخول بـ", "You signed in with", "Vous êtes connecté avec", "Iniciaste sesión con"], "cp_id": ["رقم عميلك:", "Your customer ID:", "Votre n° client :", "Tu n.º de cliente:"], "cp_btn": ["إنشاء حسابي", "Create my account", "Créer mon compte", "Crear mi cuenta"], "cp_out": ["خروج", "Sign out", "Se déconnecter", "Salir"], "cp_note": ["نطلب هذه البيانات مرة واحدة فقط، وفي المرات القادمة تدخل مباشرة بأي طريقة مرتبطة بحسابك.", "We ask for these details only once. Next time you sign in directly with any method linked to your account.", "Nous demandons ces informations une seule fois. Ensuite, vous entrez directement avec toute méthode liée à votre compte.", "Pedimos estos datos una sola vez. La próxima vez entrarás directamente con cualquier método vinculado a tu cuenta."]});
+  /* ---- linking sign-in methods that share the same email ---- */
+  const PN={"google.com":"Google","facebook.com":"Facebook","apple.com":"Apple","microsoft.com":"Microsoft","github.com":"GitHub","twitter.com":"X (Twitter)",password:"Email + password"};
+  const PB={"google.com":"axG","facebook.com":"axF","apple.com":"axA","microsoft.com":"axM","github.com":"axH","twitter.com":"axT"};
+  let pend=null;
+  const clearHints=()=>document.querySelectorAll("#axSoc .axs.hint").forEach(b=>b.classList.remove("hint"));
+  async function startLink(e,p){
+    let cred=null;try{const C=p.constructor;cred=C.credentialFromError?C.credentialFromError(e):null}catch(_){}cred=cred||e.credential||null;
+    const em=((e.customData&&e.customData.email)||e.email||"").toLowerCase();if(!cred||!em)return false;
+    let methods=[];try{methods=await fetchSignInMethodsForEmail(auth,em)}catch(_){}
+    pend={cred,email:em,prov:PN[p.providerId]||p.providerId};
+    tab("in");A("ax_id").value=em;
+    A("axLkT").textContent=ax("lk_t").replace("{p}",pend.prov).replace("{e}",em);
+    A("axLkM").textContent=methods.length?ax("lk_m")+" "+methods.map(m=>PN[m]||m).join(" · "):"";A("axLkM").hidden=!methods.length;
+    A("axLk").hidden=false;clearHints();methods.forEach(m=>{if(PB[m]&&A(PB[m]))A(PB[m]).classList.add("hint")});
+    if(methods.includes("password"))A("ax_pw").focus();A("axLk").scrollIntoView({behavior:"smooth",block:"center"});return true}
+  A("axLkX").onclick=()=>{pend=null;A("axLk").hidden=true;clearHints()};
+  window.axPendLink=async u=>{
+    if(!pend)return;const p=pend;pend=null;A("axLk").hidden=true;clearHints();
+    if((u.email||"").toLowerCase()!==p.email)return;
+    if(!u.emailVerified){axToast(ax("lk_unv"));return}
+    try{await linkWithCredential(u,p.cred);axToast(ax("lk_ok").replace("{p}",p.prov))}catch(err){axToast(errMsg(err))}};
+
+  /* ---- complete the profile (new accounts created through a provider) ---- */
+  {
+    let cpOk=false,cpt=0,cpRes=null,cpU=null;
+    const cph=(t,c)=>{const h=A("cp_u_h");h.textContent=t;h.className="ax-hint "+(c||"")};
+    A("cp_u").addEventListener("input",()=>{const i=A("cp_u");i.value=i.value.toLowerCase().replace(/[^a-z0-9._]/g,"");const u=i.value;clearTimeout(cpt);cpOk=false;mark("cp_u","");
+      if(!u){cph(ax("u_hint"));return}if(!UOK(u)){cph(ax("u_bad"),"bad");mark("cp_u","bad");return}cph(ax("u_chk"));
+      cpt=setTimeout(async()=>{try{const s=await getDoc(doc(db,"usernames",u));if(A("cp_u").value!==u)return;cpOk=!s.exists();cph(cpOk?ax("u_ok"):ax("u_taken"),cpOk?"ok":"bad");mark("cp_u",cpOk?"ok":"bad")}catch(e){cph(ax("u_hint"))}},450)});
+    A("cp_bd").max=new Date(Date.now()-13*31557600000).toISOString().slice(0,10);
+    const done=ok=>{A("axCp").hidden=true;A("axMain").hidden=false;const r=cpRes;cpRes=null;cpU=null;if(r)r(ok)};
+    window.axComplete=u=>new Promise(res=>{
+      cpRes=res;cpU=u;const pid=(u.providerData&&u.providerData[0]&&u.providerData[0].providerId)||"";
+      $("guest").hidden=false;$("app").hidden=true;A("axMain").hidden=true;A("axVf").hidden=true;A("axCp").hidden=false;
+      A("cpProv").textContent=PN[pid]||"";A("cpMail").textContent=u.email||"";A("cpCid").textContent=custId(u.uid);
+      const nm=(u.displayName||"").trim();A("cp_nm").value=nm;A("cpAv").textContent=(nm||u.email||"?").trim().charAt(0).toUpperCase();
+      A("cp_ph").value=u.phoneNumber||"";A("cp_ct").value="";A("cp_bd").value="";A("cp_cc").value="";A("cp_tm").checked=false;msg("cpMsg","");
+      let sg=((u.email||"").split("@")[0]||"").toLowerCase().replace(/[^a-z0-9._]/g,"").replace(/^[._]+|[._]+$/g,"").replace(/[._]{2,}/g,".").slice(0,20);
+      A("cp_u").value=UOK(sg)?sg:"";cpOk=false;mark("cp_u","");cph(ax("u_hint"));if(A("cp_u").value)A("cp_u").dispatchEvent(new Event("input"));
+      axApply();window.scrollTo({top:0,behavior:"smooth"})});
+    A("cpOut").onclick=async()=>{try{await signOut(auth)}catch(e){}done(false)};
+    A("cpGo").onclick=async()=>{
+      const u=cpU;if(!u)return;const un=A("cp_u").value,name=A("cp_nm").value.trim(),bd=A("cp_bd").value,ph=A("cp_ph").value.trim(),b=A("cpGo");msg("cpMsg","");
+      if(!un||!name){mark("cp_nm",name?"":"bad");msg("cpMsg",ax("e_req"));return}
+      if(!UOK(un)){msg("cpMsg",ax("u_bad"));return}if(!cpOk){msg("cpMsg",ax("u_taken"));return}
+      if(!A("cp_cc").value||!A("cp_ct").value.trim()||!bd){msg("cpMsg",ax("e_loc"));return}
+      const age=(Date.now()-new Date(bd+"T12:00:00"))/31557600000;if(isNaN(age)||age<13||age>120){msg("cpMsg",ax("e_age"));return}
+      if(!/^\+?[0-9 ()\-]{7,20}$/.test(ph)){mark("cp_ph","bad");msg("cpMsg",ax("e_ph"));return}
+      if(!A("cp_tm").checked){msg("cpMsg",ax("e_terms"));return}
+      b.disabled=true;
+      try{if(!u.displayName)await updateProfile(u,{displayName:name})}catch(_){}
+      try{const w=writeBatch(db);
+        w.set(doc(db,"usernames",un),{uid:u.uid,email:u.email,createdAt:serverTimestamp()});
+        w.set(doc(db,"users",u.uid),{name:name,phone:ph,email:u.email,username:un,country:A("cp_cc").value,city:A("cp_ct").value.trim(),birth:bd,lastLogin:serverTimestamp()});
+        await w.commit();done(true)}
+      catch(e){let taken=false;try{taken=(await getDoc(doc(db,"usernames",un))).exists()}catch(_){}
+        if(taken){cpOk=false;cph(ax("u_taken"),"bad");mark("cp_u","bad");msg("cpMsg",ax("u_taken"))}else msg("cpMsg",ax("e_gen")+" ("+((e&&e.code)||"error")+")")}
+      b.disabled=false};
+  }
+
   /* ---- email verification screen ---- */
   let poll=0,cool=0;
   async function checkVerified(manual){const u=auth.currentUser;if(!u)return;try{await u.reload();if(u.emailVerified){clearInterval(poll);await u.getIdToken(true);location.reload()}else if(manual)msg("axVfMsg",ax("vf_no"))}catch(e){}}
@@ -1048,15 +1156,22 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
     $("auth").textContent=u?tt().logout:tt().login;
     $("banned").hidden=true;$("adminBox").hidden=true;
     if(u&&!u.email){try{await signOut(auth)}catch(e){}window.axNoEmail&&window.axNoEmail();return}
+    if(u&&window.axPendLink)await window.axPendLink(u);
     if(u&&!u.emailVerified&&u.email){$("guest").hidden=false;$("app").hidden=true;window.axVerify&&window.axVerify(u);return}
     window.axVerify&&window.axVerify(null);
     $("guest").hidden=!!u;$("app").hidden=!u;
     if(!u)return;
     isOwner=u.email===ADMIN&&u.emailVerified;
-    let exists=false,ud={};
-    try{const s=await getDoc(doc(db,"users",u.uid));exists=s.exists();ud=s.data()||{}}catch(e){}
+    let exists=false,ud={},lerr=false;
+    try{const s=await getDoc(doc(db,"users",u.uid));exists=s.exists();ud=s.data()||{}}catch(e){lerr=true}
+    if(!isOwner&&!exists&&!lerr&&window.axComplete){
+      const ok=await window.axComplete(u);if(!ok)return;
+      $("guest").hidden=true;$("app").hidden=false;
+      try{const s2=await getDoc(doc(db,"users",u.uid));exists=s2.exists();ud=s2.data()||{}}catch(e){}
+    }
     if(!isOwner&&ud.banned===true){$("app").hidden=true;$("banned").hidden=false;return}
     $("hello").textContent=isOwner?ADMIN_NAME:(u.displayName||u.email);
+    $("cidv").textContent=custId(u.uid);
     if(exists){$("name").value=ud.name||"";$("phone").value=ud.phone||""}
     else $("name").value=u.displayName||"";
     try{await setDoc(doc(db,"users",u.uid),exists?{email:u.email,lastLogin:serverTimestamp()}:{name:u.displayName||"",email:u.email,lastLogin:serverTimestamp()},{merge:true})}catch(e){}
@@ -1147,7 +1262,8 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
         await updateDoc(doc(db,"requests",id),{paid:false,paidBy:user.email,paidAt:serverTimestamp()});await syncTrack(id,{paid:false});patch(id,{paid:false})}
     }catch(err){alert(tt().e_upd+(err.code||""));renderAdmin()}
   };
-  $("adminBox").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.k){d.open?openK.add(d.dataset.k):openK.delete(d.dataset.k)}},true);
+  $("cidCp").onclick=async()=>{const v=$("cidv").textContent;try{await navigator.clipboard.writeText(v)}catch(e){const ta=document.createElement("textarea");ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(_){}ta.remove()}const b=$("cidCp"),o=b.textContent;b.textContent="✓";setTimeout(()=>{b.textContent=o},1400)};
+$("adminBox").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.k){d.open?openK.add(d.dataset.k):openK.delete(d.dataset.k)}},true);
   $("adminBox").addEventListener("click",async e=>{
     const c=e.target.closest("[data-copy]");
     if(c){e.preventDefault();e.stopPropagation();const v=c.dataset.copy;
@@ -1180,7 +1296,7 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
     if(d.g){e.stopPropagation();const i=d.g.indexOf(":");jumpTo(d.g.slice(0,i),d.g.slice(i+1));return}
   },true);
   {const gq=$("gq");
-    gq.addEventListener("input",()=>{gRender();const v=gq.value.trim();if(/^(vx|rp)-[a-z0-9]{3,12}$/i.test(v)){const o=gfind(v);const top=o&&(o.r[0]||o.p[0]);if(top&&top[0]===100&&(o.r.length+o.p.length===1||(o.r[0]&&o.r[0][0]===100)))setTimeout(()=>{const b=$("gres").querySelector("[data-g]");if(b&&gq.value.trim()===v)b.click()},120)}});
+    gq.addEventListener("input",()=>{gRender();const v=gq.value.trim();if(/^(vx-u-[a-z0-9]{4}-?[a-z0-9]{4}|(vx|rp)-[a-z0-9]{3,12})$/i.test(v)){const o=gfind(v);const top=o&&(o.r[0]||o.p[0]||o.u[0]);if(top&&top[0]===100)setTimeout(()=>{const b=$("gres").querySelector("[data-g]");if(b&&gq.value.trim()===v)b.click()},120)}});
     gq.addEventListener("keydown",e=>{
       if(e.key==="Enter"){const b=$("gres").querySelector("[data-g]");if(b){e.preventDefault();b.click()}}
       else if(e.key==="Escape"){gq.value="";$("gres").hidden=true;gq.blur()}
