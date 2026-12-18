@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script src="legal.js"></script>
+<script src="vx-visitor.js" defer></script>
 <title>My account | Vyroxx IT Services</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("vx-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -380,6 +381,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div id="tab_reviews" hidden><div class="flt" id="vFilters"></div><div id="revList"></div></div>
       <div id="tab_reports" hidden><div class="tabs" id="rpTabs"></div><div class="flt" id="xFilters"></div><div id="repList"></div></div>
       <div id="tab_pay" hidden><div id="payList"></div></div>
+      <div id="tab_vis" hidden><div class="sumbox" id="visSum"></div><div class="flt" id="wFilters"></div><p class="muted" id="visNote" style="font-size:13px;margin:0 0 12px"></p><div id="visList"></div></div>
       <div id="tab_staff" hidden>
         <h3 class="sub" data-i="st_add_h">إضافة موظف</h3>
         <label for="stEmail" data-i="st_email">بريد Gmail للموظف</label>
@@ -410,7 +412,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,FacebookAuthProvider,GithubAuthProvider,TwitterAuthProvider,OAuthProvider,linkWithCredential,fetchSignInMethodsForEmail,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,addDoc,doc,setDoc,getDoc,getDocs,query,where,updateDoc,deleteDoc,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc,doc,setDoc,getDoc,getDocs,query,where,orderBy,limit,updateDoc,deleteDoc,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ====== عدّل هذا القسم فقط ====== */
 const RC_KEY=""; /* reCAPTCHA v3 site key for Firebase App Check */
@@ -485,10 +487,10 @@ Object.assign(T.es,{b_first:"Primer pedido (precio simbólico)",b_free:"Servicio
  g_p3:"🎁 Registrarte te da: tu primer pedido a precio simbólico y un servicio gratis tras cada 5 pedidos completados. Pedir sin cuenta es posible, pero sin estas ofertas.",
  off_first:"🎉 Oferta de bienvenida: tu primer pedido a precio simbólico.",off_free:"🎁 Tienes un servicio gratis listo: tu próxima solicitud se registrará gratis."});
 
-Object.assign(T.ar,{"ad_ph": "ابحث برقم التتبع أو رقم العميل أو اسم المستخدم أو الاسم أو البريد أو الهاتف", "ad_none": "لا نتائج مطابقة", "ad_req": "الطلبات", "ad_cus": "العملاء", "ad_rep": "البلاغات", "ad_more": "عرض المزيد", "ad_less": "إخفاء", "ad_all": "الكل", "ad_new": "الأحدث أولًا", "ad_old": "الأقدم أولًا", "ad_copy": "نسخ", "ad_wa": "واتساب", "ad_ulogin": "آخر دخول", "ad_ureqs": "الأكثر طلبات", "ad_uname": "الاسم أ–ي", "ad_uban": "المحظورون", "ad_shown": "المعروض"});
-Object.assign(T.en,{"ad_ph": "Search: tracking no. VX-…, customer ID, @username, name, email or phone", "ad_none": "No matching results", "ad_req": "Requests", "ad_cus": "Customers", "ad_rep": "Reports", "ad_more": "Show more", "ad_less": "Hide", "ad_all": "All", "ad_new": "Newest first", "ad_old": "Oldest first", "ad_copy": "Copy", "ad_wa": "WhatsApp", "ad_ulogin": "Last login", "ad_ureqs": "Most requests", "ad_uname": "Name A–Z", "ad_uban": "Banned", "ad_shown": "Showing"});
-Object.assign(T.fr,{"ad_ph": "Rechercher : n° de suivi, n° client, @pseudo, nom, e-mail ou téléphone", "ad_none": "Aucun résultat", "ad_req": "Demandes", "ad_cus": "Clients", "ad_rep": "Signalements", "ad_more": "Voir plus", "ad_less": "Masquer", "ad_all": "Tout", "ad_new": "Plus récents d’abord", "ad_old": "Plus anciens d’abord", "ad_copy": "Copier", "ad_wa": "WhatsApp", "ad_ulogin": "Dernière connexion", "ad_ureqs": "Plus de demandes", "ad_uname": "Nom A–Z", "ad_uban": "Bannis", "ad_shown": "Affichés"});
-Object.assign(T.es,{"ad_ph": "Buscar: n.º de seguimiento, n.º de cliente, @usuario, nombre, correo o teléfono", "ad_none": "Sin resultados", "ad_req": "Solicitudes", "ad_cus": "Clientes", "ad_rep": "Denuncias", "ad_more": "Ver más", "ad_less": "Ocultar", "ad_all": "Todo", "ad_new": "Más recientes primero", "ad_old": "Más antiguos primero", "ad_copy": "Copiar", "ad_wa": "WhatsApp", "ad_ulogin": "Último acceso", "ad_ureqs": "Más solicitudes", "ad_uname": "Nombre A–Z", "ad_uban": "Bloqueados", "ad_shown": "Mostrando"});
+Object.assign(T.ar,{"ad_ph": "ابحث برقم التتبع أو رقم العميل أو معرّف الزائر أو اسم المستخدم أو الاسم أو البريد أو الهاتف", "ad_none": "لا نتائج مطابقة", "ad_req": "الطلبات", "ad_cus": "العملاء", "ad_rep": "البلاغات", "ad_more": "عرض المزيد", "ad_less": "إخفاء", "ad_all": "الكل", "ad_new": "الأحدث أولًا", "ad_old": "الأقدم أولًا", "ad_copy": "نسخ", "ad_wa": "واتساب", "ad_ulogin": "آخر دخول", "ad_ureqs": "الأكثر طلبات", "ad_uname": "الاسم أ–ي", "ad_uban": "المحظورون", "ad_shown": "المعروض"});
+Object.assign(T.en,{"ad_ph": "Search: tracking no. VX-…, customer ID, visitor ID, @username, name, email or phone", "ad_none": "No matching results", "ad_req": "Requests", "ad_cus": "Customers", "ad_rep": "Reports", "ad_more": "Show more", "ad_less": "Hide", "ad_all": "All", "ad_new": "Newest first", "ad_old": "Oldest first", "ad_copy": "Copy", "ad_wa": "WhatsApp", "ad_ulogin": "Last login", "ad_ureqs": "Most requests", "ad_uname": "Name A–Z", "ad_uban": "Banned", "ad_shown": "Showing"});
+Object.assign(T.fr,{"ad_ph": "Rechercher : n° de suivi, n° client, ID visiteur, @pseudo, nom, e-mail ou téléphone", "ad_none": "Aucun résultat", "ad_req": "Demandes", "ad_cus": "Clients", "ad_rep": "Signalements", "ad_more": "Voir plus", "ad_less": "Masquer", "ad_all": "Tout", "ad_new": "Plus récents d’abord", "ad_old": "Plus anciens d’abord", "ad_copy": "Copier", "ad_wa": "WhatsApp", "ad_ulogin": "Dernière connexion", "ad_ureqs": "Plus de demandes", "ad_uname": "Nom A–Z", "ad_uban": "Bannis", "ad_shown": "Affichés"});
+Object.assign(T.es,{"ad_ph": "Buscar: n.º de seguimiento, n.º de cliente, ID de visitante, @usuario, nombre, correo o teléfono", "ad_none": "Sin resultados", "ad_req": "Solicitudes", "ad_cus": "Clientes", "ad_rep": "Denuncias", "ad_more": "Ver más", "ad_less": "Ocultar", "ad_all": "Todo", "ad_new": "Más recientes primero", "ad_old": "Más antiguos primero", "ad_copy": "Copiar", "ad_wa": "WhatsApp", "ad_ulogin": "Último acceso", "ad_ureqs": "Más solicitudes", "ad_uname": "Nombre A–Z", "ad_uban": "Bloqueados", "ad_shown": "Mostrando"});
 Object.assign(T.ar,{"ad_ref": "المرجع", "ad_paidat": "تاريخ الدفع", "ad_month": "هذا الشهر", "ad_30d": "آخر 30 يومًا", "ad_perms": "صلاحيات", "ad_tpl_h": "قوالب سريعة:", "ad_tpl_support": "دعم", "ad_tpl_fin": "محاسبة", "ad_tpl_mod": "إشراف", "ad_tpl_full": "عمليات كاملة", "ad_tpl_all": "كل الصلاحيات", "ad_rev": "الآراء"});
 Object.assign(T.en,{"ad_ref": "Reference", "ad_paidat": "Paid on", "ad_month": "This month", "ad_30d": "Last 30 days", "ad_perms": "Permissions", "ad_tpl_h": "Quick templates:", "ad_tpl_support": "Support", "ad_tpl_fin": "Finance", "ad_tpl_mod": "Moderation", "ad_tpl_full": "Full operations", "ad_tpl_all": "All permissions", "ad_rev": "Reviews"});
 Object.assign(T.fr,{"ad_ref": "Référence", "ad_paidat": "Payé le", "ad_month": "Ce mois-ci", "ad_30d": "30 derniers jours", "ad_perms": "Permissions", "ad_tpl_h": "Modèles rapides :", "ad_tpl_support": "Support", "ad_tpl_fin": "Finance", "ad_tpl_mod": "Modération", "ad_tpl_full": "Opérations complètes", "ad_tpl_all": "Toutes les permissions", "ad_rev": "Avis"});
@@ -497,10 +499,14 @@ Object.assign(T.ar,{"ad_cid": "رقم العميل", "ad_cidnote": "هو نفس�
 Object.assign(T.en,{"ad_cid": "Customer ID", "ad_cidnote": "The same whichever way you sign in"});
 Object.assign(T.fr,{"ad_cid": "N° client", "ad_cidnote": "Le même quelle que soit la méthode de connexion"});
 Object.assign(T.es,{"ad_cid": "N.º de cliente", "ad_cidnote": "El mismo sin importar cómo inicies sesión"});
+Object.assign(T.ar,{"ad_vis": "الزوار", "ad_online": "متصل الآن", "ad_vtoday": "اليوم", "ad_v7": "آخر 7 أيام", "ad_vreg": "مرتبطون بحساب", "ad_vanon": "مجهولون", "ad_vid": "معرّف الزائر", "ad_vcust": "العميل المرتبط", "ad_vopen": "فتح العميل", "ad_vfirst": "أول زيارة", "ad_vlast": "آخر ظهور", "ad_seen": "آخر ظهور في الموقع", "ad_vcount": "عدد الزيارات", "ad_vpage": "الصفحة", "ad_vdev": "الجهاز", "ad_vlang": "اللغة", "ad_dm": "جوال", "ad_dt": "لوحي", "ad_dd": "حاسوب", "ad_vnote": "يُسجَّل فقط من وافق على «الإحصاءات» في نافذة الموافقة. لا يُحفظ IP ولا بصمة جهاز. «متصل الآن» = ظهر خلال آخر دقيقتين ونصف. تُعرض آخر 300 سجل وتتحدّث القائمة كل 30 ثانية.", "ad_vclean": "حذف الزوار الأقدم من 30 يومًا", "ad_vclean_c": "حذف سجلات الزوار الأقدم من 30 يومًا نهائيًا؟", "ad_vclean_d": "تم حذف {n} سجل", "ad_vrefresh": "تحديث", "ad_vrules": "تعذّرت قراءة سجل الزوار. انشر قواعد Firestore الجديدة (مجموعة visitors) من Firebase Console ثم حدّث.", "ad_vempty": "لا زوار مطابقون. تذكّر أن التسجيل يبدأ فقط بعد موافقة الزائر على الإحصاءات."});
+Object.assign(T.en,{"ad_vis": "Visitors", "ad_online": "Online now", "ad_vtoday": "Today", "ad_v7": "Last 7 days", "ad_vreg": "Linked to an account", "ad_vanon": "Anonymous", "ad_vid": "Visitor ID", "ad_vcust": "Linked customer", "ad_vopen": "Open customer", "ad_vfirst": "First visit", "ad_vlast": "Last seen", "ad_seen": "Last seen on the site", "ad_vcount": "Visits", "ad_vpage": "Page", "ad_vdev": "Device", "ad_vlang": "Language", "ad_dm": "Mobile", "ad_dt": "Tablet", "ad_dd": "Desktop", "ad_vnote": "Recorded only for visitors who accepted “analytics” in the consent window. No IP and no device fingerprint is stored. “Online now” = seen in the last 2.5 minutes. The latest 300 records are shown and refresh every 30 seconds.", "ad_vclean": "Delete visitors older than 30 days", "ad_vclean_c": "Permanently delete visitor records older than 30 days?", "ad_vclean_d": "{n} records deleted", "ad_vrefresh": "Refresh", "ad_vrules": "Could not read the visitors log. Publish the new Firestore rules (visitors collection) in the Firebase Console, then refresh.", "ad_vempty": "No matching visitors. Remember: recording starts only after the visitor accepts analytics."});
+Object.assign(T.fr,{"ad_vis": "Visiteurs", "ad_online": "En ligne", "ad_vtoday": "Aujourd’hui", "ad_v7": "7 derniers jours", "ad_vreg": "Liés à un compte", "ad_vanon": "Anonymes", "ad_vid": "ID visiteur", "ad_vcust": "Client lié", "ad_vopen": "Ouvrir le client", "ad_vfirst": "Première visite", "ad_vlast": "Dernière activité", "ad_seen": "Dernière activité sur le site", "ad_vcount": "Visites", "ad_vpage": "Page", "ad_vdev": "Appareil", "ad_vlang": "Langue", "ad_dm": "Mobile", "ad_dt": "Tablette", "ad_dd": "Ordinateur", "ad_vnote": "Enregistré uniquement pour les visiteurs ayant accepté les « statistiques ». Aucune IP ni empreinte d’appareil n’est stockée. « En ligne » = vu il y a moins de 2,5 minutes. Les 300 derniers enregistrements s’actualisent toutes les 30 secondes.", "ad_vclean": "Supprimer les visiteurs de plus de 30 jours", "ad_vclean_c": "Supprimer définitivement les visiteurs de plus de 30 jours ?", "ad_vclean_d": "{n} enregistrements supprimés", "ad_vrefresh": "Actualiser", "ad_vrules": "Impossible de lire le journal des visiteurs. Publiez les nouvelles règles Firestore (collection visitors) dans la console Firebase, puis actualisez.", "ad_vempty": "Aucun visiteur correspondant. L’enregistrement ne démarre qu’après l’acceptation des statistiques."});
+Object.assign(T.es,{"ad_vis": "Visitantes", "ad_online": "En línea", "ad_vtoday": "Hoy", "ad_v7": "Últimos 7 días", "ad_vreg": "Vinculados a una cuenta", "ad_vanon": "Anónimos", "ad_vid": "ID de visitante", "ad_vcust": "Cliente vinculado", "ad_vopen": "Abrir cliente", "ad_vfirst": "Primera visita", "ad_vlast": "Última actividad", "ad_seen": "Última actividad en el sitio", "ad_vcount": "Visitas", "ad_vpage": "Página", "ad_vdev": "Dispositivo", "ad_vlang": "Idioma", "ad_dm": "Móvil", "ad_dt": "Tableta", "ad_dd": "Ordenador", "ad_vnote": "Se registra solo a quien aceptó las «estadísticas» en la ventana de consentimiento. No se guarda IP ni huella del dispositivo. «En línea» = visto en los últimos 2,5 minutos. Se muestran los últimos 300 y se actualiza cada 30 segundos.", "ad_vclean": "Eliminar visitantes de más de 30 días", "ad_vclean_c": "¿Eliminar definitivamente los visitantes de más de 30 días?", "ad_vclean_d": "{n} registros eliminados", "ad_vrefresh": "Actualizar", "ad_vrules": "No se pudo leer el registro de visitantes. Publica las nuevas reglas de Firestore (colección visitors) en la consola de Firebase y actualiza.", "ad_vempty": "Sin visitantes coincidentes. El registro empieza solo cuando el visitante acepta las estadísticas."});
 const root=document.documentElement,tb=$("theme");
-let lang="en",user=null,mine=null,adm=null,usr=null,stf=null,rev=null,rep=null,rpsub="new",perms={},isOwner=false,tab="req",rsub="reg",usub="reg";
+let lang="en",user=null,mine=null,adm=null,usr=null,stf=null,rev=null,rep=null,vis=null,visErr="",rpsub="new",perms={},isOwner=false,tab="req",rsub="reg",usub="reg";
 const openK=new Set();
-let rflt={st:"all",pay:"all",day:"all",sort:"new",n:30},uflt={sort:"login"},vflt={st:"pend",sort:"new",n:30},xflt={urg:false,sort:"new",n:30},pflt={m:"all",c:"all",p:"all",sort:"new",n:30};rsub="all";
+let rflt={st:"all",pay:"all",day:"all",sort:"new",n:30},uflt={sort:"login"},vflt={st:"pend",sort:"new",n:30},xflt={urg:false,sort:"new",n:30},pflt={m:"all",c:"all",p:"all",sort:"new",n:30},wflt={f:"online",k:"all",n:30};rsub="all";
 const isGuest=r=>!r.uid||r.guest===true;
 const tt=()=>T[lang];
 const LEGACY={"الأمن السيبراني":"حماية الحسابات والأجهزة"};
@@ -605,13 +611,14 @@ function renderTabs(){
   const t=tt(),list=[];
   if(can("viewRequests"))list.push(["req",t.tab_req]);
   if(can("viewUsers")||can("banUsers"))list.push(["users",t.tab_users]);
+  if(can("viewUsers")||can("banUsers")){const on=(vis||[]).filter(vOn).length;list.push(["vis",t.ad_vis+(on?" ("+on+")":"")])}
   if(can("moderateReviews")){const pn=(rev||[]).filter(x=>x.approved!==true).length;list.push(["reviews",t.tab_reviews+(pn?" ("+pn+")":"")])}
   if(can("viewReports")){const rn=(rep||[]).filter(x=>(x.status||"new")==="new").length;list.push(["reports",t.tab_reports+(rn?" ("+rn+")":"")])}
   if(can("viewRequests")&&(isOwner||can("editPayment")))list.push(["pay",t.tab_pay]);
   if(isOwner)list.push(["staff",t.tab_staff]);
   if(!list.some(x=>x[0]===tab))tab=list.length?list[0][0]:"";
   $("tabs").innerHTML=list.map(x=>'<button type="button" class="tabbtn" data-tab="'+x[0]+'" aria-pressed="'+(x[0]===tab)+'">'+esc(x[1])+'</button>').join("");
-  ["req","users","reviews","reports","pay","staff"].forEach(k=>{$("tab_"+k).hidden=k!==tab});
+  ["req","users","vis","reviews","reports","pay","staff"].forEach(k=>{$("tab_"+k).hidden=k!==tab});
 }
 function renderRev(){
   const box=$("revList"),fb=$("vFilters");if(!box)return;const t=tt();
@@ -791,13 +798,14 @@ function renderKpis(){
     it.push(["unpaid",adm.filter(r=>!r.paid).length,t.unpaid,"var(--hot)"]);
     it.push(["today",adm.filter(r=>(ms(r.createdAt)||0)>=T0).length,dayLabel(Date.now()),"var(--accent)"]);
     it.push(["done",adm.filter(r=>r.status==="done").length,t.st.done,"var(--accent)"])}
+  if((can("viewUsers")||can("banUsers"))&&vis)it.push(["online",vis.filter(vOn).length,t.ad_online,"var(--ok,var(--accent))"]);
   if((can("viewUsers")||can("banUsers"))&&usr)it.push(["cust",usr.length,t.ad_cus,"var(--accent)"]);
   if(can("moderateReviews")&&rev)it.push(["rev",rev.filter(x=>x.approved!==true).length,t.ad_rev,"var(--hot)"]);
   if(can("viewReports")&&rep)it.push(["rep",rep.filter(x=>(x.status||"new")==="new").length,t.ad_rep,"var(--hot)"]);
   box.innerHTML=it.map(x=>'<button type="button" class="kpi" style="--c:'+x[3]+'" data-kpi="'+x[0]+'"><b dir="ltr">'+x[1]+'</b><span>'+esc(x[2])+'</span></button>').join("");
 }
 function gfind(q0){
-  const raw=String(q0||"").trim().replace(/^@/,"");if(!raw)return null;const q=NORM(raw),dq=DIG(raw),out={r:[],u:[],p:[]};
+  const raw=String(q0||"").trim().replace(/^@/,"");if(!raw)return null;const q=NORM(raw),dq=DIG(raw),out={r:[],u:[],v:[],p:[]};
   (adm||[]).forEach(r=>{const code=NORM(r.code);let sc=0;
     if(code===q)sc=100;else if(q.length>=3&&code.includes(q))sc=70;
     else{if(NORM([r.name,r.email,svName(r.service),r.message].join(" ")).includes(q))sc=30;if(PH(raw).length>=6&&PH(r.phone).includes(PH(raw)))sc=Math.max(sc,40)}
@@ -808,6 +816,7 @@ function gfind(q0){
     else if(un&&un===q)sc=100;else if(un&&un.includes(q))sc=70;
     else{if(NORM([u.name,u.email,u.city].join(" ")).includes(q))sc=30;if(PH(raw).length>=6&&PH(u.phone).includes(PH(raw)))sc=Math.max(sc,40)}
     if(sc)out.u.push([sc,u])});
+  (vis||[]).forEach(v=>{const idq=NORM(v.id).replace(/-/g,"");let sc=0;if(idq===qn)sc=100;else if(qn.length>=4&&idq.includes(qn))sc=80;if(sc)out.v.push([sc,v])});
   if(can("viewReports"))(rep||[]).forEach(r=>{const id=NORM(r.id);let sc=0;if(id===q)sc=100;else if(q.length>=3&&id.includes(q))sc=70;else if(NORM([r.name,r.email].join(" ")).includes(q))sc=30;if(sc)out.p.push([sc,r])});
   Object.keys(out).forEach(k=>{out[k].sort((a,b)=>b[0]-a[0]);out[k]=out[k].slice(0,k==="r"?8:5)});
   return out;
@@ -818,6 +827,7 @@ function gRender(){
   const regR=(adm||[]).filter(r=>!isGuest(r));let h="";
   if(o.r.length){h+='<h5>'+esc(t.ad_req)+'</h5>';o.r.forEach(x=>{const r=x[1];h+='<button type="button" data-g="r:'+esc(r.id)+'"><span class="m"><b>'+esc(r.name||"—")+' · <bdi dir="ltr">'+esc(r.code||"")+'</bdi></b><small>'+esc(svName(r.service))+' · '+esc(rel(ms(r.createdAt)))+'</small></span><span class="badge '+(r.paid?'done':'new')+'">'+esc(r.paid?t.paid:t.unpaid)+'</span><span class="badge '+esc(r.status)+'">'+esc(t.st[r.status]||r.status)+'</span></button>'})}
   if(o.u.length){h+='<h5>'+esc(t.ad_cus)+'</h5>';o.u.forEach(x=>{const u=x[1],n=regR.filter(r=>r.uid===u.id).length;h+='<button type="button" data-g="u:'+esc(u.id)+'"><span class="av" style="width:32px;height:32px;font-size:14px">'+esc((u.name||"?").trim().charAt(0).toUpperCase())+'</span><span class="m"><b>'+esc(u.name||"—")+(u.username?' · <bdi dir="ltr">@'+esc(u.username)+'</bdi>':'')+'</b><small><bdi dir="ltr">'+esc(u.email||"")+'</bdi></small></span><span class="badge">'+esc(t.u_reqs)+' '+n+'</span></button>'})}
+  if(o.v.length){h+='<h5>'+esc(t.ad_vis)+'</h5>';o.v.forEach(x=>{const v=x[1];h+='<button type="button" data-g="v:'+esc(v.id)+'"><span class="m"><b><bdi dir="ltr">'+esc(v.id)+'</bdi></b><small>'+esc(v.page||"")+' · '+esc(rel(vMs(v)))+'</small></span>'+(vOn(v)?'<span class="badge done">'+esc(t.ad_online)+'</span>':'')+'</button>'})}
   if(o.p.length){h+='<h5>'+esc(t.ad_rep)+'</h5>';o.p.forEach(x=>{const r=x[1];h+='<button type="button" data-g="p:'+esc(r.id)+'"><span class="m"><b><bdi dir="ltr">'+esc(r.id)+'</bdi></b><small>'+esc(r.name||"—")+'</small></span><span class="badge">'+esc(t["rp_"+(r.status||"new")]||r.status||"new")+'</span></button>'})}
   box.innerHTML=h||'<p class="muted" style="padding:10px 14px;margin:0">'+esc(t.ad_none)+'</p>';box.hidden=false;
 }
@@ -825,6 +835,7 @@ function focusEl(el){if(typeof el==="string")el=document.querySelector(el);if(!e
 function jumpTo(kind,id){
   $("gres").hidden=true;
   if(kind==="r"){const i=(adm||[]).findIndex(x=>x.id===id);if(i<0)return;tab="req";rsub="all";rflt={st:"all",pay:"all",day:"all",sort:"new",n:Math.max(30,i+1)};openK.add("r:"+id);renderAdmin();requestAnimationFrame(()=>focusEl('#tab_req [data-rid="'+id+'"]'))}
+  else if(kind==="v"){tab="vis";wflt={f:"all",k:"all",n:300};openK.add("w:"+id);renderAdmin();requestAnimationFrame(()=>focusEl('#tab_vis [data-wid="'+id+'"]'))}
   else if(kind==="u"){tab="users";usub="reg";$("uSearch").value="";uflt.sort="login";openK.add("c:"+id);renderAdmin();requestAnimationFrame(()=>focusEl('#tab_users [data-k="c:'+id+'"]'))}
   else if(kind==="p"){tab="reports";rpsub="all";xflt={urg:false,sort:"new",n:Math.max(30,(rep||[]).length)};openK.add("p:"+id);renderAdmin();requestAnimationFrame(()=>focusEl('#repList [data-pid="'+id.replace(/"/g,"")+'"]'))}
 }
@@ -854,11 +865,35 @@ window.axToast=axToast;
 const iniL=n=>(String(n||"?").trim().charAt(0)||"?").toUpperCase();
 const fold=(key,lead,title,sub,chips,when,body,attr)=>{const t=tt();return '<details class="cu" data-k="'+esc(key)+'"'+(attr?' '+attr:'')+(openK.has(key)?" open":"")+'><summary>'+lead+'<span class="who"><b>'+title+'</b><small>'+sub+'</small></span><span class="chips">'+chips+'</span>'+(when?'<span class="when">'+esc(when)+'</span>':'')+'<span class="more"><span class="mo">'+esc(t.ad_more)+'</span><span class="le">'+esc(t.ad_less)+'</span></span></summary><div class="rqb">'+body+'</div></details>'};
 const lead=(txt,c)=>'<span class="lead" style="--c:'+c+'">'+txt+'</span>';
+
+const ONLINE_MS=150000,vMs=v=>ms(v.last)||0,vOn=v=>Date.now()-vMs(v)<=ONLINE_MS;
+const vxv=f=>{if(window.VXV)return f(window.VXV);let k=0;const iv=setInterval(()=>{if(window.VXV){clearInterval(iv);f(window.VXV)}else if(++k>30)clearInterval(iv)},300)};
+function seenMap(){const m={};(vis||[]).forEach(v=>{if(!v.uid)return;const o=m[v.uid]||(m[v.uid]={last:0,visits:0,online:false,dev:v.dev,page:v.page});o.visits+=(v.visits|0);const l=vMs(v);if(l>o.last){o.last=l;o.dev=v.dev;o.page=v.page}if(vOn(v))o.online=true});return m}
+function renderVis(){
+  const box=$("visList");if(!box)return;const t=tt(),sm=$("visSum"),fb=$("wFilters");
+  if(!(can("viewUsers")||can("banUsers"))){box.innerHTML="";return}
+  $("visNote").textContent=t.ad_vnote;
+  if(!vis){box.innerHTML='<p class="muted">'+esc(t.loading)+'</p>';return}
+  const um={};(usr||[]).forEach(u=>um[u.id]=u);const f=wflt,now=Date.now(),d0=new Date();d0.setHours(0,0,0,0);const T0=d0.getTime();
+  const nOn=vis.filter(vOn).length,nT=vis.filter(v=>vMs(v)>=T0).length,n7=vis.filter(v=>vMs(v)>=now-7*864e5).length,nR=vis.filter(v=>v.uid&&um[v.uid]).length;
+  sm.innerHTML=[[nOn,t.ad_online,"var(--ok,var(--accent))"],[nT,t.ad_vtoday,"var(--accent)"],[n7,t.ad_v7,"var(--accent)"],[nR,t.ad_vreg,"var(--accent)"]].map(x=>'<div class="sumc" style="--c:'+x[2]+'"><small>'+esc(x[1])+'</small><b>'+x[0]+'</b></div>').join("");
+  const ch=(k,v,label,n)=>'<button type="button" class="chip" data-wf="'+k+':'+v+'" aria-pressed="'+(f[k]===v)+'">'+esc(label)+(n!=null?' <span dir="ltr">'+n+'</span>':'')+'</button>';
+  fb.innerHTML=ch("f","online",t.ad_online,nOn)+ch("f","today",t.ad_vtoday,nT)+ch("f","7d",t.ad_v7,n7)+ch("f","all",t.ad_all,vis.length)+'<i></i>'+ch("k","all",t.ad_all)+ch("k","reg",t.ad_vreg,nR)+ch("k","anon",t.ad_vanon,vis.length-nR)+'<span class="sp"></span><button type="button" class="chip" data-vrefresh="1">⟳ '+esc(t.ad_vrefresh)+'</button>'+(isOwner?'<button type="button" class="chip" data-vclean="1">🗑 '+esc(t.ad_vclean)+'</button>':'');
+  const warn=visErr?'<p class="rp-msg" style="color:var(--hot);margin:0 0 10px">'+esc(t.ad_vrules)+' ('+esc(visErr)+')</p>':'';
+  let rows=vis.filter(v=>(f.f==="all"||(f.f==="online"?vOn(v):(f.f==="today"?vMs(v)>=T0:vMs(v)>=now-7*864e5)))&&(f.k==="all"||(f.k==="reg"?(v.uid&&um[v.uid]):!(v.uid&&um[v.uid]))));
+  if(!rows.length){box.innerHTML=warn+'<p class="muted">'+esc(t.ad_vempty)+'</p>';return}
+  const DEV={m:t.ad_dm,t:t.ad_dt,d:t.ad_dd},LG={ar:"العربية",en:"English",fr:"Français",es:"Español"};
+  let h=warn+rows.slice(0,f.n).map(v=>{const on=vOn(v),u=v.uid&&um[v.uid],id='<bdi dir="ltr">'+esc(v.id)+'</bdi>';
+    const body=rF(t.ad_vid,id+cpBtn(v.id))+(u?rF(t.ad_vcust,esc(u.name||u.email||"—")+' · <span dir="ltr">'+esc(custId(u.id))+'</span> <button type="button" class="mini" data-g="u:'+esc(u.id)+'">'+esc(t.ad_vopen)+'</button>'):"")+rF(t.ad_vfirst,esc(fmtd(ms(v.first))))+rF(t.ad_vlast,esc(rel(vMs(v)))+' · '+esc(fmtd(vMs(v))))+rF(t.ad_vcount,String(v.visits|0))+rF(t.ad_vpage,'<span dir="ltr">'+esc(v.page||"—")+'</span>')+rF(t.ad_vdev,esc(DEV[v.dev]||"—"))+rF(t.ad_vlang,esc(LG[v.lang]||v.lang||"—"));
+    return fold("w:"+v.id,lead('●',on?"var(--ok,#2fd27a)":"var(--muted)"),u?esc(u.name||u.email||"—"):id,(u?'<span dir="ltr">'+esc(custId(u.id))+'</span> · ':'')+'<span dir="ltr">'+esc(v.page||"")+'</span> · '+esc(DEV[v.dev]||"")+' · '+esc(v.lang||""),(on?'<span class="badge done">'+esc(t.ad_online)+'</span>':'')+(u?'<span class="badge" dir="ltr">'+esc(v.id)+'</span>':'<span class="badge">'+esc(t.ad_vanon)+'</span>')+'<span class="badge">'+esc(t.ad_vcount)+' '+(v.visits|0)+'</span>',rel(vMs(v)),body,'data-wid="'+esc(v.id)+'"')}).join("");
+  if(rows.length>f.n)h+='<button type="button" class="btn alt bm" data-wmore="1">'+esc(t.ad_more)+' ('+(rows.length-f.n)+')</button>';
+  box.innerHTML=h;
+}
 const subBtns=(id,key,cur,items)=>items.map(x=>'<button type="button" class="tabbtn" data-'+key+'="'+x[0]+'" aria-pressed="'+(x[0]===cur)+'">'+esc(x[1])+'</button>').join("");
 function renderAdmin(){
   if(!user||$("adminBox").hidden)return;
   const t=tt();
-  renderTabs();renderRev();renderRep();renderPay();renderKpis();$("gq").placeholder=t.ad_ph;if($("gq").value.trim())gRender();
+  renderTabs();renderRev();renderRep();renderPay();renderVis();renderKpis();$("gq").placeholder=t.ad_ph;if($("gq").value.trim())gRender();
   $("roleBadge").textContent=isOwner?t.role_owner:t.role_staff;
   $("uSearch").placeholder=t.u_search;
   const bm={};(usr||[]).forEach(u=>{bm[u.id]=u.banned===true});
@@ -896,13 +931,13 @@ function renderAdmin(){
     }else if(!usr)$("usersList").innerHTML='<p class="muted">'+t.loading+'</p>';
     else{
       let U=usr.filter(u=>hit(u.name,u.email,[u.username,u.phone,u.city,u.country].join(" ")));
-      const cnt=u=>regR.filter(r=>r.uid===u.id).length;
+      const cnt=u=>regR.filter(r=>r.uid===u.id).length,sm=seenMap();
       if(uf==="reqs")U=U.slice().sort((x,y)=>cnt(y)-cnt(x));else if(uf==="name")U=U.slice().sort((x,y)=>byName(x.name,y.name));else if(uf==="banned")U=U.filter(u=>u.banned===true);
       $("usersList").innerHTML=U.map(u=>{const rs=regR.filter(r=>r.uid===u.id);
         const body=rS(t.rq_s_cust)+rF(t.rq_l_name,esc(u.name||"—"))+rF(t.ad_cid,'<span dir="ltr">'+esc(custId(u.id))+'</span>'+cpBtn(custId(u.id)))+rF(t.rq_l_user,u.username?'<span dir="ltr">@'+esc(u.username)+'</span>'+cpBtn(u.username):'—')+rF(t.rq_l_email,rL(u.email)+mailBtn(u.email)+cpBtn(u.email))+rF(t.rq_l_phone,rL(u.phone)+waBtn(u.phone)+cpBtn(u.phone))+rF(t.rq_l_cc,rC(u.country))+rF(t.rq_l_city,esc(u.city||'—'))+rF(t.rq_l_birth,rB(u.birth))+rF(t.rq_l_type,esc(t.sub_reg))
-          +rF(t.rq_l_last,rD(u.lastLogin))+rF(t.rq_l_acc,u.banned?'<span class="badge new">'+esc(t.is_banned)+'</span>':esc(t.rq_active))+rF(t.rq_l_count,String(rs.length))
+          +rF(t.rq_l_last,rD(u.lastLogin))+(sm[u.id]?rF(t.ad_seen,(sm[u.id].online?'<span class="badge done">'+esc(t.ad_online)+'</span> ':'')+esc(rel(sm[u.id].last))+' · '+esc(fmtd(sm[u.id].last)))+rF(t.ad_vcount,String(sm[u.id].visits))+rF(t.ad_vdev,esc(({m:t.ad_dm,t:t.ad_dt,d:t.ad_dd})[sm[u.id].dev]||'—')):'')+rF(t.rq_l_acc,u.banned?'<span class="badge new">'+esc(t.is_banned)+'</span>':esc(t.rq_active))+rF(t.rq_l_count,String(rs.length))
           +banBtn(u.id,u.email)+reqBox("u:"+u.id,rs);
-        return cuRow("c:"+u.id,ini(u.name),esc(u.name||"—"),(u.username?'<bdi dir="ltr">@'+esc(u.username)+'</bdi> · ':'')+'<bdi dir="ltr">'+esc(u.email||"")+'</bdi>','<span class="badge" dir="ltr">'+esc(custId(u.id))+'</span>'+(u.banned?'<span class="badge new">'+esc(t.is_banned)+'</span>':'')+reqN(rs)+unp(rs),rel(ms(u.lastLogin)),body)}).join("")||'<p class="muted">'+t.u_none+'</p>';
+        return cuRow("c:"+u.id,ini(u.name),esc(u.name||"—"),(u.username?'<bdi dir="ltr">@'+esc(u.username)+'</bdi> · ':'')+'<bdi dir="ltr">'+esc(u.email||"")+'</bdi>',(sm[u.id]&&sm[u.id].online?'<span class="badge done">● '+esc(t.ad_online)+'</span>':'')+'<span class="badge" dir="ltr">'+esc(custId(u.id))+'</span>'+(u.banned?'<span class="badge new">'+esc(t.is_banned)+'</span>':'')+reqN(rs)+unp(rs),rel(Math.max(ms(u.lastLogin)||0,(sm[u.id]||{}).last||0)),body)}).join("")||'<p class="muted">'+t.u_none+'</p>';
     }
   }
   if(isOwner){
@@ -1155,6 +1190,7 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
     user=u;mine=null;adm=null;usr=null;stf=null;rev=null;rep=null;perms={};isOwner=false;
     $("auth").textContent=u?tt().logout:tt().login;
     $("banned").hidden=true;$("adminBox").hidden=true;
+    if(!u)vxv(f=>f.unlink());
     if(u&&!u.email){try{await signOut(auth)}catch(e){}window.axNoEmail&&window.axNoEmail();return}
     if(u&&window.axPendLink)await window.axPendLink(u);
     if(u&&!u.emailVerified&&u.email){$("guest").hidden=false;$("app").hidden=true;window.axVerify&&window.axVerify(u);return}
@@ -1172,6 +1208,7 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
     if(!isOwner&&ud.banned===true){$("app").hidden=true;$("banned").hidden=false;return}
     $("hello").textContent=isOwner?ADMIN_NAME:(u.displayName||u.email);
     $("cidv").textContent=custId(u.uid);
+    if(isOwner){try{localStorage.setItem("vx-notrack","1")}catch(e){}}else vxv(f=>{u.getIdToken().then(tk=>f.link(u.uid,tk)).catch(()=>{})});
     if(exists){$("name").value=ud.name||"";$("phone").value=ud.phone||""}
     else $("name").value=u.displayName||"";
     try{await setDoc(doc(db,"users",u.uid),exists?{email:u.email,lastLogin:serverTimestamp()}:{name:u.displayName||"",email:u.email,lastLogin:serverTimestamp()},{merge:true})}catch(e){}
@@ -1210,9 +1247,16 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
     if(can("viewUsers")||can("banUsers"))jobs.push(getDocs(collection(db,"users")).then(q=>{usr=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.lastLogin&&b.lastLogin.seconds)||0)-((a.lastLogin&&a.lastLogin.seconds)||0))}).catch(()=>{usr=[]}));
     if(can("viewReports"))jobs.push(getDocs(collection(db,"reports")).then(q=>{rep=q.docs.map(d=>({id:d.id,...d.data()})).sort(byDate)}).catch(()=>{rep=[]}));
     if(can("moderateReviews"))jobs.push(getDocs(collection(db,"reviews")).then(q=>{rev=q.docs.map(d=>({id:d.id,...d.data()})).sort(byDate)}).catch(()=>{rev=[]}));
+    if(can("viewUsers")||can("banUsers"))jobs.push(loadVis());
     if(isOwner)jobs.push(loadStaff(true));
     await Promise.all(jobs);renderAdmin();
   }
+  async function loadVis(){
+    if(!(can("viewUsers")||can("banUsers")))return;
+    try{const q=await getDocs(query(collection(db,"visitors"),orderBy("last","desc"),limit(300)));vis=q.docs.map(d=>({id:d.id,...d.data()}));visErr=""}
+    catch(e){vis=vis||[];visErr=(e&&e.code)||"error"}
+  }
+  setInterval(async()=>{if($("adminBox").hidden||document.hidden||!(can("viewUsers")||can("banUsers")))return;await loadVis();renderKpis();renderTabs();if(tab==="vis"||tab==="users")renderAdmin()},30000);
   async function loadStaff(quiet){
     try{const q=await getDocs(collection(db,"staff"));stf=q.docs.map(d=>({id:d.id,...d.data()}))}catch(e){stf=[]}
     if(!quiet)renderAdmin();
@@ -1279,6 +1323,7 @@ $("adminBox").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dat
       else if(k==="done"){tab="req";rsub="all";rflt=Object.assign(base,{st:"done"})}
       else if(k==="unpaid"){tab="req";rsub="all";rflt=Object.assign(base,{pay:"unpaid"})}
       else if(k==="today"){tab="req";rsub="all";rflt=Object.assign(base,{day:"today"})}
+      else if(k==="online"){tab="vis";wflt={f:"online",k:"all",n:30}}
       else if(k==="cust"){tab="users";usub="reg"}
       else if(k==="rep"){tab="reports";rpsub="new"}
       else if(k==="rev"){tab="reviews";vflt.st="pend";vflt.n=30}
@@ -1293,10 +1338,16 @@ $("adminBox").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dat
     if(d.psort){pflt.sort=pflt.sort==="old"?"new":"old";e.stopPropagation();renderPay();return}
     if(d.pmore){pflt.n+=30;e.stopPropagation();renderPay();return}
     if(d.tpl){e.stopPropagation();const TP={support:["viewRequests","editRequests","viewUsers"],fin:["viewRequests","editPayment"],mod:["moderateReviews","viewReports","editReports"],full:["viewRequests","editRequests","editPayment","viewUsers","moderateReviews","viewReports","editReports"],all:["all"]},cur={};TP[d.tpl].forEach(k=>cur[k]=true);$("stNewPerms").innerHTML=permsHtml(cur,'data-new="1"');return}
+    if(d.wf){const i=d.wf.indexOf(":");wflt[d.wf.slice(0,i)]=d.wf.slice(i+1);wflt.n=30;e.stopPropagation();renderVis();return}
+    if(d.wmore){wflt.n+=30;e.stopPropagation();renderVis();return}
+    if(d.vrefresh){e.stopPropagation();await loadVis();renderKpis();renderTabs();renderVis();return}
+    if(d.vclean){e.stopPropagation();if(!isOwner||!confirm(tt().ad_vclean_c))return;let del=0;
+      try{for(let i=0;i<12;i++){const q=await getDocs(query(collection(db,"visitors"),where("last","<",new Date(Date.now()-30*864e5)),orderBy("last"),limit(400)));if(q.empty||!q.size)break;const w=writeBatch(db);q.docs.forEach(x=>w.delete(x.ref));await w.commit();del+=q.size}}catch(er){axToast(String((er&&er.code)||er))}
+      axToast(tt().ad_vclean_d.replace("{n}",del));await loadVis();renderKpis();renderTabs();renderVis();return}
     if(d.g){e.stopPropagation();const i=d.g.indexOf(":");jumpTo(d.g.slice(0,i),d.g.slice(i+1));return}
   },true);
   {const gq=$("gq");
-    gq.addEventListener("input",()=>{gRender();const v=gq.value.trim();if(/^(vx-u-[a-z0-9]{4}-?[a-z0-9]{4}|(vx|rp)-[a-z0-9]{3,12})$/i.test(v)){const o=gfind(v);const top=o&&(o.r[0]||o.p[0]||o.u[0]);if(top&&top[0]===100)setTimeout(()=>{const b=$("gres").querySelector("[data-g]");if(b&&gq.value.trim()===v)b.click()},120)}});
+    gq.addEventListener("input",()=>{gRender();const v=gq.value.trim();if(/^(vx-[ug]-[a-z0-9]{4}-?[a-z0-9]{4}|(vx|rp)-[a-z0-9]{3,12})$/i.test(v)){const o=gfind(v);const top=o&&(o.r[0]||o.p[0]||o.u[0]||o.v[0]);if(top&&top[0]===100)setTimeout(()=>{const b=$("gres").querySelector("[data-g]");if(b&&gq.value.trim()===v)b.click()},120)}});
     gq.addEventListener("keydown",e=>{
       if(e.key==="Enter"){const b=$("gres").querySelector("[data-g]");if(b){e.preventDefault();b.click()}}
       else if(e.key==="Escape"){gq.value="";$("gres").hidden=true;gq.blur()}

@@ -230,4 +230,5 @@ window.VXSITE={
   refresh:function(){lastSig="";check()}
 };
 if(MODE!=="off"){check();setInterval(check,30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()})}
+if(MODE!=="off"&&!window.__vxv){var vs=document.createElement("script");vs.src="/vx-visitor.js";vs.defer=true;(document.head||document.documentElement).appendChild(vs)}
 })();
