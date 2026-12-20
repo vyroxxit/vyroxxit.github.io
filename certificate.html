@@ -308,7 +308,7 @@ label.f small{display:block;font-weight:400;color:var(--muted);font-size:13px;ma
 </div>
 
 <script src="vx-qr.js?v=1"></script>
-<script src="vx-cert.js?v=1"></script>
+<script src="vx-cert.js?v=2"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,doc,getDoc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -349,7 +349,7 @@ a_pdf:"Download PDF",a_png:"Download PNG",a_link:"Copy verification link",a_link
 vf_h:"Verify a certificate",vf_p:"Enter the certificate number printed on the certificate, or scan its QR code.",vf_btn:"Verify",
 vf_bad:"That number doesn’t look right. It looks like VXC-2026-XXXXXXXX.",vf_ok_h:"Valid certificate",vf_ok_p:"This certificate was issued by VYROXX IT.",vf_rv_h:"Certificate withdrawn",vf_rv_p:"This certificate was issued but has since been withdrawn. It is no longer valid.",vf_nf_h:"Certificate not found",vf_nf_p:"No certificate matches this number. Check it and try again.",
 vf_name:"Holder",vf_prog:"Program",vf_rank:"Rank",vf_pts:"Points",vf_labs:"Labs solved",vf_date:"Issued on",vf_prog_v:"VYROXX Cyber Range · Hands-on security training",vf_note:"A training certificate issued by VYROXX IT. It is not an accredited certification.",
-rk:["Rookie","Analyst","Operator","Elite"],loc:"en-GB"},
+vf_cert:"Certificate",vf_by:"Issued by",vf_exp:"Valid until",vf_ex_h:"Certificate expired",vf_ex_p:"This certificate was valid but its validity period has ended.",rk:["Rookie","Analyst","Operator","Elite"],loc:"en-GB"},
 ar:{title:"الشهادات | VYROXX Cyber Range",back:"ساحة التدريب",back_range:"العودة إلى ساحة التدريب",legal:"الخصوصية والشروط",
 eb:"مركز الشهادات",h1b:"الشهادات",lead:"أنهيت المختبرات؟ اطلب شهادة إتمام التدريب، واستلمها برمزك السري ونزّلها بصيغة PDF أو PNG. ويمكن لأي شخص التحقق منها عبر رمز QR المطبوع عليها.",
 tab_req:"طلب شهادة",tab_get:"لدي رمز",tab_ver:"التحقق من شهادة",
@@ -379,7 +379,7 @@ a_pdf:"تنزيل PDF",a_png:"تنزيل PNG",a_link:"نسخ رابط التحق
 vf_h:"التحقق من شهادة",vf_p:"أدخل رقم الشهادة المطبوع عليها، أو امسح رمز QR الخاص بها.",vf_btn:"تحقق",
 vf_bad:"الرقم لا يبدو صحيحًا. شكله VXC-2026-XXXXXXXX.",vf_ok_h:"شهادة صالحة",vf_ok_p:"صدرت هذه الشهادة عن VYROXX IT.",vf_rv_h:"شهادة مسحوبة",vf_rv_p:"صدرت هذه الشهادة ثم سُحبت لاحقًا، ولم تعد صالحة.",vf_nf_h:"الشهادة غير موجودة",vf_nf_p:"لا توجد شهادة بهذا الرقم. تحقق منه وحاول مجددًا.",
 vf_name:"صاحب الشهادة",vf_prog:"البرنامج",vf_rank:"الرتبة",vf_pts:"النقاط",vf_labs:"المختبرات المنجزة",vf_date:"تاريخ الإصدار",vf_prog_v:"VYROXX Cyber Range · تدريب عملي على الأمن السيبراني",vf_note:"شهادة تدريب صادرة عن VYROXX IT، وليست اعتمادًا رسميًا.",
-rk:["مبتدئ","محلل","مشغّل","نخبة"],loc:"ar-u-nu-latn"},
+vf_cert:"الشهادة",vf_by:"صادرة عن",vf_exp:"صالحة حتى",vf_ex_h:"شهادة منتهية الصلاحية",vf_ex_p:"كانت هذه الشهادة صالحة لكن مدة صلاحيتها انتهت.",rk:["مبتدئ","محلل","مشغّل","نخبة"],loc:"ar-u-nu-latn"},
 fr:{title:"Certificats | VYROXX Cyber Range",back:"Cyber Range",back_range:"Retour au Cyber Range",legal:"Confidentialité et conditions",
 eb:"CENTRE DES CERTIFICATS",h1b:"CERTIFICATS",lead:"Vous avez terminé les labs ? Demandez votre certificat de réussite, récupérez-le avec votre code privé et téléchargez-le en PDF ou PNG. Chacun peut le vérifier avec le QR code imprimé dessus.",
 tab_req:"Demander un certificat",tab_get:"J’ai un code",tab_ver:"Vérifier un certificat",
@@ -409,7 +409,7 @@ a_pdf:"Télécharger le PDF",a_png:"Télécharger le PNG",a_link:"Copier le lien
 vf_h:"Vérifier un certificat",vf_p:"Saisissez le numéro imprimé sur le certificat, ou scannez son QR code.",vf_btn:"Vérifier",
 vf_bad:"Ce numéro semble incorrect. Il ressemble à VXC-2026-XXXXXXXX.",vf_ok_h:"Certificat valide",vf_ok_p:"Ce certificat a été délivré par VYROXX IT.",vf_rv_h:"Certificat retiré",vf_rv_p:"Ce certificat a été délivré puis retiré. Il n’est plus valide.",vf_nf_h:"Certificat introuvable",vf_nf_p:"Aucun certificat ne correspond à ce numéro. Vérifiez-le et réessayez.",
 vf_name:"Titulaire",vf_prog:"Programme",vf_rank:"Rang",vf_pts:"Points",vf_labs:"Labs résolus",vf_date:"Délivré le",vf_prog_v:"VYROXX Cyber Range · Formation pratique en sécurité",vf_note:"Certificat de formation délivré par VYROXX IT. Ce n’est pas une certification accréditée.",
-rk:["Recrue","Analyste","Opérateur","Élite"],loc:"fr-FR"},
+vf_cert:"Certificat",vf_by:"Délivré par",vf_exp:"Valide jusqu’au",vf_ex_h:"Certificat expiré",vf_ex_p:"Ce certificat était valide mais sa période de validité est terminée.",rk:["Recrue","Analyste","Opérateur","Élite"],loc:"fr-FR"},
 es:{title:"Certificados | VYROXX Cyber Range",back:"Cyber Range",back_range:"Volver al Cyber Range",legal:"Privacidad y términos",
 eb:"CENTRO DE CERTIFICADOS",h1b:"CERTIFICADOS",lead:"¿Terminaste los laboratorios? Solicita tu certificado de finalización, recógelo con tu código privado y descárgalo en PDF o PNG. Cualquiera puede verificarlo con el código QR impreso.",
 tab_req:"Solicitar certificado",tab_get:"Tengo un código",tab_ver:"Verificar certificado",
@@ -439,7 +439,7 @@ a_pdf:"Descargar PDF",a_png:"Descargar PNG",a_link:"Copiar enlace de verificaci�
 vf_h:"Verificar un certificado",vf_p:"Introduce el número impreso en el certificado o escanea su código QR.",vf_btn:"Verificar",
 vf_bad:"Ese número no parece correcto. Tiene la forma VXC-2026-XXXXXXXX.",vf_ok_h:"Certificado válido",vf_ok_p:"Este certificado fue emitido por VYROXX IT.",vf_rv_h:"Certificado retirado",vf_rv_p:"Este certificado se emitió pero después fue retirado. Ya no es válido.",vf_nf_h:"Certificado no encontrado",vf_nf_p:"Ningún certificado coincide con este número. Revísalo e inténtalo de nuevo.",
 vf_name:"Titular",vf_prog:"Programa",vf_rank:"Rango",vf_pts:"Puntos",vf_labs:"Labs resueltos",vf_date:"Emitido el",vf_prog_v:"VYROXX Cyber Range · Entrenamiento práctico de seguridad",vf_note:"Certificado de formación emitido por VYROXX IT. No es una certificación acreditada.",
-rk:["Novato","Analista","Operador","Élite"],loc:"es-ES"}
+vf_cert:"Certificado",vf_by:"Emitido por",vf_exp:"Válido hasta",vf_ex_h:"Certificado caducado",vf_ex_p:"Este certificado fue válido pero su periodo de validez ha terminado.",rk:["Novato","Analista","Operador","Élite"],loc:"es-ES"}
 };
 
 /* ---------------- state / helpers ---------------- */
@@ -648,9 +648,10 @@ async function runVerify(raw){
   const w=throttled();if(w){err.textContent=fmt(tr("g_lock"),{s:w});return}
   $("vBtn").disabled=true;out.innerHTML='<p class="muted"><span class="spin"></span> …</p>';
   try{
-    const s=await getDoc(doc(db,"certVerify",id));
+    let s=await getDoc(doc(db,"certVerify",id)),kind="cr";
+    if(!s.exists()){s=await getDoc(doc(db,"certIssued",id));kind="is"}
     $("vCode").value=id;
-    if(!s.exists()){failed();verData={id,none:true}}else verData=Object.assign({id},s.data());
+    if(!s.exists()){failed();verData={id,none:true}}else verData=Object.assign({id,kind},s.data());
     renderVerify(verData);
   }catch(e){out.innerHTML="";err.textContent=tr("g_net")}
   $("vBtn").disabled=false;
@@ -658,6 +659,15 @@ async function runVerify(raw){
 function renderVerify(v){
   const out=$("vOut");if(!v){out.innerHTML="";return}
   if(v.none){out.innerHTML='<div class="vhead"><span class="ic" aria-hidden="true">❓</span><div><h3 class="big" style="margin:0">'+esc(tr("vf_nf_h"))+'</h3><p class="muted" style="margin:0">'+esc(tr("vf_nf_p"))+"</p></div></div>";return}
+  if(v.kind==="is"){
+    const exp=v.expiresAt&&v.expiresAt.toMillis?v.expiresAt.toMillis():0,expired=exp&&exp<Date.now(),ok2=v.valid!==false&&!expired;
+    out.innerHTML='<div class="vhead"><span class="ic" aria-hidden="true">'+(ok2?"✅":"⚠️")+'</span><div><h3 class="big" style="margin:0;color:var(--'+(ok2?"ok":"hot")+')">'+esc(ok2?tr("vf_ok_h"):(v.valid===false?tr("vf_rv_h"):tr("vf_ex_h")))+'</h3><p class="muted" style="margin:0">'+esc(ok2?tr("vf_ok_p"):(v.valid===false?tr("vf_rv_p"):tr("vf_ex_p")))+"</p></div></div>"
+     +'<div class="vgrid"><div class="w2"><small>'+esc(tr("vf_name"))+'</small><b dir="auto">'+esc(v.name||"")+'</b></div><div class="w2"><small>'+esc(tr("vf_cert"))+'</small><b dir="auto">'+esc(v.title||"")+"</b></div>"
+     +"<div><small>"+esc(tr("vf_by"))+'</small><b dir="auto">'+esc(v.issuer||"")+"</b></div><div><small>"+esc(tr("vf_date"))+"</small><b>"+esc(dateOf(v.issuedAt))+"</b></div>"
+     +(exp?'<div class="w2"><small>'+esc(tr("vf_exp"))+"</small><b>"+esc(dateOf(v.expiresAt))+"</b></div>":"")
+     +'<div class="w2"><small>ID</small><b dir="ltr">'+esc(v.id)+"</b></div></div>";
+    return;
+  }
   const ok=v.valid!==false,labs=(v.labs||[]).length,rk=tr("rk")[v.rank||0];
   out.innerHTML='<div class="vhead"><span class="ic" aria-hidden="true">'+(ok?"✅":"⚠️")+'</span><div><h3 class="big" style="margin:0;color:var(--'+(ok?"ok":"hot")+')">'+esc(ok?tr("vf_ok_h"):tr("vf_rv_h"))+'</h3><p class="muted" style="margin:0">'+esc(ok?tr("vf_ok_p"):tr("vf_rv_p"))+"</p></div></div>"
    +'<div class="vgrid"><div class="w2"><small>'+esc(tr("vf_name"))+'</small><b dir="auto">'+esc(v.name||"")+'</b></div><div class="w2"><small>'+esc(tr("vf_prog"))+"</small><b>"+esc(tr("vf_prog_v"))+"</b></div>"

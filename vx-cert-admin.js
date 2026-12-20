@@ -6,7 +6,7 @@
 var C = window.VXCert, S = { list: null, f: "pending", q: "", n: 20, err: "", busy: "" }, dlg = null, pv = { id: "", style: "dark", lang: "en" };
 
 var A = {
-en: { tab: "Certificates", none: "No requests here.", ph: "Search name, phone, email, code…", more: "Show more", pending: "Pending", approved: "Approved", rejected: "Rejected", revoked: "Withdrawn", all: "All",
+en: { studio: "Open the Certificate Studio", tab: "Certificates", none: "No requests here.", ph: "Search name, phone, email, code…", more: "Show more", pending: "Pending", approved: "Approved", rejected: "Rejected", revoked: "Withdrawn", all: "All",
   l_name: "Name on certificate", l_code: "Tracking code", l_date: "Requested", l_via: "Contact via", l_phone: "Phone", l_email: "Email", l_handle: "Username", l_country: "Country", l_lang: "Certificate language",
   l_prog: "Claimed progress", l_show: "Show name publicly", l_note: "Message from client", l_id: "Certificate no.", l_issued: "Issued", l_by: "Handled by", l_admin: "Internal note", yes: "Yes", no: "No (initials only)",
   fix: "Name to print (fix typos here)", reply: "Message to the client (shown with a rejection, optional)", adm: "Internal note (private)", approve: "Approve & issue", reject: "Reject", revoke: "Withdraw certificate", restore: "Restore", preview: "Preview / download", del: "Delete",
@@ -17,7 +17,7 @@ en: { tab: "Certificates", none: "No requests here.", ph: "Search name, phone, e
   m_app: "Hello {n}, your VYROXX Cyber Range certificate has been approved 🎉\nCollect it here: {u}\nOpen “I have a code” and enter the private tracking code you received when you sent your request. Please don’t share that code with anyone.",
   m_rej: "Hello {n}, thank you for your VYROXX Cyber Range certificate request. Unfortunately it was not approved this time.{r}\nYou can check the details here: {u}",
   m_sub: "Your VYROXX Cyber Range certificate" },
-ar: { tab: "الشهادات", none: "لا توجد طلبات هنا.", ph: "ابحث بالاسم أو الهاتف أو البريد أو الرمز…", more: "عرض المزيد", pending: "قيد المراجعة", approved: "مقبولة", rejected: "مرفوضة", revoked: "مسحوبة", all: "الكل",
+ar: { studio: "فتح استوديو الشهادات", tab: "الشهادات", none: "لا توجد طلبات هنا.", ph: "ابحث بالاسم أو الهاتف أو البريد أو الرمز…", more: "عرض المزيد", pending: "قيد المراجعة", approved: "مقبولة", rejected: "مرفوضة", revoked: "مسحوبة", all: "الكل",
   l_name: "الاسم على الشهادة", l_code: "رمز التتبع", l_date: "تاريخ الطلب", l_via: "وسيلة التواصل", l_phone: "الهاتف", l_email: "البريد", l_handle: "اسم المستخدم", l_country: "الدولة", l_lang: "لغة الشهادة",
   l_prog: "التقدّم المُدّعى", l_show: "إظهار الاسم علنًا", l_note: "رسالة العميل", l_id: "رقم الشهادة", l_issued: "تاريخ الإصدار", l_by: "عالجه", l_admin: "ملاحظة داخلية", yes: "نعم", no: "لا (الأحرف الأولى فقط)",
   fix: "الاسم المطبوع (صحّح الأخطاء هنا)", reply: "رسالة للعميل (تظهر مع الرفض، اختيارية)", adm: "ملاحظة داخلية (خاصة)", approve: "موافقة وإصدار", reject: "رفض", revoke: "سحب الشهادة", restore: "استعادة", preview: "معاينة / تنزيل", del: "حذف",
@@ -28,7 +28,7 @@ ar: { tab: "الشهادات", none: "لا توجد طلبات هنا.", ph: "ا
   m_app: "مرحبًا {n}، تمت الموافقة على شهادتك من VYROXX Cyber Range 🎉\nاستلمها من هنا: {u}\nافتح «لدي رمز» وأدخل رمز التتبع السري الذي حصلت عليه عند إرسال طلبك. لا تشاركه مع أحد.",
   m_rej: "مرحبًا {n}، شكرًا لطلبك شهادة VYROXX Cyber Range. للأسف لم تتم الموافقة عليه هذه المرة.{r}\nتفاصيل الطلب هنا: {u}",
   m_sub: "شهادتك من VYROXX Cyber Range" },
-fr: { tab: "Certificats", none: "Aucune demande ici.", ph: "Rechercher nom, téléphone, e-mail, code…", more: "Afficher plus", pending: "En attente", approved: "Approuvés", rejected: "Refusés", revoked: "Retirés", all: "Tous",
+fr: { studio: "Ouvrir le studio de certificats", tab: "Certificats", none: "Aucune demande ici.", ph: "Rechercher nom, téléphone, e-mail, code…", more: "Afficher plus", pending: "En attente", approved: "Approuvés", rejected: "Refusés", revoked: "Retirés", all: "Tous",
   l_name: "Nom sur le certificat", l_code: "Code de suivi", l_date: "Demandé le", l_via: "Contact via", l_phone: "Téléphone", l_email: "E-mail", l_handle: "Identifiant", l_country: "Pays", l_lang: "Langue du certificat",
   l_prog: "Progression déclarée", l_show: "Nom affiché publiquement", l_note: "Message du client", l_id: "N° de certificat", l_issued: "Délivré le", l_by: "Traité par", l_admin: "Note interne", yes: "Oui", no: "Non (initiales)",
   fix: "Nom à imprimer (corrigez les fautes ici)", reply: "Message au client (affiché avec un refus, facultatif)", adm: "Note interne (privée)", approve: "Approuver et délivrer", reject: "Refuser", revoke: "Retirer le certificat", restore: "Rétablir", preview: "Aperçu / télécharger", del: "Supprimer",
@@ -39,7 +39,7 @@ fr: { tab: "Certificats", none: "Aucune demande ici.", ph: "Rechercher nom, tél
   m_app: "Bonjour {n}, votre certificat VYROXX Cyber Range a été approuvé 🎉\nRécupérez-le ici : {u}\nOuvrez « J’ai un code » et saisissez le code de suivi privé reçu lors de votre demande. Ne le partagez avec personne.",
   m_rej: "Bonjour {n}, merci pour votre demande de certificat VYROXX Cyber Range. Elle n’a malheureusement pas été approuvée cette fois.{r}\nDétails : {u}",
   m_sub: "Votre certificat VYROXX Cyber Range" },
-es: { tab: "Certificados", none: "No hay solicitudes aquí.", ph: "Buscar nombre, teléfono, correo, código…", more: "Ver más", pending: "Pendientes", approved: "Aprobados", rejected: "Rechazados", revoked: "Retirados", all: "Todos",
+es: { studio: "Abrir el estudio de certificados", tab: "Certificados", none: "No hay solicitudes aquí.", ph: "Buscar nombre, teléfono, correo, código…", more: "Ver más", pending: "Pendientes", approved: "Aprobados", rejected: "Rechazados", revoked: "Retirados", all: "Todos",
   l_name: "Nombre en el certificado", l_code: "Código de seguimiento", l_date: "Solicitado", l_via: "Contactar por", l_phone: "Teléfono", l_email: "Correo", l_handle: "Usuario", l_country: "País", l_lang: "Idioma del certificado",
   l_prog: "Progreso declarado", l_show: "Nombre visible públicamente", l_note: "Mensaje del cliente", l_id: "N.º de certificado", l_issued: "Emitido", l_by: "Gestionado por", l_admin: "Nota interna", yes: "Sí", no: "No (iniciales)",
   fix: "Nombre a imprimir (corrige errores aquí)", reply: "Mensaje al cliente (se muestra con el rechazo, opcional)", adm: "Nota interna (privada)", approve: "Aprobar y emitir", reject: "Rechazar", revoke: "Retirar certificado", restore: "Restaurar", preview: "Vista previa / descargar", del: "Eliminar",
@@ -146,7 +146,7 @@ function render() {
   var ST = ["pending", "approved", "rejected", "revoked"], cnt = function (s) { return S.list.filter(function (x) { return (x.status || "pending") === s; }).length; };
   var q = S.q.trim().toLowerCase();
   var rows = S.list.filter(function (x) { return (S.f === "all" || (x.status || "pending") === S.f) && (!q || [x.name, x.phone, x.email, x.handle, x.id, x.certId].join(" ").toLowerCase().indexOf(q) >= 0); });
-  var h = '<div class="cx-bar">' + ST.map(function (s) { return '<button type="button" class="tabbtn" data-cx-f="' + s + '" aria-pressed="' + (S.f === s) + '">' + esc(t[s]) + " (" + cnt(s) + ")</button>"; }).join("")
+  var h = '<div class="cx-bar"><a class="btn sm" href="vx-control-certs-a93d5e1f7b26.html" target="_blank" rel="noopener">' + esc(t.studio) + "</a></div>" + '<div class="cx-bar">' + ST.map(function (s) { return '<button type="button" class="tabbtn" data-cx-f="' + s + '" aria-pressed="' + (S.f === s) + '">' + esc(t[s]) + " (" + cnt(s) + ")</button>"; }).join("")
     + '<button type="button" class="tabbtn" data-cx-f="all" aria-pressed="' + (S.f === "all") + '">' + esc(t.all) + " (" + S.list.length + ")</button></div>"
     + '<div class="cx-bar"><input type="search" id="cxQ" dir="auto" placeholder="' + esc(t.ph) + '" value="' + esc(S.q) + '" autocomplete="off"></div>';
   if (S.err) h += '<p class="cx-err">' + esc(t.e + S.err) + "</p>";

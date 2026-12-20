@@ -411,8 +411,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="vx-rp-doc.js?v=1" defer></script>
 <script src="vx-doc.js?v=3" defer></script>
 <script src="vx-qr.js?v=1" defer></script>
-<script src="vx-cert.js?v=1" defer></script>
-<script src="vx-cert-admin.js?v=1" defer></script>
+<script src="vx-cert.js?v=2" defer></script>
+<script src="vx-cert-admin.js?v=2" defer></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,FacebookAuthProvider,GithubAuthProvider,TwitterAuthProvider,OAuthProvider,linkWithCredential,fetchSignInMethodsForEmail,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -1462,13 +1462,13 @@ Object.assign(T.en,{p_control:"⚠ Control Center: full access (sensitive, not p
 Object.assign(T.fr,{p_control:"⚠ Centre de contrôle : accès complet (sensible, hors « Toutes les permissions »)",p_ctlSwitch:"⚠ Centre de contrôle : arrêt, reprise et planification uniquement",p_ctlContent:"Centre de contrôle : messages et bandeau uniquement"});
 Object.assign(T.es,{p_control:"⚠ Centro de control: acceso completo (sensible, fuera de «Todos los permisos»)",p_ctlSwitch:"⚠ Centro de control: solo detener, reanudar y programar",p_ctlContent:"Centro de control: solo mensajes y barra de anuncio"});
 Object.assign(T.ar,{p_contracts:"مولّد العقود (إنشاء عقود الخدمات بصيغة PDF)"});
-Object.assign(T.ar,{p_certs:"شهادات Cyber Range (مراجعة الطلبات والموافقة وسحب الشهادات)"});
+Object.assign(T.ar,{p_certs:"الشهادات (طلبات Cyber Range + استوديو الشهادات لإصدار أي شهادة)"});
 Object.assign(T.en,{p_contracts:"Contract generator (create service contracts as PDF)"});
-Object.assign(T.en,{p_certs:"Cyber Range certificates (review requests, approve and withdraw certificates)"});
+Object.assign(T.en,{p_certs:"Certificates (Cyber Range requests + the Certificate Studio to issue any certificate)"});
 Object.assign(T.fr,{p_contracts:"Générateur de contrats (créer des contrats de service en PDF)"});
-Object.assign(T.fr,{p_certs:"Certificats Cyber Range (examiner les demandes, approuver et retirer des certificats)"});
+Object.assign(T.fr,{p_certs:"Certificats (demandes Cyber Range + studio pour délivrer tout certificat)"});
 Object.assign(T.es,{p_contracts:"Generador de contratos (crear contratos de servicio en PDF)"});
-Object.assign(T.es,{p_certs:"Certificados Cyber Range (revisar solicitudes, aprobar y retirar certificados)"});
+Object.assign(T.es,{p_certs:"Certificados (solicitudes Cyber Range + estudio para emitir cualquier certificado)"});
 let sl=null;try{sl=localStorage.getItem("vx-lang")}catch(e){}
 const nl=(navigator.language||"ar").slice(0,2);
 setLang(sl&&T[sl]?sl:"en");

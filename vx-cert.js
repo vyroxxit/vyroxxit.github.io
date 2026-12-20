@@ -176,11 +176,16 @@ function logo(g, P, cx, top, h) {
   g.restore();
 }
 
+function rgbOf(hex) {
+  var h = String(hex || "#3CC4C4").replace("#", ""); if (h.length === 3) h = h.replace(/(.)/g, "$1$1");
+  var n = parseInt(h, 16); if (isNaN(n)) n = 0x3CC4C4; return ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255);
+}
+
 /* the Cyber Range radar (same artwork as the Cyber Range hero) used as the certificate badge */
 function radar(g, P, cx, cy, R) {
-  var k = P.hud, a = P.accent;
-  function rgba(al) { var c = a === "#3CC4C4" ? "60,196,196" : "15,139,141"; return "rgba(" + c + "," + Math.min(1, al * k) + ")"; }
-  var gl = g.createRadialGradient(cx, cy, R * .1, cx, cy, R * 1.08); gl.addColorStop(0, rgba(a === "#3CC4C4" ? .30 : .12)); gl.addColorStop(1, rgba(0));
+  var k = P.hud, a = P.accent, rgbc = rgbOf(a);
+  function rgba(al) { return "rgba(" + rgbc + "," + Math.min(1, al * k) + ")"; }
+  var gl = g.createRadialGradient(cx, cy, R * .1, cx, cy, R * 1.08); gl.addColorStop(0, rgba(k > 1 ? .12 : .30)); gl.addColorStop(1, rgba(0));
   g.fillStyle = gl; g.beginPath(); g.arc(cx, cy, R * 1.08, 0, Math.PI * 2); g.fill();
   g.lineCap = "round";
   g.strokeStyle = rgba(.55); g.lineWidth = 4; g.setLineDash([4, 22]); g.beginPath(); g.arc(cx, cy, R * .96, 0, Math.PI * 2); g.stroke();
@@ -408,6 +413,7 @@ root.VXCert = {
   W: W, H: H, LABS: LABS, LAB_ORDER: LAB_ORDER, MAXPTS: MAXPTS, TXT: TXT, SITE: SITE,
   fonts: fonts, draw: draw, toBlob: toBlob, pdf: pdf, save: save,
   newCode: newCode, newCertId: newCertId, cleanCode: cleanCode, cleanCertId: cleanCertId, CODE_RE: CODE_RE, CID_RE: CID_RE,
+  _p: { logo: logo, radar: radar, drawQR: drawQR, qrBox: qrBox, rr: rr, star: star, spaced: spaced, wrap: wrap, balance: balance, pdfFromJpeg: pdfFromJpeg, b2u8: b2u8, isAr: isAr, rgbOf: rgbOf, M: M },
   verifyUrl: verifyUrl, fmtDate: fmtDate, rankOf: rankOf, pointsOf: pointsOf, initials: initials, esc: esc
 };
 })(typeof window !== "undefined" ? window : globalThis);
