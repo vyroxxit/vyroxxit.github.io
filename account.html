@@ -381,6 +381,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div id="tab_reviews" hidden><div class="flt" id="vFilters"></div><div id="revList"></div></div>
       <div id="tab_reports" hidden><div class="tabs" id="rpTabs"></div><div class="flt" id="xFilters"></div><div id="repList"></div></div>
       <div id="tab_pay" hidden><div id="payList"></div></div>
+      <div id="tab_certs" hidden></div>
       <div id="tab_vis" hidden><div class="sumbox" id="visSum"></div><div class="flt" id="wFilters"></div><p class="muted" id="visNote" style="font-size:13px;margin:0 0 12px"></p><div id="visList"></div></div>
       <div id="tab_staff" hidden>
         <h3 class="sub" data-i="st_add_h">إضافة موظف</h3>
@@ -409,6 +410,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </dialog>
 <script src="vx-rp-doc.js?v=1" defer></script>
 <script src="vx-doc.js?v=3" defer></script>
+<script src="vx-qr.js?v=1" defer></script>
+<script src="vx-cert.js?v=1" defer></script>
+<script src="vx-cert-admin.js?v=1" defer></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,FacebookAuthProvider,GithubAuthProvider,TwitterAuthProvider,OAuthProvider,linkWithCredential,fetchSignInMethodsForEmail,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -559,12 +563,14 @@ function renderMine(){
     +'<br><small>'+t.trk+' <span dir="ltr">'+esc(r.code)+'</span> · '+esc(when(r))+'</small><p>'+esc(r.message)+'</p><button type="button" class="btn alt sm" data-pdf="'+esc(r.id)+'">'+esc(t.pdf_btn)+'</button></div>').join("")
     :'<p class="muted">'+t.none+'</p>';
 }
-const PK=["all","viewRequests","editRequests","editPayment","viewUsers","banUsers","moderateReviews","viewReports","editReports","control","ctlSwitch","ctlContent","contracts"];
+const PK=["all","viewRequests","editRequests","editPayment","viewUsers","banUsers","moderateReviews","viewReports","editReports","control","ctlSwitch","ctlContent","contracts","certs"];
 const can=p=>isOwner||perms.all===true||perms[p]===true;
+window.vxCtx=()=>({email:user&&user.email,isOwner:!!isOwner,canCerts:!!(isOwner||perms.certs===true),lang});
+window.vxCertChanged=()=>{renderTabs()};
 const seen=r=>r&&r.seconds?r.toDate().toLocaleDateString(LOC[lang]):"";
 function permsHtml(p,attr){
   const t=tt();
-  return PK.map(k=>{const all=p.all===true&&k!=="all"&&!["control","ctlSwitch","ctlContent","contracts"].includes(k);
+  return PK.map(k=>{const all=p.all===true&&k!=="all"&&!["control","ctlSwitch","ctlContent","contracts","certs"].includes(k);
     return '<label class="chk"><input type="checkbox" '+attr+' data-perm="'+k+'"'+((all||p[k]===true)?" checked":"")+(all?" disabled":"")+'> '+esc(t["p_"+k])+'</label>'}).join("");
 }
 function renderNewPerms(){
@@ -615,10 +621,11 @@ function renderTabs(){
   if(can("moderateReviews")){const pn=(rev||[]).filter(x=>x.approved!==true).length;list.push(["reviews",t.tab_reviews+(pn?" ("+pn+")":"")])}
   if(can("viewReports")){const rn=(rep||[]).filter(x=>(x.status||"new")==="new").length;list.push(["reports",t.tab_reports+(rn?" ("+rn+")":"")])}
   if(can("viewRequests")&&(isOwner||can("editPayment")))list.push(["pay",t.tab_pay]);
+  if(isOwner||perms.certs===true)list.push(["certs",window.VXCertAdmin?VXCertAdmin.label():"Certificates"]);
   if(isOwner)list.push(["staff",t.tab_staff]);
   if(!list.some(x=>x[0]===tab))tab=list.length?list[0][0]:"";
   $("tabs").innerHTML=list.map(x=>'<button type="button" class="tabbtn" data-tab="'+x[0]+'" aria-pressed="'+(x[0]===tab)+'">'+esc(x[1])+'</button>').join("");
-  ["req","users","vis","reviews","reports","pay","staff"].forEach(k=>{$("tab_"+k).hidden=k!==tab});
+  ["req","users","vis","reviews","reports","pay","certs","staff"].forEach(k=>{$("tab_"+k).hidden=k!==tab});
 }
 function renderRev(){
   const box=$("revList"),fb=$("vFilters");if(!box)return;const t=tt();
@@ -893,7 +900,7 @@ const subBtns=(id,key,cur,items)=>items.map(x=>'<button type="button" class="tab
 function renderAdmin(){
   if(!user||$("adminBox").hidden)return;
   const t=tt();
-  renderTabs();renderRev();renderRep();renderPay();renderVis();renderKpis();$("gq").placeholder=t.ad_ph;if($("gq").value.trim())gRender();
+  renderTabs();renderRev();renderRep();renderPay();renderVis();if(window.VXCertAdmin)VXCertAdmin.render();renderKpis();$("gq").placeholder=t.ad_ph;if($("gq").value.trim())gRender();
   $("roleBadge").textContent=isOwner?t.role_owner:t.role_staff;
   $("uSearch").placeholder=t.u_search;
   const bm={};(usr||[]).forEach(u=>{bm[u.id]=u.banned===true});
@@ -943,7 +950,7 @@ function renderAdmin(){
   if(isOwner){
     if(!stf)$("staffList").innerHTML='<p class="muted">'+t.loading+'</p>';
     else $("staffList").innerHTML=stf.map(m=>{const em=m.email||m.id,on=PK.filter(k=>m[k]===true),n=m.all===true?PK.length-1:on.length;
-      const chips=(m.all===true?'<span class="badge done">'+esc(t.p_all)+'</span>':'')+["control","contracts"].filter(k=>m[k]===true).map(k=>'<span class="badge">'+esc(t["p_"+k])+'</span>').join("")+'<span class="badge">'+esc(t.ad_perms)+' '+n+'</span>';
+      const chips=(m.all===true?'<span class="badge done">'+esc(t.p_all)+'</span>':'')+["control","contracts","certs"].filter(k=>m[k]===true).map(k=>'<span class="badge">'+esc(t["p_"+k])+'</span>').join("")+'<span class="badge">'+esc(t.ad_perms)+' '+n+'</span>';
       const sub=m.all===true?esc(t.p_all):esc(on.filter(k=>k!=="all").slice(0,3).map(k=>t["p_"+k]).join(" · "))||"—";
       return fold("s:"+m.id,'<span class="av">'+esc(iniL(em))+'</span>','<bdi dir="ltr">'+esc(em)+'</bdi>',sub,chips,"",'<div class="perms">'+permsHtml(m,'data-email="'+esc(m.id)+'"')+'</div><button type="button" class="btn alt sm" data-rm="'+esc(m.id)+'">'+esc(t.st_remove)+'</button>')}).join("")||'<p class="muted">'+t.st_none+'</p>';
   }
@@ -969,6 +976,7 @@ if(cfg.apiKey.startsWith("PASTE")){
   const app=initializeApp(cfg);
   if(RC_KEY){try{const ac=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js");ac.initializeAppCheck(app,{provider:new ac.ReCaptchaV3Provider(RC_KEY),isTokenAutoRefreshEnabled:true})}catch(e){}}
   const auth=getAuth(app),db=getFirestore(app);
+window.vxFb={db,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,serverTimestamp,writeBatch};
 
   /* ================= VYROXX accounts: username + password, email verification, Google / Facebook ================= */
   {
@@ -1248,6 +1256,7 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
     if(can("viewReports"))jobs.push(getDocs(collection(db,"reports")).then(q=>{rep=q.docs.map(d=>({id:d.id,...d.data()})).sort(byDate)}).catch(()=>{rep=[]}));
     if(can("moderateReviews"))jobs.push(getDocs(collection(db,"reviews")).then(q=>{rev=q.docs.map(d=>({id:d.id,...d.data()})).sort(byDate)}).catch(()=>{rev=[]}));
     if(can("viewUsers")||can("banUsers"))jobs.push(loadVis());
+    if((isOwner||perms.certs===true)&&window.VXCertAdmin)jobs.push(VXCertAdmin.load());
     if(isOwner)jobs.push(loadStaff(true));
     await Promise.all(jobs);renderAdmin();
   }
@@ -1453,9 +1462,13 @@ Object.assign(T.en,{p_control:"⚠ Control Center: full access (sensitive, not p
 Object.assign(T.fr,{p_control:"⚠ Centre de contrôle : accès complet (sensible, hors « Toutes les permissions »)",p_ctlSwitch:"⚠ Centre de contrôle : arrêt, reprise et planification uniquement",p_ctlContent:"Centre de contrôle : messages et bandeau uniquement"});
 Object.assign(T.es,{p_control:"⚠ Centro de control: acceso completo (sensible, fuera de «Todos los permisos»)",p_ctlSwitch:"⚠ Centro de control: solo detener, reanudar y programar",p_ctlContent:"Centro de control: solo mensajes y barra de anuncio"});
 Object.assign(T.ar,{p_contracts:"مولّد العقود (إنشاء عقود الخدمات بصيغة PDF)"});
+Object.assign(T.ar,{p_certs:"شهادات Cyber Range (مراجعة الطلبات والموافقة وسحب الشهادات)"});
 Object.assign(T.en,{p_contracts:"Contract generator (create service contracts as PDF)"});
+Object.assign(T.en,{p_certs:"Cyber Range certificates (review requests, approve and withdraw certificates)"});
 Object.assign(T.fr,{p_contracts:"Générateur de contrats (créer des contrats de service en PDF)"});
+Object.assign(T.fr,{p_certs:"Certificats Cyber Range (examiner les demandes, approuver et retirer des certificats)"});
 Object.assign(T.es,{p_contracts:"Generador de contratos (crear contratos de servicio en PDF)"});
+Object.assign(T.es,{p_certs:"Certificados Cyber Range (revisar solicitudes, aprobar y retirar certificados)"});
 let sl=null;try{sl=localStorage.getItem("vx-lang")}catch(e){}
 const nl=(navigator.language||"ar").slice(0,2);
 setLang(sl&&T[sl]?sl:"en");
