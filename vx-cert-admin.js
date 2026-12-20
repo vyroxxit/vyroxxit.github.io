@@ -77,7 +77,7 @@ function css() {
   + ".cx-dlg::backdrop{background:rgba(0,0,0,.6)}.cx-dlg canvas{width:100%;height:auto;border-radius:12px;display:block}.cx-pick{display:inline-flex;gap:6px;flex-wrap:wrap}"
   + "@media(max-width:640px){.cx-f{flex-direction:column;gap:0}.cx-f>span:first-child{flex:none}}";
   document.head.appendChild(s);
-  if (!$("#cx-fonts")) { var l = document.createElement("link"); l.id = "cx-fonts"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap"; document.head.appendChild(l); }
+  if (!$("#cx-fonts")) { var l = document.createElement("link"); l.id = "cx-fonts"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap"; document.head.appendChild(l); }
 }
 
 /* ---------- data ---------- */

@@ -27,52 +27,28 @@ var LAB_ORDER = ["sqli", "xss", "idor", "jwt", "recon", "crypto", "soc", "shell"
 var MAXPTS = 600;
 
 var TXT = {
-  en: { brand: "VYROXX CYBER RANGE", sub: "HANDS-ON SECURITY TRAINING", t1: "CERTIFICATE", t2: "OF COMPLETION", certify: "This is to certify that",
-        body: "has successfully completed the hands-on offensive & defensive cybersecurity training program, solving {n} of {t} simulated labs.",
-        skills: "SKILLS DEMONSTRATED", rank: "RANK", points: "POINTS", labs: "LABS SOLVED", date: "DATE OF ISSUE", id: "CERTIFICATE NO.", scan: "SCAN TO VERIFY",
-        foot: "Training certificate issued by VYROXX IT  ·  Not an accredited certification", prev: "PREVIEW", prev2: "NOT YET ISSUED",
+  en: { sub: "Cyber Range · Hands-on security training", t1: "CERTIFICATE", t2: "OF COMPLETION", certify: "This is to certify that",
+        body: "has successfully completed the VYROXX Cyber Range hands-on offensive & defensive cybersecurity training program, solving {n} of {t} simulated labs.",
+        rank: "RANK", points: "POINTS", labs: "LABS SOLVED", date: "DATE OF ISSUE", id: "CERTIFICATE NO.", by: "ISSUED BY", team: "Cyber Range Team", scan: "SCAN TO VERIFY", badge: "VERIFIED SKILLS",
+        foot: "Training certificate issued by VYROXX IT. It is not an accredited certification.", prev: "PREVIEW",
         ranks: ["Rookie", "Analyst", "Operator", "Elite"], loc: "en-GB" },
-  ar: { brand: "VYROXX CYBER RANGE", sub: "تدريب عملي على الأمن السيبراني", t1: "شهادة", t2: "إتمام تدريب", certify: "تشهد هذه الوثيقة بأن",
-        body: "قد أتمّ بنجاح برنامج التدريب العملي في الأمن السيبراني (الهجوم والدفاع)، بحلّ {n} من أصل {t} مختبرات محاكاة.",
-        skills: "المهارات المُثبتة", rank: "الرتبة", points: "النقاط", labs: "المختبرات المنجزة", date: "تاريخ الإصدار", id: "رقم الشهادة", scan: "امسح للتحقق",
-        foot: "شهادة تدريب صادرة عن VYROXX IT  ·  وليست اعتمادًا رسميًا", prev: "معاينة", prev2: "لم تُصدَر بعد",
+  ar: { sub: "ساحة التدريب · تدريب عملي على الأمن السيبراني", t1: "شهادة", t2: "إتمام تدريب", certify: "تشهد هذه الوثيقة بأن",
+        body: "قد أتمّ بنجاح برنامج VYROXX Cyber Range للتدريب العملي في الأمن السيبراني (الهجوم والدفاع)، بحلّ {n} من أصل {t} مختبرات محاكاة.",
+        rank: "الرتبة", points: "النقاط", labs: "المختبرات المنجزة", date: "تاريخ الإصدار", id: "رقم الشهادة", by: "صادرة عن", team: "فريق Cyber Range", scan: "امسح للتحقق", badge: "مهارات موثّقة",
+        foot: "شهادة تدريب صادرة عن VYROXX IT، وليست اعتمادًا رسميًا.", prev: "معاينة",
         ranks: ["مبتدئ", "محلل", "مشغّل", "نخبة"], loc: "ar-u-nu-latn" },
-  fr: { brand: "VYROXX CYBER RANGE", sub: "FORMATION PRATIQUE EN SÉCURITÉ", t1: "CERTIFICAT", t2: "DE RÉUSSITE", certify: "Il est certifié que",
-        body: "a terminé avec succès le programme pratique de cybersécurité offensive et défensive, en résolvant {n} labs de simulation sur {t}.",
-        skills: "COMPÉTENCES DÉMONTRÉES", rank: "RANG", points: "POINTS", labs: "LABS RÉSOLUS", date: "DATE D’ÉMISSION", id: "N° DE CERTIFICAT", scan: "SCANNER POUR VÉRIFIER",
-        foot: "Certificat de formation délivré par VYROXX IT  ·  Pas une certification accréditée", prev: "APERÇU", prev2: "NON ENCORE ÉMIS",
+  fr: { sub: "Cyber Range · Formation pratique en sécurité", t1: "CERTIFICAT", t2: "DE RÉUSSITE", certify: "Il est certifié que",
+        body: "a terminé avec succès le programme pratique de cybersécurité offensive et défensive VYROXX Cyber Range, en résolvant {n} labs de simulation sur {t}.",
+        rank: "RANG", points: "POINTS", labs: "LABS RÉSOLUS", date: "DATE D’ÉMISSION", id: "N° DE CERTIFICAT", by: "DÉLIVRÉ PAR", team: "Équipe Cyber Range", scan: "SCANNER POUR VÉRIFIER", badge: "COMPÉTENCES VÉRIFIÉES",
+        foot: "Certificat de formation délivré par VYROXX IT. Ce n’est pas une certification accréditée.", prev: "APERÇU",
         ranks: ["Recrue", "Analyste", "Opérateur", "Élite"], loc: "fr-FR" },
-  es: { brand: "VYROXX CYBER RANGE", sub: "ENTRENAMIENTO PRÁCTICO DE SEGURIDAD", t1: "CERTIFICADO", t2: "DE FINALIZACIÓN", certify: "Se certifica que",
-        body: "ha completado con éxito el programa práctico de ciberseguridad ofensiva y defensiva, resolviendo {n} de {t} laboratorios simulados.",
-        skills: "HABILIDADES DEMOSTRADAS", rank: "RANGO", points: "PUNTOS", labs: "LABS RESUELTOS", date: "FECHA DE EMISIÓN", id: "N.º DE CERTIFICADO", scan: "ESCANEA PARA VERIFICAR",
-        foot: "Certificado de formación emitido por VYROXX IT  ·  No es una certificación acreditada", prev: "VISTA PREVIA", prev2: "AÚN NO EMITIDO",
+  es: { sub: "Cyber Range · Entrenamiento práctico de seguridad", t1: "CERTIFICADO", t2: "DE FINALIZACIÓN", certify: "Se certifica que",
+        body: "ha completado con éxito el programa práctico de ciberseguridad ofensiva y defensiva VYROXX Cyber Range, resolviendo {n} de {t} laboratorios simulados.",
+        rank: "RANGO", points: "PUNTOS", labs: "LABS RESUELTOS", date: "FECHA DE EMISIÓN", id: "N.º DE CERTIFICADO", by: "EMITIDO POR", team: "Equipo Cyber Range", scan: "ESCANEA PARA VERIFICAR", badge: "HABILIDADES VERIFICADAS",
+        foot: "Certificado de formación emitido por VYROXX IT. No es una certificación acreditada.", prev: "VISTA PREVIA",
         ranks: ["Novato", "Analista", "Operador", "Élite"], loc: "es-ES" }
 };
 
-/* ---------- palettes ---------- */
-var PAL = {
-  dark: {
-    bg0: "#050E14", bg1: "#0D2430", bg2: "#071820", glowT: "rgba(60,196,196,.20)", glowB: "rgba(214,175,92,.10)",
-    gold: ["#FBEBB5", "#D8B15E", "#9C7A2F"], teal: "#3CC4C4", ink: "#EEF5F5", name: ["#FFFFFF", "#F3E2A9"], muted: "#93AEB3",
-    ring: "rgba(60,196,196,", rosette: "rgba(216,177,94,", panel: "rgba(255,255,255,.035)", panelLine: "rgba(216,177,94,.45)",
-    shield: "#142228", shieldLine: "#E6EFEF", hot: "#FF7A59", qrBg: "#F2F7F7", qrFg: "#06141B",
-    cat: { web: "#3CC4C4", crypto: "#FFC24B", forensics: "#FF7A59", linux: "#3DDC97" }, pillBg: .12, wm: "rgba(255,255,255,"
-  },
-  light: {
-    bg0: "#FFFEFB", bg1: "#F4EDD9", bg2: "#FBF7EC", glowT: "rgba(15,139,141,.10)", glowB: "rgba(165,127,44,.10)",
-    gold: ["#D2AE58", "#A57F2C", "#7A5A17"], teal: "#0F8B8D", ink: "#12263A", name: ["#12263A", "#12263A"], muted: "#52667A",
-    ring: "rgba(15,139,141,", rosette: "rgba(165,127,44,", panel: "rgba(18,38,58,.03)", panelLine: "rgba(165,127,44,.6)",
-    shield: "#FFFFFF", shieldLine: "#12263A", hot: "#D9482B", qrBg: "#FFFFFF", qrFg: "#0B1B28",
-    cat: { web: "#0F8B8D", crypto: "#B7791F", forensics: "#D9482B", linux: "#1C9B63" }, pillBg: .09, wm: "rgba(18,38,58,"
-  }
-};
-
-var F = {
-  title: '"Cinzel","Cormorant Garamond",Georgia,"Times New Roman",serif',
-  serif: '"Cormorant Garamond",Georgia,"Times New Roman",serif',
-  arSerif: '"Amiri","IBM Plex Sans Arabic","Traditional Arabic","Times New Roman",serif',
-  sans: '"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif'
-};
 
 /* ---------- small helpers ---------- */
 function isAr(s) { return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(s || ""); }
@@ -86,7 +62,7 @@ function newCode() { return "VXC-" + rnd(5) + "-" + rnd(5); }
 function newCertId(year) { return "VXC-" + (year || new Date().getFullYear()) + "-" + rnd(8); }
 var CODE_RE = /^VXC-[0-9A-HJKMNP-TV-Z]{5}-[0-9A-HJKMNP-TV-Z]{5}$/;
 var CID_RE = /^VXC-[0-9]{4}-[0-9A-HJKMNP-TV-Z]{8}$/;
-/* tolerant cleaner: "vxc 4k9z2 m7q1x" -> "VXC-4K9Z2-M7Q1X"; maps the confusing letters O,I,L,U */
+/* tolerant cleaner: "vxc 4k9z2 m7q1x" -> "VXC-4K9Z2-M7Q1X"; maps the confusing letters O,I,L */
 function cleanCode(s) {
   s = String(s || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
   if (s.indexOf("VXC") === 0) s = s.slice(3);
@@ -116,42 +92,52 @@ function rankOf(points) {
 }
 function pointsOf(ids) { var s = 0; (ids || []).forEach(function (i) { if (LABS[i]) s += LABS[i].pts; }); return s; }
 
-/* fonts: in the browser wait until the web fonts are ready, otherwise the canvas would use fallbacks */
+/* fonts: in the browser wait until the web font is ready, otherwise the canvas would use a fallback */
 var fontsP = null;
 function fonts() {
   if (fontsP) return fontsP;
   var d = root.document;
   if (!d || !d.fonts || !d.fonts.load) return (fontsP = Promise.resolve());
-  var list = ['700 100px "Cinzel"', '500 100px "Cinzel"', 'italic 700 100px "Cormorant Garamond"', 'italic 500 100px "Cormorant Garamond"', '500 100px "Cormorant Garamond"',
-              '700 100px "Amiri"', '400 100px "Amiri"', '500 60px "IBM Plex Sans Arabic"', '700 60px "IBM Plex Sans Arabic"'];
+  var list = ['700 100px "IBM Plex Sans Arabic"', '500 100px "IBM Plex Sans Arabic"', '400 100px "IBM Plex Sans Arabic"'];
   var t = new Promise(function (r) { setTimeout(r, 5000); });
   fontsP = Promise.race([Promise.all(list.map(function (f) { return d.fonts.load(f, "AaÉé عربي").catch(function () {}); })), t]).then(function () {});
   return fontsP;
 }
 
+/* ---------- palettes (the exact colours of the VYROXX site themes) ---------- */
+var PAL = {
+  dark: {
+    bg0: "#0C1519", bg1: "#10202A", bg2: "#0B1317", surface: "#142228", ink: "#E6EFEF", muted: "#9BB1B5", line: "#24383E",
+    accent: "#3CC4C4", hot: "#FF7A59", warn: "#FFC24B", ok: "#3DDC97", on: "#0C1519", shieldLine: "#E6EFEF",
+    glowA: "rgba(60,196,196,.20)", glowH: "rgba(255,122,89,.07)", frame: "rgba(60,196,196,.30)", hud: 1, qrBg: "#F2F7F7", qrFg: "#06141B", wm: "rgba(255,255,255,"
+  },
+  light: {
+    bg0: "#FFFFFF", bg1: "#F4F7F6", bg2: "#EAF0EF", surface: "#FFFFFF", ink: "#12263A", muted: "#52667A", line: "#D3DDDD",
+    accent: "#0F8B8D", hot: "#D9482B", warn: "#D98E04", ok: "#1C9B63", on: "#FFFFFF", shieldLine: "#12263A",
+    glowA: "rgba(15,139,141,.10)", glowH: "rgba(217,72,43,.04)", frame: "rgba(15,139,141,.35)", hud: 1.3, qrBg: "#FFFFFF", qrFg: "#0B1B28", wm: "rgba(18,38,58,"
+  }
+};
+/* one family everywhere: the font of the website */
+var F = { sans: '"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif' };
+var M = 190; /* page margin */
+
 /* ---------- drawing primitives ---------- */
-function goldGrad(g, P, x0, y0, x1, y1) {
-  var gr = g.createLinearGradient(x0, y0, x1, y1);
-  gr.addColorStop(0, P.gold[0]); gr.addColorStop(.5, P.gold[1]); gr.addColorStop(1, P.gold[2]);
-  return gr;
-}
 function rr(g, x, y, w, h, r) {
   r = Math.min(r, w / 2, h / 2);
   g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
   g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
 }
-function diamond(g, x, y, r) { g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); }
 function star(g, x, y, R, r) {
   g.beginPath();
   for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R; g[i ? "lineTo" : "moveTo"](x + Math.cos(a) * rad, y + Math.sin(a) * rad); }
   g.closePath();
 }
-/* letter-spaced Latin text, centred on cx */
-function spaced(g, text, cx, y, sp) {
+/* letter-spaced Latin text with alignment (left | right | center) */
+function spaced(g, text, x, y, sp, align) {
   var chars = Array.from(text), ws = chars.map(function (c) { return g.measureText(c).width; }), tot = 0;
   ws.forEach(function (w) { tot += w; }); tot += sp * (chars.length - 1);
-  var x = cx - tot / 2, al = g.textAlign; g.textAlign = "left";
-  chars.forEach(function (c, i) { g.fillText(c, x, y); x += ws[i] + sp; });
+  var cx = align === "right" ? x - tot : (align === "center" ? x - tot / 2 : x), al = g.textAlign; g.textAlign = "left";
+  chars.forEach(function (c, i) { g.fillText(c, cx, y); cx += ws[i] + sp; });
   g.textAlign = al;
 }
 function wrap(g, text, maxW) {
@@ -163,8 +149,7 @@ function wrap(g, text, maxW) {
   if (cur) lines.push(cur);
   return lines;
 }
-
-/* two-line wrap with balanced line lengths (no lonely last words) */
+/* two-line wrap with balanced line lengths */
 function balance(g, text, maxW) {
   var lines = wrap(g, text, maxW);
   if (lines.length !== 2) return lines;
@@ -181,88 +166,55 @@ function logo(g, P, cx, top, h) {
   var s = h / 204;
   g.save(); g.translate(cx - 200 * s, top - 96 * s); g.scale(s, s);
   var shield = new root.Path2D("M200 135 L255 155 V215 C255 250 230 275 200 292 C170 275 145 250 145 215 V155 Z");
-  g.fillStyle = P.shield; g.fill(shield);
+  g.fillStyle = P.surface; g.fill(shield);
   g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = P.shieldLine; g.stroke(shield);
-  g.lineWidth = 16; g.lineCap = "round"; g.strokeStyle = P.teal;
+  g.lineWidth = 16; g.lineCap = "round"; g.strokeStyle = P.accent;
   g.beginPath(); g.moveTo(172, 182); g.lineTo(200, 240); g.lineTo(228, 182); g.stroke();
   g.fillStyle = P.hot; g.beginPath(); g.arc(200, 166, 7, 0, Math.PI * 2); g.fill();
   var crown = new root.Path2D("M168 128 L178 104 L200 120 L222 104 L232 128 Z");
-  g.fillStyle = P.teal; g.fill(crown); g.lineWidth = 5; g.strokeStyle = P.shieldLine; g.stroke(crown);
+  g.fillStyle = P.accent; g.fill(crown); g.lineWidth = 5; g.strokeStyle = P.shieldLine; g.stroke(crown);
   g.restore();
 }
 
-/* guilloche rosette (hypotrochoid) used as a security-paper background */
-function rosette(g, cx, cy, R, r, d, turns, steps) {
-  var k = (R - r) / r;
-  g.beginPath();
-  for (var i = 0; i <= steps; i++) {
-    var t = i / steps * Math.PI * 2 * turns;
-    var x = cx + (R - r) * Math.cos(t) + d * Math.cos(k * t), y = cy + (R - r) * Math.sin(t) - d * Math.sin(k * t);
-    if (i) g.lineTo(x, y); else g.moveTo(x, y);
-  }
-  g.stroke();
-}
-
-/* corner ornament, drawn for the top-left corner then mirrored by the caller */
-function corner(g, P) {
+/* the Cyber Range radar (same artwork as the Cyber Range hero) used as the certificate badge */
+function radar(g, P, cx, cy, R) {
+  var k = P.hud, a = P.accent;
+  function rgba(al) { var c = a === "#3CC4C4" ? "60,196,196" : "15,139,141"; return "rgba(" + c + "," + Math.min(1, al * k) + ")"; }
+  var gl = g.createRadialGradient(cx, cy, R * .1, cx, cy, R * 1.08); gl.addColorStop(0, rgba(a === "#3CC4C4" ? .30 : .12)); gl.addColorStop(1, rgba(0));
+  g.fillStyle = gl; g.beginPath(); g.arc(cx, cy, R * 1.08, 0, Math.PI * 2); g.fill();
   g.lineCap = "round";
-  g.strokeStyle = goldGrad(g, P, 0, 0, 340, 340); g.lineWidth = 12;
-  g.beginPath(); g.moveTo(0, 300); g.lineTo(0, 0); g.lineTo(300, 0); g.stroke();
-  g.lineWidth = 3;
-  [60, 100, 140].forEach(function (r, i) { g.globalAlpha = .75 - i * .2; g.beginPath(); g.arc(0, 0, r + 40, 0, Math.PI / 2); g.stroke(); });
-  g.globalAlpha = 1;
-  g.fillStyle = goldGrad(g, P, 0, 0, 340, 340);
-  g.beginPath(); g.arc(0, 300, 15, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(300, 0, 15, 0, Math.PI * 2); g.fill();
-  diamond(g, 0, 0, 30); g.fill();
-  g.strokeStyle = P.teal; g.lineWidth = 3; g.globalAlpha = .8;
-  g.beginPath(); g.moveTo(34, 330); g.lineTo(34, 120); g.lineTo(120, 34); g.lineTo(330, 34); g.stroke(); g.globalAlpha = 1;
-  g.fillStyle = P.teal; g.beginPath(); g.arc(34, 330, 8, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(330, 34, 8, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = rgba(.55); g.lineWidth = 4; g.setLineDash([4, 22]); g.beginPath(); g.arc(cx, cy, R * .96, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = rgba(.42); g.lineWidth = R * .036; g.setLineDash([3, R * .0585]); g.beginPath(); g.arc(cx, cy, R * .80, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+  [[.60, .38], [.40, .32], [.20, .32]].forEach(function (r) { g.strokeStyle = rgba(r[1]); g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, R * r[0], 0, Math.PI * 2); g.stroke(); });
+  g.strokeStyle = rgba(.26); g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy - R * .98); g.lineTo(cx, cy + R * .98); g.moveTo(cx - R * .98, cy); g.lineTo(cx + R * .98, cy); g.stroke();
+  /* sweep */
+  g.save(); g.translate(cx, cy); g.rotate(-Math.PI * .27);
+  var sw = g.createLinearGradient(0, 0, R * .93, 0); sw.addColorStop(0, rgba(0)); sw.addColorStop(1, rgba(.55));
+  g.fillStyle = sw; g.beginPath(); g.moveTo(0, 0); g.lineTo(R * .93, 0); g.arc(0, 0, R * .93, 0, -Math.PI * .30, true); g.closePath(); g.fill();
+  g.strokeStyle = rgba(.8); g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.lineTo(R * .93, 0); g.stroke(); g.restore();
+  /* blips */
+  [[.52, -.62, P.hot], [.66, 2.55, P.warn], [.34, 1.1, P.hot]].forEach(function (b) {
+    var x = cx + Math.cos(b[1]) * R * b[0], y = cy + Math.sin(b[1]) * R * b[0];
+    g.fillStyle = b[2]; g.globalAlpha = .22; g.beginPath(); g.arc(x, y, R * .05, 0, Math.PI * 2); g.fill();
+    g.globalAlpha = 1; g.beginPath(); g.arc(x, y, R * .022, 0, Math.PI * 2); g.fill();
+  });
+  /* core */
+  g.fillStyle = P.surface; g.beginPath(); g.arc(cx, cy, R * .36, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = a; g.lineWidth = 5; g.beginPath(); g.arc(cx, cy, R * .36, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = rgba(.5); g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R * .405, 0, Math.PI * 2); g.stroke();
+  logo(g, P, cx, cy - R * .26, R * .52);
 }
 
-/* divider: fading gold line with a centre diamond */
-function divider(g, P, y, half) {
-  var l = g.createLinearGradient(CX - half, 0, CX + half, 0);
-  l.addColorStop(0, "rgba(0,0,0,0)"); l.addColorStop(.5, P.gold[1]); l.addColorStop(1, "rgba(0,0,0,0)");
-  g.strokeStyle = l; g.lineWidth = 3; g.beginPath(); g.moveTo(CX - half, y); g.lineTo(CX + half, y); g.stroke();
-  g.fillStyle = goldGrad(g, P, CX - 30, y - 30, CX + 30, y + 30); diamond(g, CX, y, 16); g.fill();
-  [-1, 1].forEach(function (s) { diamond(g, CX + s * 52, y, 7); g.fill(); });
-}
-
-/* scalloped gold seal with ring text and the emblem */
-function seal(g, P, cx, cy, R, lang) {
-  var n = 56, gr = goldGrad(g, P, cx - R, cy - R, cx + R, cy + R);
-  g.save();
-  g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 30; g.shadowOffsetY = 10;
-  g.fillStyle = gr; g.beginPath();
-  for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2; g.moveTo(cx + Math.cos(a) * R + 11, cy + Math.sin(a) * R); g.arc(cx + Math.cos(a) * R, cy + Math.sin(a) * R, 11, 0, Math.PI * 2); }
-  g.fill(); g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
-  g.restore();
-  g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.28)";
-  [R - 10, R - 22].forEach(function (r) { g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke(); });
-  g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R - 16, 0, Math.PI * 2); g.stroke();
-  /* inner face */
-  var face = g.createRadialGradient(cx - R * .25, cy - R * .3, 10, cx, cy, R * .62);
-  face.addColorStop(0, P === PAL.dark ? "#1B3D49" : "#FFFDF4"); face.addColorStop(1, P === PAL.dark ? "#071820" : "#EFE3C2");
-  g.fillStyle = face; g.beginPath(); g.arc(cx, cy, R * .6, 0, Math.PI * 2); g.fill();
-  g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.3)"; g.beginPath(); g.arc(cx, cy, R * .6, 0, Math.PI * 2); g.stroke();
-  logo(g, P, cx, cy - R * .36, R * .66);
-  /* ring text */
-  var txt = "VYROXX IT SERVICES  ★  CYBER RANGE  ★  ", chars = Array.from(txt), rad = R * .8;
-  g.save(); g.translate(cx, cy); g.font = "700 " + Math.round(R * .15) + "px " + F.title; g.fillStyle = P === PAL.dark ? "#1A1306" : "#3F2D07";
-  g.textAlign = "center"; g.textBaseline = "middle";
-  var step = Math.PI * 2 / chars.length;
-  chars.forEach(function (c, i) { g.save(); g.rotate(-Math.PI / 2 + step * i + step / 2); g.translate(0, -rad); g.fillText(c, 0, 0); g.restore(); });
-  g.restore();
-}
-
-/* QR code from the VXQR matrix helper (vx-qr.js) */
-function drawQR(g, P, text, x, y, size) {
-  g.fillStyle = P.qrBg; rr(g, x, y, size, size, 22); g.fill();
+/* QR box position is fixed, so the PDF link can be placed without repainting */
+function qrBox(rtl) { var s = 214; return { x: rtl ? M : W - M - s, y: 1736, s: s }; }
+function drawQR(g, P, text, b) {
+  g.fillStyle = P.qrBg; rr(g, b.x, b.y, b.s, b.s, 20); g.fill();
+  if (P.qrBg === "#FFFFFF") { g.strokeStyle = P.line; g.lineWidth = 2; rr(g, b.x, b.y, b.s, b.s, 20); g.stroke(); }
   var m = root.VXQR && root.VXQR.matrix ? root.VXQR.matrix(text) : null;
   if (!m) return false;
-  var n = m.length, cell = size / (n + 4);
+  var n = m.length, cell = b.s / (n + 6);
   g.fillStyle = P.qrFg;
-  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (m[r][c]) g.fillRect(x + (c + 2) * cell, y + (r + 2) * cell, cell + .6, cell + .6);
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (m[r][c]) g.fillRect(b.x + (c + 3) * cell, b.y + (r + 3) * cell, cell + .6, cell + .6);
   return true;
 }
 
@@ -271,7 +223,7 @@ function drawQR(g, P, text, x, y, size) {
 function draw(canvas, data, opt) {
   opt = opt || {};
   var lang = TXT[data.lang] ? data.lang : "en", T = TXT[lang], rtl = lang === "ar";
-  var P = PAL[opt.style === "light" ? "light" : "dark"], preview = !!opt.preview;
+  var P = PAL[opt.style === "light" ? "light" : "dark"], light = opt.style === "light", preview = !!opt.preview;
   canvas.width = W; canvas.height = H;
   var g = canvas.getContext("2d");
   var ids = (data.labs || []).filter(function (i) { return LABS[i]; });
@@ -279,150 +231,113 @@ function draw(canvas, data, opt) {
   var rank = data.rank != null ? +data.rank : rankOf(points);
   var name = String(data.name || "").trim() || (preview ? { en: "Your Name", ar: "اسمك الكامل", fr: "Votre nom", es: "Tu nombre" }[lang] : "");
   var certId = data.certId || "VXC-" + new Date().getFullYear() + "-XXXXXXXX";
-  var layout = { w: W, h: H, qr: null };
-  g.textBaseline = "alphabetic"; g.textAlign = "center"; g.direction = rtl ? "rtl" : "ltr";
+  var layout = { w: W, h: H, qr: qrBox(rtl) };
+  var X = function (x) { return rtl ? W - x : x; }, AL = rtl ? "right" : "left", dir = rtl ? "rtl" : "ltr";
+  var T1 = function (t, x, y) { g.textAlign = AL; g.direction = dir; g.fillText(t, X(x), y); };            /* start-aligned text */
+  var CAP = function (t, x, y, sp) { g.textAlign = AL; g.direction = dir; if (rtl) g.fillText(t, X(x), y); else spaced(g, t, x, y, sp, "left"); }; /* small caps label */
+  g.textBaseline = "alphabetic";
 
-  /* 1. paper */
-  var bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, P.bg0); bg.addColorStop(.5, P.bg1); bg.addColorStop(1, P.bg2);
+  /* 1. surface */
+  var bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, P.bg0); bg.addColorStop(.55, P.bg1); bg.addColorStop(1, P.bg2);
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  var gl = g.createRadialGradient(CX, 0, 50, CX, 0, 1500); gl.addColorStop(0, P.glowT); gl.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, H);
-  gl = g.createRadialGradient(CX, H, 50, CX, H, 1300); gl.addColorStop(0, P.glowB); gl.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, H);
-  g.lineWidth = 2;
-  for (var i = 1; i <= 16; i++) { g.strokeStyle = P.ring + (opt.style === "light" ? ".07)" : ".05)"); g.beginPath(); g.arc(CX, 1060, i * 105, 0, Math.PI * 2); g.stroke(); }
-  g.strokeStyle = P.ring + (opt.style === "light" ? ".05)" : ".035)");
-  for (i = 0; i < 36; i++) { var a = i / 36 * Math.PI * 2; g.beginPath(); g.moveTo(CX, 1060); g.lineTo(CX + Math.cos(a) * 1800, 1060 + Math.sin(a) * 1800); g.stroke(); }
-  g.lineWidth = 1.6;
-  g.strokeStyle = P.rosette + (opt.style === "light" ? ".16)" : ".10)"); rosette(g, CX, 1060, 700, 105, 190, 7, 4200);
-  g.strokeStyle = P.rosette + (opt.style === "light" ? ".10)" : ".07)"); rosette(g, CX, 1060, 560, 80, 150, 2, 3200);
-  g.save(); g.globalAlpha = opt.style === "light" ? .06 : .05; logo(g, P, CX, 760, 700); g.restore();
+  var gl = g.createRadialGradient(rtl ? W : 0, 0, 40, rtl ? W : 0, 0, 1700); gl.addColorStop(0, P.glowA); gl.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+  gl = g.createRadialGradient(rtl ? 0 : W, 640, 40, rtl ? 0 : W, 640, 1200); gl.addColorStop(0, P.glowH); gl.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+  var tg = g.createLinearGradient(rtl ? W : 0, 0, rtl ? 0 : W, 0); tg.addColorStop(0, P.accent); tg.addColorStop(1, P.hot);
+  g.fillStyle = tg; g.fillRect(0, 0, W, 16);
+  g.strokeStyle = P.frame; g.lineWidth = 2.5; rr(g, 58, 58, W - 116, H - 116, 44); g.stroke();
 
-  /* 2. frame */
-  g.lineJoin = "miter";
-  g.strokeStyle = goldGrad(g, P, 0, 0, W, H); g.lineWidth = 14; g.strokeRect(58, 58, W - 116, H - 116);
-  g.strokeStyle = P.teal; g.globalAlpha = .75; g.lineWidth = 3; g.strokeRect(98, 98, W - 196, H - 196);
-  g.strokeStyle = goldGrad(g, P, 0, 0, W, H); g.globalAlpha = .55; g.lineWidth = 1.6; g.strokeRect(116, 116, W - 232, H - 232); g.globalAlpha = 1;
-  [[98, 98, 1, 1], [W - 98, 98, -1, 1], [98, H - 98, 1, -1], [W - 98, H - 98, -1, -1]].forEach(function (c) {
-    g.save(); g.translate(c[0], c[1]); g.scale(c[2], c[3]); corner(g, P); g.restore();
-  });
-  g.fillStyle = goldGrad(g, P, 0, 0, W, H);
-  [[98, H / 2], [W - 98, H / 2]].forEach(function (p) { diamond(g, p[0], p[1], 20); g.fill(); });
+  /* 2. badge (right side; mirrored for Arabic) */
+  var BX = X(2390), BY = 960, BR = 480;
+  radar(g, P, BX, BY, BR);
+  for (var s = 0; s < 4; s++) {
+    var sx = BX - 105 + s * 70; star(g, sx, BY + BR + 92, 25, 10.5);
+    if (s <= rank) { g.fillStyle = P.warn; g.fill(); } else { g.strokeStyle = P.muted; g.globalAlpha = .6; g.lineWidth = 3; g.stroke(); g.globalAlpha = 1; }
+  }
+  g.fillStyle = P.warn; g.font = "700 34px " + F.sans; g.textAlign = "center"; g.direction = dir;
+  if (rtl) g.fillText(T.ranks[rank], BX, BY + BR + 168); else spaced(g, T.ranks[rank].toUpperCase(), BX, BY + BR + 168, 10, "center");
 
   /* 3. header */
-  var light = opt.style === "light";
-  g.save(); var lg = g.createRadialGradient(CX, 228, 20, CX, 228, 250); lg.addColorStop(0, light ? "rgba(15,139,141,.13)" : "rgba(60,196,196,.42)"); lg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = lg; g.fillRect(CX - 300, 0, 600, 520); g.restore();
-  logo(g, P, CX, 125, 205);
-  g.fillStyle = P.teal; g.font = "700 52px " + F.title; spaced(g, T.brand, CX, 392, 15);
-  g.fillStyle = P.muted; g.font = rtl ? "500 34px " + F.sans : "500 27px " + F.title;
-  if (rtl) g.fillText(T.sub, CX, 446); else spaced(g, T.sub, CX, 444, 9);
-  divider(g, P, 498, 560);
+  logo(g, P, X(M + 46), 118, 128);
+  g.font = "700 54px " + F.sans; g.fillStyle = P.ink; g.direction = "ltr"; g.textAlign = rtl ? "right" : "left";
+  var wm = "VYROXX ", wmW = g.measureText(wm).width, itW = g.measureText("IT").width, wx = rtl ? X(M + 120) : M + 120;
+  if (rtl) { g.fillStyle = P.accent; g.fillText("IT", wx, 168); g.fillStyle = P.ink; g.fillText(wm, wx - itW, 168); }
+  else { g.fillText(wm, wx, 168); g.fillStyle = P.accent; g.fillText("IT", wx + wmW, 168); }
+  g.fillStyle = P.muted; g.font = "400 28px " + F.sans; g.direction = dir; T1(T.sub, M + 120, 218);
+  g.strokeStyle = P.line; g.lineWidth = 2; g.beginPath(); g.moveTo(M, 292); g.lineTo(W - M, 292); g.stroke();
 
-  /* 4. title */
-  g.fillStyle = goldGrad(g, P, CX - 700, 500, CX + 700, 720);
-  if (rtl) { g.font = "700 170px " + F.arSerif; g.fillText(T.t1, CX, 655); }
-  else { g.font = "700 150px " + F.title; spaced(g, T.t1, CX, 640, 26); }
-  g.fillStyle = P.teal;
-  if (rtl) { g.font = "700 72px " + F.arSerif; g.fillText(T.t2, CX, 762); }
-  else { g.font = "500 58px " + F.title; spaced(g, T.t2, CX, 730, 22); }
+  /* 4. title + recipient */
+  g.fillStyle = P.accent; g.fillRect(rtl ? W - M - 84 : M, 438, 84, 8);
+  g.font = "700 40px " + F.sans; CAP(T.t1 + " " + T.t2, M + 112, 462, 9);
+  g.fillStyle = P.muted; g.font = "400 44px " + F.sans; T1(T.certify, M, 572);
+  var nf = "700 %px " + F.sans, fs = 156, maxN = 1640;
+  g.font = nf.replace("%", fs); while (g.measureText(name).width > maxN && fs > 64) { fs -= 4; g.font = nf.replace("%", fs); }
+  g.fillStyle = P.ink; g.direction = isAr(name) ? "rtl" : (rtl ? "ltr" : "ltr"); g.textAlign = AL; g.fillText(name, X(M), 770); g.direction = dir;
+  var ul = g.createLinearGradient(X(M), 0, X(M + 1500), 0); ul.addColorStop(0, P.accent); ul.addColorStop(1, "rgba(0,0,0,0)");
+  g.strokeStyle = ul; g.lineWidth = 6; g.beginPath(); g.moveTo(X(M), 822); g.lineTo(X(M + 1500), 822); g.stroke();
 
-  /* 5. recipient */
-  g.fillStyle = P.muted; g.font = rtl ? "400 50px " + F.arSerif : "italic 500 54px " + F.serif; g.fillText(T.certify, CX, rtl ? 872 : 838);
-  var nameFont = isAr(name) ? "700 %px " + F.arSerif : "italic 700 %px " + F.serif, fs = isAr(name) ? 175 : 195;
-  g.font = nameFont.replace("%", fs); while (g.measureText(name).width > 2250 && fs > 70) { fs -= 6; g.font = nameFont.replace("%", fs); }
-  var no = isAr(name) ? 26 : 0, ng = g.createLinearGradient(0, 980 - fs + no, 0, 1020 + no); ng.addColorStop(0, P.name[0]); ng.addColorStop(1, P.name[1]);
-  g.save(); if (!light) { g.shadowColor = "rgba(216,177,94,.35)"; g.shadowBlur = 40; }
-  g.fillStyle = ng; g.direction = isAr(name) ? "rtl" : "ltr"; g.fillText(name, CX, 1010 + no); g.restore(); g.direction = rtl ? "rtl" : "ltr";
-  divider(g, P, 1062 + (isAr(name) ? 14 : 0), 900);
-
-  /* 6. body (two balanced lines) */
-  g.fillStyle = P.ink; g.font = rtl ? "400 45px " + F.sans : "500 50px " + F.serif;
+  /* 5. body */
+  g.fillStyle = P.ink; g.globalAlpha = .92; g.font = "400 45px " + F.sans;
   var body = T.body.replace("{n}", ids.length).replace("{t}", LAB_ORDER.length);
-  balance(g, body, 2150).forEach(function (l, i) { g.fillText(l, CX, 1146 + i * 68); });
+  balance(g, body, 1640).forEach(function (l, i) { T1(l, M, 918 + i * 70); });
+  g.globalAlpha = 1;
 
-  /* 7. skills */
-  g.fillStyle = P.muted; g.font = rtl ? "500 28px " + F.sans : "500 23px " + F.title;
-  if (rtl) g.fillText(T.skills, CX, 1284); else spaced(g, T.skills, CX, 1284, 8);
-  var pills = ids.slice().sort(function (a, b) { return LAB_ORDER.indexOf(a) - LAB_ORDER.indexOf(b); }).map(function (id) { return { id: id, t: LABS[id].n[lang], c: P.cat[LABS[id].cat] }; });
-  g.font = "600 31px " + F.sans;
-  var PH = 60, GAP = 18, rows = [], row = [], rw = 0;
+  /* 6. skills (same tags as the Cyber Range lab cards) */
+  var CAT = { web: P.accent, crypto: P.warn, forensics: P.hot, linux: P.ok };
+  var pills = ids.slice().sort(function (a, b) { return LAB_ORDER.indexOf(a) - LAB_ORDER.indexOf(b); }).map(function (id) { return { t: LABS[id].n[lang], c: CAT[LABS[id].cat] }; });
+  g.font = "500 28px " + F.sans;
+  var PH = 56, GAP = 14, rows = [], row = [], rw = 0;
   pills.forEach(function (p) {
-    p.w = g.measureText(p.t).width + 68;
-    if (rw + p.w + (row.length ? GAP : 0) > 2400 && row.length) { rows.push(row); row = []; rw = 0; }
+    p.w = g.measureText(p.t).width + 58;
+    if (rw + p.w + (row.length ? GAP : 0) > 1700 && row.length) { rows.push(row); row = []; rw = 0; }
     row.push(p); rw += p.w + (row.length > 1 ? GAP : 0);
   });
   if (row.length) rows.push(row);
-  var py = 1308 + (rows.length === 1 ? 30 : 0);
   rows.forEach(function (r, ri) {
-    var tw = r.reduce(function (s, p) { return s + p.w; }, 0) + GAP * (r.length - 1), x = CX - tw / 2, yy = py + ri * (PH + 16);
-    (rtl ? r.slice().reverse() : r).forEach(function (p) {
-      g.fillStyle = p.c; g.globalAlpha = P.pillBg; rr(g, x, yy, p.w, PH, PH / 2); g.fill(); g.globalAlpha = 1;
-      g.strokeStyle = p.c; g.globalAlpha = .75; g.lineWidth = 2.5; rr(g, x, yy, p.w, PH, PH / 2); g.stroke(); g.globalAlpha = 1;
-      g.fillStyle = p.c; g.beginPath(); g.arc(x + 29, yy + PH / 2, 6.5, 0, Math.PI * 2); g.fill();
-      g.fillStyle = P.ink; g.textAlign = "left"; g.direction = isAr(p.t) ? "rtl" : "ltr"; g.fillText(p.t, x + 48, yy + PH / 2 + 10.5); g.textAlign = "center"; g.direction = rtl ? "rtl" : "ltr";
+    var x = M, yy = 1086 + ri * (PH + 14);
+    r.forEach(function (p) {
+      var rx = rtl ? W - x - p.w : x;
+      g.fillStyle = p.c; g.globalAlpha = light ? .09 : .12; rr(g, rx, yy, p.w, PH, PH / 2); g.fill(); g.globalAlpha = .85;
+      g.strokeStyle = p.c; g.lineWidth = 2.5; rr(g, rx, yy, p.w, PH, PH / 2); g.stroke(); g.globalAlpha = 1;
+      g.fillStyle = p.c; g.beginPath(); g.arc(rtl ? rx + p.w - 26 : rx + 26, yy + PH / 2, 6, 0, Math.PI * 2); g.fill();
+      g.fillStyle = P.ink; g.textAlign = "center"; g.direction = isAr(p.t) ? "rtl" : "ltr"; g.fillText(p.t, rx + p.w / 2 + (rtl ? -12 : 12), yy + PH / 2 + 9.5); g.direction = dir;
       x += p.w + GAP;
     });
   });
 
-  /* 8. stats panel */
-  var sy = 1450, sh = 188, sw = 2250, sx = CX - sw / 2;
-  g.fillStyle = P.panel; rr(g, sx, sy, sw, sh, 28); g.fill();
-  g.strokeStyle = P.panelLine; g.lineWidth = 2.5; rr(g, sx, sy, sw, sh, 28); g.stroke();
-  var cells = [
-    { k: T.rank, v: T.ranks[rank], stars: true },
-    { k: T.points, v: points + " / " + MAXPTS },
-    { k: T.labs, v: ids.length + " / " + LAB_ORDER.length }
-  ];
-  if (rtl) cells.reverse();
-  var cw = sw / 3;
+  /* 7. metrics */
+  var my = 1366;
+  g.strokeStyle = P.line; g.lineWidth = 2; g.beginPath(); g.moveTo(X(M), my); g.lineTo(X(M + 1640), my); g.stroke();
+  var cells = [[T.rank, T.ranks[rank], P.accent], [T.points, points + " / " + MAXPTS, P.ink], [T.labs, ids.length + " / " + LAB_ORDER.length, P.ink]];
   cells.forEach(function (c, i) {
-    var cx = sx + cw * i + cw / 2;
-    if (i) { g.strokeStyle = P.panelLine; g.globalAlpha = .6; g.lineWidth = 2; g.beginPath(); g.moveTo(sx + cw * i, sy + 30); g.lineTo(sx + cw * i, sy + sh - 30); g.stroke(); g.globalAlpha = 1; }
-    g.fillStyle = P.muted; g.font = rtl ? "500 28px " + F.sans : "500 23px " + F.title;
-    if (rtl) g.fillText(c.k, cx, sy + 52); else spaced(g, c.k, cx, sy + 50, 7);
-    g.fillStyle = goldGrad(g, P, cx - 200, sy + 60, cx + 200, sy + 150);
-    g.font = isAr(c.v) ? (c.stars ? "700 60px " : "700 70px ") + F.arSerif : "700 64px " + F.title; g.direction = isAr(c.v) ? "rtl" : "ltr";
-    g.fillText(c.v, cx, sy + (c.stars ? (isAr(c.v) ? 124 : 116) : 134)); g.direction = rtl ? "rtl" : "ltr";
-    if (c.stars) {
-      for (var s = 0; s < 4; s++) {
-        var sxp = cx - 60 + s * 40, on = s <= rank;
-        star(g, sxp, sy + 158, 13, 5.5);
-        if (on) { g.fillStyle = goldGrad(g, P, sxp - 13, sy + 145, sxp + 13, sy + 171); g.fill(); } else { g.strokeStyle = P.muted; g.lineWidth = 1.8; g.stroke(); }
-      }
-    }
+    var x = M + i * 560;
+    if (i) { g.strokeStyle = P.line; g.beginPath(); g.moveTo(X(x - 44), my + 40); g.lineTo(X(x - 44), my + 206); g.stroke(); }
+    g.fillStyle = P.muted; g.font = "500 25px " + F.sans; CAP(c[0], x, my + 78, 6);
+    g.fillStyle = c[2]; g.font = "700 76px " + F.sans; g.direction = isAr(c[1]) ? "rtl" : "ltr"; g.textAlign = AL; g.fillText(c[1], X(x), my + 175); g.direction = dir;
   });
 
-  /* 9. footer: info | seal | QR  (mirrored for Arabic) */
-  var qs = 215, qy = 1698, infoX = rtl ? W - 540 : 540, qrX = rtl ? 540 : W - 540;
-  g.textAlign = "center";
-  g.fillStyle = P.muted; g.font = rtl ? "500 26px " + F.sans : "500 21px " + F.title;
-  if (rtl) g.fillText(T.date, infoX, 1730); else spaced(g, T.date, infoX, 1730, 6);
-  g.fillStyle = P.ink; g.font = rtl ? "700 44px " + F.sans : "700 40px " + F.title; g.fillText(fmtDate(data.issuedAt, lang), infoX, 1786);
-  g.fillStyle = P.muted; g.font = rtl ? "500 26px " + F.sans : "500 21px " + F.title;
-  if (rtl) g.fillText(T.id, infoX, 1856); else spaced(g, T.id, infoX, 1856, 6);
-  g.fillStyle = goldGrad(g, P, infoX - 250, 1870, infoX + 250, 1910); g.direction = "ltr";
-  g.font = "700 37px " + F.title; spaced(g, certId, infoX, 1906, 2); g.direction = rtl ? "rtl" : "ltr";
-  seal(g, P, CX, 1810, 135, lang);
-  var qx = qrX - qs / 2;
-  var okQR = preview ? false : drawQR(g, P, verifyUrl(certId), qx, qy, qs);
+  /* 8. footer */
+  var fy = 1700;
+  g.strokeStyle = P.line; g.lineWidth = 2; g.beginPath(); g.moveTo(M, fy); g.lineTo(W - M, fy); g.stroke();
+  g.fillStyle = P.muted; g.font = "500 24px " + F.sans; CAP(T.date, M, fy + 66, 6); CAP(T.id, M + 700, fy + 66, 6); CAP(T.by, M + 1380, fy + 66, 6);
+  g.fillStyle = P.ink; g.font = "700 42px " + F.sans; T1(fmtDate(data.issuedAt, lang), M, fy + 128);
+  g.direction = "ltr"; g.textAlign = AL; g.fillStyle = P.accent; g.font = "700 40px " + F.sans; g.fillText(certId, X(M + 700), fy + 128); g.direction = dir;
+  g.fillStyle = P.ink; g.font = "700 42px " + F.sans; g.direction = "ltr"; g.textAlign = AL; g.fillText("VYROXX IT", X(M + 1380), fy + 128); g.direction = dir;
+  g.fillStyle = P.muted; g.font = "400 28px " + F.sans; T1(T.team, M + 1380, fy + 170);
+  var qb = layout.qr, okQR = preview ? false : drawQR(g, P, verifyUrl(certId), qb);
   if (!okQR) {
-    g.fillStyle = P.qrBg; g.globalAlpha = preview ? .12 : 1; rr(g, qx, qy, qs, qs, 22); g.fill(); g.globalAlpha = 1;
-    g.setLineDash([14, 12]); g.strokeStyle = P.muted; g.lineWidth = 3; rr(g, qx + 10, qy + 10, qs - 20, qs - 20, 16); g.stroke(); g.setLineDash([]);
-    g.fillStyle = P.muted; g.font = "700 40px " + F.title; g.fillText("QR", qrX, qy + qs / 2 + 14);
+    g.fillStyle = P.qrBg; g.globalAlpha = preview ? .14 : 1; rr(g, qb.x, qb.y, qb.s, qb.s, 20); g.fill(); g.globalAlpha = 1;
+    g.setLineDash([14, 12]); g.strokeStyle = P.muted; g.lineWidth = 3; rr(g, qb.x + 12, qb.y + 12, qb.s - 24, qb.s - 24, 14); g.stroke(); g.setLineDash([]);
+    g.fillStyle = P.muted; g.font = "700 38px " + F.sans; g.textAlign = "center"; g.direction = "ltr"; g.fillText("QR", qb.x + qb.s / 2, qb.y + qb.s / 2 + 13); g.direction = dir;
   }
-  layout.qr = { x: qx, y: qy, s: qs };
-  g.fillStyle = P.muted; g.font = rtl ? "500 24px " + F.sans : "500 19px " + F.title;
-  if (rtl) g.fillText(T.scan, qrX, qy + qs + 38); else spaced(g, T.scan, qrX, qy + qs + 36, 5);
+  g.fillStyle = P.muted; g.font = "500 22px " + F.sans; g.textAlign = "center"; g.direction = dir;
+  if (rtl) { g.textAlign = "left"; g.fillText(T.scan, qb.x, qb.y + qb.s + 40); } else spaced(g, T.scan, qb.x + qb.s, qb.y + qb.s + 40, 3, "right");
+  g.fillStyle = P.muted; g.globalAlpha = .85; g.font = "400 25px " + F.sans; T1(T.foot, M, H - 104); g.globalAlpha = 1;
 
-  /* 10. footer line */
-  g.fillStyle = P.muted; g.globalAlpha = .9; g.font = rtl ? "400 26px " + F.sans : "500 26px " + F.serif;
-  g.fillText(T.foot, CX, 1984); g.globalAlpha = 1;
-
-  /* 11. preview watermark */
+  /* 9. preview watermark */
   if (preview) {
-    g.save(); g.translate(CX, 1000); g.rotate(-Math.PI / 11); g.textAlign = "center"; g.fillStyle = P.wm + ".09)";
-    var wf = rtl ? "700 %px " + F.arSerif : "700 %px " + F.title, wsz = rtl ? 400 : 330;
-    g.font = wf.replace("%", wsz); while (g.measureText(T.prev).width > 2000 && wsz > 80) { wsz -= 10; g.font = wf.replace("%", wsz); }
-    g.fillText(T.prev, 0, wsz * .35);
-    g.restore();
+    g.save(); g.translate(W / 2, 1040); g.rotate(-Math.PI / 11); g.textAlign = "center"; g.direction = dir; g.fillStyle = P.wm + ".08)";
+    var wsz = 380; g.font = "700 " + wsz + "px " + F.sans; while (g.measureText(T.prev).width > 2100 && wsz > 80) { wsz -= 10; g.font = "700 " + wsz + "px " + F.sans; }
+    g.fillText(T.prev, 0, wsz * .35); g.restore();
   }
   return layout;
 }
@@ -473,9 +388,7 @@ function pdfFromJpeg(jpg, w, h, meta, layout) {
   return out;
 }
 function pdf(canvas, data, opt) {
-  var layout = { qr: { x: 0, y: 0, s: 0 } };
-  /* the layout is deterministic: recompute the QR box without repainting */
-  var rtl = data.lang === "ar", qs = 215, qrX = rtl ? 540 : W - 540; layout.qr = { x: qrX - qs / 2, y: 1698, s: qs };
+  var layout = { qr: qrBox(data.lang === "ar") };
   var T = TXT[data.lang] || TXT.en;
   return toBlob(canvas, "image/jpeg", 0.93).then(b2u8).then(function (jpg) {
     var bytes = pdfFromJpeg(jpg, canvas.width, canvas.height, {
