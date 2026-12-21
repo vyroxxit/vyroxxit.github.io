@@ -114,10 +114,10 @@ function card(r) {
   var t = L(), st = r.status || "pending", F = function (k, v) { return '<div class="cx-f"><span>' + esc(k) + "</span><span>" + v + "</span></div>"; }, ltr = function (x) { return x ? '<span dir="ltr">' + esc(x) + "</span>" : "—"; };
   var labs = (r.labs || []).map(function (id) { return "<i>" + esc((C.LABS[id] && C.LABS[id].n[ctx().lang]) || id) + "</i>"; }).join("");
   var rank = t.rank[r.rank || 0];
-  var h = '<details class="cx-item" data-id="' + esc(r.id) + '"><summary><b dir="auto">' + esc(r.name) + '</b><span class="cx-st ' + st + '">' + esc(t[st]) + '</span><span class="muted" dir="ltr">' + esc(r.points) + " " + esc(t.pts) + " · " + (r.labs || []).length + "/8</span><span class=\"sp\"></span><span class=\"muted\">" + esc(dt(r.createdAt)) + "</span></summary><div class=\"cx-body\">";
+  var h = '<details class="cx-item" data-id="' + esc(r.id) + '"><summary><b dir="auto">' + esc(r.name) + '</b><span class="cx-st ' + st + '">' + esc(t[st]) + '</span><span class="muted" dir="ltr">' + esc(r.points) + " " + esc(t.pts) + " · " + (r.labs || []).length + "/" + C.LAB_ORDER.length + "</span><span class=\"sp\"></span><span class=\"muted\">" + esc(dt(r.createdAt)) + "</span></summary><div class=\"cx-body\">";
   h += F(t.l_code, ltr(masked(r.id))) + F(t.l_date, esc(dt(r.createdAt)));
   h += F(t.l_via, esc(viaLabel(r.via))) + F(t.l_phone, ltr(r.phone)) + F(t.l_email, ltr(r.email)) + (r.handle ? F(t.l_handle, ltr(r.handle)) : "") + F(t.l_country, ltr(r.country)) + F(t.l_lang, esc(String(r.lang || "").toUpperCase()));
-  h += F(t.l_prog, esc(rank) + " · " + esc(r.points) + "/600") + '<div class="cx-f"><span></span><span class="cx-tags">' + labs + "</span></div>";
+  h += F(t.l_prog, esc(rank) + " · " + esc(r.points) + "/" + C.MAXPTS) + '<div class="cx-f"><span></span><span class="cx-tags">' + labs + "</span></div>";
   h += F(t.l_show, esc(r.showName === false ? t.no : t.yes));
   if (r.note) h += F(t.l_note, '<span style="white-space:pre-wrap" dir="auto">' + esc(r.note) + "</span>");
   if (r.certId) h += F(t.l_id, ltr(r.certId)) + F(t.l_issued, esc(dt(r.issuedAt)));

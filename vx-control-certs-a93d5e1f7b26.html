@@ -191,7 +191,7 @@ body{background:var(--bg);min-height:100vh}
 
 <script src="arsenal-ui.js"></script>
 <script src="vx-qr.js?v=1"></script>
-<script src="vx-cert.js?v=2"></script>
+<script src="vx-cert.js?v=3"></script>
 <script src="vx-cert-gen.js?v=1"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -315,7 +315,7 @@ const PRE={
  cyber:{ico:"🛡️",tk:"Cyber Range",badge:"radar",
   t:["شهادة إتمام تدريب","Certificate of Completion","Certificat de réussite","Certificado de finalización"],
   c:["تشهد هذه الوثيقة بأن","This is to certify that","Il est certifié que","Se certifica que"],
-  b:["قد أتمّ بنجاح برنامج VYROXX Cyber Range للتدريب العملي في الأمن السيبراني (الهجوم والدفاع)، بحلّ {n} من أصل 8 مختبرات محاكاة.","has successfully completed the VYROXX Cyber Range hands-on offensive & defensive cybersecurity training program, solving {n} of 8 simulated labs.","a terminé avec succès le programme pratique de cybersécurité offensive et défensive VYROXX Cyber Range, en résolvant {n} labs de simulation sur 8.","ha completado con éxito el programa práctico de ciberseguridad ofensiva y defensiva VYROXX Cyber Range, resolviendo {n} de 8 laboratorios simulados."]},
+  b:["قد أتمّ بنجاح برنامج VYROXX Cyber Range للتدريب العملي في الأمن السيبراني (الهجوم والدفاع)، بحلّ {n} من أصل {t} مختبرات محاكاة.","has successfully completed the VYROXX Cyber Range hands-on offensive & defensive cybersecurity training program, solving {n} of {t} simulated labs.","a terminé avec succès le programme pratique de cybersécurité offensive et défensive VYROXX Cyber Range, en résolvant {n} labs de simulation sur {t}.","ha completado con éxito el programa práctico de ciberseguridad ofensiva y defensiva VYROXX Cyber Range, resolviendo {n} de {t} laboratorios simulados."]},
  custom:{ico:"✨",tk:"Blank template",badge:"none",t:["","","",""],c:["","","",""],b:["","","",""]}
 };
 const SWATCH=["#3CC4C4","#0F8B8D","#4C8DFF","#7C5CFF","#2FBF71","#F5B83D","#FF7A59","#E5484D","#D946A8"];
@@ -340,10 +340,10 @@ function specOf(){
   const v=id=>$(id).value.trim(),cyber=preset==="cyber",TT=C.TXT[lang];
   let body=v("bo"),chips=parseTags(v("tg")),metrics=[0,1,2].map(i=>({k:v("mk"+i),v:v("mv"+i)})),stars=+$("sn").value,of=+$("so").value,bl=v("bl");
   if(cyber){
-    const labs=selLabs(),pts=Math.max(0,Math.min(600,parseInt($("cpt").value,10)||0)),rk=C.rankOf(pts);
-    body=body.replace(/\{n\}/g,labs.length);
+    const labs=selLabs(),pts=Math.max(0,Math.min(C.MAXPTS,parseInt($("cpt").value,10)||0)),rk=C.rankOf(pts);
+    body=body.replace(/\{n\}/g,labs.length).replace(/\{t\}/g,C.LAB_ORDER.length);
     chips=C.LAB_ORDER.filter(i=>labs.includes(i)).map(i=>C.LABS[i].n[lang]);
-    metrics=[{k:TT.rank,v:TT.ranks[rk]},{k:TT.points,v:pts+" / 600"},{k:TT.labs,v:labs.length+" / 8"}];
+    metrics=[{k:TT.rank,v:TT.ranks[rk]},{k:TT.points,v:pts+" / "+C.MAXPTS},{k:TT.labs,v:labs.length+" / "+C.LAB_ORDER.length}];
     stars=rk+1;of=4;bl=TT.ranks[rk];
   }
   return{lang,style,layout,badge,accent,accent2:accentTwo(),stars,starsOf:of,badgeLabel:bl,title:v("ti"),certify:v("ce"),name:v("nm"),body,program:v("pg"),hours:v("hr"),

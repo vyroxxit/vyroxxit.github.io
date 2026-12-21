@@ -21,10 +21,18 @@ var LABS = {
   recon:  { cat: "web",       pts: 50,  n: { en: "Recon",          ar: "الاستطلاع",         fr: "Reconnaissance",  es: "Reconocimiento" } },
   crypto: { cat: "crypto",    pts: 50,  n: { en: "Encoding & Crypto", ar: "الترميز والتشفير", fr: "Encodage",        es: "Codificación" } },
   soc:    { cat: "forensics", pts: 100, n: { en: "Log Analysis",   ar: "تحليل السجلات",     fr: "Analyse de logs", es: "Análisis de logs" } },
-  shell:  { cat: "linux",     pts: 100, n: { en: "Linux Shell",    ar: "طرفية لينكس",       fr: "Shell Linux",     es: "Terminal Linux" } }
+  shell:  { cat: "linux",     pts: 100, n: { en: "Linux Shell",    ar: "طرفية لينكس",       fr: "Shell Linux",     es: "Terminal Linux" } },
+  lfi:    { cat: "web",       pts: 100, n: { en: "Path Traversal", ar: "اجتياز المسارات",   fr: "Traversée de chemin", es: "Salto de directorio" } },
+  cmdi:   { cat: "web",       pts: 100, n: { en: "Command Injection", ar: "حقن الأوامر",    fr: "Injection de commandes", es: "Inyección de comandos" } },
+  csrf:   { cat: "web",       pts: 100, n: { en: "CSRF",           ar: "CSRF",              fr: "CSRF",            es: "CSRF" } },
+  upload: { cat: "web",       pts: 100, n: { en: "File Upload",    ar: "رفع الملفات",       fr: "Téléversement",   es: "Subida de archivos" } },
+  ssrf:   { cat: "web",       pts: 150, n: { en: "SSRF",           ar: "SSRF",              fr: "SSRF",            es: "SSRF" } },
+  vigenere:{ cat: "crypto",   pts: 100, n: { en: "Vigenère",       ar: "فيجينير",           fr: "Vigenère",        es: "Vigenère" } },
+  phish:  { cat: "forensics", pts: 50,  n: { en: "Phishing Analysis", ar: "تحليل التصيّد",  fr: "Analyse de phishing", es: "Análisis de phishing" } },
+  siem:   { cat: "defense",   pts: 150, n: { en: "SIEM Hunting",   ar: "صيد SIEM",          fr: "Chasse SIEM",     es: "Caza en SIEM" } }
 };
-var LAB_ORDER = ["sqli", "xss", "idor", "jwt", "recon", "crypto", "soc", "shell"];
-var MAXPTS = 600;
+var LAB_ORDER = ["sqli", "xss", "idor", "jwt", "recon", "crypto", "soc", "shell", "lfi", "cmdi", "csrf", "upload", "ssrf", "vigenere", "phish", "siem"];
+var MAXPTS = 0; LAB_ORDER.forEach(function (i) { MAXPTS += LABS[i].pts; });
 
 var TXT = {
   en: { sub: "Cyber Range · Hands-on security training", t1: "CERTIFICATE", t2: "OF COMPLETION", certify: "This is to certify that",
@@ -287,7 +295,7 @@ function draw(canvas, data, opt) {
   g.globalAlpha = 1;
 
   /* 6. skills (same tags as the Cyber Range lab cards) */
-  var CAT = { web: P.accent, crypto: P.warn, forensics: P.hot, linux: P.ok };
+  var CAT = { web: P.accent, crypto: P.warn, forensics: P.hot, linux: P.ok, defense: light ? "#4C5FD5" : "#8FA2FF" };
   var pills = ids.slice().sort(function (a, b) { return LAB_ORDER.indexOf(a) - LAB_ORDER.indexOf(b); }).map(function (id) { return { t: LABS[id].n[lang], c: CAT[LABS[id].cat] }; });
   g.font = "500 28px " + F.sans;
   var PH = 56, GAP = 14, rows = [], row = [], rw = 0;

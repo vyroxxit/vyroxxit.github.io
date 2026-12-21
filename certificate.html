@@ -98,7 +98,7 @@ html{overflow-x:clip}
 .prog b{font-size:22px;color:var(--accent);line-height:1.4}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 4px}
 .tg{font-size:12.5px;font-weight:700;padding:1px 11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
-.tg[data-cat="web"]{--c:var(--accent)}.tg[data-cat="crypto"]{--c:var(--warn)}.tg[data-cat="forensics"]{--c:var(--hot)}.tg[data-cat="linux"]{--c:var(--ok)}
+.tg[data-cat="web"]{--c:var(--accent)}.tg[data-cat="crypto"]{--c:var(--warn)}.tg[data-cat="forensics"]{--c:var(--hot)}.tg[data-cat="linux"]{--c:var(--ok)}.tg[data-cat="defense"]{--c:#8FA2FF}
 .lock{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--warn) 70%,var(--line));background:color-mix(in srgb,var(--warn) 8%,transparent);margin-top:12px}
 .lock .ic{font-size:30px;line-height:1}
 .lock h3{margin:0 0 4px;font-size:18px}.lock p{margin:0 0 10px;color:var(--muted);font-size:15px}
@@ -308,7 +308,7 @@ label.f small{display:block;font-weight:400;color:var(--muted);font-size:13px;ma
 </div>
 
 <script src="vx-qr.js?v=1"></script>
-<script src="vx-cert.js?v=2"></script>
+<script src="vx-cert.js?v=3"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,doc,getDoc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
