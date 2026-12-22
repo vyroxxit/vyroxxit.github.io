@@ -211,6 +211,8 @@ label.f small{display:block;font-weight:400;color:var(--muted);font-size:13px;ma
 
           <div id="formBox">
             <h2 style="margin-top:20px" data-i="f_h"></h2>
+            <label class="f" style="margin-top:6px"><span data-i="f_type"></span><small data-i="f_type_h"></small></label>
+            <div class="pick" id="pkType" role="group"></div>
             <p class="sub" data-i="f_note"></p>
 
             <label class="f" for="fName"><span data-i="f_name"></span><small data-i="f_name_h"></small></label>
@@ -308,7 +310,7 @@ label.f small{display:block;font-weight:400;color:var(--muted);font-size:13px;ma
 </div>
 
 <script src="vx-qr.js?v=1"></script>
-<script src="vx-cert.js?v=3"></script>
+<script src="vx-cert.js?v=4"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,doc,getDoc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -326,6 +328,7 @@ tab_req:"Request a certificate",tab_get:"I have a code",tab_ver:"Verify a certif
 prog_h:"Your progress on this device",prog_labs:"Labs solved",prog_pts:"Points",prog_rank:"Rank",
 lock_h:"Solve {n} more lab(s) to unlock",lock_p:"Certificates are available after you solve at least {min} labs in the Cyber Range. Your progress is saved on this device only.",lock_btn:"Go to the Cyber Range",
 f_h:"Your certificate details",f_note:"Fill in what will be printed on your certificate and how we can reach you. We review every request by hand.",
+f_type:"Certificate type",f_type_h:"A general certificate (at least 4 labs) or a full learning path.",type_gen:"General",vf_path:"Learning path",
 f_name:"Full name on the certificate",f_name_h:"Exactly as you want it printed.",f_lang:"Certificate language",
 f_phone:"Phone / WhatsApp",f_phone_h:"With the country code, e.g. +212 6…",f_email:"Email",f_email_h:"Optional if you gave a phone",
 f_via:"Best way to reach you",via_wa:"WhatsApp",via_call:"Phone call",via_mail:"Email",via_tg:"Telegram",via_ig:"Instagram",f_handle:"Your username",
@@ -356,6 +359,7 @@ tab_req:"طلب شهادة",tab_get:"لدي رمز",tab_ver:"التحقق من �
 prog_h:"تقدّمك على هذا الجهاز",prog_labs:"المختبرات المنجزة",prog_pts:"النقاط",prog_rank:"الرتبة",
 lock_h:"حلّ {n} مختبر(ات) إضافية للفتح",lock_p:"تتوفر الشهادة بعد حلّ {min} مختبرات على الأقل في ساحة التدريب. تقدّمك محفوظ على هذا الجهاز فقط.",lock_btn:"اذهب إلى ساحة التدريب",
 f_h:"بيانات شهادتك",f_note:"اكتب ما سيُطبع على شهادتك وطريقة التواصل معك. نراجع كل طلب يدويًا.",
+f_type:"نوع الشهادة",f_type_h:"شهادة عامة (حلّ 4 مختبرات على الأقل) أو شهادة مسار تعلّم كامل.",type_gen:"عامة",vf_path:"مسار التعلّم",
 f_name:"الاسم الكامل على الشهادة",f_name_h:"كما تريد أن يُطبع تمامًا.",f_lang:"لغة الشهادة",
 f_phone:"الهاتف / واتساب",f_phone_h:"مع رمز الدولة، مثل ‎+212 6…",f_email:"البريد الإلكتروني",f_email_h:"اختياري إن أدخلت هاتفًا",
 f_via:"أفضل وسيلة للتواصل معك",via_wa:"واتساب",via_call:"مكالمة هاتفية",via_mail:"بريد إلكتروني",via_tg:"تيليجرام",via_ig:"إنستغرام",f_handle:"اسم المستخدم",
@@ -386,6 +390,7 @@ tab_req:"Demander un certificat",tab_get:"J’ai un code",tab_ver:"Vérifier un 
 prog_h:"Votre progression sur cet appareil",prog_labs:"Labs résolus",prog_pts:"Points",prog_rank:"Rang",
 lock_h:"Résolvez encore {n} lab(s) pour débloquer",lock_p:"Les certificats sont disponibles après avoir résolu au moins {min} labs dans le Cyber Range. Votre progression est enregistrée uniquement sur cet appareil.",lock_btn:"Aller au Cyber Range",
 f_h:"Les détails de votre certificat",f_note:"Indiquez ce qui sera imprimé sur votre certificat et comment vous joindre. Nous examinons chaque demande à la main.",
+f_type:"Type de certificat",f_type_h:"Un certificat général (au moins 4 labs) ou un parcours complet.",type_gen:"Général",vf_path:"Parcours",
 f_name:"Nom complet sur le certificat",f_name_h:"Exactement comme vous voulez qu’il soit imprimé.",f_lang:"Langue du certificat",
 f_phone:"Téléphone / WhatsApp",f_phone_h:"Avec l’indicatif, ex. +212 6…",f_email:"E-mail",f_email_h:"Facultatif si vous donnez un téléphone",
 f_via:"Meilleur moyen de vous joindre",via_wa:"WhatsApp",via_call:"Appel téléphonique",via_mail:"E-mail",via_tg:"Telegram",via_ig:"Instagram",f_handle:"Votre nom d’utilisateur",
@@ -416,6 +421,7 @@ tab_req:"Solicitar certificado",tab_get:"Tengo un código",tab_ver:"Verificar ce
 prog_h:"Tu progreso en este dispositivo",prog_labs:"Labs resueltos",prog_pts:"Puntos",prog_rank:"Rango",
 lock_h:"Resuelve {n} laboratorio(s) más para desbloquear",lock_p:"Los certificados están disponibles tras resolver al menos {min} laboratorios del Cyber Range. Tu progreso se guarda solo en este dispositivo.",lock_btn:"Ir al Cyber Range",
 f_h:"Los datos de tu certificado",f_note:"Escribe lo que se imprimirá en tu certificado y cómo podemos contactarte. Revisamos cada solicitud a mano.",
+f_type:"Tipo de certificado",f_type_h:"Un certificado general (al menos 4 laboratorios) o una ruta completa.",type_gen:"General",vf_path:"Ruta de aprendizaje",
 f_name:"Nombre completo en el certificado",f_name_h:"Exactamente como quieres que se imprima.",f_lang:"Idioma del certificado",
 f_phone:"Teléfono / WhatsApp",f_phone_h:"Con el prefijo del país, p. ej. +212 6…",f_email:"Correo electrónico",f_email_h:"Opcional si indicas un teléfono",
 f_via:"Mejor forma de contactarte",via_wa:"WhatsApp",via_call:"Llamada",via_mail:"Correo",via_tg:"Telegram",via_ig:"Instagram",f_handle:"Tu nombre de usuario",
@@ -457,9 +463,21 @@ function progress(){
   const solved=S.solved&&typeof S.solved==="object"?S.solved:{};
   const labs=C.LAB_ORDER.filter(id=>solved[id]);
   let pts=0;labs.forEach(id=>{const p=+solved[id].pts;pts+=isFinite(p)&&p>0?Math.min(p,C.LABS[id].pts):0});
-  return{labs,points:pts,rank:C.rankOf(pts),name:S.name||""};
+  const pm={};labs.forEach(id=>{const p=+solved[id].pts;pm[id]=isFinite(p)&&p>0?Math.min(p,C.LABS[id].pts):0});
+  return{labs,points:pts,rank:C.rankOf(pts),name:S.name||"",pm};
 }
-let PG=progress();
+let PG=progress(),certPath="";
+/* certificate types: the general one (at least MIN labs) or one per learning path (all of its labs) */
+function options(){
+  const o=[{id:"",done:PG.labs.length,total:C.LAB_ORDER.length,ok:PG.labs.length>=MIN}];
+  C.PATH_IDS.forEach(id=>{const ls=C.PATHS[id].labs,d=ls.filter(x=>PG.labs.includes(x)).length;o.push({id,done:d,total:ls.length,ok:d===ls.length})});
+  return o;
+}
+function sel(){
+  if(!certPath||!C.PATHS[certPath])return{path:"",labs:PG.labs,points:PG.points,rank:PG.rank};
+  const ls=C.PATHS[certPath].labs,pts=ls.reduce((s,x)=>s+(PG.pm[x]||0),0);
+  return{path:certPath,labs:ls.slice(),points:pts,rank:C.rankOf(pts,C.pathMax(certPath))};
+}
 
 /* ---------------- i18n / theme ---------------- */
 function setLang(l){
@@ -490,7 +508,9 @@ function renderProgress(){
   PG=progress();
   $("pgL").textContent=PG.labs.length+" / "+C.LAB_ORDER.length;$("pgP").textContent=PG.points;$("pgR").textContent=PG.labs.length?tr("rk")[PG.rank]:"—";
   $("pgT").innerHTML=PG.labs.map(id=>'<span class="tg" data-cat="'+C.LABS[id].cat+'">'+esc(C.LABS[id].n[lang])+"</span>").join("");
-  const ok=PG.labs.length>=MIN,left=Math.max(0,MIN-PG.labs.length);
+  const opts=options(),cur=opts.find(x=>x.id===certPath),ok=opts.some(x=>x.ok),left=Math.max(0,MIN-PG.labs.length);
+  if(!cur||!cur.ok){const f=opts.find(x=>x.ok);certPath=f?f.id:""}
+  $("pkType").innerHTML=opts.map(x=>'<button type="button" data-v="'+x.id+'" aria-pressed="'+(x.id===certPath)+'"'+(x.ok?"":' aria-disabled="true" style="opacity:.5;cursor:not-allowed"')+">"+esc(x.id?C.PATHS[x.id].n[lang]:tr("type_gen"))+" · "+x.done+"/"+(x.id?x.total:Math.max(x.total,MIN)>x.total?x.total:x.total)+"</button>").join("");
   $("lockBox").hidden=ok;$("formBox").hidden=!ok;
   $("lockH").textContent=fmt(tr("lock_h"),{n:left});$("lockP").textContent=fmt(tr("lock_p"),{min:MIN});
   drawPreview();
@@ -507,6 +527,7 @@ function fillCountries(){
 function pick(groupId,val){document.querySelectorAll("#"+groupId+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===val?"true":"false"))}
 function setVia(v){via=v;pick("pkVia",v);const h=v==="telegram"||v==="instagram";$("handleBox").hidden=!h;$("fHandle").placeholder=v==="instagram"?"@instagram":"@telegram"}
 function setCertLang(l){certLang=l;pick("pkLang",l);drawPreview()}
+$("pkType").onclick=e=>{const b=e.target.closest("button");if(!b||b.getAttribute("aria-disabled")==="true")return;certPath=b.dataset.v;renderProgress()};
 $("pkLang").onclick=e=>{const b=e.target.closest("button");if(b)setCertLang(b.dataset.v)};
 $("pkVia").onclick=e=>{const b=e.target.closest("button");if(b)setVia(b.dataset.v)};
 
@@ -517,7 +538,7 @@ function drawPreview(){
   prevT=setTimeout(async()=>{
     if(prevBusy){prevAgain=true;return}
     prevBusy=true;
-    try{await C.fonts();C.draw($("cvPrev"),{name:$("fName").value,lang:certLang,labs:PG.labs.length?PG.labs:["sqli","xss","idor","crypto"],points:PG.labs.length?PG.points:undefined,issuedAt:Date.now()},{style:"dark",preview:true})}catch(e){}
+    try{await C.fonts();const s=sel();C.draw($("cvPrev"),{name:$("fName").value,lang:certLang,path:s.path,labs:s.labs.length?s.labs:["sqli","xss","idor","crypto"],points:s.labs.length?s.points:undefined,issuedAt:Date.now()},{style:"dark",preview:true})}catch(e){}
     prevBusy=false;if(prevAgain){prevAgain=false;drawPreview()}
   },280);
 }
@@ -546,7 +567,8 @@ $("save").onclick=async()=>{
   sending=true;btn.disabled=true;btn.innerHTML='<span class="spin"></span> '+esc(tr("f_sending"));
   try{
     const b=writeBatch(db);
-    b.set(doc(db,"certs",code),{name:d.name,email:d.email,phone:d.phone,via:d.via,handle:d.handle,country:d.country,lang:d.lang,labs:PG.labs,points:PG.points,rank:PG.rank,showName:d.showName,note:d.note,consent:true,status:"pending",createdAt:serverTimestamp()});
+    const sl=sel();
+    b.set(doc(db,"certs",code),{name:d.name,email:d.email,phone:d.phone,via:d.via,handle:d.handle,country:d.country,lang:d.lang,labs:sl.labs,points:sl.points,rank:sl.rank,path:sl.path,showName:d.showName,note:d.note,consent:true,status:"pending",createdAt:serverTimestamp()});
     b.set(doc(db,"certStatus",code),{status:"pending",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
     await b.commit();
     lastCode=code;showDone(code);
@@ -622,7 +644,7 @@ async function renderApproved(d){
   await paintOut(d);
   if(first)confetti();
 }
-function dataOf(d){return{name:d.name,lang:gData.lang,labs:d.labs||[],points:d.points,rank:d.rank,certId:d.certId,issuedAt:d.issuedAt&&d.issuedAt.toMillis?d.issuedAt.toMillis():Date.now()}}
+function dataOf(d){return{name:d.name,lang:gData.lang,path:d.path||"",labs:d.labs||[],points:d.points,rank:d.rank,certId:d.certId,issuedAt:d.issuedAt&&d.issuedAt.toMillis?d.issuedAt.toMillis():Date.now()}}
 async function paintOut(d){const cv=$("cvOut");if(!cv)return;await C.fonts();C.draw(cv,dataOf(d),{style})}
 async function exportFile(d,kind){
   const btn=$(kind==="pdf"?"bPdf":"bPng"),lab=btn.textContent;btn.disabled=true;btn.innerHTML='<span class="spin"></span> '+esc(tr("a_gen"));
@@ -671,8 +693,8 @@ function renderVerify(v){
   const ok=v.valid!==false,labs=(v.labs||[]).length,rk=tr("rk")[v.rank||0];
   out.innerHTML='<div class="vhead"><span class="ic" aria-hidden="true">'+(ok?"✅":"⚠️")+'</span><div><h3 class="big" style="margin:0;color:var(--'+(ok?"ok":"hot")+')">'+esc(ok?tr("vf_ok_h"):tr("vf_rv_h"))+'</h3><p class="muted" style="margin:0">'+esc(ok?tr("vf_ok_p"):tr("vf_rv_p"))+"</p></div></div>"
    +'<div class="vgrid"><div class="w2"><small>'+esc(tr("vf_name"))+'</small><b dir="auto">'+esc(v.name||"")+'</b></div><div class="w2"><small>'+esc(tr("vf_prog"))+"</small><b>"+esc(tr("vf_prog_v"))+"</b></div>"
-   +"<div><small>"+esc(tr("vf_rank"))+"</small><b>"+esc(rk)+"</b></div><div><small>"+esc(tr("vf_pts"))+'</small><b dir="ltr">'+esc(v.points)+" / "+C.MAXPTS+"</b></div>"
-   +"<div><small>"+esc(tr("vf_labs"))+'</small><b dir="ltr">'+labs+" / "+C.LAB_ORDER.length+"</b></div><div><small>"+esc(tr("vf_date"))+"</small><b>"+esc(dateOf(v.issuedAt))+"</b></div>"
+   +"<div><small>"+esc(tr("vf_rank"))+"</small><b>"+esc(rk)+"</b></div><div><small>"+esc(tr("vf_pts"))+'</small><b dir="ltr">'+esc(v.points)+" / "+(C.PATHS[v.path]?C.pathMax(v.path):C.MAXPTS)+"</b></div>"
+   +"<div><small>"+esc(tr("vf_labs"))+'</small><b dir="ltr">'+labs+" / "+(C.PATHS[v.path]?C.PATHS[v.path].labs.length:C.LAB_ORDER.length)+"</b></div>"+(C.PATHS[v.path]?'<div class="w2"><small>'+esc(tr("vf_path"))+"</small><b>"+esc(C.PATHS[v.path].n[lang])+"</b></div>":"")+"<div><small>"+esc(tr("vf_date"))+"</small><b>"+esc(dateOf(v.issuedAt))+"</b></div>"
    +'<div class="w2"><small>ID</small><b dir="ltr">'+esc(v.id)+"</b></div></div>"
    +'<p class="cnote">'+esc(tr("vf_note"))+"</p>";
 }

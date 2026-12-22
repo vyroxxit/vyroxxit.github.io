@@ -6,7 +6,7 @@
 var C = window.VXCert, S = { list: null, f: "pending", q: "", n: 20, err: "", busy: "" }, dlg = null, pv = { id: "", style: "dark", lang: "en" };
 
 var A = {
-en: { studio: "Open the Certificate Studio", tab: "Certificates", none: "No requests here.", ph: "Search name, phone, email, code…", more: "Show more", pending: "Pending", approved: "Approved", rejected: "Rejected", revoked: "Withdrawn", all: "All",
+en: { l_path: "Learning path", studio: "Open the Certificate Studio", tab: "Certificates", none: "No requests here.", ph: "Search name, phone, email, code…", more: "Show more", pending: "Pending", approved: "Approved", rejected: "Rejected", revoked: "Withdrawn", all: "All",
   l_name: "Name on certificate", l_code: "Tracking code", l_date: "Requested", l_via: "Contact via", l_phone: "Phone", l_email: "Email", l_handle: "Username", l_country: "Country", l_lang: "Certificate language",
   l_prog: "Claimed progress", l_show: "Show name publicly", l_note: "Message from client", l_id: "Certificate no.", l_issued: "Issued", l_by: "Handled by", l_admin: "Internal note", yes: "Yes", no: "No (initials only)",
   fix: "Name to print (fix typos here)", reply: "Message to the client (shown with a rejection, optional)", adm: "Internal note (private)", approve: "Approve & issue", reject: "Reject", revoke: "Withdraw certificate", restore: "Restore", preview: "Preview / download", del: "Delete",
@@ -17,7 +17,7 @@ en: { studio: "Open the Certificate Studio", tab: "Certificates", none: "No requ
   m_app: "Hello {n}, your VYROXX Cyber Range certificate has been approved 🎉\nCollect it here: {u}\nOpen “I have a code” and enter the private tracking code you received when you sent your request. Please don’t share that code with anyone.",
   m_rej: "Hello {n}, thank you for your VYROXX Cyber Range certificate request. Unfortunately it was not approved this time.{r}\nYou can check the details here: {u}",
   m_sub: "Your VYROXX Cyber Range certificate" },
-ar: { studio: "فتح استوديو الشهادات", tab: "الشهادات", none: "لا توجد طلبات هنا.", ph: "ابحث بالاسم أو الهاتف أو البريد أو الرمز…", more: "عرض المزيد", pending: "قيد المراجعة", approved: "مقبولة", rejected: "مرفوضة", revoked: "مسحوبة", all: "الكل",
+ar: { l_path: "مسار التعلّم", studio: "فتح استوديو الشهادات", tab: "الشهادات", none: "لا توجد طلبات هنا.", ph: "ابحث بالاسم أو الهاتف أو البريد أو الرمز…", more: "عرض المزيد", pending: "قيد المراجعة", approved: "مقبولة", rejected: "مرفوضة", revoked: "مسحوبة", all: "الكل",
   l_name: "الاسم على الشهادة", l_code: "رمز التتبع", l_date: "تاريخ الطلب", l_via: "وسيلة التواصل", l_phone: "الهاتف", l_email: "البريد", l_handle: "اسم المستخدم", l_country: "الدولة", l_lang: "لغة الشهادة",
   l_prog: "التقدّم المُدّعى", l_show: "إظهار الاسم علنًا", l_note: "رسالة العميل", l_id: "رقم الشهادة", l_issued: "تاريخ الإصدار", l_by: "عالجه", l_admin: "ملاحظة داخلية", yes: "نعم", no: "لا (الأحرف الأولى فقط)",
   fix: "الاسم المطبوع (صحّح الأخطاء هنا)", reply: "رسالة للعميل (تظهر مع الرفض، اختيارية)", adm: "ملاحظة داخلية (خاصة)", approve: "موافقة وإصدار", reject: "رفض", revoke: "سحب الشهادة", restore: "استعادة", preview: "معاينة / تنزيل", del: "حذف",
@@ -28,7 +28,7 @@ ar: { studio: "فتح استوديو الشهادات", tab: "الشهادات",
   m_app: "مرحبًا {n}، تمت الموافقة على شهادتك من VYROXX Cyber Range 🎉\nاستلمها من هنا: {u}\nافتح «لدي رمز» وأدخل رمز التتبع السري الذي حصلت عليه عند إرسال طلبك. لا تشاركه مع أحد.",
   m_rej: "مرحبًا {n}، شكرًا لطلبك شهادة VYROXX Cyber Range. للأسف لم تتم الموافقة عليه هذه المرة.{r}\nتفاصيل الطلب هنا: {u}",
   m_sub: "شهادتك من VYROXX Cyber Range" },
-fr: { studio: "Ouvrir le studio de certificats", tab: "Certificats", none: "Aucune demande ici.", ph: "Rechercher nom, téléphone, e-mail, code…", more: "Afficher plus", pending: "En attente", approved: "Approuvés", rejected: "Refusés", revoked: "Retirés", all: "Tous",
+fr: { l_path: "Parcours", studio: "Ouvrir le studio de certificats", tab: "Certificats", none: "Aucune demande ici.", ph: "Rechercher nom, téléphone, e-mail, code…", more: "Afficher plus", pending: "En attente", approved: "Approuvés", rejected: "Refusés", revoked: "Retirés", all: "Tous",
   l_name: "Nom sur le certificat", l_code: "Code de suivi", l_date: "Demandé le", l_via: "Contact via", l_phone: "Téléphone", l_email: "E-mail", l_handle: "Identifiant", l_country: "Pays", l_lang: "Langue du certificat",
   l_prog: "Progression déclarée", l_show: "Nom affiché publiquement", l_note: "Message du client", l_id: "N° de certificat", l_issued: "Délivré le", l_by: "Traité par", l_admin: "Note interne", yes: "Oui", no: "Non (initiales)",
   fix: "Nom à imprimer (corrigez les fautes ici)", reply: "Message au client (affiché avec un refus, facultatif)", adm: "Note interne (privée)", approve: "Approuver et délivrer", reject: "Refuser", revoke: "Retirer le certificat", restore: "Rétablir", preview: "Aperçu / télécharger", del: "Supprimer",
@@ -39,7 +39,7 @@ fr: { studio: "Ouvrir le studio de certificats", tab: "Certificats", none: "Aucu
   m_app: "Bonjour {n}, votre certificat VYROXX Cyber Range a été approuvé 🎉\nRécupérez-le ici : {u}\nOuvrez « J’ai un code » et saisissez le code de suivi privé reçu lors de votre demande. Ne le partagez avec personne.",
   m_rej: "Bonjour {n}, merci pour votre demande de certificat VYROXX Cyber Range. Elle n’a malheureusement pas été approuvée cette fois.{r}\nDétails : {u}",
   m_sub: "Votre certificat VYROXX Cyber Range" },
-es: { studio: "Abrir el estudio de certificados", tab: "Certificados", none: "No hay solicitudes aquí.", ph: "Buscar nombre, teléfono, correo, código…", more: "Ver más", pending: "Pendientes", approved: "Aprobados", rejected: "Rechazados", revoked: "Retirados", all: "Todos",
+es: { l_path: "Ruta de aprendizaje", studio: "Abrir el estudio de certificados", tab: "Certificados", none: "No hay solicitudes aquí.", ph: "Buscar nombre, teléfono, correo, código…", more: "Ver más", pending: "Pendientes", approved: "Aprobados", rejected: "Rechazados", revoked: "Retirados", all: "Todos",
   l_name: "Nombre en el certificado", l_code: "Código de seguimiento", l_date: "Solicitado", l_via: "Contactar por", l_phone: "Teléfono", l_email: "Correo", l_handle: "Usuario", l_country: "País", l_lang: "Idioma del certificado",
   l_prog: "Progreso declarado", l_show: "Nombre visible públicamente", l_note: "Mensaje del cliente", l_id: "N.º de certificado", l_issued: "Emitido", l_by: "Gestionado por", l_admin: "Nota interna", yes: "Sí", no: "No (iniciales)",
   fix: "Nombre a imprimir (corrige errores aquí)", reply: "Mensaje al cliente (se muestra con el rechazo, opcional)", adm: "Nota interna (privada)", approve: "Aprobar y emitir", reject: "Rechazar", revoke: "Retirar certificado", restore: "Restaurar", preview: "Vista previa / descargar", del: "Eliminar",
@@ -114,10 +114,11 @@ function card(r) {
   var t = L(), st = r.status || "pending", F = function (k, v) { return '<div class="cx-f"><span>' + esc(k) + "</span><span>" + v + "</span></div>"; }, ltr = function (x) { return x ? '<span dir="ltr">' + esc(x) + "</span>" : "—"; };
   var labs = (r.labs || []).map(function (id) { return "<i>" + esc((C.LABS[id] && C.LABS[id].n[ctx().lang]) || id) + "</i>"; }).join("");
   var rank = t.rank[r.rank || 0];
-  var h = '<details class="cx-item" data-id="' + esc(r.id) + '"><summary><b dir="auto">' + esc(r.name) + '</b><span class="cx-st ' + st + '">' + esc(t[st]) + '</span><span class="muted" dir="ltr">' + esc(r.points) + " " + esc(t.pts) + " · " + (r.labs || []).length + "/" + C.LAB_ORDER.length + "</span><span class=\"sp\"></span><span class=\"muted\">" + esc(dt(r.createdAt)) + "</span></summary><div class=\"cx-body\">";
+  var h = '<details class="cx-item" data-id="' + esc(r.id) + '"><summary><b dir="auto">' + esc(r.name) + '</b><span class="cx-st ' + st + '">' + esc(t[st]) + '</span><span class="muted" dir="ltr">' + esc(r.points) + " " + esc(t.pts) + " · " + (r.labs || []).length + "/" + (C.PATHS[r.path] ? C.PATHS[r.path].labs.length : C.LAB_ORDER.length) + "</span><span class=\"sp\"></span><span class=\"muted\">" + esc(dt(r.createdAt)) + "</span></summary><div class=\"cx-body\">";
   h += F(t.l_code, ltr(masked(r.id))) + F(t.l_date, esc(dt(r.createdAt)));
   h += F(t.l_via, esc(viaLabel(r.via))) + F(t.l_phone, ltr(r.phone)) + F(t.l_email, ltr(r.email)) + (r.handle ? F(t.l_handle, ltr(r.handle)) : "") + F(t.l_country, ltr(r.country)) + F(t.l_lang, esc(String(r.lang || "").toUpperCase()));
-  h += F(t.l_prog, esc(rank) + " · " + esc(r.points) + "/" + C.MAXPTS) + '<div class="cx-f"><span></span><span class="cx-tags">' + labs + "</span></div>";
+  if (r.path && C.PATHS[r.path]) h += F(t.l_path, esc(C.PATHS[r.path].n[ctx().lang]));
+  h += F(t.l_prog, esc(rank) + " · " + esc(r.points) + "/" + (C.PATHS[r.path] ? C.pathMax(r.path) : C.MAXPTS)) + '<div class="cx-f"><span></span><span class="cx-tags">' + labs + "</span></div>";
   h += F(t.l_show, esc(r.showName === false ? t.no : t.yes));
   if (r.note) h += F(t.l_note, '<span style="white-space:pre-wrap" dir="auto">' + esc(r.note) + "</span>");
   if (r.certId) h += F(t.l_id, ltr(r.certId)) + F(t.l_issued, esc(dt(r.issuedAt)));
@@ -174,8 +175,11 @@ async function act(kind, id, root) {
       if (!r.certId) { up.certId = certId; up.issuedAt = now; }
       b.update(refC, up);
       var st = { status: "approved", updatedAt: now, certId: certId, name: name, lang: r.lang, labs: r.labs, points: r.points, rank: r.rank, reply: "" };
+      if (r.path) st.path = r.path;
       st.issuedAt = r.issuedAt || now; b.update(refS, st);
-      b.set(f.doc(db, "certVerify", certId), { name: pub, points: r.points, rank: r.rank, labs: r.labs, issuedAt: r.issuedAt || now, valid: true, by: me });
+      var vd = { name: pub, points: r.points, rank: r.rank, labs: r.labs, issuedAt: r.issuedAt || now, valid: true, by: me };
+      if (r.path) vd.path = r.path;
+      b.set(f.doc(db, "certVerify", certId), vd);
       await b.commit();
     } else if (kind === "reject") {
       if (!confirm(t.q_rej)) return;
@@ -202,7 +206,7 @@ function notify() { if (window.vxCertChanged) window.vxCertChanged(); }
 
 /* ---------- preview / download dialog ---------- */
 function dataFor(r) {
-  return { name: (S.edit && S.edit.id === r.id ? S.edit.name : "") || r.name, lang: pv.lang, labs: r.labs, points: r.points, rank: r.rank, certId: r.certId || "", issuedAt: ms(r.issuedAt) || Date.now() };
+  return { name: (S.edit && S.edit.id === r.id ? S.edit.name : "") || r.name, lang: pv.lang, path: r.path || "", labs: r.labs, points: r.points, rank: r.rank, certId: r.certId || "", issuedAt: ms(r.issuedAt) || Date.now() };
 }
 async function paintDlg() {
   var r = find(pv.id); if (!r || !dlg) return;

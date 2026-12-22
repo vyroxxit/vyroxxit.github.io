@@ -29,28 +29,43 @@ var LABS = {
   ssrf:   { cat: "web",       pts: 150, n: { en: "SSRF",           ar: "SSRF",              fr: "SSRF",            es: "SSRF" } },
   vigenere:{ cat: "crypto",   pts: 100, n: { en: "Vigenère",       ar: "فيجينير",           fr: "Vigenère",        es: "Vigenère" } },
   phish:  { cat: "forensics", pts: 50,  n: { en: "Phishing Analysis", ar: "تحليل التصيّد",  fr: "Analyse de phishing", es: "Análisis de phishing" } },
-  siem:   { cat: "defense",   pts: 150, n: { en: "SIEM Hunting",   ar: "صيد SIEM",          fr: "Chasse SIEM",     es: "Caza en SIEM" } }
+  siem:   { cat: "defense",   pts: 150, n: { en: "SIEM Hunting",   ar: "صيد SIEM",          fr: "Chasse SIEM",     es: "Caza en SIEM" } },
+  privesc:{ cat: "linux",     pts: 150, n: { en: "Privilege Escalation", ar: "رفع الصلاحيات", fr: "Élévation de privilèges", es: "Escalada de privilegios" } },
+  hashcrack:{ cat: "crypto",  pts: 100, n: { en: "Hash Cracking",  ar: "كسر الهاشات",       fr: "Craquage de hachages", es: "Descifrado de hashes" } },
+  xorcrypto:{ cat: "crypto",  pts: 50,  n: { en: "XOR Cipher",     ar: "تشفير XOR",         fr: "Chiffre XOR",     es: "Cifrado XOR" } },
+  xxe:    { cat: "web",       pts: 150, n: { en: "XXE",            ar: "XXE",               fr: "XXE",             es: "XXE" } },
+  detect: { cat: "defense",   pts: 150, n: { en: "Detection Rules", ar: "قواعد الكشف",      fr: "Règles de détection", es: "Reglas de detección" } },
+  triage: { cat: "defense",   pts: 100, n: { en: "Incident Triage", ar: "فرز الحوادث",      fr: "Triage d’incidents", es: "Triaje de incidentes" } }
 };
-var LAB_ORDER = ["sqli", "xss", "idor", "jwt", "recon", "crypto", "soc", "shell", "lfi", "cmdi", "csrf", "upload", "ssrf", "vigenere", "phish", "siem"];
+var LAB_ORDER = ["sqli", "xss", "idor", "jwt", "recon", "crypto", "soc", "shell", "lfi", "cmdi", "csrf", "upload", "ssrf", "vigenere", "phish", "siem", "privesc", "hashcrack", "xorcrypto", "xxe", "detect", "triage"];
 var MAXPTS = 0; LAB_ORDER.forEach(function (i) { MAXPTS += LABS[i].pts; });
+/* learning paths (same ids and lab lists as cyberrange.html) */
+var PATHS = {
+  web:    { labs: ["recon", "sqli", "idor", "xss", "csrf", "jwt", "lfi", "upload", "cmdi", "xxe", "ssrf"], n: { en: "Web Application Hacker", ar: "مخترق تطبيقات الويب", fr: "Pirate d’applications web", es: "Hacker de aplicaciones web" } },
+  blue:   { labs: ["phish", "soc", "siem", "detect", "triage"], n: { en: "Blue Team / SOC Analyst", ar: "الفريق الأزرق / محلل SOC", fr: "Blue Team / Analyste SOC", es: "Blue Team / Analista SOC" } },
+  crypto: { labs: ["crypto", "xorcrypto", "vigenere", "hashcrack"], n: { en: "Cryptography Basics", ar: "أساسيات التشفير", fr: "Bases de la cryptographie", es: "Fundamentos de criptografía" } },
+  srv:    { labs: ["shell", "cmdi", "lfi", "upload", "privesc", "ssrf"], n: { en: "Server & Linux Attacks", ar: "هجمات الخوادم ولينكس", fr: "Attaques serveur et Linux", es: "Ataques a servidores y Linux" } }
+};
+var PATH_IDS = ["web", "blue", "crypto", "srv"];
+function pathMax(id) { var m = 0; ((PATHS[id] || {}).labs || []).forEach(function (i) { m += LABS[i].pts; }); return m; }
 
 var TXT = {
-  en: { sub: "Cyber Range · Hands-on security training", t1: "CERTIFICATE", t2: "OF COMPLETION", certify: "This is to certify that",
+  en: { tp1: "LEARNING PATH CERTIFICATE", bodyP: "has successfully completed the “{path}” learning path of the VYROXX Cyber Range, solving all {n} of its hands-on labs.", sub: "Cyber Range · Hands-on security training", t1: "CERTIFICATE", t2: "OF COMPLETION", certify: "This is to certify that",
         body: "has successfully completed the VYROXX Cyber Range hands-on offensive & defensive cybersecurity training program, solving {n} of {t} simulated labs.",
         rank: "RANK", points: "POINTS", labs: "LABS SOLVED", date: "DATE OF ISSUE", id: "CERTIFICATE NO.", by: "ISSUED BY", team: "Cyber Range Team", scan: "SCAN TO VERIFY", badge: "VERIFIED SKILLS",
         foot: "Training certificate issued by VYROXX IT. It is not an accredited certification.", prev: "PREVIEW",
         ranks: ["Rookie", "Analyst", "Operator", "Elite"], loc: "en-GB" },
-  ar: { sub: "ساحة التدريب · تدريب عملي على الأمن السيبراني", t1: "شهادة", t2: "إتمام تدريب", certify: "تشهد هذه الوثيقة بأن",
+  ar: { tp1: "شهادة مسار تعلّم", bodyP: "قد أتمّ بنجاح مسار التعلّم «{path}» في VYROXX Cyber Range، بحلّ جميع مختبراته العملية وعددها {n}.", sub: "ساحة التدريب · تدريب عملي على الأمن السيبراني", t1: "شهادة", t2: "إتمام تدريب", certify: "تشهد هذه الوثيقة بأن",
         body: "قد أتمّ بنجاح برنامج VYROXX Cyber Range للتدريب العملي في الأمن السيبراني (الهجوم والدفاع)، بحلّ {n} من أصل {t} مختبرات محاكاة.",
         rank: "الرتبة", points: "النقاط", labs: "المختبرات المنجزة", date: "تاريخ الإصدار", id: "رقم الشهادة", by: "صادرة عن", team: "فريق Cyber Range", scan: "امسح للتحقق", badge: "مهارات موثّقة",
         foot: "شهادة تدريب صادرة عن VYROXX IT، وليست اعتمادًا رسميًا.", prev: "معاينة",
         ranks: ["مبتدئ", "محلل", "مشغّل", "نخبة"], loc: "ar-u-nu-latn" },
-  fr: { sub: "Cyber Range · Formation pratique en sécurité", t1: "CERTIFICAT", t2: "DE RÉUSSITE", certify: "Il est certifié que",
+  fr: { tp1: "CERTIFICAT DE PARCOURS", bodyP: "a terminé avec succès le parcours « {path} » du VYROXX Cyber Range, en résolvant les {n} labs pratiques qui le composent.", sub: "Cyber Range · Formation pratique en sécurité", t1: "CERTIFICAT", t2: "DE RÉUSSITE", certify: "Il est certifié que",
         body: "a terminé avec succès le programme pratique de cybersécurité offensive et défensive VYROXX Cyber Range, en résolvant {n} labs de simulation sur {t}.",
         rank: "RANG", points: "POINTS", labs: "LABS RÉSOLUS", date: "DATE D’ÉMISSION", id: "N° DE CERTIFICAT", by: "DÉLIVRÉ PAR", team: "Équipe Cyber Range", scan: "SCANNER POUR VÉRIFIER", badge: "COMPÉTENCES VÉRIFIÉES",
         foot: "Certificat de formation délivré par VYROXX IT. Ce n’est pas une certification accréditée.", prev: "APERÇU",
         ranks: ["Recrue", "Analyste", "Opérateur", "Élite"], loc: "fr-FR" },
-  es: { sub: "Cyber Range · Entrenamiento práctico de seguridad", t1: "CERTIFICADO", t2: "DE FINALIZACIÓN", certify: "Se certifica que",
+  es: { tp1: "CERTIFICADO DE RUTA DE APRENDIZAJE", bodyP: "ha completado con éxito la ruta «{path}» del VYROXX Cyber Range, resolviendo los {n} laboratorios prácticos que la componen.", sub: "Cyber Range · Entrenamiento práctico de seguridad", t1: "CERTIFICADO", t2: "DE FINALIZACIÓN", certify: "Se certifica que",
         body: "ha completado con éxito el programa práctico de ciberseguridad ofensiva y defensiva VYROXX Cyber Range, resolviendo {n} de {t} laboratorios simulados.",
         rank: "RANGO", points: "PUNTOS", labs: "LABS RESUELTOS", date: "FECHA DE EMISIÓN", id: "N.º DE CERTIFICADO", by: "EMITIDO POR", team: "Equipo Cyber Range", scan: "ESCANEA PARA VERIFICAR", badge: "HABILIDADES VERIFICADAS",
         foot: "Certificado de formación emitido por VYROXX IT. No es una certificación acreditada.", prev: "VISTA PREVIA",
@@ -94,9 +109,9 @@ function fmtDate(ms, lang) {
   try { return d.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" }); }
   catch (e) { return d.toISOString().slice(0, 10); }
 }
-function rankOf(points) {
-  var p = +points || 0;
-  return p >= Math.floor(MAXPTS * .9) ? 3 : (p >= Math.floor(MAXPTS * .58) ? 2 : (p >= Math.floor(MAXPTS * .25) ? 1 : 0));
+function rankOf(points, max) {
+  var p = +points || 0, M = +max || MAXPTS;
+  return p >= Math.floor(M * .9) ? 3 : (p >= Math.floor(M * .58) ? 2 : (p >= Math.floor(M * .25) ? 1 : 0));
 }
 function pointsOf(ids) { var s = 0; (ids || []).forEach(function (i) { if (LABS[i]) s += LABS[i].pts; }); return s; }
 
@@ -240,8 +255,10 @@ function draw(canvas, data, opt) {
   canvas.width = W; canvas.height = H;
   var g = canvas.getContext("2d");
   var ids = (data.labs || []).filter(function (i) { return LABS[i]; });
+  if (PATHS[data.path]) ids = PATHS[data.path].labs.filter(function (i) { return ids.indexOf(i) > -1; });
   var points = data.points != null ? +data.points : pointsOf(ids);
-  var rank = data.rank != null ? +data.rank : rankOf(points);
+  var pth = PATHS[data.path] ? data.path : "", pmax = pth ? pathMax(pth) : MAXPTS, ptotal = pth ? PATHS[pth].labs.length : LAB_ORDER.length;
+  var rank = data.rank != null ? +data.rank : rankOf(points, pmax);
   var name = String(data.name || "").trim() || (preview ? { en: "Your Name", ar: "اسمك الكامل", fr: "Votre nom", es: "Tu nombre" }[lang] : "");
   var certId = data.certId || "VXC-" + new Date().getFullYear() + "-XXXXXXXX";
   var layout = { w: W, h: H, qr: qrBox(rtl) };
@@ -280,7 +297,7 @@ function draw(canvas, data, opt) {
 
   /* 4. title + recipient */
   g.fillStyle = P.accent; g.fillRect(rtl ? W - M - 84 : M, 438, 84, 8);
-  g.font = "700 40px " + F.sans; CAP(T.t1 + " " + T.t2, M + 112, 462, 9);
+  g.font = "700 40px " + F.sans; CAP(pth ? T.tp1 : T.t1 + " " + T.t2, M + 112, 462, 9);
   g.fillStyle = P.muted; g.font = "400 44px " + F.sans; T1(T.certify, M, 572);
   var nf = "700 %px " + F.sans, fs = 156, maxN = 1640;
   g.font = nf.replace("%", fs); while (g.measureText(name).width > maxN && fs > 64) { fs -= 4; g.font = nf.replace("%", fs); }
@@ -290,17 +307,17 @@ function draw(canvas, data, opt) {
 
   /* 5. body */
   g.fillStyle = P.ink; g.globalAlpha = .92; g.font = "400 45px " + F.sans;
-  var body = T.body.replace("{n}", ids.length).replace("{t}", LAB_ORDER.length);
+  var body = (pth ? T.bodyP.replace("{path}", PATHS[pth].n[lang]) : T.body).replace("{n}", ids.length).replace("{t}", ptotal);
   balance(g, body, 1640).forEach(function (l, i) { T1(l, M, 918 + i * 70); });
   g.globalAlpha = 1;
 
   /* 6. skills (same tags as the Cyber Range lab cards) */
   var CAT = { web: P.accent, crypto: P.warn, forensics: P.hot, linux: P.ok, defense: light ? "#4C5FD5" : "#8FA2FF" };
   var pills = ids.slice().sort(function (a, b) { return LAB_ORDER.indexOf(a) - LAB_ORDER.indexOf(b); }).map(function (id) { return { t: LABS[id].n[lang], c: CAT[LABS[id].cat] }; });
-  g.font = "500 28px " + F.sans;
-  var PH = 56, GAP = 14, rows = [], row = [], rw = 0;
+  var many = ids.length > 14; g.font = "500 " + (many ? 25 : 28) + "px " + F.sans;
+  var PH = many ? 50 : 56, GAP = many ? 12 : 14, rows = [], row = [], rw = 0;
   pills.forEach(function (p) {
-    p.w = g.measureText(p.t).width + 58;
+    p.w = g.measureText(p.t).width + (many ? 48 : 58);
     if (rw + p.w + (row.length ? GAP : 0) > 1700 && row.length) { rows.push(row); row = []; rw = 0; }
     row.push(p); rw += p.w + (row.length > 1 ? GAP : 0);
   });
@@ -320,7 +337,7 @@ function draw(canvas, data, opt) {
   /* 7. metrics */
   var my = 1366;
   g.strokeStyle = P.line; g.lineWidth = 2; g.beginPath(); g.moveTo(X(M), my); g.lineTo(X(M + 1640), my); g.stroke();
-  var cells = [[T.rank, T.ranks[rank], P.accent], [T.points, points + " / " + MAXPTS, P.ink], [T.labs, ids.length + " / " + LAB_ORDER.length, P.ink]];
+  var cells = [[T.rank, T.ranks[rank], P.accent], [T.points, points + " / " + pmax, P.ink], [T.labs, ids.length + " / " + ptotal, P.ink]];
   cells.forEach(function (c, i) {
     var x = M + i * 560;
     if (i) { g.strokeStyle = P.line; g.beginPath(); g.moveTo(X(x - 44), my + 40); g.lineTo(X(x - 44), my + 206); g.stroke(); }
@@ -422,6 +439,6 @@ root.VXCert = {
   fonts: fonts, draw: draw, toBlob: toBlob, pdf: pdf, save: save,
   newCode: newCode, newCertId: newCertId, cleanCode: cleanCode, cleanCertId: cleanCertId, CODE_RE: CODE_RE, CID_RE: CID_RE,
   _p: { logo: logo, radar: radar, drawQR: drawQR, qrBox: qrBox, rr: rr, star: star, spaced: spaced, wrap: wrap, balance: balance, pdfFromJpeg: pdfFromJpeg, b2u8: b2u8, isAr: isAr, rgbOf: rgbOf, M: M },
-  verifyUrl: verifyUrl, fmtDate: fmtDate, rankOf: rankOf, pointsOf: pointsOf, initials: initials, esc: esc
+  verifyUrl: verifyUrl, fmtDate: fmtDate, rankOf: rankOf, pointsOf: pointsOf, PATHS: PATHS, PATH_IDS: PATH_IDS, pathMax: pathMax, initials: initials, esc: esc
 };
 })(typeof window !== "undefined" ? window : globalThis);
