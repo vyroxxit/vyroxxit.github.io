@@ -6,7 +6,7 @@
 var C = window.VXCert, S = { list: null, f: "pending", q: "", n: 20, err: "", busy: "" }, dlg = null, pv = { id: "", style: "dark", lang: "en" };
 
 var A = {
-en: { l_path: "Learning path", studio: "Open the Certificate Studio", tab: "Certificates", none: "No requests here.", ph: "Search name, phone, email, code…", more: "Show more", pending: "Pending", approved: "Approved", rejected: "Rejected", revoked: "Withdrawn", all: "All",
+en: { prog: "Check progress", prog_none: "No progress found for this account.", prog_ok: "Timeline looks plausible.", w_fast: "{n} lab(s) were solved less than 60 seconds after the previous one.", w_span: "{n} labs were solved within only {m} minutes.", w_missing: "Claimed labs that are NOT in the account progress: {l}", t_lab: "Lab", t_at: "Solved at", t_pts: "Pts", t_h: "Hints", l_acct: "Account", l_path: "Learning path", studio: "Open the Certificate Studio", tab: "Certificates", none: "No requests here.", ph: "Search name, phone, email, code…", more: "Show more", pending: "Pending", approved: "Approved", rejected: "Rejected", revoked: "Withdrawn", all: "All",
   l_name: "Name on certificate", l_code: "Tracking code", l_date: "Requested", l_via: "Contact via", l_phone: "Phone", l_email: "Email", l_handle: "Username", l_country: "Country", l_lang: "Certificate language",
   l_prog: "Claimed progress", l_show: "Show name publicly", l_note: "Message from client", l_id: "Certificate no.", l_issued: "Issued", l_by: "Handled by", l_admin: "Internal note", yes: "Yes", no: "No (initials only)",
   fix: "Name to print (fix typos here)", reply: "Message to the client (shown with a rejection, optional)", adm: "Internal note (private)", approve: "Approve & issue", reject: "Reject", revoke: "Withdraw certificate", restore: "Restore", preview: "Preview / download", del: "Delete",
@@ -17,7 +17,7 @@ en: { l_path: "Learning path", studio: "Open the Certificate Studio", tab: "Cert
   m_app: "Hello {n}, your VYROXX Cyber Range certificate has been approved 🎉\nCollect it here: {u}\nOpen “I have a code” and enter the private tracking code you received when you sent your request. Please don’t share that code with anyone.",
   m_rej: "Hello {n}, thank you for your VYROXX Cyber Range certificate request. Unfortunately it was not approved this time.{r}\nYou can check the details here: {u}",
   m_sub: "Your VYROXX Cyber Range certificate" },
-ar: { l_path: "مسار التعلّم", studio: "فتح استوديو الشهادات", tab: "الشهادات", none: "لا توجد طلبات هنا.", ph: "ابحث بالاسم أو الهاتف أو البريد أو الرمز…", more: "عرض المزيد", pending: "قيد المراجعة", approved: "مقبولة", rejected: "مرفوضة", revoked: "مسحوبة", all: "الكل",
+ar: { prog: "فحص التقدّم", prog_none: "لا يوجد تقدّم لهذا الحساب.", prog_ok: "الجدول الزمني يبدو معقولًا.", w_fast: "{n} مختبر(ات) حُلّت بعد أقل من 60 ثانية من السابق.", w_span: "حُلّ {n} مختبرات خلال {m} دقيقة فقط.", w_missing: "مختبرات مُدّعاة غير موجودة في تقدّم الحساب: {l}", t_lab: "المختبر", t_at: "وقت الحل", t_pts: "نقاط", t_h: "تلميحات", l_acct: "الحساب", l_path: "مسار التعلّم", studio: "فتح استوديو الشهادات", tab: "الشهادات", none: "لا توجد طلبات هنا.", ph: "ابحث بالاسم أو الهاتف أو البريد أو الرمز…", more: "عرض المزيد", pending: "قيد المراجعة", approved: "مقبولة", rejected: "مرفوضة", revoked: "مسحوبة", all: "الكل",
   l_name: "الاسم على الشهادة", l_code: "رمز التتبع", l_date: "تاريخ الطلب", l_via: "وسيلة التواصل", l_phone: "الهاتف", l_email: "البريد", l_handle: "اسم المستخدم", l_country: "الدولة", l_lang: "لغة الشهادة",
   l_prog: "التقدّم المُدّعى", l_show: "إظهار الاسم علنًا", l_note: "رسالة العميل", l_id: "رقم الشهادة", l_issued: "تاريخ الإصدار", l_by: "عالجه", l_admin: "ملاحظة داخلية", yes: "نعم", no: "لا (الأحرف الأولى فقط)",
   fix: "الاسم المطبوع (صحّح الأخطاء هنا)", reply: "رسالة للعميل (تظهر مع الرفض، اختيارية)", adm: "ملاحظة داخلية (خاصة)", approve: "موافقة وإصدار", reject: "رفض", revoke: "سحب الشهادة", restore: "استعادة", preview: "معاينة / تنزيل", del: "حذف",
@@ -28,7 +28,7 @@ ar: { l_path: "مسار التعلّم", studio: "فتح استوديو الشه
   m_app: "مرحبًا {n}، تمت الموافقة على شهادتك من VYROXX Cyber Range 🎉\nاستلمها من هنا: {u}\nافتح «لدي رمز» وأدخل رمز التتبع السري الذي حصلت عليه عند إرسال طلبك. لا تشاركه مع أحد.",
   m_rej: "مرحبًا {n}، شكرًا لطلبك شهادة VYROXX Cyber Range. للأسف لم تتم الموافقة عليه هذه المرة.{r}\nتفاصيل الطلب هنا: {u}",
   m_sub: "شهادتك من VYROXX Cyber Range" },
-fr: { l_path: "Parcours", studio: "Ouvrir le studio de certificats", tab: "Certificats", none: "Aucune demande ici.", ph: "Rechercher nom, téléphone, e-mail, code…", more: "Afficher plus", pending: "En attente", approved: "Approuvés", rejected: "Refusés", revoked: "Retirés", all: "Tous",
+fr: { prog: "Vérifier la progression", prog_none: "Aucune progression pour ce compte.", prog_ok: "La chronologie semble plausible.", w_fast: "{n} lab(s) résolu(s) moins de 60 secondes après le précédent.", w_span: "{n} labs résolus en seulement {m} minutes.", w_missing: "Labs déclarés ABSENTS de la progression du compte : {l}", t_lab: "Lab", t_at: "Résolu à", t_pts: "Pts", t_h: "Indices", l_acct: "Compte", l_path: "Parcours", studio: "Ouvrir le studio de certificats", tab: "Certificats", none: "Aucune demande ici.", ph: "Rechercher nom, téléphone, e-mail, code…", more: "Afficher plus", pending: "En attente", approved: "Approuvés", rejected: "Refusés", revoked: "Retirés", all: "Tous",
   l_name: "Nom sur le certificat", l_code: "Code de suivi", l_date: "Demandé le", l_via: "Contact via", l_phone: "Téléphone", l_email: "E-mail", l_handle: "Identifiant", l_country: "Pays", l_lang: "Langue du certificat",
   l_prog: "Progression déclarée", l_show: "Nom affiché publiquement", l_note: "Message du client", l_id: "N° de certificat", l_issued: "Délivré le", l_by: "Traité par", l_admin: "Note interne", yes: "Oui", no: "Non (initiales)",
   fix: "Nom à imprimer (corrigez les fautes ici)", reply: "Message au client (affiché avec un refus, facultatif)", adm: "Note interne (privée)", approve: "Approuver et délivrer", reject: "Refuser", revoke: "Retirer le certificat", restore: "Rétablir", preview: "Aperçu / télécharger", del: "Supprimer",
@@ -39,7 +39,7 @@ fr: { l_path: "Parcours", studio: "Ouvrir le studio de certificats", tab: "Certi
   m_app: "Bonjour {n}, votre certificat VYROXX Cyber Range a été approuvé 🎉\nRécupérez-le ici : {u}\nOuvrez « J’ai un code » et saisissez le code de suivi privé reçu lors de votre demande. Ne le partagez avec personne.",
   m_rej: "Bonjour {n}, merci pour votre demande de certificat VYROXX Cyber Range. Elle n’a malheureusement pas été approuvée cette fois.{r}\nDétails : {u}",
   m_sub: "Votre certificat VYROXX Cyber Range" },
-es: { l_path: "Ruta de aprendizaje", studio: "Abrir el estudio de certificados", tab: "Certificados", none: "No hay solicitudes aquí.", ph: "Buscar nombre, teléfono, correo, código…", more: "Ver más", pending: "Pendientes", approved: "Aprobados", rejected: "Rechazados", revoked: "Retirados", all: "Todos",
+es: { prog: "Comprobar progreso", prog_none: "No hay progreso para esta cuenta.", prog_ok: "La cronología parece plausible.", w_fast: "{n} laboratorio(s) resuelto(s) menos de 60 segundos después del anterior.", w_span: "{n} laboratorios resueltos en solo {m} minutos.", w_missing: "Laboratorios declarados que NO están en el progreso de la cuenta: {l}", t_lab: "Laboratorio", t_at: "Resuelto a las", t_pts: "Pts", t_h: "Pistas", l_acct: "Cuenta", l_path: "Ruta de aprendizaje", studio: "Abrir el estudio de certificados", tab: "Certificados", none: "No hay solicitudes aquí.", ph: "Buscar nombre, teléfono, correo, código…", more: "Ver más", pending: "Pendientes", approved: "Aprobados", rejected: "Rechazados", revoked: "Retirados", all: "Todos",
   l_name: "Nombre en el certificado", l_code: "Código de seguimiento", l_date: "Solicitado", l_via: "Contactar por", l_phone: "Teléfono", l_email: "Correo", l_handle: "Usuario", l_country: "País", l_lang: "Idioma del certificado",
   l_prog: "Progreso declarado", l_show: "Nombre visible públicamente", l_note: "Mensaje del cliente", l_id: "N.º de certificado", l_issued: "Emitido", l_by: "Gestionado por", l_admin: "Nota interna", yes: "Sí", no: "No (iniciales)",
   fix: "Nombre a imprimir (corrige errores aquí)", reply: "Mensaje al cliente (se muestra con el rechazo, opcional)", adm: "Nota interna (privada)", approve: "Aprobar y emitir", reject: "Rechazar", revoke: "Retirar certificado", restore: "Restaurar", preview: "Vista previa / descargar", del: "Eliminar",
@@ -135,6 +135,7 @@ function card(r) {
   h += '<button type="button" class="btn alt sm" data-cx="preview" data-id="' + esc(r.id) + '">' + esc(t.preview) + "</button>";
   if (ctx().isOwner) h += '<button type="button" class="btn alt sm danger" data-cx="del" data-id="' + esc(r.id) + '">' + esc(t.del) + "</button>";
   h += "</div>";
+  if (r.uid) h += '<div class="cx-acts"><button type="button" class="btn alt sm" data-cx="prog" data-id="' + esc(r.id) + '">' + esc(t.prog) + '</button></div><div data-prog></div>';
   h += '<div style="margin-top:14px"><div class="muted" style="font-size:13px;margin-bottom:6px">' + esc(t.contact) + '</div><div class="cx-acts" style="margin:0">' + contactLinks(r, msgFor(r), t.m_sub) + "</div></div>";
   return h + '<p class="cx-err" data-cx-err></p></div></details>';
 }
@@ -204,6 +205,26 @@ async function act(kind, id, root) {
 }
 function notify() { if (window.vxCertChanged) window.vxCertChanged(); }
 
+/* ---------- account progress check ---------- */
+async function checkProgress(id, root) {
+  var r = find(id), t = L(), f = fb(), box = $("[data-prog]", root); if (!r || !r.uid) return;
+  box.innerHTML = '<p class="muted">…</p>';
+  try {
+    var snap = await f.getDoc(f.doc(f.db, "rangeProgress", r.uid));
+    if (!snap.exists()) { box.innerHTML = '<p class="cx-err">' + esc(t.prog_none) + "</p>"; return; }
+    var d = snap.data(), sv = d.solved || {}, ids = Object.keys(sv).sort(function (a, b) { return (sv[a].at || 0) - (sv[b].at || 0); });
+    var rows = ids.map(function (k) { var e = sv[k]; return "<tr><td>" + esc((C.LABS[k] && C.LABS[k].n[ctx().lang]) || k) + "</td><td>" + esc(e.at ? new Date(e.at).toLocaleString(LOC[ctx().lang] || "en-GB") : "—") + "</td><td>" + esc(e.pts) + "</td><td>" + esc(e.h || 0) + "</td></tr>"; }).join("");
+    var warn = [], fast = 0, i;
+    for (i = 1; i < ids.length; i++) if ((sv[ids[i]].at || 0) - (sv[ids[i - 1]].at || 0) < 60000) fast++;
+    if (fast) warn.push(fmt(t.w_fast, { n: fast }));
+    if (ids.length >= 5) { var span = Math.round(((sv[ids[ids.length - 1]].at || 0) - (sv[ids[0]].at || 0)) / 60000); if (span < ids.length * 2) warn.push(fmt(t.w_span, { n: ids.length, m: span })); }
+    var miss = (r.labs || []).filter(function (x) { return !sv[x]; });
+    if (miss.length) warn.push(fmt(t.w_missing, { l: miss.join(", ") }));
+    box.innerHTML = '<div class="tblw" style="max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="text-align:start;padding:4px 8px">' + esc(t.t_lab) + '</th><th style="text-align:start;padding:4px 8px">' + esc(t.t_at) + '</th><th style="text-align:start;padding:4px 8px">' + esc(t.t_pts) + '</th><th style="text-align:start;padding:4px 8px">' + esc(t.t_h) + "</th></tr>" + rows + "</table></div>"
+      + (warn.length ? warn.map(function (w) { return '<p class="cx-err">⚠ ' + esc(w) + "</p>"; }).join("") : '<p style="color:var(--ok);margin:8px 0 0">✓ ' + esc(t.prog_ok) + "</p>");
+  } catch (e) { box.innerHTML = '<p class="cx-err">' + esc(t.e + ((e && e.code) || e)) + "</p>"; }
+}
+
 /* ---------- preview / download dialog ---------- */
 function dataFor(r) {
   return { name: (S.edit && S.edit.id === r.id ? S.edit.name : "") || r.name, lang: pv.lang, path: r.path || "", labs: r.labs, points: r.points, rank: r.rank, certId: r.certId || "", issuedAt: ms(r.issuedAt) || Date.now() };
@@ -246,6 +267,7 @@ document.addEventListener("click", function (e) {
   var k = b.dataset.cx, root = b.closest("details");
   if (k === "more") { S.n += 20; render(); }
   else if (k === "preview") openPreview(b.dataset.id, root);
+  else if (k === "prog") checkProgress(b.dataset.id, root);
   else if (k === "copy") { var r = find(b.dataset.id), ta = root && $("[data-cx-reply]", root); var rr = Object.assign({}, r, ta ? { reply: ta.value.trim() } : {}); var txt = msgFor(rr), done = function () { b.textContent = L().copied; setTimeout(function () { b.textContent = L().copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done); else done(); }
   else act(k, b.dataset.id, root);
 });

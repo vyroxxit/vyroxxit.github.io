@@ -70,13 +70,15 @@ body{background:var(--bg);min-height:100vh}
 .tags-hint{font-size:13px;color:var(--muted);margin:4px 0 0}
 .lab8{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
 .lab8 label{display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer}
+.warn{margin:10px 0 0;display:grid;gap:6px}.warn p{margin:0;padding:8px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--warn) 55%,var(--line));background:color-mix(in srgb,var(--warn) 9%,transparent);font-size:13.5px;line-height:1.6}
+.spad{border:1.5px solid var(--accent);border-radius:18px;padding:14px;background:var(--surface);color:var(--ink);max-width:min(94vw,780px)}.spad::backdrop{background:rgba(0,0,0,.6)}.spad canvas{width:100%;height:auto;background:#fff;border-radius:12px;touch-action:none;cursor:crosshair;display:block}
 .prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
-#pimg{display:none}
+#pimg,#pimg2{display:none}
 @media print{
  @page{size:A4 landscape;margin:0}
  html{zoom:1!important}body{background:#fff!important}
  .noprint,.wrap2>*{display:none!important}
- #pimg{display:block!important;width:100%;height:auto;position:fixed;left:0;top:0}
+ #pimg,#pimg2{display:block!important;width:100%;height:auto;page-break-after:always;break-after:page}#pimg2:last-child{page-break-after:auto}
 }
 </style>
 </head>
@@ -121,6 +123,7 @@ body{background:var(--bg);min-height:100vh}
         <div class="full"><label class="l" data-t="Program / course / event name"></label><input id="pg"></div>
         <div><label class="l" data-t="Duration / hours"></label><input id="hr"></div>
         <div><label class="l" data-t="Place"></label><input id="plc"></div>
+        <div class="full"><p class="tags-hint" data-t="Duration, place and the validity date are shown in the footer under the issue date (or inside the text if you use {hours} / {place})."></p></div>
       </div>
       <div id="extra">
         <label class="l" style="margin-top:12px" data-t="Skills / tags (comma or new line)"></label><textarea id="tg" rows="2"></textarea>
@@ -139,9 +142,9 @@ body{background:var(--bg);min-height:100vh}
       <div class="up"><input type="file" id="lgf" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hid"><button class="btn alt sm hid" id="lgb" type="button" data-t="Upload logo"></button><img id="lgi" class="hid" alt=""></div>
       <div class="g2" style="margin-top:12px">
         <div><label class="l" data-t="Signatory 1 — name"></label><input id="s0n"></div><div><label class="l" data-t="Signatory 1 — title"></label><input id="s0t"></div>
-        <div class="full"><div class="up"><input type="file" id="s0f" accept="image/png,image/jpeg,image/webp" class="hid"><button class="btn alt sm" id="s0b" type="button" data-t="Upload signature image"></button><img id="s0i" class="hid" alt=""><button class="btn alt sm hid" id="s0x" type="button" data-t="Remove"></button></div></div>
+        <div class="full"><div class="up"><input type="file" id="s0f" accept="image/png,image/jpeg,image/webp" class="hid"><button class="btn alt sm" id="s0b" type="button" data-t="Upload signature image"></button><button class="btn alt sm" id="s0d" type="button" data-t="Draw signature"></button><img id="s0i" class="hid" alt=""><button class="btn alt sm hid" id="s0x" type="button" data-t="Remove"></button></div></div>
         <div><label class="l" data-t="Signatory 2 — name"></label><input id="s1n"></div><div><label class="l" data-t="Signatory 2 — title"></label><input id="s1t"></div>
-        <div class="full"><div class="up"><input type="file" id="s1f" accept="image/png,image/jpeg,image/webp" class="hid"><button class="btn alt sm" id="s1b" type="button" data-t="Upload signature image"></button><img id="s1i" class="hid" alt=""><button class="btn alt sm hid" id="s1x" type="button" data-t="Remove"></button></div></div>
+        <div class="full"><div class="up"><input type="file" id="s1f" accept="image/png,image/jpeg,image/webp" class="hid"><button class="btn alt sm" id="s1b" type="button" data-t="Upload signature image"></button><button class="btn alt sm" id="s1d" type="button" data-t="Draw signature"></button><img id="s1i" class="hid" alt=""><button class="btn alt sm hid" id="s1x" type="button" data-t="Remove"></button></div></div>
       </div>
       <p class="tags-hint" data-t="Tip: use a signature photo on a white or transparent background. Images stay on this device only."></p>
     </section>
@@ -168,6 +171,22 @@ body{background:var(--bg);min-height:100vh}
       <p class="hint" style="margin:8px 0 0" data-t="Only the name (or initials), title, issuer and dates are public. The full design is kept private for staff."></p>
     </section>
 
+    <section class="fc"><h2 data-t="8 · Back side"></h2>
+      <label class="chk" style="display:flex;gap:8px;align-items:center;font-size:14.5px"><input type="checkbox" id="bk_on" checked> <span data-t="Include a back side"></span></label>
+      <p class="hint" style="margin:6px 0 0" data-t="The reverse of the certificate: details list, notes, verification QR, signatures and contact."></p>
+      <div id="bkBox"><div class="g2" style="margin-top:10px">
+        <div class="full"><label class="l" data-t="Back title"></label><input id="bk_t"></div>
+        <div class="full"><label class="l" data-t="Intro text"></label><textarea id="bk_i" rows="3"></textarea></div>
+        <div class="full"><label class="l" data-t="Details list (one per line, add | value)"></label><textarea id="bk_l" rows="6" data-ph="Module name | 8 h"></textarea></div>
+        <div class="full"><label class="l" data-t="Notes box"></label><textarea id="bk_n" rows="3"></textarea></div>
+        <div><label class="l" data-t="Address"></label><input id="bk_a"></div><div><label class="l" data-t="Phone"></label><input id="bk_p" class="mono" style="direction:ltr"></div>
+        <div><label class="l" data-t="Email"></label><input id="bk_e" style="direction:ltr"></div><div><label class="l" data-t="Website"></label><input id="bk_w" style="direction:ltr"></div>
+        <div class="full"><label class="l" data-t="Small print (terms)"></label><textarea id="bk_x" rows="2"></textarea></div>
+      </div>
+      <label class="chk" style="display:flex;gap:8px;align-items:center;font-size:14.5px;margin-top:8px"><input type="checkbox" id="bk_s" checked> <span data-t="Show the stamp"></span></label>
+      <label class="chk" style="display:flex;gap:8px;align-items:center;font-size:14.5px;margin-top:6px"><input type="checkbox" id="bk_g" checked> <span data-t="Show the signatures"></span></label></div>
+    </section>
+
     <details class="fc"><summary style="cursor:pointer;font-weight:700;font-size:17px" data-t="Bulk generation (many certificates at once)"></summary>
       <p class="hint" style="margin:10px 0" data-t="Write one name per line. Every person gets their own certificate number. Everything else comes from the form above."></p>
       <textarea id="bk" rows="6" data-ph="One name per line"></textarea>
@@ -180,19 +199,20 @@ body{background:var(--bg);min-height:100vh}
       <div class="hl" id="hl"></div>
     </section>
 
-    <div class="btns"><button class="btn" id="dl" type="button" data-t="Download PDF"></button><button class="btn alt" id="dp" type="button" data-t="Download PNG"></button><button class="btn alt" id="pr" type="button" data-t="Print"></button><button class="btn alt" id="cm" type="button" data-t="Copy message"></button><button class="btn alt" id="rs" type="button" data-t="Reset form"></button></div>
+    <div class="btns"><button class="btn" id="dl" type="button" data-t="Download PDF"></button><button class="btn alt" id="dp" type="button" data-t="Download PNG"></button><button class="btn alt" id="dpb" type="button" data-t="Download PNG (back)"></button><button class="btn alt" id="pr" type="button" data-t="Print"></button><button class="btn alt" id="cm" type="button" data-t="Copy message"></button><button class="btn alt" id="rs" type="button" data-t="Reset form"></button></div>
    </div>
-   <div class="pv"><div class="pvh noprint"><b data-t="Live preview"></b><span id="pc"></span></div><div class="cnv"><canvas id="cv" role="img" aria-label="Certificate preview"></canvas></div></div>
+   <div class="pv"><div class="pvh noprint"><b data-t="Live preview"></b><div class="seg2" id="side"><button type="button" data-v="front" aria-pressed="true" data-t="Front"></button><button type="button" data-v="back" aria-pressed="false" data-t="Back"></button></div></div><div class="cnv"><canvas id="cv" role="img" aria-label="Certificate preview"></canvas></div><div id="warn" class="noprint" aria-live="polite"></div></div>
   </div>
 </main>
-<img id="pimg" alt="">
+<img id="pimg" alt=""><img id="pimg2" alt="">
 </div>
+<dialog class="spad" id="spad"><p style="margin:0 0 8px;font-weight:700" data-t="Sign with your mouse or finger"></p><canvas id="spc" width="760" height="280"></canvas><div class="btns" style="margin-top:10px"><button class="btn sm" id="spUse" type="button" data-t="Use this signature"></button><button class="btn alt sm" id="spClear" type="button" data-t="Clear"></button><button class="btn alt sm" id="spCancel" type="button" data-t="Cancel"></button></div></dialog>
 <div class="ts" id="ts" role="status"><span></span></div>
 
 <script src="arsenal-ui.js"></script>
 <script src="vx-qr.js?v=1"></script>
 <script src="vx-cert.js?v=4"></script>
-<script src="vx-cert-gen.js?v=1"></script>
+<script src="vx-cert-gen.js?v=2"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -204,6 +224,22 @@ const $=id=>document.getElementById(id),T=VXA.T,esc=VXA.esc,C=window.VXCert,G=wi
 
 /* ---------------- UI strings: [English, Arabic, French, Spanish] ---------------- */
 const D=[
+["8 · Back side","8 · ظهر الشهادة","8 · Verso","8 · Reverso"],
+["Include a back side","إضافة ظهر للشهادة","Ajouter un verso","Añadir un reverso"],
+["The reverse of the certificate: details list, notes, verification QR, signatures and contact.","الوجه الخلفي للشهادة: قائمة تفاصيل وملاحظات ورمز QR للتحقق والتواقيع وبيانات التواصل.","Le verso du certificat : liste de détails, notes, QR de vérification, signatures et contact.","El reverso del certificado: lista de detalles, notas, QR de verificación, firmas y contacto."],
+["Back title","عنوان الظهر","Titre du verso","Título del reverso"],["Intro text","نص تمهيدي","Texte d’introduction","Texto introductorio"],
+["Details list (one per line, add | value)","قائمة التفاصيل (سطر لكل بند، وأضف | القيمة)","Liste de détails (une par ligne, ajoutez | valeur)","Lista de detalles (una por línea, añade | valor)"],
+["Notes box","مربع الملاحظات","Encadré de notes","Cuadro de notas"],["Address","العنوان","Adresse","Dirección"],["Phone","الهاتف","Téléphone","Teléfono"],["Email","البريد","E-mail","Correo"],["Website","الموقع","Site web","Sitio web"],
+["Small print (terms)","نص صغير (الشروط)","Mentions (conditions)","Letra pequeña (términos)"],["Show the stamp","إظهار الختم","Afficher le sceau","Mostrar el sello"],["Show the signatures","إظهار التواقيع","Afficher les signatures","Mostrar las firmas"],
+["Front","الوجه","Recto","Anverso"],["Back","الظهر","Verso","Reverso"],["Download PNG (back)","تنزيل PNG (الظهر)","Télécharger le PNG (verso)","Descargar PNG (reverso)"],
+["Draw signature","ارسم التوقيع","Dessiner la signature","Dibujar firma"],["Sign with your mouse or finger","وقّع بالفأرة أو بإصبعك","Signez avec la souris ou le doigt","Firma con el ratón o el dedo"],["Use this signature","استعمل هذا التوقيع","Utiliser cette signature","Usar esta firma"],["Clear","مسح","Effacer","Borrar"],["Cancel","إلغاء","Annuler","Cancelar"],
+["Duration, place and the validity date are shown in the footer under the issue date (or inside the text if you use {hours} / {place}).","المدة والمكان وتاريخ الصلاحية تظهر في أسفل الشهادة تحت تاريخ الإصدار (أو داخل النص إن استعملت {hours} / {place}).","La durée, le lieu et la date de validité apparaissent en bas, sous la date d’émission (ou dans le texte si vous utilisez {hours} / {place}).","La duración, el lugar y la fecha de validez aparecen al pie, bajo la fecha de emisión (o dentro del texto si usas {hours} / {place})."],
+["Some text was made smaller so that everything fits on the page.","صُغّر بعض النص ليتسع كل شيء في الصفحة.","Une partie du texte a été réduite pour tout faire tenir sur la page.","Se redujo parte del texto para que todo quepa en la página."],
+["The main text is too long and its end was cut. Please shorten it.","النص الرئيسي طويل جدًا وقُطعت نهايته. يرجى اختصاره.","Le texte principal est trop long et sa fin a été coupée. Raccourcissez-le.","El texto principal es demasiado largo y se cortó el final. Acórtalo."],
+["Too many tags: the last rows were hidden.","وسوم كثيرة: أُخفيت الصفوف الأخيرة.","Trop d’étiquettes : les dernières lignes sont masquées.","Demasiadas etiquetas: se ocultaron las últimas filas."],
+["The back intro is too long and was cut.","النص التمهيدي في الظهر طويل جدًا وقُطع.","L’introduction du verso est trop longue et a été coupée.","La introducción del reverso es demasiado larga y se cortó."],
+["The notes box is too long and was cut.","مربع الملاحظات طويل جدًا وقُطع.","L’encadré de notes est trop long et a été coupé.","El cuadro de notas es demasiado largo y se cortó."],
+
 ["Certificate Studio","استوديو الشهادات","Studio de certificats","Estudio de certificados"],
 ["CERTIFICATES","الشهادات","CERTIFICATS","CERTIFICADOS"],
 ["Design and issue any certificate: choose the template, write the text, pick the look and see the result live. Every certificate can carry a QR code that anyone can verify on the website.","صمّم وأصدر أي شهادة: اختر القالب، اكتب النص، اختر الشكل وشاهد النتيجة مباشرة. ويمكن لكل شهادة أن تحمل رمز QR يتحقق منه أي شخص عبر الموقع.","Concevez et délivrez n’importe quel certificat : choisissez le modèle, rédigez le texte, choisissez le style et voyez le résultat en direct. Chaque certificat peut porter un QR code vérifiable par tous sur le site.","Diseña y emite cualquier certificado: elige la plantilla, escribe el texto, elige el estilo y mira el resultado en vivo. Cada certificado puede llevar un código QR que cualquiera puede verificar en el sitio."],
@@ -336,6 +372,9 @@ function selLabs(){return[...document.querySelectorAll("#labs input:checked")].m
 function labPts(){return C.pointsOf(selLabs())}
 
 /* ---------------- state <-> spec ---------------- */
+function parseItems(s){return String(s||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,16).map(x=>{const i=x.indexOf("|");return i<0?{k:x,v:""}:{k:x.slice(0,i).trim(),v:x.slice(i+1).trim()}})}
+const TINT=()=>({sig0:!!ASSETS.d0,sig1:!!ASSETS.d1});
+function backOf(){const v=id=>$(id).value.trim();return{on:$("bk_on").checked,title:v("bk_t"),intro:v("bk_i"),items:parseItems($("bk_l").value),notes:v("bk_n"),address:v("bk_a"),phone:v("bk_p"),email:v("bk_e"),site:v("bk_w"),terms:v("bk_x"),stamp:$("bk_s").checked,sigs:$("bk_g").checked}}
 function specOf(){
   const v=id=>$(id).value.trim(),cyber=preset==="cyber",TT=C.TXT[lang];
   let body=v("bo"),chips=parseTags(v("tg")),metrics=[0,1,2].map(i=>({k:v("mk"+i),v:v("mv"+i)})),stars=+$("sn").value,of=+$("so").value,bl=v("bl");
@@ -348,7 +387,7 @@ function specOf(){
   }
   return{lang,style,layout,badge,accent,accent2:accentTwo(),stars,starsOf:of,badgeLabel:bl,title:v("ti"),certify:v("ce"),name:v("nm"),body,program:v("pg"),hours:v("hr"),
     chips,rainbow:$("rb").checked,metrics,issuer:v("isr"),issuerSub:v("iss"),logo:logoMode,place:v("plc"),id:$("cid").value,date:msOf($("dt").value)||Date.now(),expires:msOf($("ex").value),
-    sigs:[0,1].map(i=>({name:v("s"+i+"n"),title:v("s"+i+"t"),img:!!IMG["sig"+i]})),qr:$("qr").checked,foot:v("ft")};
+    sigs:[0,1].map(i=>({name:v("s"+i+"n"),title:v("s"+i+"t"),img:!!IMG["sig"+i]})),qr:$("qr").checked,foot:v("ft"),back:backOf()};
 }
 function accentTwo(){
   const rgb=C._p.rgbOf(accent).split(",").map(Number),h=rgbToHue(rgb);
@@ -358,11 +397,12 @@ function rgbToHue([r,g,b]){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math
 function hslHex(h,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12,c=l-a*Math.max(Math.min(k-3,9-k,1),-1);return Math.round(255*c).toString(16).padStart(2,"0")};return"#"+f(0)+f(8)+f(4)}
 
 /* ---------------- preview ---------------- */
-let rt=0,drawing=false,again=false;
+let rt=0,drawing=false,again=false,side="front";
+function showWarn(w){const M={"shrunk":"Some text was made smaller so that everything fits on the page.","cut:body":"The main text is too long and its end was cut. Please shorten it.","cut:tags":"Too many tags: the last rows were hidden.","cut:intro":"The back intro is too long and was cut.","cut:notes":"The notes box is too long and was cut."};$("warn").innerHTML=(w||[]).filter((x,i,a)=>a.indexOf(x)===i).map(x=>"<p>⚠ "+esc(T(M[x]||x))+"</p>").join("")}
 function later(){clearTimeout(rt);rt=setTimeout(render,110);saveDraft()}
 async function render(){
   if(!inited)return;if(drawing){again=true;return}drawing=true;
-  try{await C.fonts();const s=specOf();G.draw($("cv"),s,{preview:!s.name,images:IMG})}catch(e){}
+  try{await C.fonts();const s=specOf(),o={preview:!s.name,images:IMG,tint:TINT()},lay=(side==="back"&&s.back.on)?G.drawBack($("cv"),s,o):G.draw($("cv"),s,o);showWarn(lay&&lay.warn)}catch(e){}
   drawing=false;if(again){again=false;render()}
 }
 async function loadImages(){for(const k of["logo","sig0","sig1"]){IMG[k]=ASSETS[k]?await G.loadImg(ASSETS[k]):null}paintAssets()}
@@ -380,20 +420,43 @@ function readImage(file,max){
       c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/png"))};im.src=fr.result};fr.readAsDataURL(file);
   });
 }
+/* ---- hand-drawn signature ---- */
+function sigPad(i){
+  const d=$("spad"),cv=$("spc"),g=cv.getContext("2d");g.clearRect(0,0,cv.width,cv.height);let down=false,last=null,any=false;
+  const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}};
+  cv.onpointerdown=e=>{down=true;any=true;last=pos(e);cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);g.strokeStyle="#000";g.lineWidth=5;g.lineCap="round";g.lineJoin="round";g.beginPath();g.arc(last.x,last.y,2.5,0,7);g.fillStyle="#000";g.fill()};
+  cv.onpointermove=e=>{if(!down)return;const p=pos(e);g.beginPath();g.moveTo(last.x,last.y);g.lineTo(p.x,p.y);g.stroke();last=p};
+  cv.onpointerup=cv.onpointercancel=()=>{down=false};
+  $("spClear").onclick=()=>{g.clearRect(0,0,cv.width,cv.height);any=false};
+  $("spCancel").onclick=()=>d.close();
+  $("spUse").onclick=async()=>{
+    if(!any){d.close();return}
+    const id=g.getImageData(0,0,cv.width,cv.height),a=id.data;let x0=cv.width,y0=cv.height,x1=0,y1=0;
+    for(let y=0;y<cv.height;y++)for(let x=0;x<cv.width;x++)if(a[(y*cv.width+x)*4+3]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    if(x1<=x0||y1<=y0){d.close();return}
+    const w=x1-x0+12,h=y1-y0+12,o=document.createElement("canvas");o.width=w;o.height=h;o.getContext("2d").drawImage(cv,x0-6,y0-6,w,h,0,0,w,h);
+    ASSETS["sig"+i]=o.toDataURL("image/png");ASSETS["d"+i]=1;ls.set(STORE.assets,JSON.stringify(ASSETS));IMG["sig"+i]=await G.loadImg(ASSETS["sig"+i]);paintAssets();render();d.close();
+  };
+  d.showModal();
+}
+$("s0d").onclick=()=>sigPad(0);$("s1d").onclick=()=>sigPad(1);
 function wireUpload(key,fileId,btnId,rmId,max){
   $(btnId).onclick=()=>$(fileId).click();
   $(fileId).onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
-    try{ASSETS[key]=await readImage(f,max);ls.set(STORE.assets,JSON.stringify(ASSETS));IMG[key]=await G.loadImg(ASSETS[key]);paintAssets();render()}catch(x){VXA.toast(T("Could not read that image."))}};
-  if(rmId)$(rmId).onclick=()=>{delete ASSETS[key];IMG[key]=null;ls.set(STORE.assets,JSON.stringify(ASSETS));paintAssets();render()};
+    try{ASSETS[key]=await readImage(f,max);if(/^sig/.test(key))ASSETS["d"+key.slice(3)]=0;ls.set(STORE.assets,JSON.stringify(ASSETS));IMG[key]=await G.loadImg(ASSETS[key]);paintAssets();render()}catch(x){VXA.toast(T("Could not read that image."))}};
+  if(rmId)$(rmId).onclick=()=>{delete ASSETS[key];if(/^sig/.test(key))delete ASSETS["d"+key.slice(3)];IMG[key]=null;ls.set(STORE.assets,JSON.stringify(ASSETS));paintAssets();render()};
 }
 
 /* ---------------- presets / language ---------------- */
+const TERMS=["صادرة عن {issuer} وقابلة للتحقق عبر الإنترنت برمز QR أو برقم الشهادة.","Issued by {issuer} and verifiable online with the QR code or the certificate number.","Délivré par {issuer} et vérifiable en ligne avec le QR code ou le numéro du certificat.","Emitido por {issuer} y verificable en línea con el código QR o el número del certificado."];
+let lastTerms="";
+function defTerms(){const nx=Ti(TERMS),cur=$("bk_x").value.trim();if(!cur||cur===lastTerms){$("bk_x").value=nx;}lastTerms=nx}
 function fillText(){
   const p=PRE[preset];$("ti").value=Ti(p.t);$("ce").value=Ti(p.c);$("bo").value=Ti(p.b);
   badge=p.badge;pressed("bdg","v",badge);
   $("bl").value=p.bl?Ti(p.bl):"";
   if(preset==="cyber"){$("iss").value=C.TXT[lang].sub;$("ft").value=C.TXT[lang].foot;$("isr").value="VYROXX IT";logoMode="vyroxx";pressed("lgo","v",logoMode);if(!selLabs().length)document.querySelectorAll("#labs input").forEach((i,k)=>i.checked=k<4);syncCyber()}
-  touchedText=false;
+  touchedText=false;defTerms();
 }
 function setPreset(id,keep){
   preset=id;pressed("pre","p",id);
@@ -405,7 +468,7 @@ function setPreset(id,keep){
 function setLang(l,keep){
   lang=l;pressed("lg","lc",l);drawLabs();
   if(!keep&&!touchedText){const p=PRE[preset];$("ti").value=Ti(p.t);$("ce").value=Ti(p.c);$("bo").value=Ti(p.b);if(p.bl)$("bl").value=Ti(p.bl);if(preset==="cyber"){$("iss").value=C.TXT[lang].sub;$("ft").value=C.TXT[lang].foot}}
-  later();
+  defTerms();later();
 }
 function syncCyber(){const pts=labPts();if(!$("cpt").dataset.touched)$("cpt").value=pts;$("crk").value=C.TXT[lang].ranks[C.rankOf(parseInt($("cpt").value,10)||0)]}
 
@@ -429,16 +492,20 @@ document.addEventListener("input",e=>{
   if(e.target.id!=="hq"&&e.target.id!=="bk")later();
 });
 document.addEventListener("change",e=>{if(e.target.closest(".fp")&&(e.target.tagName==="SELECT"||e.target.type==="checkbox"||e.target.type==="date")&&e.target.id!=="tp"&&e.target.id!=="rq"&&e.target.id!=="bkf")later()});
+$("bk_on").addEventListener("change",()=>{$("bkBox").classList.toggle("hid",!$("bk_on").checked);if(!$("bk_on").checked&&side==="back")setSide("front");$("dpb").classList.toggle("hid",!$("bk_on").checked);later()});
+function setSide(v){side=v;pressed("side","v",v);later()}
+$("side").onclick=e=>{const b=e.target.closest("[data-v]");if(b&&(b.dataset.v==="front"||$("bk_on").checked))setSide(b.dataset.v)};
 $("cnew").onclick=()=>{$("cid").value=newId();usedId="";later()};
 
 /* labs list */
 function drawLabs(){const keep=new Set(selLabs());$("labs").innerHTML=C.LAB_ORDER.map(id=>'<label><input type="checkbox" value="'+id+'"'+(keep.has(id)?" checked":"")+"> "+esc(C.LABS[id].n[lang])+"</label>").join("")}
 
 /* ---------------- draft / saved templates ---------------- */
-function plain(){const s=specOf();return{preset,lang,style,layout,badge,accent,logoMode,f:Object.fromEntries(["nm","ti","ce","bo","pg","hr","plc","tg","mk0","mv0","mk1","mv1","mk2","mv2","isr","iss","s0n","s0t","s1n","s1t","bl","ft","ex","cpt"].map(i=>[i,$(i).value])),sn:$("sn").value,so:$("so").value,rb:$("rb").checked,qr:$("qr").checked,pub:$("pub").checked,shn:$("shn").checked,labs:selLabs()}}
+function plain(){const s=specOf();return{preset,lang,style,layout,badge,accent,logoMode,f:Object.fromEntries(["nm","ti","ce","bo","pg","hr","plc","tg","mk0","mv0","mk1","mv1","mk2","mv2","isr","iss","s0n","s0t","s1n","s1t","bl","ft","ex","cpt","bk_t","bk_i","bk_l","bk_n","bk_a","bk_p","bk_e","bk_w","bk_x"].map(i=>[i,$(i).value])),bk:{on:$("bk_on").checked,s:$("bk_s").checked,g:$("bk_g").checked},sn:$("sn").value,so:$("so").value,rb:$("rb").checked,qr:$("qr").checked,pub:$("pub").checked,shn:$("shn").checked,labs:selLabs()}}
 function applyPlain(p,withPeople){
   preset=p.preset||"course";lang=p.lang||"en";style=p.style||"dark";layout=p.layout||"modern";badge=p.badge||"radar";accent=p.accent||"#3CC4C4";logoMode=p.logoMode||"vyroxx";
   Object.entries(p.f||{}).forEach(([k,v])=>{if($(k)&&(withPeople||k!=="nm"))$(k).value=v});
+  if(p.bk){$("bk_on").checked=p.bk.on!==false;$("bk_s").checked=p.bk.s!==false;$("bk_g").checked=p.bk.g!==false}$("bkBox").classList.toggle("hid",!$("bk_on").checked);
   $("sn").value=p.sn||"0";$("so").value=p.so||"5";$("rb").checked=!!p.rb;$("qr").checked=p.qr!==false;$("pub").checked=p.pub!==false;$("shn").checked=p.shn!==false;
   document.querySelectorAll("#labs input").forEach(i=>i.checked=(p.labs||[]).includes(i.value));
   pressed("pre","p",preset);pressed("lg","lc",lang);pressed("stl","v",style);pressed("lay","v",layout);pressed("bdg","v",badge);pressed("lgo","v",logoMode);drawSwatches();
@@ -455,30 +522,34 @@ $("tpD").onclick=()=>{const o=tplList();delete o[$("tp").value];ls.set(STORE.tpl
 /* ---------------- register (Firestore) ---------------- */
 function publicName(s){return $("shn").checked?s.name:C.initials(s.name)}
 function stripSpec(s){const c=JSON.parse(JSON.stringify(s));c.sigs=(c.sigs||[]).map(x=>({name:x.name,title:x.title,img:false}));return c}
+function specPayload(s,pl){return{spec:JSON.stringify({p:pl,s:stripSpec(s)}).slice(0,28000),by:user.email,at:serverTimestamp()}}
 function regOps(b,s,pl){
   const exp=s.expires?{expiresAt:Timestamp.fromMillis(s.expires)}:{};
   b.set(doc(db,"certIssued",s.id),Object.assign({name:publicName(s).slice(0,80),title:(s.program||s.title||"").slice(0,160),issuer:(s.issuer||"").slice(0,80),issuedAt:Timestamp.fromMillis(s.date),valid:true,lang:s.lang,by:user.email},exp));
-  b.set(doc(db,"certSpecs",s.id),{spec:JSON.stringify({p:pl,s:stripSpec(s)}).slice(0,28000),by:user.email,at:serverTimestamp()});
+  b.set(doc(db,"certSpecs",s.id),specPayload(s,pl));
 }
 async function register(s){
-  if(!$("pub").checked||!user||registered.has(s.id))return false;
+  if(!$("pub").checked||!user)return false;
+  if(registered.has(s.id)){try{const b=writeBatch(db);b.set(doc(db,"certSpecs",s.id),specPayload(s,{preset}));await b.commit()}catch(e){}return false}
   try{const b=writeBatch(db);regOps(b,s,{preset});await b.commit();registered.add(s.id);VXA.toast(T("Registered for online verification"));loadHistory();return true}
   catch(e){VXA.toast(T("Could not register it online. The file was still created."));return false}
 }
 function need(){if(!$("nm").value.trim()){VXA.toast(T("Enter the recipient’s name first."));$("nm").focus();return true}return false}
 const fileBase=s=>"VYROXX-Certificate-"+s.id;
-async function canvasFor(s){await C.fonts();const cv=document.createElement("canvas");G.draw(cv,s,{images:IMG});return cv}
+async function canvasFor(s){await C.fonts();const cv=document.createElement("canvas");G.draw(cv,s,{images:IMG,tint:TINT()});return cv}
+async function canvasBack(s){await C.fonts();const cv=document.createElement("canvas");G.drawBack(cv,s,{images:IMG,tint:TINT()});return cv}
 async function exportOne(kind){
   if(busy||need())return;busy=true;const bt=$(kind==="pdf"?"dl":"dp"),old=bt.textContent;bt.disabled=true;bt.textContent=T("Generating…");
   try{
-    const s=specOf(),cv=await canvasFor(s);
-    if(kind==="pdf")C.save(await G.pdf(cv,s,{}),fileBase(s)+".pdf");else C.save(await C.toBlob(cv,"image/png"),fileBase(s)+".png");
+    const s=specOf(),cv=await canvasFor(s),cb=s.back.on?await canvasBack(s):null;
+    if(kind==="pdf")C.save(await G.pdf(cv,cb,s,{}),fileBase(s)+".pdf");else C.save(await C.toBlob(cv,"image/png"),fileBase(s)+(cb?"-front":"")+".png");
     VXA.toast(T(kind==="pdf"?"PDF downloaded":"PNG downloaded"));usedId=s.id;await register(s);
   }catch(e){VXA.toast(T("Something went wrong. Try again."))}
   bt.disabled=false;bt.textContent=old;busy=false;
 }
 $("dl").onclick=()=>exportOne("pdf");$("dp").onclick=()=>exportOne("png");
-$("pr").onclick=async()=>{if(busy||need())return;const s=specOf(),cv=await canvasFor(s);$("pimg").src=cv.toDataURL("image/jpeg",.95);usedId=s.id;await register(s);setTimeout(()=>window.print(),250)};
+$("dpb").onclick=async()=>{if(busy||need())return;const s=specOf();if(!s.back.on)return;busy=true;try{C.save(await C.toBlob(await canvasBack(s),"image/png"),fileBase(s)+"-back.png");VXA.toast(T("PNG downloaded"));usedId=s.id;await register(s)}catch(e){VXA.toast(T("Something went wrong. Try again."))}busy=false};
+$("pr").onclick=async()=>{if(busy||need())return;const s=specOf(),cv=await canvasFor(s);$("pimg").src=cv.toDataURL("image/jpeg",.95);$("pimg2").src=s.back.on?(await canvasBack(s)).toDataURL("image/jpeg",.95):"";$("pimg2").style.visibility=s.back.on?"visible":"hidden";usedId=s.id;await register(s);setTimeout(()=>window.print(),250)};
 function msgText(s){
   const url=C.verifyUrl(s.id),n=s.name,t=s.program||s.title;
   const M={ar:`مرحبًا ${n}، شهادتك «${t}» جاهزة 🎉\nيمكنك التحقق من صحتها من هنا:\n${url}`,en:`Hello ${n}, your certificate “${t}” is ready 🎉\nYou can verify its authenticity here:\n${url}`,fr:`Bonjour ${n}, votre certificat « ${t} » est prêt 🎉\nVous pouvez vérifier son authenticité ici :\n${url}`,es:`Hola ${n}, tu certificado «${t}» está listo 🎉\nPuedes verificar su autenticidad aquí:\n${url}`};
@@ -497,13 +568,13 @@ $("bkg").onclick=async()=>{
   if(!names.length){VXA.toast(T("Write at least one name."));return}if(names.length>100){VXA.toast(T("Up to 100 names at a time."));return}
   busy=true;const bt=$("bkg"),old=bt.textContent;bt.disabled=true;$("bkp").classList.remove("hid");
   try{
-    await libs();await C.fonts();const zip=new window.JSZip(),fmt=$("bkf").value,base=specOf(),done=[],cv=document.createElement("canvas");
+    await libs();await C.fonts();const zip=new window.JSZip(),fmt=$("bkf").value,base=specOf(),done=[],cv=document.createElement("canvas"),cvb=document.createElement("canvas");
     for(let i=0;i<names.length;i++){
       $("bkt").textContent=T("Please wait…")+" "+(i+1)+" / "+names.length;$("bkp").firstChild.style.width=((i)/names.length*100)+"%";
-      const s=Object.assign({},base,{name:names[i],id:newId()});G.draw(cv,s,{images:IMG});
+      const s=Object.assign({},base,{name:names[i],id:newId()}),o={images:IMG,tint:TINT()};G.draw(cv,s,o);if(s.back.on)G.drawBack(cvb,s,o);
       const nm=(i+1+"").padStart(3,"0")+"-"+names[i].replace(/[^\p{L}\p{N}]+/gu,"_").slice(0,40);
-      if(fmt!=="png")zip.file(nm+".pdf",await G.pdf(cv,s,{}));
-      if(fmt!=="pdf")zip.file(nm+".png",await C.toBlob(cv,"image/png"));
+      if(fmt!=="png")zip.file(nm+".pdf",await G.pdf(cv,s.back.on?cvb:null,s,{}));
+      if(fmt!=="pdf"){zip.file(nm+(s.back.on?"-front":"")+".png",await C.toBlob(cv,"image/png"));if(s.back.on)zip.file(nm+"-back.png",await C.toBlob(cvb,"image/png"))}
       done.push(s);await new Promise(r=>setTimeout(r,0));
     }
     $("bkt").textContent=T("Please wait…");
@@ -539,8 +610,8 @@ $("hl").onclick=async e=>{
       const d=JSON.parse(s.data().spec),sp=d.s,p=d.p||{};
       const pl={preset:p.preset||"custom",lang:sp.lang,style:sp.style,layout:sp.layout,badge:sp.badge,accent:sp.accent,logoMode:sp.logo,f:{nm:sp.name,ti:sp.title,ce:sp.certify,bo:sp.body,pg:sp.program,hr:sp.hours,plc:sp.place,tg:(sp.chips||[]).join(", "),isr:sp.issuer,iss:sp.issuerSub,bl:sp.badgeLabel,ft:sp.foot,
         mk0:(sp.metrics[0]||{}).k||"",mv0:(sp.metrics[0]||{}).v||"",mk1:(sp.metrics[1]||{}).k||"",mv1:(sp.metrics[1]||{}).v||"",mk2:(sp.metrics[2]||{}).k||"",mv2:(sp.metrics[2]||{}).v||"",
-        s0n:(sp.sigs[0]||{}).name||"",s0t:(sp.sigs[0]||{}).title||"",s1n:(sp.sigs[1]||{}).name||"",s1t:(sp.sigs[1]||{}).title||"",ex:sp.expires?new Date(sp.expires).toISOString().slice(0,10):""},
-        sn:String(sp.stars||0),so:String(sp.starsOf||5),rb:sp.rainbow,qr:sp.qr,pub:true,shn:true,labs:[]};
+        bk_t:(sp.back||{}).title||"",bk_i:(sp.back||{}).intro||"",bk_l:((sp.back||{}).items||[]).map(i=>i.k+(i.v?" | "+i.v:"")).join("\n"),bk_n:(sp.back||{}).notes||"",bk_a:(sp.back||{}).address||"",bk_p:(sp.back||{}).phone||"",bk_e:(sp.back||{}).email||"",bk_w:(sp.back||{}).site||"",bk_x:(sp.back||{}).terms||"",s0n:(sp.sigs[0]||{}).name||"",s0t:(sp.sigs[0]||{}).title||"",s1n:(sp.sigs[1]||{}).name||"",s1t:(sp.sigs[1]||{}).title||"",ex:sp.expires?new Date(sp.expires).toISOString().slice(0,10):""},
+        sn:String(sp.stars||0),so:String(sp.starsOf||5),rb:sp.rainbow,qr:sp.qr,pub:true,shn:true,labs:[],bk:{on:(sp.back||{}).on!==false,s:(sp.back||{}).stamp!==false,g:(sp.back||{}).sigs!==false}};
       applyPlain(pl,true);$("dt").value=new Date(sp.date).toISOString().slice(0,10);$("cid").value=sp.id;usedId=sp.id;registered.add(sp.id);later();window.scrollTo({top:0,behavior:"smooth"})}catch(err){VXA.toast(String(err.code||err))}}
 };
 
@@ -560,7 +631,7 @@ $("out").onclick=()=>signOut(auth);
 async function initApp(){
   if(inited){render();return}
   drawLabs();drawTpls();drawSwatches();
-  $("cid").value=newId();$("dt").value=today();$("isr").value="VYROXX IT";$("plc").value="Fès, Maroc";
+  $("cid").value=newId();$("dt").value=today();$("isr").value="VYROXX IT";$("plc").value="Fès, Maroc";$("bk_p").value="+212 6 56 40 24 74";$("bk_e").value="vyroxxvx@gmail.com";$("bk_w").value="vyroxxit.github.io";
   let dr=null;try{dr=JSON.parse(ls.get(STORE.draft)||"null")}catch(e){}
   if(dr&&dr.f){applyPlain(dr,true)}else{setPreset("course")}
   pressed("stl","v",style);pressed("lay","v",layout);pressed("bdg","v",badge);pressed("lgo","v",logoMode);pressed("lg","lc",lang);pressed("pre","p",preset);

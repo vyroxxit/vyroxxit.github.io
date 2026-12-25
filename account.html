@@ -412,7 +412,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="vx-doc.js?v=3" defer></script>
 <script src="vx-qr.js?v=1" defer></script>
 <script src="vx-cert.js?v=4" defer></script>
-<script src="vx-cert-admin.js?v=4" defer></script>
+<script src="vx-cert-admin.js?v=5" defer></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,FacebookAuthProvider,GithubAuthProvider,TwitterAuthProvider,OAuthProvider,linkWithCredential,fetchSignInMethodsForEmail,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,deleteUser} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -1220,6 +1220,7 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
     if(exists){$("name").value=ud.name||"";$("phone").value=ud.phone||""}
     else $("name").value=u.displayName||"";
     try{await setDoc(doc(db,"users",u.uid),exists?{email:u.email,lastLogin:serverTimestamp()}:{name:u.displayName||"",email:u.email,lastLogin:serverTimestamp()},{merge:true})}catch(e){}
+    {const nx=new URLSearchParams(location.search).get("next");if(nx&&/^(cyberrange|certificate)\.html$/.test(nx)&&!window.__nxDone){window.__nxDone=1;location.replace(nx);return}}
     if(!isOwner&&u.emailVerified){
       try{const s=await getDoc(doc(db,"staff",(u.email||"").toLowerCase()));if(s.exists())perms=s.data()}catch(e){}
     }

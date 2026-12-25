@@ -198,12 +198,18 @@ label.f small{display:block;font-weight:400;color:var(--muted);font-size:13px;ma
       <div id="reqForm" class="req-grid">
         <div class="card" id="request">
           <h2 data-i="prog_h"></h2>
+          <div id="progBox">
           <div class="prog">
             <div><small data-i="prog_labs"></small><b id="pgL">0 / 8</b></div>
             <div><small data-i="prog_pts"></small><b id="pgP">0</b></div>
             <div><small data-i="prog_rank"></small><b id="pgR">—</b></div>
           </div>
           <div class="tags" id="pgT"></div>
+          </div>
+          <div class="lock" id="authBox" hidden>
+            <span class="ic" aria-hidden="true">👤</span>
+            <div><h3 data-i="auth_h"></h3><p data-i="auth_p"></p><div class="row"><button type="button" class="btn sm" id="auGoogle" data-i="auth_google"></button><a class="btn alt sm" href="account.html?next=certificate.html" data-i="auth_btn"></a></div><p class="err" id="auErr"></p></div>
+          </div>
           <div class="lock" id="lockBox" hidden>
             <span class="ic" aria-hidden="true">🔒</span>
             <div><h3 id="lockH"></h3><p id="lockP"></p><a class="btn sm" href="cyberrange.html#labs" data-i="lock_btn"></a></div>
@@ -313,19 +319,20 @@ label.f small{display:block;font-weight:400;color:var(--muted);font-size:13px;ma
 <script src="vx-cert.js?v=4"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const RC_KEY=""; /* reCAPTCHA v3 site key for Firebase App Check (same switch as the other pages) */
 const app=initializeApp({apiKey:"AIzaSyDcRn9c0mtFmGt_fKZh5KKEM6_kbZq6_e0",authDomain:"vyroxx-it.firebaseapp.com",projectId:"vyroxx-it",appId:"1:546399615544:web:5da34c579291fdc0c6c4cd"});
 if(RC_KEY){try{const ac=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js");ac.initializeAppCheck(app,{provider:new ac.ReCaptchaV3Provider(RC_KEY),isTokenAutoRefreshEnabled:true})}catch(e){}}
-const db=getFirestore(app),C=window.VXCert,$=id=>document.getElementById(id),root=document.documentElement;
+const auth=getAuth(app),db=getFirestore(app),C=window.VXCert,$=id=>document.getElementById(id),root=document.documentElement;
 
 /* ---------------- i18n ---------------- */
 const T={
 en:{title:"Certificates | VYROXX Cyber Range",back:"Cyber Range",back_range:"Back to the Cyber Range",legal:"Privacy & Terms",
 eb:"CERTIFICATE CENTER",h1b:"CERTIFICATES",lead:"Finished the labs? Request your certificate of completion, collect it with your private code and download it as a PDF or PNG. Anyone can verify it with the QR code printed on it.",
 tab_req:"Request a certificate",tab_get:"I have a code",tab_ver:"Verify a certificate",
-prog_h:"Your progress on this device",prog_labs:"Labs solved",prog_pts:"Points",prog_rank:"Rank",
+prog_h:"Your progress (saved in your account)",auth_h:"Sign in to request a certificate",auth_p:"Certificates are issued from the progress saved in your account. Sign in, or create a free account, to continue.",auth_google:"Continue with Google",auth_btn:"Sign in or create an account",e_auth:"Please sign in first.",prog_labs:"Labs solved",prog_pts:"Points",prog_rank:"Rank",
 lock_h:"Solve {n} more lab(s) to unlock",lock_p:"Certificates are available after you solve at least {min} labs in the Cyber Range. Your progress is saved on this device only.",lock_btn:"Go to the Cyber Range",
 f_h:"Your certificate details",f_note:"Fill in what will be printed on your certificate and how we can reach you. We review every request by hand.",
 f_type:"Certificate type",f_type_h:"A general certificate (at least 4 labs) or a full learning path.",type_gen:"General",vf_path:"Learning path",
@@ -356,7 +363,7 @@ vf_cert:"Certificate",vf_by:"Issued by",vf_exp:"Valid until",vf_ex_h:"Certificat
 ar:{title:"الشهادات | VYROXX Cyber Range",back:"ساحة التدريب",back_range:"العودة إلى ساحة التدريب",legal:"الخصوصية والشروط",
 eb:"مركز الشهادات",h1b:"الشهادات",lead:"أنهيت المختبرات؟ اطلب شهادة إتمام التدريب، واستلمها برمزك السري ونزّلها بصيغة PDF أو PNG. ويمكن لأي شخص التحقق منها عبر رمز QR المطبوع عليها.",
 tab_req:"طلب شهادة",tab_get:"لدي رمز",tab_ver:"التحقق من شهادة",
-prog_h:"تقدّمك على هذا الجهاز",prog_labs:"المختبرات المنجزة",prog_pts:"النقاط",prog_rank:"الرتبة",
+prog_h:"تقدّمك (محفوظ في حسابك)",auth_h:"سجّل الدخول لطلب شهادة",auth_p:"تُصدَر الشهادات من التقدّم المحفوظ في حسابك. سجّل الدخول أو أنشئ حسابًا مجانيًا للمتابعة.",auth_google:"المتابعة بحساب Google",auth_btn:"تسجيل الدخول أو إنشاء حساب",e_auth:"يرجى تسجيل الدخول أولًا.",prog_labs:"المختبرات المنجزة",prog_pts:"النقاط",prog_rank:"الرتبة",
 lock_h:"حلّ {n} مختبر(ات) إضافية للفتح",lock_p:"تتوفر الشهادة بعد حلّ {min} مختبرات على الأقل في ساحة التدريب. تقدّمك محفوظ على هذا الجهاز فقط.",lock_btn:"اذهب إلى ساحة التدريب",
 f_h:"بيانات شهادتك",f_note:"اكتب ما سيُطبع على شهادتك وطريقة التواصل معك. نراجع كل طلب يدويًا.",
 f_type:"نوع الشهادة",f_type_h:"شهادة عامة (حلّ 4 مختبرات على الأقل) أو شهادة مسار تعلّم كامل.",type_gen:"عامة",vf_path:"مسار التعلّم",
@@ -387,7 +394,7 @@ vf_cert:"الشهادة",vf_by:"صادرة عن",vf_exp:"صالحة حتى",vf_e
 fr:{title:"Certificats | VYROXX Cyber Range",back:"Cyber Range",back_range:"Retour au Cyber Range",legal:"Confidentialité et conditions",
 eb:"CENTRE DES CERTIFICATS",h1b:"CERTIFICATS",lead:"Vous avez terminé les labs ? Demandez votre certificat de réussite, récupérez-le avec votre code privé et téléchargez-le en PDF ou PNG. Chacun peut le vérifier avec le QR code imprimé dessus.",
 tab_req:"Demander un certificat",tab_get:"J’ai un code",tab_ver:"Vérifier un certificat",
-prog_h:"Votre progression sur cet appareil",prog_labs:"Labs résolus",prog_pts:"Points",prog_rank:"Rang",
+prog_h:"Votre progression (enregistrée dans votre compte)",auth_h:"Connectez-vous pour demander un certificat",auth_p:"Les certificats sont délivrés à partir de la progression enregistrée dans votre compte. Connectez-vous ou créez un compte gratuit pour continuer.",auth_google:"Continuer avec Google",auth_btn:"Se connecter ou créer un compte",e_auth:"Veuillez d’abord vous connecter.",prog_labs:"Labs résolus",prog_pts:"Points",prog_rank:"Rang",
 lock_h:"Résolvez encore {n} lab(s) pour débloquer",lock_p:"Les certificats sont disponibles après avoir résolu au moins {min} labs dans le Cyber Range. Votre progression est enregistrée uniquement sur cet appareil.",lock_btn:"Aller au Cyber Range",
 f_h:"Les détails de votre certificat",f_note:"Indiquez ce qui sera imprimé sur votre certificat et comment vous joindre. Nous examinons chaque demande à la main.",
 f_type:"Type de certificat",f_type_h:"Un certificat général (au moins 4 labs) ou un parcours complet.",type_gen:"Général",vf_path:"Parcours",
@@ -418,7 +425,7 @@ vf_cert:"Certificat",vf_by:"Délivré par",vf_exp:"Valide jusqu’au",vf_ex_h:"C
 es:{title:"Certificados | VYROXX Cyber Range",back:"Cyber Range",back_range:"Volver al Cyber Range",legal:"Privacidad y términos",
 eb:"CENTRO DE CERTIFICADOS",h1b:"CERTIFICADOS",lead:"¿Terminaste los laboratorios? Solicita tu certificado de finalización, recógelo con tu código privado y descárgalo en PDF o PNG. Cualquiera puede verificarlo con el código QR impreso.",
 tab_req:"Solicitar certificado",tab_get:"Tengo un código",tab_ver:"Verificar certificado",
-prog_h:"Tu progreso en este dispositivo",prog_labs:"Labs resueltos",prog_pts:"Puntos",prog_rank:"Rango",
+prog_h:"Tu progreso (guardado en tu cuenta)",auth_h:"Inicia sesión para solicitar un certificado",auth_p:"Los certificados se emiten a partir del progreso guardado en tu cuenta. Inicia sesión o crea una cuenta gratuita para continuar.",auth_google:"Continuar con Google",auth_btn:"Iniciar sesión o crear una cuenta",e_auth:"Inicia sesión primero.",prog_labs:"Labs resueltos",prog_pts:"Puntos",prog_rank:"Rango",
 lock_h:"Resuelve {n} laboratorio(s) más para desbloquear",lock_p:"Los certificados están disponibles tras resolver al menos {min} laboratorios del Cyber Range. Tu progreso se guarda solo en este dispositivo.",lock_btn:"Ir al Cyber Range",
 f_h:"Los datos de tu certificado",f_note:"Escribe lo que se imprimirá en tu certificado y cómo podemos contactarte. Revisamos cada solicitud a mano.",
 f_type:"Tipo de certificado",f_type_h:"Un certificado general (al menos 4 laboratorios) o una ruta completa.",type_gen:"General",vf_path:"Ruta de aprendizaje",
@@ -450,23 +457,26 @@ vf_cert:"Certificado",vf_by:"Emitido por",vf_exp:"Válido hasta",vf_ex_h:"Certif
 
 /* ---------------- state / helpers ---------------- */
 let lang="en",tab="req",certLang="en",via="whatsapp",style="dark",gData=null,current=null;
-const PROG_KEY="vx-range-v1",MEM_KEY="vx-cert-code",MIN=4;
+const MEM_KEY="vx-cert-code",MIN=4;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const tr=k=>{const t=T[lang];return t[k]!==undefined?t[k]:T.en[k]};
 const fmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m);
 const esc=C.esc;
 const dateOf=(ts,l)=>C.fmtDate(ts&&ts.toMillis?ts.toMillis():ts,l||lang);
 
-/* progress is read from the Cyber Range save (same browser) */
-function progress(){
-  let S={};try{S=JSON.parse(ls.get(PROG_KEY)||"{}")||{}}catch(e){}
-  const solved=S.solved&&typeof S.solved==="object"?S.solved:{};
-  const labs=C.LAB_ORDER.filter(id=>solved[id]);
-  let pts=0;labs.forEach(id=>{const p=+solved[id].pts;pts+=isFinite(p)&&p>0?Math.min(p,C.LABS[id].pts):0});
-  const pm={};labs.forEach(id=>{const p=+solved[id].pts;pm[id]=isFinite(p)&&p>0?Math.min(p,C.LABS[id].pts):0});
-  return{labs,points:pts,rank:C.rankOf(pts),name:S.name||"",pm};
+/* progress comes from the signed-in account (Firestore rangeProgress/{uid}), never from this device */
+const EMPTY=()=>({labs:[],points:0,rank:0,name:"",pm:{}});
+let ACC=null,authReady=false;
+function fromDoc(d){
+  const solved=d&&d.solved&&typeof d.solved==="object"?d.solved:{};
+  const labs=C.LAB_ORDER.filter(id=>solved[id]),pm={};let pts=0;
+  labs.forEach(id=>{const p=+solved[id].pts,v=isFinite(p)&&p>0?Math.min(p,C.LABS[id].pts):0;pm[id]=v;pts+=v});
+  return{labs,points:pts,rank:C.rankOf(pts),name:(d&&d.name)||"",pm};
 }
-let PG=progress(),certPath="";
+async function loadProgress(){
+  try{const s=await getDoc(doc(db,"rangeProgress",ACC.uid));PG=s.exists()?fromDoc(s.data()):EMPTY()}catch(e){PG=EMPTY()}
+}
+let PG=EMPTY(),certPath="";
 /* certificate types: the general one (at least MIN labs) or one per learning path (all of its labs) */
 function options(){
   const o=[{id:"",done:PG.labs.length,total:C.LAB_ORDER.length,ok:PG.labs.length>=MIN}];
@@ -505,13 +515,13 @@ document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.onclick=()=>showTab(b
 
 /* ---------------- request: progress + form ---------------- */
 function renderProgress(){
-  PG=progress();
   $("pgL").textContent=PG.labs.length+" / "+C.LAB_ORDER.length;$("pgP").textContent=PG.points;$("pgR").textContent=PG.labs.length?tr("rk")[PG.rank]:"—";
   $("pgT").innerHTML=PG.labs.map(id=>'<span class="tg" data-cat="'+C.LABS[id].cat+'">'+esc(C.LABS[id].n[lang])+"</span>").join("");
   const opts=options(),cur=opts.find(x=>x.id===certPath),ok=opts.some(x=>x.ok),left=Math.max(0,MIN-PG.labs.length);
   if(!cur||!cur.ok){const f=opts.find(x=>x.ok);certPath=f?f.id:""}
   $("pkType").innerHTML=opts.map(x=>'<button type="button" data-v="'+x.id+'" aria-pressed="'+(x.id===certPath)+'"'+(x.ok?"":' aria-disabled="true" style="opacity:.5;cursor:not-allowed"')+">"+esc(x.id?C.PATHS[x.id].n[lang]:tr("type_gen"))+" · "+x.done+"/"+(x.id?x.total:Math.max(x.total,MIN)>x.total?x.total:x.total)+"</button>").join("");
-  $("lockBox").hidden=ok;$("formBox").hidden=!ok;
+  $("authBox").hidden=!!ACC||!authReady;$("progBox").hidden=!ACC;
+  $("lockBox").hidden=ok||!ACC;$("formBox").hidden=!ok||!ACC;
   $("lockH").textContent=fmt(tr("lock_h"),{n:left});$("lockP").textContent=fmt(tr("lock_p"),{min:MIN});
   drawPreview();
 }
@@ -562,13 +572,13 @@ function validate(){
 }
 let sending=false,lastCode="";
 $("save").onclick=async()=>{
-  if(sending)return;const v=validate();$("fErr").textContent=v.err||"";if(!v.ok)return;
+  if(sending)return;if(!ACC){$("fErr").textContent=tr("e_auth");return}const v=validate();$("fErr").textContent=v.err||"";if(!v.ok)return;
   const d=v.ok,code=C.newCode(),btn=$("save");
   sending=true;btn.disabled=true;btn.innerHTML='<span class="spin"></span> '+esc(tr("f_sending"));
   try{
     const b=writeBatch(db);
     const sl=sel();
-    b.set(doc(db,"certs",code),{name:d.name,email:d.email,phone:d.phone,via:d.via,handle:d.handle,country:d.country,lang:d.lang,labs:sl.labs,points:sl.points,rank:sl.rank,path:sl.path,showName:d.showName,note:d.note,consent:true,status:"pending",createdAt:serverTimestamp()});
+    b.set(doc(db,"certs",code),{name:d.name,email:d.email,phone:d.phone,via:d.via,handle:d.handle,country:d.country,lang:d.lang,labs:sl.labs,points:sl.points,rank:sl.rank,path:sl.path,showName:d.showName,note:d.note,consent:true,status:"pending",createdAt:serverTimestamp(),uid:ACC.uid});
     b.set(doc(db,"certStatus",code),{status:"pending",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
     await b.commit();
     lastCode=code;showDone(code);
@@ -715,15 +725,22 @@ function init(){
   const nav=(navigator.language||"en").slice(0,2),sl=ls.get("vx-lang"),l=T[sl]?sl:(T[nav]?nav:"en");
   certLang=l;setVia("whatsapp");pick("pkLang",certLang);
   const sp=new URLSearchParams(location.search),h=location.hash.replace("#","");
-  if(PG.name&&!$("fName").value)$("fName").value=PG.name;
   setLang(l);memBox();
   if(sp.get("verify")){showTab("ver",false);$("vCode").value=sp.get("verify");runVerify(sp.get("verify"))}
   else if(h==="collect"||h==="get")showTab("get",false);
   else if(h==="verify")showTab("ver",false);
   else showTab("req",false);
   setCertLang(certLang);
-  window.addEventListener("storage",renderProgress);window.addEventListener("pageshow",renderProgress);
+  
 }
+$("auGoogle").onclick=async()=>{$("auErr").textContent="";const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")signInWithRedirect(auth,p);else if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")$("auErr").textContent=tr("e_auth")+" "+(e.code||"")}};
+onAuthStateChanged(auth,async u=>{
+  authReady=true;
+  if(u&&u.email&&u.emailVerified){ACC={uid:u.uid,email:u.email,name:u.displayName||""};await loadProgress();if(!$("fName").value&&ACC.name)$("fName").value=ACC.name}
+  else{ACC=null;PG=EMPTY()}
+  renderProgress();
+});
 init();
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})</script>
