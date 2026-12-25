@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>VYROXX — إدارة الأكاديمية</title>
+<style>:root{color-scheme:dark}body{margin:0;background:#070b14;color:#e6edf7;font:16px/1.7 system-ui}main{max-width:800px;margin:auto;padding:16px}h1,a{color:#4de1c1}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.g div{background:#101828;border:1px solid #23314d;border-radius:14px;padding:16px}.g b{display:block;font-size:2em}nav a{display:inline-block;margin:8px}</style>
+<main><h1>إدارة الأكاديمية</h1><nav><a href="vx-admin-access.html">الطلبات والأكواد والقفل</a><a href="vx-course-editor.html">محرر الدورات</a><a href="vx-certs.html">الشهادات</a></nav><p id="msg" role="status">سجّل الدخول بحساب المدير من account.html</p><div id="s" class="g"></div></main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,query,where,getCountFromServer} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({
+  apiKey:"AIzaSyDcRn9c0mtFmGt_fKZh5KKEM6_kbZq6_e0",
+  authDomain:"vyroxx-it.firebaseapp.com",
+  projectId:"vyroxx-it",
+  appId:"1:546399615544:web:5da34c579291fdc0c6c4cd"
+});
+const db=getFirestore(app),$=s=>document.querySelector(s);
+const stats=[["طلبات وصول جديدة","accessRequests","pending"],["طلبات شهادات معلقة","courseCerts","pending"],["شهادات معتمدة","courseCerts","approved"],["أكواد التفعيل","accessCodes"],["صلاحيات ممنوحة","entitlements"],["سجلات التقدم","progress"]];
+onAuthStateChanged(getAuth(app),async u=>{$("#s").textContent="";if(!u)return;
+ try{const n=await Promise.all(stats.map(async([,c,st])=>(await getCountFromServer(st?query(collection(db,c),where("status","==",st)):collection(db,c))).data().count));
+  stats.forEach(([label],i)=>{const d=$("#s").appendChild(document.createElement("div"));d.textContent=label;d.appendChild(document.createElement("b")).textContent=n[i]});$("#msg").textContent=""}
+ catch(e){$("#msg").textContent="تعذّر التحميل: "+(e.code||e.message)}});
+</script></html>

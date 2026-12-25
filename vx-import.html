@@ -1,0 +1,22 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>استيراد من ملف</title>
+<body><h1>استيراد دورة من ملف</h1><p id="msg" role="status">ادخل بحساب المدير من account.html ثم اختر الملف</p><input id="file" type="file" accept=".json">
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({
+  apiKey:"AIzaSyDcRn9c0mtFmGt_fKZh5KKEM6_kbZq6_e0",
+  authDomain:"vyroxx-it.firebaseapp.com",
+  projectId:"vyroxx-it",
+  appId:"1:546399615544:web:5da34c579291fdc0c6c4cd"
+});
+getAuth(app);const db=getFirestore(app);
+document.querySelector("#file").onchange=async e=>{const m=document.querySelector("#msg");
+ try{const C=JSON.parse(await e.target.files[0].text()),b=writeBatch(db);
+  C.lessons.forEach((L,i)=>{const n=i+1,a=[i%3,(i+1)%3],data={},rot=(s,k)=>{const o=s.split("|");return [...o.slice(3-k),...o.slice(0,3-k)]};
+   for(const l in L){const [title,body,why,q1,o1,q2,o2]=L[l];data[l]={title,body,why,qs:[{q:q1,o:rot(o1,a[0])},{q:q2,o:rot(o2,a[1])}]}}
+   b.set(doc(db,"courseContent",C.id,"lessons",String(n)),data);b.set(doc(db,"quizKeys",C.id+"_"+n),{a})});
+  const ref=doc(db,"accessProducts",C.id),old=(await getDoc(ref)).data();
+  b.set(ref,{title:old?.title||{ar:"الأمن السيبراني المتقدم",fr:"Cybersécurité avancée",en:"Advanced security",es:"Ciberseguridad avanzada"},locked:C.locked,lessons:C.lessons.length},{merge:true});
+  await b.commit();m.textContent="تم الاستيراد"}catch(x){m.textContent="تعذّر: "+(x.code||x.message)}};
+</script></body></html>

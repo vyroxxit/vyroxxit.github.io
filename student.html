@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VYROXX ACADEMY — Dashboard</title>
+<style>:root{color-scheme:dark}body{margin:0;background:#070b14;color:#e6edf7;font:16px/1.7 system-ui}main{max-width:720px;margin:auto;padding:16px}h1,a{color:#4de1c1}.c{background:#101828;border:1px solid #23314d;border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}select{font:inherit;color:inherit;background:#17233b;border-radius:8px;padding:6px}progress{width:100%;accent-color:#4de1c1}</style>
+<main><h1>VYROXX ACADEMY</h1><select id="L" aria-label="language"><option value="ar">العربية<option value="fr">Français<option value="en">English<option value="es">Español</select> <a href="academy.html">→ Academy</a><div id="app"></div></main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,getDocs,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({
+  apiKey:"AIzaSyDcRn9c0mtFmGt_fKZh5KKEM6_kbZq6_e0",
+  authDomain:"vyroxx-it.firebaseapp.com",
+  projectId:"vyroxx-it",
+  appId:"1:546399615544:web:5da34c579291fdc0c6c4cd"
+});
+const auth=getAuth(app),db=getFirestore(app),$=s=>document.querySelector(s);
+const T={ar:["سجّل الدخول ببريد مؤكَّد","ملفي","دوراتي","مكتملة","آخر نشاط","صلاحية مدفوعة حتى","دائمة","مقفلة","منتهية","تعذّر التحميل"],
+fr:["Connectez-vous avec un e-mail vérifié","Mon profil","Mes cours","Terminé","Dernière activité","Accès payant jusqu’au","permanent","Verrouillé","Expiré","Échec du chargement"],
+en:["Sign in with a verified email","My profile","My courses","Completed","Last activity","Paid access until","permanent","Locked","Expired","Could not load"],
+es:["Inicia sesión con un correo verificado","Mi perfil","Mis cursos","Completado","Última actividad","Acceso de pago hasta","permanente","Bloqueado","Caducado","Error al cargar"]};
+const courses=(await getDocs(collection(db,"accessProducts"))).docs.filter(d=>d.data().title).map(d=>[d.id,d.data().locked!==false,d.data().lessons||0,d.data().title]);
+let lang="ar";
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+const read=async(...path)=>{try{return (await getDoc(doc(db,...path))).data()}catch(e){if(e.code=="permission-denied")return;throw e}};
+let turn=0;
+async function show(){
+ const mine=++turn,t=T[lang],u=auth.currentUser,a=$("#app");a.textContent="";
+ if(!u?.emailVerified){el("a",t[0],a).href="account.html";return}
+ try{
+  const [me,rows]=await Promise.all([read("users",u.uid),Promise.all(courses.map(async c=>[c,await read("progress",u.uid+"_"+c[0]),c[1]?await read("entitlements",u.uid+"_"+c[0]):null]))]);
+  if(mine!=turn)return;
+  el("h2",t[1],a);const p=el("div","",a);p.className="c";el("div",me?.name||"—",p);el("div",u.email,p);
+  el("h2",t[2],a);
+  for(const [[id,paid,total,name],pr,ent] of rows){const d=el("div","",a);d.className="c";el("h3",name[lang],d);
+   if(total){const done=Math.min(pr?.done||0,total),bar=el("progress","",d);bar.max=total;bar.value=done;el("div",Math.round(done/total*100)+"%"+(done==total?" — "+t[3]:""),d)}
+   if(pr?.at)el("small",t[4]+": "+pr.at.toDate().toLocaleDateString(lang),d);
+   if(paid)el("div",!ent?"🔒 "+t[7]:ent.expiresAt&&ent.expiresAt.toDate()<new Date()?t[8]:t[5]+": "+(ent.expiresAt?ent.expiresAt.toDate().toLocaleDateString(lang):t[6]),d)}
+ }catch(e){if(mine==turn)el("p",t[9]+" ("+(e.code||e.message)+")",a)}}
+$("#L").onchange=e=>{lang=e.target.value;document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";show()};
+onAuthStateChanged(auth,show);
+</script></html>
