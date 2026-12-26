@@ -1,8 +1,8 @@
 // الثيم، شريط الحساب، ومعاينة الدرس
 (function(){
-var T=["dark","light","legend","hacker"],r=document.documentElement,g=function(i){return document.getElementById(i)};
+var T=["light","dark","legend","hacker"],r=document.documentElement,g=function(i){return document.getElementById(i)};
 try{var s=localStorage.getItem("vx-theme");if(s)r.dataset.theme=s}catch(e){}
-g("theme").onclick=function(){var n=T[(T.indexOf(r.dataset.theme||"dark")+1)%4];r.dataset.theme=n;try{localStorage.setItem("vx-theme",n)}catch(e){}};
+g("theme").onclick=function(){var n=T[(T.indexOf(r.dataset.theme||"dark")+1)%4];r.dataset.theme=n;this.textContent={dark:"🔮",light:"🌙",legend:"👾",hacker:"☀️"}[n];try{localStorage.setItem("vx-theme",n)}catch(e){}};
 if(!document.querySelector("[data-t=c]"))return;
 var box=g("pvbox"),v=g("view");
 function el(t,x,c){var e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e}
@@ -44,3 +44,4 @@ var box=document.getElementById("pvbox");
 box.addEventListener("load",function(){sync();setTimeout(sync,300)},true);
 new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:["data-theme"]});
 })();
+;(function(){var r=document.documentElement;document.getElementById("theme").textContent={dark:"🔮",light:"🌙",legend:"👾",hacker:"☀️"}[r.dataset.theme]||"🌙"})();

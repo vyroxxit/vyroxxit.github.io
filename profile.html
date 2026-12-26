@@ -76,7 +76,8 @@ main{width:min(1100px,92%);text-align:start}
 <footer>VYROXX IT SERVICES</footer>
 <script>(function(){var d=document.documentElement,l="en",t;try{l=localStorage.getItem("vx-lang")||"en";t=localStorage.getItem("vx-theme")}catch(e){}d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(t)d.dataset.theme=t;
 document.getElementById("acc").textContent={ar:"حسابي",en:"My account",fr:"Mon compte",es:"Mi cuenta"}[l]||"My account";
-document.getElementById("theme").onclick=function(){var o=["dark","light","legend","hacker"],c=d.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=o[(o.indexOf(c)+1)%4];d.dataset.theme=n;try{localStorage.setItem("vx-theme",n)}catch(e){}};
+document.getElementById("theme").onclick=function(){var o=["light","dark","legend","hacker"],c=d.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=o[(o.indexOf(c)+1)%4];d.dataset.theme=n;this.textContent={dark:"🔮",light:"🌙",legend:"👾",hacker:"☀️"}[n];try{localStorage.setItem("vx-theme",n)}catch(e){}};
+document.getElementById("theme").textContent={dark:"🔮",light:"🌙",legend:"👾",hacker:"☀️"}[d.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")]||"🌙";
 document.querySelectorAll("#seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l));b.onclick=function(){try{localStorage.setItem("vx-lang",b.dataset.l)}catch(e){}location.reload()}})})();</script>
 <script type="module" src="vx-profile.js"></script>
 </body>
