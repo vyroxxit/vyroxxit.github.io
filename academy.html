@@ -22,6 +22,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <section class="hero"><div><span class="eb" data-t="eb"></span><h1 class="vxa-h">VYROXX <b>Academy</b></h1><h2 data-t="h"></h2><p data-t="p"></p><a class="btn" href="#cat" data-t="go"></a><a class="btn alt" href="cyberrange.html">Cyber Range</a></div><div class="vxa-orb" id="orb" aria-hidden="true"><b>🎓</b></div></section>
 <section class="stats"><div><small data-t="n1"></small><b>24</b></div><div><small data-t="n2"></small><b>8</b></div><div><small data-t="n3"></small><b id="sm">0</b></div><div><small data-t="n4"></small><b id="sp">0%</b><progress id="sb" max="96" value="0"></progress></div></section>
 <main id="cat"><input id="q" type="search"><div class="row" id="filters"></div><div class="grid" id="grid"></div></main>
+<section class="sec"><h2 data-t="rh"></h2><div class="road"><article><h3 data-t="l1"></h3><p data-t="r1"></p></article><article><h3 data-t="l2"></h3><p data-t="r2"></p></article><article><h3 data-t="l3"></h3><p data-t="r3"></p></article></div></section>
+<section class="sec"><h2 data-t="fh"></h2><details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details><details><summary data-t="q3"></summary><p data-t="a3"></p></details></section>
 <dialog id="d"></dialog><footer data-t="note"></footer></div>
 <script>
 const L=["en","ar","fr","es"],$=s=>document.querySelector(s),get=k=>{try{return localStorage.getItem(k)}catch(e){}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -39,12 +41,21 @@ const F=[
 ["🧰","IT support|الدعم التقني|Support IT|Soporte IT",["Computer basics|أساسيات الحاسوب|Bases de l’informatique|Informática básica","Hardware repair|صيانة العتاد|Réparation matérielle|Reparación de hardware","Help desk management|إدارة مكتب الدعم|Gestion du help desk|Gestión de soporte"],["Diagnosis|التشخيص|Diagnostic|Diagnóstico","Installation|التثبيت|Installation|Instalación","Maintenance|الصيانة|Maintenance|Mantenimiento","User care|خدمة المستخدم|Aide aux utilisateurs|Atención al usuario"]]];
 Object.assign(U,{home:"Home|الرئيسية|Accueil|Inicio",eb:"Learning platform|منصة التعلّم|Plateforme d’apprentissage|Plataforma de aprendizaje",n1:"Courses|الدورات|Cours|Cursos",n2:"Fields|المجالات|Domaines|Áreas",n3:"Modules done|وحدات منجزة|Modules terminés|Módulos completados",n4:"Your progress|تقدّمك|Votre progression|Tu progreso"});
 const K=["#0F8B8D","#3B7DD8","#D9900F","#D9482B","#4A9FD0","#8B5CF6","#1C9B63","#D9487E"];
+Object.assign(U,{rh:"Your learning roadmap|خارطة تعلّمك|Votre feuille de route|Tu hoja de ruta",
+r1:"Learn the core ideas and vocabulary of your field.|تعلّم المفاهيم والمصطلحات الأساسية في مجالك.|Apprenez les notions et le vocabulaire de base.|Aprende los conceptos y el vocabulario básicos.",
+r2:"Apply them on practical tasks and common problems.|طبّقها على مهام عملية ومشكلات شائعة.|Appliquez-les à des tâches et problèmes courants.|Aplícalos a tareas y problemas habituales.",
+r3:"Work on complete scenarios and design solutions.|اشتغل على سيناريوهات كاملة وصمّم الحلول.|Travaillez sur des scénarios complets.|Trabaja en escenarios completos.",
+fh:"Common questions|أسئلة شائعة|Questions fréquentes|Preguntas frecuentes",
+q1:"Where do I start?|من أين أبدأ؟|Par où commencer ?|¿Por dónde empiezo?",a1:"Choose a field, then open its beginner course.|اختر مجالًا ثم افتح دورة المبتدئين فيه.|Choisissez un domaine puis son cours débutant.|Elige un área y abre su curso inicial.",
+q2:"Do I get a certificate?|هل أحصل على شهادة؟|Ai-je un certificat ?|¿Obtengo un certificado?",a2:"Not yet. Progress is for your own follow-up.|ليس بعد. التقدّم لمتابعتك الشخصية.|Pas encore. La progression sert à votre suivi.|Todavía no. El progreso es para tu seguimiento.",
+q3:"How do I join a training?|كيف أنضم إلى تكوين؟|Comment suivre une formation ?|¿Cómo me apunto?",a3:"Open a course and press the request button.|افتح الدورة واضغط زر الطلب.|Ouvrez un cours et envoyez une demande.|Abre un curso y pulsa el botón de solicitud.",
+mod:"modules|وحدات|modules|módulos",open:"View course|عرض الدورة|Voir le cours|Ver curso"});
 let lang=L.includes(get("vx-lang"))?get("vx-lang"):"en",field=-1;
 const t=s=>s.split("|")[L.indexOf(lang)],done=id=>(get("vxa-"+id)||"0000");
 const pct=id=>[...done(id)].filter(x=>x=="1").length*25;
 function grid(){const q=$("#q").value.trim().toLowerCase();let h="";
 F.forEach((f,i)=>{if(field>=0&&field!=i)return;f[2].forEach((c,j)=>{if(q&&!(c+"|"+f[1]).toLowerCase().includes(q))return;const id=i+"-"+j;
-h+=`<button class="c" style="--c:${K[i]}" data-c="${id}"><span>${f[0]}</span><b>${t(c)}</b><small>${t(f[1])}</small><small>${t(U["l"+(j+1)])}</small><progress max="100" value="${pct(id)}"></progress></button>`})});
+h+=`<button class="c" style="--c:${K[i]}" data-c="${id}"><span>${f[0]}</span><b>${t(c)}</b><small>${t(f[1])}</small><span class="lv">${[0,1,2].map(k=>`<i class="${k<=j?"on":""}"></i>`).join("")}<small>${t(U["l"+(j+1)])}</small></span><progress max="100" value="${pct(id)}"></progress><div class="meta"><span>${f[3].length} ${t(U.mod)} · ${pct(id)}%</span><b>${t(U.open)}</b></div></button>`})});
 let n=0;F.forEach((f,i)=>f[2].forEach((c,j)=>n+=pct(i+"-"+j)/25));$("#sm").textContent=n;$("#sp").textContent=Math.round(n/.96)+"%";$("#sb").value=n;
 $("#grid").innerHTML=h||`<p>${t(U.none)}</p>`}
 function draw(){const r=document.documentElement;r.lang=lang;r.dir=lang=="ar"?"rtl":"ltr";
@@ -57,6 +68,7 @@ d.onchange=e=>{const a=[...done(id)];a[e.target.dataset.k]=e.target.checked?"1":
 document.onclick=e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset;
 if(s.l){lang=s.l;put("vx-lang",lang);draw()}else if(s.f){field=+s.f;draw()}else if(s.c)open_(s.c);else if("x"in s)$("#d").close();
 else if(b.id=="th"){const T=["light","dark","legend","hacker"],r=document.documentElement,n=T[(T.indexOf(r.dataset.theme)+1)%4];r.dataset.theme=n;put("vx-theme",n)}};
+$("#grid").onpointermove=e=>{const c=e.target.closest(".c");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")}};
 $("#q").oninput=grid;document.documentElement.dataset.theme=get("vx-theme")||"light";
 F.forEach((f,i)=>{const e=document.createElement("i"),a=i*Math.PI/4;e.textContent=f[0];e.style.setProperty("--c",K[i]);e.style.left=50+50*Math.cos(a)+"%";e.style.top=50+50*Math.sin(a)+"%";$("#orb").append(e)});draw();
 </script></body></html>
