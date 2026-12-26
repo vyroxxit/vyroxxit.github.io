@@ -320,4 +320,5 @@ const app=a.initializeApp({apiKey:"AIzaSyDcRn9c0mtFmGt_fKZh5KKEM6_kbZq6_e0",auth
 const auth=au.getAuth(app);$("#acctOut").onclick=()=>au.signOut(auth);au.onAuthStateChanged(auth,async x=>{user=x&&x.emailVerified?x:null;cloud=null;state="g";P={done:{},weak:{}};merge(read(key()));
 if(user){const ref=fs.doc(db,"academyProgress",user.uid);try{merge((await fs.getDoc(ref)).data());merge(read("vxa2-guest"));cloud=()=>fs.setDoc(ref,{done:P.done,weak:P.weak,updatedAt:fs.serverTimestamp()});await save();try{localStorage.removeItem("vxa2-guest")}catch(e){}}catch(e){state="local"}}
 who();if(view=="lesson"&&!open_(cur))view="course";if(view!="lesson")render();else status()})}catch(e){state="local";status()}
-</script></body></html>
+</script><script type="module" src="vx-gate.js" data-platform="academy"></script>
+</body></html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Request Access | VYROXX IT</title>
+<style>body{margin:0 auto;max-width:520px;padding:20px;background:#0C1519;color:#E6EFEF;font:16px/1.8 "IBM Plex Sans Arabic",sans-serif}a{color:#3CC4C4}section{background:#142228;border:1px solid #24383E;border-radius:18px;padding:18px;margin-bottom:14px}input,select,textarea,button{box-sizing:border-box;width:100%;font:inherit;margin-top:10px;padding:10px;border-radius:10px;border:1px solid #24383E;background:#0C1519;color:inherit}button{background:#3CC4C4;color:#0C1519;font-weight:700;cursor:pointer}[hidden]{display:none!important}</style></head><body>
+<a href="index.html">VYROXX IT</a><h1 id="h"></h1><button id="in" hidden></button>
+<div id="box" hidden><select id="p"></select><section><input id="name" maxlength="120"><textarea id="why" maxlength="1000"></textarea><button id="send"></button></section><section><input id="code" dir="ltr" maxlength="40"><button id="use"></button></section></div><p id="msg" role="status"></p>
+<script type="module">
+import {Au,F,db,auth,lang,login} from "./vx-fb.js";
+const T={ar:["طلب الوصول","الدخول بحساب Google","الاسم الكامل","سبب الطلب (اختياري)","إرسال الطلب","لديك كود تفعيل؟","تفعيل","تم إرسال طلبك.","تعذر الإرسال. ربما أرسلت طلبًا من قبل.","تم التفعيل.","الكود غير صالح أو منتهٍ."],
+en:["Request access","Sign in with Google","Full name","Reason (optional)","Send request","Have an activation code?","Activate","Your request was sent.","Could not send. You may have already sent one.","Activated.","Invalid or expired code."],
+fr:["Demande d’accès","Se connecter avec Google","Nom complet","Motif (facultatif)","Envoyer","Vous avez un code ?","Activer","Demande envoyée.","Envoi impossible. Demande peut-être déjà envoyée.","Activé.","Code invalide ou expiré."],
+es:["Solicitar acceso","Entrar con Google","Nombre completo","Motivo (opcional)","Enviar","¿Tienes un código?","Activar","Solicitud enviada.","No se pudo enviar. Quizá ya la enviaste.","Activado.","Código no válido o caducado."]}[lang()];
+const $=i=>document.getElementById(i),say=m=>$("msg").textContent=m;
+document.documentElement.lang=lang();document.documentElement.dir=lang()==="ar"?"rtl":"ltr";
+$("h").textContent=T[0];$("in").textContent=T[1];$("name").placeholder=T[2];$("why").placeholder=T[3];$("send").textContent=T[4];$("code").placeholder=T[5];$("use").textContent=T[6];
+(await F.getDocs(F.collection(db,"platforms"))).forEach(d=>{if(d.data().mode==="request")$("p").add(new Option(d.data().name,d.id))});
+const want=new URLSearchParams(location.search).get("p");if(want)$("p").value=want;
+$("in").onclick=()=>login().catch(e=>say(e.message));
+let user;Au.onAuthStateChanged(auth,u=>{user=u;$("in").hidden=!!u;$("box").hidden=!u;if(u&&!$("name").value)$("name").value=u.displayName||""});
+$("send").onclick=async()=>{const p=$("p").value;if(!p||!$("name").value.trim())return;try{
+  await F.setDoc(F.doc(db,"accessRequests",user.uid+"_"+p),{uid:user.uid,email:user.email,name:$("name").value.trim(),platform:p,reason:$("why").value,status:"pending",at:F.serverTimestamp()});say(T[7])}catch(e){say(T[8])}};
+$("use").onclick=async()=>{const code=$("code").value.trim().toUpperCase();if(!code)return;try{
+  const cr=F.doc(db,"accessCodes",code),c=(await F.getDoc(cr)).data();
+  const at=F.serverTimestamp();await F.runTransaction(db,async t=>{const s=(await t.get(cr)).data();
+    t.set(F.doc(db,"accessGrants",user.uid+"_"+c.platform),{uid:user.uid,email:user.email,platform:c.platform,code,at});t.update(cr,{used:s.used+1})});
+  say(T[9])}catch(e){say(T[10])}};
+</script></body></html>
