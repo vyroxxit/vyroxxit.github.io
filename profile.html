@@ -57,6 +57,7 @@ footer{width:min(1760px,92%);margin:0 auto;padding:18px 0 26px;border-top:1px so
 @media (min-width:1360px){html{zoom:1.1}}
 @media (min-width:1360px){body{min-height:calc(100vh / 1.1)}}
 main{width:min(1100px,92%);text-align:start}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tb{font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:5px 14px}.tb:hover{border-color:var(--accent)}
 </style>
 <script src="/vx-site.js?v=1" defer></script>
 </head>
@@ -66,14 +67,16 @@ main{width:min(1100px,92%);text-align:start}
     <svg viewBox="135 96 130 204" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M200 135 L255 155 V215 C255 250 230 275 200 292 C170 275 145 250 145 215 V155 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="8" stroke-linejoin="round"/><path d="M172 182 L200 240 L228 182" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="166" r="7" fill="var(--hot)"/><path d="M168 128 L178 104 L200 120 L222 104 L232 128 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/></svg>
     <span>VYROXX <b>IT</b></span>
   </a>
-  <div class="seg" id="seg" role="group" aria-label="Language">
+  <div class="tools"><a class="tb" id="acc" href="account.html">حسابي</a><div class="seg" id="seg" role="group" aria-label="Language">
     <button type="button" data-l="en">EN</button><button type="button" data-l="ar">ع</button><button type="button" data-l="fr">FR</button><button type="button" data-l="es">ES</button>
-  </div>
+  </div><button type="button" class="tb" id="theme" aria-label="Theme">🔮</button></div>
 </header>
 
 <main id="profile"></main>
 <footer>VYROXX IT SERVICES</footer>
 <script>(function(){var d=document.documentElement,l="en",t;try{l=localStorage.getItem("vx-lang")||"en";t=localStorage.getItem("vx-theme")}catch(e){}d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(t)d.dataset.theme=t;
+document.getElementById("acc").textContent={ar:"حسابي",en:"My account",fr:"Mon compte",es:"Mi cuenta"}[l]||"My account";
+document.getElementById("theme").onclick=function(){var o=["dark","light","legend","hacker"],c=d.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=o[(o.indexOf(c)+1)%4];d.dataset.theme=n;try{localStorage.setItem("vx-theme",n)}catch(e){}};
 document.querySelectorAll("#seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l));b.onclick=function(){try{localStorage.setItem("vx-lang",b.dataset.l)}catch(e){}location.reload()}})})();</script>
 <script type="module" src="vx-profile.js"></script>
 </body>

@@ -67,7 +67,7 @@ function full(){
     const rows=[[x[1],h("span",{},h("b",{className:"id",textContent:num})," ",copy)],[x[2],name()],[x[3],user.email],[x[4],users.phone],...keys.map((k,i)=>[t[4+i],data[k]])];
     main.append(h("table",{},h("tbody",{},...rows.map(([k,v])=>h("tr",{},h("th",{textContent:k}),h("td",{},v||"—"))))));
   }
-  page.replaceChildren(h("p",{},h("a",{className:"vxp-btn alt",href:"account.html",textContent:x[10]})),h("div",{className:"vxp-grid"},side,main));
+  page.replaceChildren(h("div",{className:"vxp-grid"},side,main));
 }
 const draw=()=>page?full():card&&mini();
 Au.onAuthStateChanged(auth,async u=>{
