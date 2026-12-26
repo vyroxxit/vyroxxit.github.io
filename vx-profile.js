@@ -1,8 +1,10 @@
-// الملف الشخصي داخل «حسابي». الصورة تُصغّر في المتصفح وتُحفظ في profiles/{uid}
+// الملف الشخصي: بطاقة مختصرة في «حسابي» وصفحة كاملة في profile.html
 const V="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
 const [A,Au,F]=await Promise.all(["app","auth","firestore"].map(m=>import(V+m+".js")));
+const page=document.getElementById("profile");
+if(page&&!A.getApps().length)A.initializeApp({apiKey:"AIzaSyDcRn9c0mtFmGt_fKZh5KKEM6_kbZq6_e0",authDomain:"vyroxx-it.firebaseapp.com",projectId:"vyroxx-it",appId:"1:546399615544:web:5da34c579291fdc0c6c4cd"});
 while(!A.getApps().length)await new Promise(r=>setTimeout(r,150));
-const db=F.getFirestore(A.getApp());
+const db=F.getFirestore(A.getApp()),auth=Au.getAuth(A.getApp());
 const T={ar:["ملفي الشخصي","تغيير الصورة","ارفع صورتك","أو اختر صورة رمزية","المسمى أو المهنة","المدينة","الشركة","الموقع الإلكتروني","تاريخ الميلاد","نبذة عني","حفظ الملف","حُفظ ملفك","تعذر الحفظ","اكتمال الملف","حذف ملفي","حذف الملف الشخصي وصورته؟","ملف الصورة غير صالح"],
 en:["My profile","Change photo","Upload your photo","Or pick an avatar","Job title","City","Company","Website","Birth date","About me","Save profile","Profile saved","Could not save","Profile completion","Delete profile","Delete your profile and photo?","Invalid image"],
 fr:["Mon profil","Changer la photo","Importer une photo","Ou choisir un avatar","Métier","Ville","Entreprise","Site web","Date de naissance","À propos","Enregistrer","Profil enregistré","Échec","Profil complété","Supprimer le profil","Supprimer votre profil et la photo ?","Image non valide"],
@@ -27,36 +29,53 @@ face('<path d="M18 30l14-14 8 16h20l8-16 14 14v26q-6 32-32 32T18 56z" fill="#fff
 face(head+'<path d="M16 58a34 34 0 0168 0" fill="none" stroke="#12263A" stroke-width="7"/><rect x="12" y="52" width="12" height="24" rx="5" fill="#12263A"/><rect x="76" y="52" width="12" height="24" rx="5" fill="#12263A"/>')];
 const av=i=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${C[i]}"/>${S[i]}</svg>`);
 const src=p=>p?.startsWith("data:image/jpeg")?p:av(+(p?.slice(2))%12||0);
-const css=`.vxp{border:1px solid var(--line);border-radius:26px;background:var(--surface);overflow:hidden;margin:16px 0;grid-column:1/-1}.vxp-c{height:150px;background:radial-gradient(circle at 80% 0,#ffffff55,transparent 45%),linear-gradient(120deg,var(--accent),#12263A 70%,var(--hot,#D9482B))}.vxp-b{padding:0 24px 24px}.vxp-h{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-top:-64px}.vxp-h>img{width:132px;height:132px;border-radius:50%;border:5px solid var(--surface);object-fit:cover;background:var(--surface)}.vxp h2{margin:0;font-size:26px}.vxp .mu{color:var(--muted);margin:0;font-size:14px;overflow-wrap:anywhere}.vxp-bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 16px}.vxp-bar i{display:block;height:100%;background:var(--accent)}.vxp-av{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px;margin:10px 0 16px}.vxp-av button{border:3px solid transparent;border-radius:50%;padding:0;background:none;cursor:pointer;aspect-ratio:1}.vxp-av button[aria-pressed=true]{border-color:var(--accent)}.vxp-av img{width:100%;border-radius:50%;display:block}.vxp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.vxp label{display:block;font-size:14px;color:var(--muted)}.vxp input,.vxp textarea{box-sizing:border-box;width:100%;font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px}.vxp .btn2{font:inherit;font-weight:700;cursor:pointer;border-radius:12px;padding:10px 20px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent,#fff);margin:12px 6px 0 0;display:inline-block}.vxp .ghost{background:transparent;color:var(--ink);border-color:var(--line)}`;
+const X={ar:["عرض ملفي الشخصي","رقم العميل","الاسم","البريد الإلكتروني","الهاتف","معلوماتي","تعديل","رجوع","نسخ","نُسخ","حسابي","سجّل الدخول لعرض ملفك"],
+en:["View my profile","Customer number","Name","Email","Phone","My details","Edit","Back","Copy","Copied","My account","Sign in to see your profile"],
+fr:["Voir mon profil","Numéro client","Nom","E-mail","Téléphone","Mes informations","Modifier","Retour","Copier","Copié","Mon compte","Connectez-vous pour voir votre profil"],
+es:["Ver mi perfil","Número de cliente","Nombre","Correo","Teléfono","Mis datos","Editar","Volver","Copiar","Copiado","Mi cuenta","Inicia sesión para ver tu perfil"]};
+const css=`#cidc{display:none!important}.vxp{box-sizing:border-box;border:1px solid var(--line);border-radius:22px;background:var(--surface);overflow:hidden;text-align:start}.vxp *{box-sizing:border-box}.vxp img{border-radius:50%;object-fit:cover}.vxp-mini{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 20px;margin:14px 0;grid-column:1/-1}.vxp-mini>img{width:68px;height:68px;border:3px solid var(--accent)}.vxp-mini>div{flex:1;min-width:180px}.vxp b.id{font-family:monospace;letter-spacing:.12em;color:var(--accent);direction:ltr;unicode-bidi:isolate}.vxp-btn{font:inherit;font-weight:700;cursor:pointer;text-decoration:none;border-radius:12px;padding:10px 20px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent,#fff)}.vxp-btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.vxp-grid{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}@media(max-width:820px){.vxp-grid{grid-template-columns:1fr}}.vxp-side{text-align:center;padding-bottom:22px}.vxp-cover{height:110px;background:linear-gradient(120deg,var(--accent),#12263A 75%,var(--hot))}.vxp-side>img{width:150px;height:150px;margin-top:-75px;border:6px solid var(--surface);background:var(--surface)}.vxp h2{margin:6px 0 0;font-size:23px}.vxp h3{margin:0;font-size:19px}.vxp .mu{color:var(--muted);font-size:14px;margin:4px 0 12px}.vxp-bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 22px}.vxp-bar i{display:block;height:100%;background:var(--accent)}.vxp-av{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 22px}.vxp-av button{border:3px solid transparent;border-radius:50%;padding:0;background:none;cursor:pointer}.vxp-av button[aria-pressed=true]{border-color:var(--accent)}.vxp-av img{width:100%;display:block}
+.vxp-main{padding:22px}.vxp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.vxp table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.vxp th,.vxp td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:start;overflow-wrap:anywhere}.vxp tr:last-child>*{border-bottom:0}.vxp th{width:34%;color:var(--muted);font-weight:500;background:color-mix(in srgb,var(--accent) 7%,transparent)}.vxp-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}.vxp label{font-size:14px;color:var(--muted)}.vxp input,.vxp textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:4px}`;
 document.head.append(Object.assign(document.createElement("style"),{textContent:css}));
 const h=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
-let card,user,data,users;
-function draw(){
-  const lang=T[document.documentElement.lang]?document.documentElement.lang:"en",t=T[lang];
-  const img=h("img",{alt:""}),msg=h("span",{className:"mu",role:"status"});let photo=data.photo||"a:5";img.src=src(photo);
-  const picks=S.map((_,i)=>{const b=h("button",{type:"button",ariaLabel:"avatar "+(i+1),onclick:()=>set("a:"+i)},h("img",{src:av(i),alt:""}));return b});
-  const set=v=>{photo=v;img.src=src(v);picks.forEach((b,i)=>b.setAttribute("aria-pressed",v==="a:"+i))};set(photo);
-  const file=h("input",{type:"file",accept:"image/*",hidden:true});
-  file.onchange=async()=>{try{const m=await createImageBitmap(file.files[0]),s=Math.min(m.width,m.height),c=h("canvas",{width:220,height:220});c.getContext("2d").drawImage(m,(m.width-s)/2,(m.height-s)/2,s,s,0,0,220,220);set(c.toDataURL("image/jpeg",.82))}catch(e){msg.textContent=t[16]}};
-  const keys=["job","city","company","website","birth","bio"],max=[80,80,80,120,10,500];
-  const fields=keys.map((k,i)=>{const e=h(k==="bio"?"textarea":"input",{maxLength:max[i],value:data[k]||""});if(k==="birth")e.type="date";if(k==="bio")e.rows=3;return e});
-  const pct=Math.round([data.photo,...keys.map(k=>data[k])].filter(Boolean).length/7*100),bar=h("i");bar.style.width=pct+"%";
-  const picker=h("div",{hidden:true},h("p",{className:"mu",textContent:t[3]}),h("div",{className:"vxp-av"},...picks),h("button",{type:"button",className:"btn2 ghost",textContent:"📷 "+t[2],onclick:()=>file.click()}),file);
-  const save=h("button",{type:"button",className:"btn2",textContent:t[10],onclick:async()=>{
-    const d={photo,updatedAt:F.serverTimestamp()};keys.forEach((k,i)=>d[k]=fields[i].value.trim());
-    try{await F.setDoc(F.doc(db,"profiles",user.uid),d);data=d;draw();card.querySelector("[role=status]").textContent=T[lang][11]}catch(e){msg.textContent=t[12]}}});
-  const del=h("button",{type:"button",className:"btn2 ghost",textContent:t[14],onclick:async()=>{if(!confirm(t[15]))return;try{await F.deleteDoc(F.doc(db,"profiles",user.uid));data={};draw()}catch(e){msg.textContent=t[12]}}});
-  const body=h("div",{className:"vxp-b"},
-    h("div",{className:"vxp-h"},img,h("div",{},h("h2",{textContent:users.name||user.displayName||t[0]}),h("p",{className:"mu",textContent:[data.job,data.city].filter(Boolean).join(" · ")}),h("p",{className:"mu",dir:"ltr",textContent:[user.email,users.phone].filter(Boolean).join(" · ")}))),
-    h("button",{type:"button",className:"btn2 ghost",textContent:t[1],onclick:()=>picker.hidden=!picker.hidden}),picker,
-    h("p",{className:"mu",textContent:t[13]+": "+pct+"%"}),h("div",{className:"vxp-bar"},bar),
-    h("div",{className:"vxp-g"},...fields.map((f,i)=>h("label",{},t[4+i],f))),save,del,msg);
-  card.replaceChildren(h("div",{className:"vxp-c"}),body);
+const btn=(textContent,onclick,c="")=>h("button",{type:"button",className:"vxp-btn "+c,textContent,onclick});
+const cid=async uid=>{const d=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vyroxx-customer|"+uid))),B="0123456789ABCDEFGHJKMNPQRSTVWXYZ";const o=[...d.slice(0,8)].map(n=>B[n&31]).join("");return"VX-U-"+o.slice(0,4)+"-"+o.slice(4)};
+const L=()=>T[document.documentElement.lang]?document.documentElement.lang:"en";
+let user,data,users,num,card,editing=false,picking=false;
+const keys=["job","city","company","website","birth","bio"],max=[80,80,80,120,10,500];
+const name=()=>users.name||user.displayName||user.email;
+function mini(){
+  const x=X[L()];card.replaceChildren(h("img",{src:src(data.photo||"a:5"),alt:""}),h("div",{},h("h3",{textContent:name()}),h("span",{className:"mu",textContent:x[1]+": "}),h("b",{className:"id",textContent:num})),h("a",{className:"vxp-btn",href:"profile.html",textContent:x[0]+" ←"}));
+  if(L()!=="ar")card.lastChild.textContent=x[0]+" →";
 }
-Au.onAuthStateChanged(Au.getAuth(A.getApp()),async u=>{
-  user=u;card?.remove();card=null;const app=document.getElementById("app");if(!u||!app)return;
+async function save(d){await F.setDoc(F.doc(db,"profiles",user.uid),{...d,updatedAt:F.serverTimestamp()});data=d}
+const clean=()=>Object.fromEntries([["photo",data.photo||"a:5"],...keys.map(k=>[k,data[k]||""])]);
+function full(){
+  const t=T[L()],x=X[L()],msg=h("p",{className:"mu",role:"status"});
+  const photo=async v=>{try{await save({...clean(),photo:v});picking=false;full()}catch(e){msg.textContent=t[12]}};
+  const file=h("input",{type:"file",accept:"image/*",hidden:true});
+  file.onchange=async()=>{try{const m=await createImageBitmap(file.files[0]),s=Math.min(m.width,m.height),c=h("canvas",{width:220,height:220});c.getContext("2d").drawImage(m,(m.width-s)/2,(m.height-s)/2,s,s,0,0,220,220);await photo(c.toDataURL("image/jpeg",.82))}catch(e){msg.textContent=t[16]}};
+  const pct=Math.round([data.photo,...keys.map(k=>data[k])].filter(Boolean).length/7*100),bar=h("i");bar.style.width=pct+"%";
+  const side=h("div",{className:"vxp vxp-side"},h("div",{className:"vxp-cover"}),h("img",{src:src(data.photo||"a:5"),alt:""}),h("h2",{textContent:name()}),h("p",{className:"mu",textContent:[data.job,data.city].filter(Boolean).join(" · ")}),h("b",{className:"id",textContent:num}),h("p",{className:"mu",textContent:t[13]+": "+pct+"%"}),h("div",{className:"vxp-bar"},bar),h("p",{},btn(t[1],()=>{picking=!picking;full()},"alt")),msg);
+  if(picking)side.append(h("p",{className:"mu",textContent:t[3]}),h("div",{className:"vxp-av"},...S.map((_,i)=>h("button",{type:"button",ariaLabel:"avatar "+(i+1),ariaPressed:String(data.photo==="a:"+i),onclick:()=>photo("a:"+i)},h("img",{src:av(i),alt:""})))),btn("📷 "+t[2],()=>file.click()),file);
+  const main=h("div",{className:"vxp vxp-main"},h("div",{className:"vxp-head"},h("h3",{textContent:x[5]}),btn(editing?x[7]:"✎ "+x[6],()=>{editing=!editing;full()},"alt")));
+  if(editing){
+    const f=keys.map((k,i)=>{const e=h(k==="bio"?"textarea":"input",{maxLength:max[i],value:data[k]||""});if(k==="birth")e.type="date";if(k==="bio")e.rows=3;return e});
+    main.append(h("div",{className:"vxp-f"},...f.map((e,i)=>h("label",{},t[4+i],e))),btn(t[10],async()=>{try{await save({photo:data.photo||"a:5",...Object.fromEntries(keys.map((k,i)=>[k,f[i].value.trim()]))});editing=false;full()}catch(e){msg.textContent=t[12]}}));
+  }else{
+    const copy=btn(x[8],async()=>{await navigator.clipboard.writeText(num);copy.textContent=x[9]},"alt");
+    const rows=[[x[1],h("span",{},h("b",{className:"id",textContent:num})," ",copy)],[x[2],name()],[x[3],user.email],[x[4],users.phone],...keys.map((k,i)=>[t[4+i],data[k]])];
+    main.append(h("table",{},h("tbody",{},...rows.map(([k,v])=>h("tr",{},h("th",{textContent:k}),h("td",{},v||"—"))))));
+  }
+  page.replaceChildren(h("p",{},h("a",{className:"vxp-btn alt",href:"account.html",textContent:x[10]})),h("div",{className:"vxp-grid"},side,main));
+}
+const draw=()=>page?full():card&&mini();
+Au.onAuthStateChanged(auth,async u=>{
+  user=u;card?.remove();card=null;const app=document.getElementById("app");
+  if(!u){if(page)page.replaceChildren(h("p",{},h("a",{className:"vxp-btn",href:"account.html",textContent:X[L()][11]})));return}
   const get=c=>F.getDoc(F.doc(db,c,u.uid)).then(s=>s.data()||{}).catch(()=>({}));
-  [data,users]=await Promise.all([get("profiles"),get("users")]);if(user!==u)return;
-  card?.remove();card=h("section",{className:"vxp"});const title=app.querySelector("h1");title?title.after(card):app.prepend(card);draw();
+  [data,users,num]=await Promise.all([get("profiles"),get("users"),cid(u.uid)]);if(user!==u)return;
+  if(!page){if(!app)return;card?.remove();card=h("section",{className:"vxp vxp-mini"});const title=app.querySelector("h1");title?title.after(card):app.prepend(card)}
+  draw();
 });
-new MutationObserver(()=>{if(card&&data)draw()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+new MutationObserver(()=>{if(user&&data)draw()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
