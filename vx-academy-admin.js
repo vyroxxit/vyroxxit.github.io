@@ -19,7 +19,7 @@ Au.onAuthStateChanged(Au.getAuth(app),async u=>{
       for(const l of data.lessons){
         if(!l.id||!l.answers?.length||l.answers.length!==l.exam?.length)throw new Error("درس غير مكتمل: "+l.id);
         const {answers,requires="",...pub}=l;
-        b.set(F.doc(db,"academyLessons",l.id),pub);
+        b.set(F.doc(db,"academyLessons",l.id),{body:JSON.stringify(pub)});  // Firestore لا يقبل القوائم المتداخلة
         b.set(F.doc(db,"academyKeys",l.id),{answers,requires});
       }
       await b.commit();msg.textContent="تم نشر "+data.lessons.length+" درس.";show(data.lessons.map(l=>l.id));
