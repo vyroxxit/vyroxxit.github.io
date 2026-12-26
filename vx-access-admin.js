@@ -19,26 +19,49 @@ async function makeCode({code,platform,days,max,start,end,email}){
   const r=F.doc(db,"accessCodes",code);if((await F.getDoc(r)).exists())throw new Error("الكود موجود");
   await F.setDoc(r,{platform,days,max,used:0,active:true,email,start:F.Timestamp.fromDate(start),end:F.Timestamp.fromDate(end)});return code;
 }
+let D,tab="p",filter="";
+const URLA=new URL("access.html",location.href).href;
+const copy=async(t,m="نُسخ")=>{try{await navigator.clipboard.writeText(t);say(m)}catch(e){prompt("انسخ:",t)}};
+const invite=(c,n)=>`مرحبًا، كود تفعيل ${n}:\n${c}\nفعّله من هنا: ${URLA}`;
+const b2=(t,f,c)=>Object.assign(btn(t,f),{className:c||""});
+const card=(...k)=>h("div",{className:"card"},...k),row=(...k)=>h("div",{className:"row"},...k),tag=t=>h("span",{className:"tag",textContent:t});
 async function load(){
-  const [P,C,Q,L]=await Promise.all(["platforms","accessCodes","accessRequests","accessLog"].map(all));
-  const st=[["المنصات",P.length],["مفتوحة",P.filter(p=>p.mode==="open").length],["مقيدة أو مقفلة",P.filter(p=>p.mode!=="open").length],["أكواد نشطة",C.filter(c=>!dead(c)).length],["أكواد غير نشطة",C.filter(dead).length],["طلبات جديدة",Q.filter(q=>q.status==="pending").length]];
-  $("#stats").replaceChildren(...st.map(([t,n])=>h("div",{},h("b",{textContent:n}),t)));
-  const platRow=p=>{const id=inp("المعرف",p.id),name=inp("الاسم",p.name),mode=sel(MODE,p.mode),price=sel({free:"مجانية",paid:"مدفوعة"},p.price);id.readOnly=!!p.id;
-    return h("div",{className:"row"},id,name,mode,price,btn(p.id?"حفظ":"+ إضافة",async()=>{if(!/^[a-z0-9-]{2,30}$/.test(id.value))throw new Error("المعرف: حروف إنجليزية صغيرة وأرقام");
-      await F.setDoc(F.doc(db,"platforms",id.value),{name:name.value,mode:mode.value,price:price.value});await done("منصة "+id.value+" → "+MODE[mode.value])}))};
-  $("#pl").replaceChildren(...P.map(platRow),platRow({id:"",name:"",mode:"open",price:"free"}));
-  if(!P.length)$("#pl").append(btn("إضافة المنصات الأربع الحالية",async()=>{for(const [id,name] of Object.entries(DEF))await F.setDoc(F.doc(db,"platforms",id),{name,mode:"open",price:"free"});await done("إضافة المنصات الحالية")}));
-  const names=Object.fromEntries(P.map(p=>[p.id,p.name])),day=d=>d.toISOString().slice(0,10);
-  const cp=sel(names),code=inp("كود يدوي (اتركه فارغًا للتلقائي)"),days=inp("مدة الوصول بالأيام",30,"number"),max=inp("عدد المستخدمين",1,"number"),from=inp("يبدأ",day(new Date()),"date"),to=inp("ينتهي",day(new Date(Date.now()+30*864e5)),"date"),mail=inp("خاص ببريد (اختياري)");
-  $("#cf").replaceChildren(h("div",{className:"row"},cp,code,days,max,from,to,mail,btn("إنشاء كود",async()=>{const c=await makeCode({code:code.value,platform:cp.value,days:+days.value,max:+max.value,start:new Date(from.value+"T00:00"),end:new Date(to.value+"T23:59"),email:mail.value.trim().toLowerCase()});await done("إنشاء كود "+c)})));
-  const G=await all("accessGrants");
-  $("#cl").replaceChildren(...C.map(c=>h("div",{className:"row"},h("b",{textContent:`${c.id} · ${names[c.platform]||c.platform} · ${c.used}/${c.max} · ${c.days} يوم · ${dead(c)||"نشط"} ${G.filter(g=>g.code===c.id).map(g=>"← "+g.email).join(" ")}`}),
-    btn(c.active?"إلغاء":"إعادة تفعيل",async()=>{await F.updateDoc(F.doc(db,"accessCodes",c.id),{active:!c.active});await done((c.active?"إلغاء ":"تفعيل ")+c.id)}))));
-  $("#rq").replaceChildren(...Q.sort((a,b)=>b.at-a.at).map(q=>{const s=sel(ST,q.status),note=inp("ملاحظة إدارية",q.note||""),ref=F.doc(db,"accessRequests",q.id);
-    return h("div",{className:"row"},h("b",{textContent:`${q.name} · ${q.email} · ${names[q.platform]||q.platform} · ${when(q.at)}${q.reason?" · "+q.reason:""}`}),s,note,
-      btn("حفظ",async()=>{await F.updateDoc(ref,{status:s.value,note:note.value});await done("طلب "+q.email+" → "+ST[s.value])}),
-      btn("قبول وإنشاء كود",async()=>{const c=await makeCode({platform:q.platform,days:30,max:1,start:new Date(Date.now()-6e4),end:new Date(Date.now()+14*864e5),email:q.email});await F.updateDoc(ref,{status:"approved",note:(note.value+" الكود: "+c).trim()});await done("قبول "+q.email)}))}));
-  $("#lg").replaceChildren(...L.sort((a,b)=>b.at-a.at).slice(0,50).map(l=>h("div",{className:"row",textContent:`${when(l.at)} · ${l.action} · ${l.by}`})));
+  const [P,C,Q,L,G]=await Promise.all(["platforms","accessCodes","accessRequests","accessLog","accessGrants"].map(all));
+  D={P,C,Q,L,G};draw();
+}
+function draw(){
+  const {P,C,Q,L,G}=D,names=Object.fromEntries(P.map(p=>[p.id,p.name])),news=Q.filter(q=>q.status==="pending").length;
+  $("#stats").replaceChildren(...[["المنصات",P.length],["مفتوحة",P.filter(p=>p.mode==="open").length],["أكواد نشطة",C.filter(c=>!dead(c)).length],["طلبات جديدة",news]].map(([t,n])=>h("div",{className:"card"},h("b",{textContent:n}),t)));
+  $(".tabs").replaceChildren(...[["p","🧩 المنصات"],["c","🔑 الأكواد"],["r","📨 الطلبات"+(news?" ("+news+")":"")],["l","🕘 السجل"]].map(([k,t])=>b2(t,()=>{tab=k;say("");draw()},tab===k?"":"alt")));
+  const view=$("#view");view.replaceChildren();
+  const quick=async(platform,email="")=>{const c=await makeCode({platform,days:30,max:1,start:new Date(Date.now()-6e4),end:new Date(Date.now()+14*864e5),email});await copy(invite(c,names[platform]),"أُنشئ الكود ونُسخت رسالته: "+c);return c};
+  if(tab==="p"){
+    const save=async(p,change)=>{const {id,...x}={...p,...change};await F.setDoc(F.doc(db,"platforms",id),{name:x.name,mode:x.mode,price:x.price});await done(x.name+" → "+MODE[x.mode])};
+    const cards=P.map(p=>card(row(h("h3",{textContent:p.name}),tag(p.price==="paid"?"مدفوعة":"مجانية")),
+      h("div",{className:"seg"},...[["open","🌍 مفتوحة"],["request","🔑 بتصريح"],["closed","⛔ مقفلة"]].map(([m,t])=>b2(t,()=>save(p,{mode:m}),p.mode===m?"on"+(m==="closed"?" x":""):""))),
+      row(b2("⚡ كود سريع",async()=>{await quick(p.id);await load()}),b2(p.price==="paid"?"اجعلها مجانية":"اجعلها مدفوعة",()=>save(p,{price:p.price==="paid"?"free":"paid"}),"alt"))));
+    const id=inp("المعرف بالإنجليزية"),name=inp("اسم المنصة");
+    cards.push(card(h("h3",{textContent:"➕ منصة جديدة"}),id,name,b2("إضافة",async()=>{if(!/^[a-z0-9-]{2,30}$/.test(id.value)||!name.value.trim())throw new Error("أدخل المعرف والاسم");await save({id:id.value,name:name.value,mode:"open",price:"free"},{})},"full")));
+    view.append(h("div",{className:"grid"},...cards));
+    if(!P.length)view.append(b2("إضافة المنصات الأربع الحالية",async()=>{for(const [id,name] of Object.entries(DEF))await F.setDoc(F.doc(db,"platforms",id),{name,mode:"open",price:"free"});await done("إضافة المنصات")},"full"));
+  }
+  if(tab==="c"){
+    const day=d=>d.toISOString().slice(0,10),cp=sel(names),code=inp("كود يدوي (فارغ = تلقائي)"),days=inp("أيام الوصول",30,"number"),max=inp("عدد المستخدمين",1,"number"),from=inp("يبدأ",day(new Date()),"date"),to=inp("ينتهي",day(new Date(Date.now()+30*864e5)),"date"),mail=inp("خاص ببريد (اختياري)");
+    const L2=(t,x)=>h("label",{},t,x);
+    const list=h("div",{className:"grid"}),show=()=>list.replaceChildren(...C.filter(c=>(c.id+names[c.platform]+G.filter(g=>g.code===c.id).map(g=>g.email)).toLowerCase().includes(filter.toLowerCase())).map(c=>card(
+      h("div",{className:"code",textContent:c.id}),row(tag(names[c.platform]||c.platform),tag(dead(c)||"✅ نشط"),tag(`${c.used}/${c.max}`),tag(c.days+" يوم")),
+      h("p",{className:"mu",textContent:G.filter(g=>g.code===c.id).map(g=>g.email).join("، ")||"لم يستعمله أحد"}),
+      row(b2("📋 نسخ الرسالة",()=>copy(invite(c.id,names[c.platform])),"alt"),b2(c.active?"إلغاء":"إعادة تفعيل",async()=>{if(c.active&&!confirm("إلغاء الكود؟ سيفقد مستعملوه الوصول."))return;await F.updateDoc(F.doc(db,"accessCodes",c.id),{active:!c.active});await done((c.active?"إلغاء ":"تفعيل ")+c.id)},c.active?"red":"")))));
+    const search=inp("🔍 ابحث بالكود أو البريد أو المنصة",filter);search.oninput=()=>{filter=search.value;show()};show();
+    view.append(card(h("h3",{textContent:"كود جديد"}),L2("المنصة",cp),L2("أيام الوصول",days),L2("عدد المستخدمين",max),h("details",{},h("summary",{textContent:"خيارات متقدمة"}),code,L2("يبدأ",from),L2("ينتهي",to),mail),
+      b2("إنشاء ونسخ",async()=>{const c=await makeCode({code:code.value,platform:cp.value,days:+days.value,max:+max.value,start:new Date(from.value+"T00:00"),end:new Date(to.value+"T23:59"),email:mail.value.trim().toLowerCase()});await copy(invite(c,names[cp.value]));await done("إنشاء كود "+c)},"full")),search,h("br"),list);
+  }
+  if(tab==="r")view.append(...(Q.length?Q.sort((a,b)=>b.at-a.at).map(q=>{const s=sel(ST,q.status),note=inp("ملاحظة إدارية",q.note||""),r=F.doc(db,"accessRequests",q.id);
+    return card(row(h("h3",{textContent:q.name}),tag(ST[q.status])),h("p",{className:"mu",textContent:`${q.email} · ${names[q.platform]||q.platform} · ${when(q.at)}`}),h("p",{textContent:q.reason||""}),s,note,
+      row(b2("✅ قبول ونسخ الكود",async()=>{const c=await quick(q.platform,q.email);await F.updateDoc(r,{status:"approved",note:(note.value+" الكود: "+c).trim()});await done("قبول "+q.email)}),
+        b2("حفظ",async()=>{await F.updateDoc(r,{status:s.value,note:note.value});await done("طلب "+q.email+" → "+ST[s.value])},"alt"),
+        b2("رفض",async()=>{await F.updateDoc(r,{status:"rejected",note:note.value});await done("رفض "+q.email)},"red")))}):[card(h("p",{textContent:"لا توجد طلبات بعد."}))]));
+  if(tab==="l")view.append(card(...L.sort((a,b)=>b.at-a.at).slice(0,50).map(l=>h("p",{className:"mu",textContent:`${when(l.at)} · ${l.action} · ${l.by}`}))));
 }
 $("#login").onclick=()=>login().catch(e=>say(e.message));
 let idle;const touch=()=>{clearTimeout(idle);idle=setTimeout(()=>Au.signOut(auth),12e5)};["click","keydown"].forEach(e=>addEventListener(e,touch));touch();

@@ -1,7 +1,9 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Request Access | VYROXX IT</title>
-<style>body{margin:0 auto;max-width:520px;padding:20px;background:#0C1519;color:#E6EFEF;font:16px/1.8 "IBM Plex Sans Arabic",sans-serif}a{color:#3CC4C4}section{background:#142228;border:1px solid #24383E;border-radius:18px;padding:18px;margin-bottom:14px}input,select,textarea,button{box-sizing:border-box;width:100%;font:inherit;margin-top:10px;padding:10px;border-radius:10px;border:1px solid #24383E;background:#0C1519;color:inherit}button{background:#3CC4C4;color:#0C1519;font-weight:700;cursor:pointer}[hidden]{display:none!important}</style></head><body>
-<a href="index.html">VYROXX IT</a><h1 id="h"></h1><button id="in" hidden></button>
-<div id="box" hidden><select id="p"></select><section><input id="name" maxlength="120"><textarea id="why" maxlength="1000"></textarea><button id="send"></button></section><section><input id="code" dir="ltr" maxlength="40"><button id="use"></button></section></div><p id="msg" role="status"></p>
+<link rel="stylesheet" href="vx-access.css"></head><body>
+<a href="index.html">VYROXX <b>IT</b></a>
+<div style="text-align:center;font-size:56px;margin-top:18px">🔐</div><h1 id="h" style="text-align:center"></h1><button id="in" class="full" hidden></button>
+<div id="box" hidden><div class="card"><select id="p"></select><input id="name" maxlength="120"><textarea id="why" maxlength="1000" rows="3"></textarea><button id="send" class="full"></button></div>
+<div class="card"><input id="code" dir="ltr" maxlength="40" style="text-align:center;letter-spacing:.08em"><button id="use" class="full alt"></button><a id="go" class="b full" hidden></a></div></div><p id="msg" role="status"></p>
 <script type="module">
 import {Au,F,db,auth,lang,login} from "./vx-fb.js";
 const T={ar:["طلب الوصول","الدخول بحساب Google","الاسم الكامل","سبب الطلب (اختياري)","إرسال الطلب","لديك كود تفعيل؟","تفعيل","تم إرسال طلبك.","تعذر الإرسال. ربما أرسلت طلبًا من قبل.","تم التفعيل.","الكود غير صالح أو منتهٍ."],
@@ -21,5 +23,5 @@ $("use").onclick=async()=>{const code=$("code").value.trim().toUpperCase();if(!c
   const cr=F.doc(db,"accessCodes",code),c=(await F.getDoc(cr)).data();
   const at=F.serverTimestamp();await F.runTransaction(db,async t=>{const s=(await t.get(cr)).data();
     t.set(F.doc(db,"accessGrants",user.uid+"_"+c.platform),{uid:user.uid,email:user.email,platform:c.platform,code,at});t.update(cr,{used:s.used+1})});
-  say(T[9])}catch(e){say(T[10])}};
+  say(T[9]);$("go").href=c.platform+".html";$("go").textContent={ar:"ادخل المنصة",en:"Open platform",fr:"Ouvrir la plateforme",es:"Abrir plataforma"}[lang()];$("go").hidden=false}catch(e){say(T[10])}};
 </script></body></html>

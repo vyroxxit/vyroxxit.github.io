@@ -6,10 +6,10 @@ const p=document.querySelector('script[data-platform]').dataset.platform;
   const mode=(await r.json()).fields?.mode?.stringValue;if(!mode||mode==="open")return;
   const {Au,F,db,auth,lang}=await import("./vx-fb.js");
   const T={ar:["هذه المنصة مغلقة حاليًا","الوصول إلى هذه المنصة يتطلب تصريحًا","طلب الوصول","الرئيسية"],en:["This platform is currently closed","This platform requires access approval","Request access","Home"],fr:["Cette plateforme est fermée","Cette plateforme nécessite une autorisation","Demander l’accès","Accueil"],es:["Esta plataforma está cerrada","Esta plataforma requiere autorización","Solicitar acceso","Inicio"]}[lang()];
-  const d=document.createElement("div");d.dir=lang()==="ar"?"rtl":"ltr";
-  d.style.cssText="position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#0C1519;color:#E6EFEF;font:18px/1.7 'IBM Plex Sans Arabic',sans-serif";
-  const link=(h,t,bg)=>`<a href="${h}" style="padding:10px 28px;border-radius:12px;text-decoration:none;font-weight:700;${bg}">${t}</a>`;
-  d.innerHTML=`<div style="font-size:54px">🔒</div><h2 style="margin:0">${T[mode==="closed"?0:1]}</h2>${mode==="request"?link("access.html?p="+p,T[2],"background:#3CC4C4;color:#0C1519"):""}${link("index.html",T[3],"border:1px solid #24383E;color:#E6EFEF")}`;
+  const d=document.createElement("div"),root=d.attachShadow({mode:"open"});
+  d.style.cssText="position:fixed;inset:0;z-index:2147483000;overflow:auto";
+  root.innerHTML=`<link rel="stylesheet" href="vx-access.css"><style>.w{min-height:100%;display:grid;place-items:center;padding:20px;background:radial-gradient(600px 500px at 50% 30%,#3cc4c42e,transparent 70%),#0C1519;color:#E6EFEF;font:17px/1.7 "IBM Plex Sans Arabic",sans-serif}.card{width:min(440px,100%);text-align:center;padding:34px 24px}.o{width:110px;height:110px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:50px;border:2px solid #3CC4C4;animation:p 2.2s ease-out infinite}@keyframes p{from{box-shadow:0 0 0 0 #3cc4c488}to{box-shadow:0 0 0 22px #3cc4c400}}@media(prefers-reduced-motion:reduce){.o{animation:none}}h2{font-size:22px;margin:0 0 8px}</style>
+  <div class="w" dir="${lang()==="ar"?"rtl":"ltr"}"><div class="card"><div class="o">🔒</div><p class="tag">VYROXX ${p.toUpperCase()}</p><h2>${T[mode==="closed"?0:1]}</h2>${mode==="request"?`<a class="b full" href="access.html?p=${p}">${T[2]}</a>`:""}<a class="b alt full" href="index.html">${T[3]}</a></div></div>`;
   document.body.append(d);document.documentElement.style.overflow="hidden";
   Au.onAuthStateChanged(auth,async u=>{if(!u)return;try{
     const g=(await F.getDoc(F.doc(db,"accessGrants",u.uid+"_"+p))).data();
