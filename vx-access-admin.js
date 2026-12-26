@@ -61,12 +61,13 @@ function draw(){
     view.append(card(h("h3",{textContent:"كود جديد"}),L2("المنصة",cp),L2("أيام الوصول",days),L2("عدد المستخدمين",max),h("details",{},h("summary",{textContent:"خيارات متقدمة"}),code,L2("يبدأ",from),L2("ينتهي",to),mail),
       b2("إنشاء ونسخ",async()=>{const c=await makeCode({code:code.value,platform:cp.value,days:+days.value,max:+max.value,start:new Date(from.value+"T00:00"),end:new Date(to.value+"T23:59"),email:mail.value.trim().toLowerCase()});await copy(invite(c,names[cp.value]));await done("إنشاء كود "+c)},"full")),search,st,list);
   }
+  const inbox=(q,status,code="")=>F.setDoc(F.doc(db,"accessInbox",q.id),{platform:q.platform,status,code,at:F.serverTimestamp()});
   if(tab==="r")view.append(...(Q.length?Q.sort((a,b)=>b.at-a.at).map(q=>{const s=sel(ST,q.status),note=inp("ملاحظة إدارية",q.note||""),r=F.doc(db,"accessRequests",q.id);
     return card(row(h("h3",{textContent:q.name}),tag(ST[q.status])),h("p",{className:"mu",textContent:`${q.email} · ${names[q.platform]||q.platform} · ${when(q.at)}`}),h("p",{textContent:q.reason||""}),s,note,
-      row(b2("✅ قبول ونسخ الكود",async()=>{const c=await quick(q.platform,q.email);await F.updateDoc(r,{status:"approved",note:(note.value+" الكود: "+c).trim()});await done("قبول "+q.email)}),
-        b2("حفظ",async()=>{await F.updateDoc(r,{status:s.value,note:note.value});await done("طلب "+q.email+" → "+ST[s.value])},"alt"),
-        b2("رفض",async()=>{await F.updateDoc(r,{status:"rejected",note:note.value});await done("رفض "+q.email)},"red"),
-        b2("حذف",async()=>{if(!confirm("حذف الطلب؟"))return;await F.deleteDoc(r);await done("حذف طلب "+q.email)},"red")))}):[card(h("p",{textContent:"لا توجد طلبات بعد."}))]));
+      row(b2("✅ قبول ونسخ الكود",async()=>{const c=await quick(q.platform,q.email);await F.updateDoc(r,{status:"approved",code:c,note:note.value});await inbox(q,"approved",c);await done("قبول "+q.email)}),
+        b2("حفظ",async()=>{await F.updateDoc(r,{status:s.value,note:note.value});await inbox(q,s.value,["approved","done"].includes(s.value)?q.code||(note.value.match(/VXA-[A-Z0-9-]+/)||[""])[0]:"");await done("طلب "+q.email+" → "+ST[s.value])},"alt"),
+        b2("رفض",async()=>{await F.updateDoc(r,{status:"rejected",note:note.value});await inbox(q,"rejected");await done("رفض "+q.email)},"red"),
+        b2("حذف",async()=>{if(!confirm("حذف الطلب؟"))return;await F.deleteDoc(r);await F.deleteDoc(F.doc(db,"accessInbox",q.id));await done("حذف طلب "+q.email)},"red")))}):[card(h("p",{textContent:"لا توجد طلبات بعد."}))]));
   if(tab==="u")view.append(...(G.length?G.map(g=>{const c=C.find(x=>x.id===g.code),end=c&&new Date(g.at.toMillis()+c.days*864e5),ok=c?.active&&end>Date.now();
     return card(row(h("h3",{textContent:g.email}),tag(ok?"✅ له وصول":"⛔ منتهٍ")),h("p",{className:"mu",textContent:`${names[g.platform]||g.platform} · فعّل في ${when(g.at)}${end?" · ينتهي "+end.toLocaleDateString("ar-MA"):""}`}),h("div",{className:"code",textContent:g.code}),
       b2("سحب الوصول",async()=>{if(!confirm("سحب وصول "+g.email+"؟"))return;await F.deleteDoc(F.doc(db,"accessGrants",g.id));await done("سحب وصول "+g.email)},"red"))}):[card(h("p",{textContent:"لا يوجد مستخدمون بعد."}))]));

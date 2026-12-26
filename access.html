@@ -78,6 +78,7 @@ footer{width:min(1760px,92%);margin:0 auto;padding:18px 0 26px;border-top:1px so
 <main>
 <div class="code" aria-hidden="true">ACCESS</div><h1 id="h"></h1>
 <div class="act"><button type="button" class="btn" id="in" hidden></button><a class="btn" id="go" hidden></a></div>
+<div id="mine" style="display:grid;gap:12px;text-align:start;margin-top:20px"></div>
 <div id="box" hidden><div class="lc"><select id="p"></select><input id="name" maxlength="120"><textarea id="why" maxlength="1000" rows="3"></textarea><button type="button" id="send" class="btn"></button></div>
 <div class="lc"><input id="code" dir="ltr" maxlength="40"><button type="button" id="use" class="btn alt"></button></div></div>
 <p id="msg" role="status"></p>
@@ -97,13 +98,39 @@ $("h").textContent=T[0];$("in").textContent=T[1];$("name").placeholder=T[2];$("w
 (await F.getDocs(F.collection(db,"platforms"))).forEach(d=>{if(d.data().mode==="request")$("p").add(new Option(d.data().name,d.id))});
 const want=new URLSearchParams(location.search).get("p");if(want)$("p").value=want;
 $("in").onclick=()=>login().catch(e=>say(e.message));
-let user;Au.onAuthStateChanged(auth,u=>{user=u;$("in").hidden=!!u;$("box").hidden=!u;if(u&&!$("name").value)$("name").value=u.displayName||""});
+let user,turn=0;
+const M={ar:["طلباتي واشتراكاتي","قيد الانتظار","تم التواصل","تمت الموافقة","مرفوض","مكتمل","مفعّل حتى","منتهٍ أو ملغى","كودك","فعّل الآن","ادخل المنصة","نسخ"],
+en:["My requests and access","Pending","Contacted","Approved","Declined","Completed","Active until","Expired or revoked","Your code","Activate now","Open platform","Copy"],
+fr:["Mes demandes et accès","En attente","Contacté","Approuvée","Refusée","Terminée","Actif jusqu’au","Expiré ou révoqué","Votre code","Activer","Ouvrir","Copier"],
+es:["Mis solicitudes y accesos","Pendiente","Contactado","Aprobada","Rechazada","Completada","Activo hasta","Caducado o revocado","Tu código","Activar ahora","Abrir","Copiar"]}[lang()];
+const el=(t,x="",c="")=>Object.assign(document.createElement(t),{textContent:x,className:c});
+const read=async(c,id)=>{try{return (await F.getDoc(F.doc(db,c,id))).data()}catch(e){}};
+async function mine(){
+  const n=++turn,box=$("mine");if(!user){box.replaceChildren();return}
+  const cards=[];
+  for(const d of (await F.getDocs(F.collection(db,"platforms"))).docs){
+    const id=user.uid+"_"+d.id,[box1,g]=await Promise.all([read("accessInbox",id),read("accessGrants",id)]);
+    if(!box1&&!g)continue;
+    const card=el("div","","lc");card.append(el("b",d.data().name));let active=false;
+    if(g){const c=await read("accessCodes",g.code),end=c&&g.at.toMillis()+c.days*864e5;active=!!c?.active&&end>Date.now();
+      card.append(el("span",active?"✅ "+M[6]+" "+new Date(end).toLocaleDateString(lang()):"⛔ "+M[7]));
+      if(active){const a=el("a",M[10],"btn");a.href=d.id+".html";card.append(a)}}
+    if(!active&&box1){
+      card.append(el("span",M[{pending:1,contacted:2,approved:3,rejected:4,done:5}[box1.status]]||""));
+      if(box1.code&&box1.code!==g?.code){const code=el("span",M[8]+": "+box1.code);code.dir="auto";
+        const use=el("button",M[9],"btn"),cp=el("button",M[11],"btn alt");use.type=cp.type="button";
+        use.onclick=()=>{$("code").value=box1.code;$("use").click()};cp.onclick=()=>navigator.clipboard.writeText(box1.code);card.append(code,use,cp)}}
+    cards.push(card);
+  }
+  if(n===turn)box.replaceChildren(...(cards.length?[el("h2",M[0]),...cards]:[]));
+}
+Au.onAuthStateChanged(auth,u=>{user=u;$("in").hidden=!!u;$("box").hidden=!u;mine();if(u&&!$("name").value)$("name").value=u.displayName||""});
 $("send").onclick=async()=>{const p=$("p").value;if(!p||!$("name").value.trim())return;try{
-  await F.setDoc(F.doc(db,"accessRequests",user.uid+"_"+p),{uid:user.uid,email:user.email,name:$("name").value.trim(),platform:p,reason:$("why").value,status:"pending",at:F.serverTimestamp()});say(T[7])}catch(e){say(T[8])}};
+  const b=F.writeBatch(db),id=user.uid+"_"+p;b.set(F.doc(db,"accessRequests",id),{uid:user.uid,email:user.email,name:$("name").value.trim(),platform:p,reason:$("why").value,status:"pending",at:F.serverTimestamp()});b.set(F.doc(db,"accessInbox",id),{platform:p,status:"pending",code:"",at:F.serverTimestamp()});await b.commit();say(T[7]);mine()}catch(e){say(T[8])}};
 $("use").onclick=async()=>{const code=$("code").value.trim().toUpperCase();if(!code)return;try{
   const cr=F.doc(db,"accessCodes",code),c=(await F.getDoc(cr)).data();
   const at=F.serverTimestamp();await F.runTransaction(db,async t=>{const s=(await t.get(cr)).data();
     t.set(F.doc(db,"accessGrants",user.uid+"_"+c.platform),{uid:user.uid,email:user.email,platform:c.platform,code,at});t.update(cr,{used:s.used+1})});
-  say(T[9]);$("go").href=c.platform+".html";$("go").textContent={ar:"ادخل المنصة",en:"Open platform",fr:"Ouvrir la plateforme",es:"Abrir plataforma"}[lang()];$("go").hidden=false}catch(e){say(T[10])}};
+  say(T[9]);$("go").href=c.platform+".html";$("go").textContent={ar:"ادخل المنصة",en:"Open platform",fr:"Ouvrir la plateforme",es:"Abrir plataforma"}[lang()];$("go").hidden=false;mine()}catch(e){say(T[10])}};
 </script></body>
 </html>
