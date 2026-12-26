@@ -1,12 +1,6 @@
-(function(){
-var el=document.getElementById("vxaPromo");if(!el)return;
-var T={en:["Learn IT with VYROXX","Training in cybersecurity, networks, development and more.","Enter the Academy"],
-ar:["تعلّم التقنية مع VYROXX","تكوين في الأمن السيبراني والشبكات والبرمجة وغيرها.","ادخل الأكاديمية"],
-fr:["Apprenez l’IT avec VYROXX","Formations en cybersécurité, réseaux, développement et plus.","Entrer à l’Académie"],
-es:["Aprende IT con VYROXX","Formación en ciberseguridad, redes, desarrollo y más.","Entrar en la Academia"]};
-var s=document.createElement("style");
-s.textContent=".vxa-promo{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin:34px 0;padding:34px;border-radius:22px;text-decoration:none;color:#EAF4F4;border:1.5px solid #3CC4C4;background:radial-gradient(500px 260px at 80% 0,#0F8B8D88,transparent 70%),#081620;box-shadow:0 18px 44px #0F8B8D44;transition:translate .25s,box-shadow .25s}.vxa-promo:hover{translate:0 -4px;box-shadow:0 24px 60px #0F8B8D77}.vxa-promo span>*{display:block}.vxa-promo b{color:#3CC4C4;text-align:start}.vxa-promo strong{font-size:clamp(24px,4vw,38px);line-height:1.4}.vxa-promo small{font-size:16px;color:#B5CBD0}.vxa-promo em{font-style:normal;font-weight:700;background:#3CC4C4;color:#081620;padding:12px 26px;border-radius:10px}";
-document.head.appendChild(s);
-function set(){var t=T[document.documentElement.lang]||T.en;el.querySelector("strong").textContent=t[0];el.querySelector("small").textContent=t[1];el.querySelector("em").textContent=t[2]}
-set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-})();
+(function(){var el=document.getElementById("vxaPromo");if(!el)return;
+var T={en:["VYROXX Academy","24 learning paths in cybersecurity, networks, development, AI and more.","Enter the Academy"],ar:["أكاديمية VYROXX","24 مسارًا تعليميًا في الأمن السيبراني والشبكات والبرمجة والذكاء الاصطناعي وغيرها.","ادخل الأكاديمية"],fr:["VYROXX Academy","24 parcours en cybersécurité, réseaux, développement, IA et plus.","Entrer à l’Académie"],es:["VYROXX Academy","24 itinerarios de ciberseguridad, redes, desarrollo, IA y más.","Entrar en la Academia"]};
+var s=document.createElement("style");s.textContent=".vxa{display:grid;gap:14px;justify-items:center;text-align:center;margin:40px 0;padding:48px 22px;border-radius:24px;text-decoration:none;color:var(--ink);border:1.5px solid var(--accent);background:radial-gradient(600px 300px at 50% 0,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),var(--surface)}.vxa i{font-style:normal;font-size:30px;letter-spacing:10px}.vxa strong{font-size:clamp(30px,5vw,52px);line-height:1.3}.vxa span{color:var(--muted);max-width:52ch}.vxa em{font-style:normal;font-weight:700;background:var(--accent);color:var(--on-accent);padding:12px 30px;border-radius:12px}.vxa:hover em{filter:brightness(1.12)}";document.head.appendChild(s);
+el.innerHTML='<a class="vxa" href="academy.html"><i aria-hidden="true">🛡️🌐💻🤖</i><strong></strong><span></span><em></em></a>';
+function set(){var t=T[document.documentElement.lang]||T.en;["strong","span","em"].forEach(function(q,i){el.querySelector(q).textContent=t[i]})}
+set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();

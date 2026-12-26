@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VYROXX Academy</title><meta name="description" content="VYROXX Academy: IT learning paths in cybersecurity, networks, development and more."><link rel="icon" href="favicon.png"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F4F3;--surface:#fff;--ink:#12263A;--muted:#52667A;--line:#D3DDDD;--accent:#0F8B8D;--on:#fff}
+[data-theme=dark]{--bg:#0C1519;--surface:#142228;--ink:#E6EFEF;--muted:#9BB1B5;--line:#24383E;--accent:#3CC4C4;--on:#0C1519}
+[data-theme=legend]{--bg:#0B0716;--surface:#150E26;--ink:#F3E9D2;--muted:#BBAAD8;--line:#3A2A5E;--accent:#F5B83D;--on:#1A1024}
+[data-theme=hacker]{--bg:#000;--surface:#04100A;--ink:#B8FFC8;--muted:#4FC26E;--line:#0F5A24;--accent:#00FF41;--on:#00170A}
+*{box-sizing:border-box;margin:0}body{font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.w{max-width:1120px;margin:auto;padding:0 18px}header,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;padding:14px 0}a{color:inherit}
+button,input,.btn{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],.btn{background:var(--accent);color:var(--on);border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:56px 0}h1{font-size:clamp(34px,6vw,64px);line-height:1.25}.hero p{color:var(--muted);font-size:19px;margin:14px 0 24px}
+.orb{aspect-ratio:1;max-width:360px;width:100%;margin:auto;border:1px dashed var(--accent);border-radius:50%;position:relative;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 65%)}
+.orb b{position:absolute;inset:0;display:grid;place-content:center;font-size:54px;color:var(--accent)}.orb i{position:absolute;font-size:26px;background:var(--surface);border:1px solid var(--accent);border-radius:50%;width:54px;height:54px;display:grid;place-content:center;font-style:normal;transform:translate(-50%,-50%)}
+input{width:100%;cursor:text;padding:13px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:10px 0 50px}
+.c{text-align:start;background:var(--surface);color:var(--ink);padding:20px;border-radius:18px;border-top:4px solid var(--accent);display:flex;flex-direction:column;gap:8px}.c:hover{border-color:var(--accent)}.c span{font-size:34px}.c small{color:var(--muted)}progress{width:100%;accent-color:var(--accent)}
+dialog{margin:auto;width:min(540px,94vw);background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:20px;padding:26px}dialog::backdrop{background:#000a}dialog label{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 0}}
+</style></head><body><div class="w">
+<header><a href="index.html"><b>VYROXX Academy</b></a><div class="row" id="langs"></div><button id="th" aria-label="Theme">◐</button></header>
+<section class="hero"><div><h1 data-t="h"></h1><p data-t="p"></p><a class="btn" href="#cat" data-t="go"></a> <a class="btn" href="cyberrange.html">Cyber Range</a></div><div class="orb" id="orb" aria-hidden="true"><b>VX</b></div></section>
+<main id="cat"><input id="q" type="search"><div class="row" id="filters"></div><div class="grid" id="grid"></div></main>
+<dialog id="d"></dialog><footer data-t="note"></footer></div>
+<script>
+const L=["en","ar","fr","es"],$=s=>document.querySelector(s),get=k=>{try{return localStorage.getItem(k)}catch(e){}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+// all texts use the order: en|ar|fr|es
+const U={h:"Build real IT skills|ابنِ مهارات تقنية حقيقية|Développez de vraies compétences IT|Desarrolla habilidades IT reales",p:"24 learning paths in 8 fields, from first steps to advanced.|24 مسارًا تعليميًا في 8 مجالات، من البداية إلى الاحتراف.|24 parcours dans 8 domaines, du débutant à l’avancé.|24 itinerarios en 8 áreas, de inicial a avanzado.",go:"Browse courses|تصفّح الدورات|Voir les cours|Ver cursos",s:"Search courses|ابحث عن دورة|Rechercher un cours|Buscar un curso",all:"All|الكل|Tout|Todo",l1:"Beginner|مبتدئ|Débutant|Inicial",l2:"Intermediate|متوسط|Intermédiaire|Intermedio",l3:"Advanced|متقدم|Avancé|Avanzado",join:"Request this training|اطلب هذا التكوين|Demander cette formation|Solicitar formación",x:"Close|إغلاق|Fermer|Cerrar",none:"No course matches. Try another word.|لا توجد دورة مطابقة. جرّب كلمة أخرى.|Aucun cours trouvé. Essayez un autre mot.|Ningún curso coincide. Prueba otra palabra.",note:"Progress is saved in this browser only and is not an accredited certificate.|يُحفظ تقدّمك في هذا المتصفح فقط، وليس شهادة معتمدة.|La progression reste dans ce navigateur et n’est pas un certificat accrédité.|El progreso se guarda solo en este navegador y no es un certificado acreditado."};
+// icon, field, 3 courses (by level), 4 modules
+const F=[
+["🛡️","Cybersecurity|الأمن السيبراني|Cybersécurité|Ciberseguridad",["Security basics|أساسيات الأمان|Bases de la sécurité|Bases de seguridad","Ethical hacking|الاختراق الأخلاقي|Hacking éthique|Hacking ético","Incident response|الاستجابة للحوادث|Réponse aux incidents|Respuesta a incidentes"],["Threats|التهديدات|Menaces|Amenazas","Defense|الدفاع|Défense|Defensa","Testing|الاختبار|Tests|Pruebas","Reporting|التقارير|Rapports|Informes"]],
+["🌐","Networks|الشبكات|Réseaux|Redes",["Network basics|أساسيات الشبكات|Bases des réseaux|Bases de redes","Routing and switching|التوجيه والتبديل|Routage et commutation|Enrutamiento y conmutación","Network security|أمن الشبكات|Sécurité réseau|Seguridad de redes"],["IP addressing|عنونة IP|Adressage IP|Direccionamiento IP","Protocols|البروتوكولات|Protocoles|Protocolos","Configuration|الإعداد|Configuration|Configuración","Troubleshooting|حل الأعطال|Dépannage|Diagnóstico"]],
+["💻","Web development|تطوير الويب|Développement web|Desarrollo web",["HTML and CSS|HTML و CSS|HTML et CSS|HTML y CSS","JavaScript apps|تطبيقات JavaScript|Applications JavaScript|Apps con JavaScript","Full stack|التطوير الشامل|Full stack|Full stack"],["Structure|البنية|Structure|Estructura","Interaction|التفاعل|Interaction|Interacción","Data|البيانات|Données|Datos","Deployment|النشر|Déploiement|Despliegue"]],
+["🐧","Linux and systems|لينكس والأنظمة|Linux et systèmes|Linux y sistemas",["Linux basics|أساسيات لينكس|Bases de Linux|Bases de Linux","Shell scripting|برمجة الطرفية|Scripts shell|Scripts de shell","Server administration|إدارة الخوادم|Administration serveur|Administración de servidores"],["Command line|سطر الأوامر|Ligne de commande|Línea de comandos","Permissions|الصلاحيات|Permissions|Permisos","Services|الخدمات|Services|Servicios","Backups|النسخ الاحتياطي|Sauvegardes|Copias de seguridad"]],
+["☁️","Cloud|الحوسبة السحابية|Cloud|Nube",["Cloud basics|أساسيات السحابة|Bases du cloud|Bases de la nube","Containers|الحاويات|Conteneurs|Contenedores","Cloud architecture|هندسة السحابة|Architecture cloud|Arquitectura en la nube"],["Compute|الحوسبة|Calcul|Cómputo","Storage|التخزين|Stockage|Almacenamiento","Identity|الهويات|Identités|Identidades","Cost control|ضبط التكلفة|Maîtrise des coûts|Control de costes"]],
+["🤖","AI and data|الذكاء الاصطناعي والبيانات|IA et données|IA y datos",["AI tools at work|أدوات الذكاء الاصطناعي|Outils d’IA au travail|Herramientas de IA","Python for data|بايثون للبيانات|Python pour les données|Python para datos","Machine learning|تعلّم الآلة|Apprentissage automatique|Aprendizaje automático"],["Foundations|الأساسيات|Fondements|Fundamentos","Data preparation|تجهيز البيانات|Préparation des données|Preparación de datos","Models|النماذج|Modèles|Modelos","Project|المشروع|Projet|Proyecto"]],
+["📱","Mobile apps|تطبيقات الهاتف|Applications mobiles|Apps móviles",["App design|تصميم التطبيقات|Conception d’apps|Diseño de apps","Android development|تطوير أندرويد|Développement Android|Desarrollo Android","Cross-platform apps|تطبيقات متعددة المنصات|Apps multiplateformes|Apps multiplataforma"],["Screens|الشاشات|Écrans|Pantallas","Navigation|التنقل|Navigation|Navegación","APIs|واجهات API|API|API","Publishing|النشر|Publication|Publicación"]],
+["🧰","IT support|الدعم التقني|Support IT|Soporte IT",["Computer basics|أساسيات الحاسوب|Bases de l’informatique|Informática básica","Hardware repair|صيانة العتاد|Réparation matérielle|Reparación de hardware","Help desk management|إدارة مكتب الدعم|Gestion du help desk|Gestión de soporte"],["Diagnosis|التشخيص|Diagnostic|Diagnóstico","Installation|التثبيت|Installation|Instalación","Maintenance|الصيانة|Maintenance|Mantenimiento","User care|خدمة المستخدم|Aide aux utilisateurs|Atención al usuario"]]];
+let lang=L.includes(get("vx-lang"))?get("vx-lang"):"en",field=-1;
+const t=s=>s.split("|")[L.indexOf(lang)],done=id=>(get("vxa-"+id)||"0000");
+const pct=id=>[...done(id)].filter(x=>x=="1").length*25;
+function grid(){const q=$("#q").value.trim().toLowerCase();let h="";
+F.forEach((f,i)=>{if(field>=0&&field!=i)return;f[2].forEach((c,j)=>{if(q&&!(c+"|"+f[1]).toLowerCase().includes(q))return;const id=i+"-"+j;
+h+=`<button class="c" data-c="${id}"><span>${f[0]}</span><b>${t(c)}</b><small>${t(f[1])}</small><small>${t(U["l"+(j+1)])}</small><progress max="100" value="${pct(id)}"></progress></button>`})});
+$("#grid").innerHTML=h||`<p>${t(U.none)}</p>`}
+function draw(){const r=document.documentElement;r.lang=lang;r.dir=lang=="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(U[e.dataset.t]));$("#q").placeholder=t(U.s);$("#q").setAttribute("aria-label",t(U.s));
+$("#langs").innerHTML=L.map(l=>`<button data-l="${l}" aria-pressed="${l==lang}">${l.toUpperCase()}</button>`).join("");
+$("#filters").innerHTML=[[-1,"",U.all],...F.map((f,i)=>[i,f[0],f[1]])].map(x=>`<button data-f="${x[0]}" aria-pressed="${x[0]==field}">${x[1]} ${t(x[2])}</button>`).join("");grid()}
+function open_(id){const[i,j]=id.split("-"),f=F[i],d=$("#d");
+d.innerHTML=`<h2>${f[0]} ${t(f[2][j])}</h2><progress max="100" value="${pct(id)}"></progress>`+f[3].map((m,k)=>`<label><input type="checkbox" style="width:auto;margin:0" data-k="${k}" ${done(id)[k]=="1"?"checked":""}>${t(m)}</label>`).join("")+`<div class="row" style="margin-top:18px"><a class="btn" href="request.html">${t(U.join)}</a><button data-x>${t(U.x)}</button></div>`;
+d.onchange=e=>{const a=[...done(id)];a[e.target.dataset.k]=e.target.checked?"1":"0";put("vxa-"+id,a.join(""));d.querySelector("progress").value=pct(id);grid()};d.showModal()}
+document.onclick=e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset;
+if(s.l){lang=s.l;put("vx-lang",lang);draw()}else if(s.f){field=+s.f;draw()}else if(s.c)open_(s.c);else if("x"in s)$("#d").close();
+else if(b.id=="th"){const T=["light","dark","legend","hacker"],r=document.documentElement,n=T[(T.indexOf(r.dataset.theme)+1)%4];r.dataset.theme=n;put("vx-theme",n)}};
+$("#q").oninput=grid;document.documentElement.dataset.theme=get("vx-theme")||"light";
+F.forEach((f,i)=>{const e=document.createElement("i"),a=i*Math.PI/4;e.textContent=f[0];e.style.left=50+50*Math.cos(a)+"%";e.style.top=50+50*Math.sin(a)+"%";$("#orb").append(e)});draw();
+</script></body></html>
