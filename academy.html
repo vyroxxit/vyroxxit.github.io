@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="en" dir="ltr" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VYROXX Academy</title><meta name="description" content="VYROXX Academy: IT learning paths in cybersecurity, networks, development and more."><link rel="icon" href="favicon.png"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F1F4F3;--surface:#fff;--ink:#12263A;--muted:#52667A;--line:#D3DDDD;--accent:#0F8B8D;--on:#fff}
-[data-theme=dark]{--bg:#0C1519;--surface:#142228;--ink:#E6EFEF;--muted:#9BB1B5;--line:#24383E;--accent:#3CC4C4;--on:#0C1519}
-[data-theme=legend]{--bg:#0B0716;--surface:#150E26;--ink:#F3E9D2;--muted:#BBAAD8;--line:#3A2A5E;--accent:#F5B83D;--on:#1A1024}
-[data-theme=hacker]{--bg:#000;--surface:#04100A;--ink:#B8FFC8;--muted:#4FC26E;--line:#0F5A24;--accent:#00FF41;--on:#00170A}
+:root{--hot:#D9482B;--bg:#F1F4F3;--surface:#fff;--ink:#12263A;--muted:#52667A;--line:#D3DDDD;--accent:#0F8B8D;--on:#fff}
+[data-theme=dark]{--hot:#FF7A59;--bg:#0C1519;--surface:#142228;--ink:#E6EFEF;--muted:#9BB1B5;--line:#24383E;--accent:#3CC4C4;--on:#0C1519}
+[data-theme=legend]{--hot:#FF6B94;--bg:#0B0716;--surface:#150E26;--ink:#F3E9D2;--muted:#BBAAD8;--line:#3A2A5E;--accent:#F5B83D;--on:#1A1024}
+[data-theme=hacker]{--hot:#FF2E63;--bg:#000;--surface:#04100A;--ink:#B8FFC8;--muted:#4FC26E;--line:#0F5A24;--accent:#00FF41;--on:#00170A}
 *{box-sizing:border-box;margin:0}body{font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 .w{max-width:1120px;margin:auto;padding:0 18px}header,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;padding:14px 0}a{color:inherit}
 button,input,.btn{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none}
@@ -17,9 +17,10 @@ input{width:100%;cursor:text;padding:13px;margin:12px 0}
 dialog{margin:auto;width:min(540px,94vw);background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:20px;padding:26px}dialog::backdrop{background:#000a}dialog label{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 0}}
-</style></head><body><div class="w">
-<header><a href="index.html"><b>VYROXX Academy</b></a><div class="row" id="langs"></div><button id="th" aria-label="Theme">◐</button></header>
-<section class="hero"><div><h1 data-t="h"></h1><p data-t="p"></p><a class="btn" href="#cat" data-t="go"></a> <a class="btn" href="cyberrange.html">Cyber Range</a></div><div class="orb" id="orb" aria-hidden="true"><b>VX</b></div></section>
+</style><link rel="stylesheet" href="vx-academy.css"></head><body class="vxa-pg"><div class="w">
+<header><a class="brand" href="index.html">VYROXX <em>IT</em></a><div class="row"><a href="index.html"><button data-t="home"></button></a><div class="row" id="langs"></div><button id="th" aria-label="Theme">🌙</button></div></header>
+<section class="hero"><div><span class="eb" data-t="eb"></span><h1 class="vxa-h">VYROXX <b>Academy</b></h1><h2 data-t="h"></h2><p data-t="p"></p><a class="btn" href="#cat" data-t="go"></a><a class="btn alt" href="cyberrange.html">Cyber Range</a></div><div class="vxa-orb" id="orb" aria-hidden="true"><b>🎓</b></div></section>
+<section class="stats"><div><small data-t="n1"></small><b>24</b></div><div><small data-t="n2"></small><b>8</b></div><div><small data-t="n3"></small><b id="sm">0</b></div><div><small data-t="n4"></small><b id="sp">0%</b><progress id="sb" max="96" value="0"></progress></div></section>
 <main id="cat"><input id="q" type="search"><div class="row" id="filters"></div><div class="grid" id="grid"></div></main>
 <dialog id="d"></dialog><footer data-t="note"></footer></div>
 <script>
@@ -36,12 +37,15 @@ const F=[
 ["🤖","AI and data|الذكاء الاصطناعي والبيانات|IA et données|IA y datos",["AI tools at work|أدوات الذكاء الاصطناعي|Outils d’IA au travail|Herramientas de IA","Python for data|بايثون للبيانات|Python pour les données|Python para datos","Machine learning|تعلّم الآلة|Apprentissage automatique|Aprendizaje automático"],["Foundations|الأساسيات|Fondements|Fundamentos","Data preparation|تجهيز البيانات|Préparation des données|Preparación de datos","Models|النماذج|Modèles|Modelos","Project|المشروع|Projet|Proyecto"]],
 ["📱","Mobile apps|تطبيقات الهاتف|Applications mobiles|Apps móviles",["App design|تصميم التطبيقات|Conception d’apps|Diseño de apps","Android development|تطوير أندرويد|Développement Android|Desarrollo Android","Cross-platform apps|تطبيقات متعددة المنصات|Apps multiplateformes|Apps multiplataforma"],["Screens|الشاشات|Écrans|Pantallas","Navigation|التنقل|Navigation|Navegación","APIs|واجهات API|API|API","Publishing|النشر|Publication|Publicación"]],
 ["🧰","IT support|الدعم التقني|Support IT|Soporte IT",["Computer basics|أساسيات الحاسوب|Bases de l’informatique|Informática básica","Hardware repair|صيانة العتاد|Réparation matérielle|Reparación de hardware","Help desk management|إدارة مكتب الدعم|Gestion du help desk|Gestión de soporte"],["Diagnosis|التشخيص|Diagnostic|Diagnóstico","Installation|التثبيت|Installation|Instalación","Maintenance|الصيانة|Maintenance|Mantenimiento","User care|خدمة المستخدم|Aide aux utilisateurs|Atención al usuario"]]];
+Object.assign(U,{home:"Home|الرئيسية|Accueil|Inicio",eb:"Learning platform|منصة التعلّم|Plateforme d’apprentissage|Plataforma de aprendizaje",n1:"Courses|الدورات|Cours|Cursos",n2:"Fields|المجالات|Domaines|Áreas",n3:"Modules done|وحدات منجزة|Modules terminés|Módulos completados",n4:"Your progress|تقدّمك|Votre progression|Tu progreso"});
+const K=["#0F8B8D","#3B7DD8","#D9900F","#D9482B","#4A9FD0","#8B5CF6","#1C9B63","#D9487E"];
 let lang=L.includes(get("vx-lang"))?get("vx-lang"):"en",field=-1;
 const t=s=>s.split("|")[L.indexOf(lang)],done=id=>(get("vxa-"+id)||"0000");
 const pct=id=>[...done(id)].filter(x=>x=="1").length*25;
 function grid(){const q=$("#q").value.trim().toLowerCase();let h="";
 F.forEach((f,i)=>{if(field>=0&&field!=i)return;f[2].forEach((c,j)=>{if(q&&!(c+"|"+f[1]).toLowerCase().includes(q))return;const id=i+"-"+j;
-h+=`<button class="c" data-c="${id}"><span>${f[0]}</span><b>${t(c)}</b><small>${t(f[1])}</small><small>${t(U["l"+(j+1)])}</small><progress max="100" value="${pct(id)}"></progress></button>`})});
+h+=`<button class="c" style="--c:${K[i]}" data-c="${id}"><span>${f[0]}</span><b>${t(c)}</b><small>${t(f[1])}</small><small>${t(U["l"+(j+1)])}</small><progress max="100" value="${pct(id)}"></progress></button>`})});
+let n=0;F.forEach((f,i)=>f[2].forEach((c,j)=>n+=pct(i+"-"+j)/25));$("#sm").textContent=n;$("#sp").textContent=Math.round(n/.96)+"%";$("#sb").value=n;
 $("#grid").innerHTML=h||`<p>${t(U.none)}</p>`}
 function draw(){const r=document.documentElement;r.lang=lang;r.dir=lang=="ar"?"rtl":"ltr";
 document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(U[e.dataset.t]));$("#q").placeholder=t(U.s);$("#q").setAttribute("aria-label",t(U.s));
@@ -54,5 +58,5 @@ document.onclick=e=>{const b=e.target.closest("button");if(!b)return;const s=b.d
 if(s.l){lang=s.l;put("vx-lang",lang);draw()}else if(s.f){field=+s.f;draw()}else if(s.c)open_(s.c);else if("x"in s)$("#d").close();
 else if(b.id=="th"){const T=["light","dark","legend","hacker"],r=document.documentElement,n=T[(T.indexOf(r.dataset.theme)+1)%4];r.dataset.theme=n;put("vx-theme",n)}};
 $("#q").oninput=grid;document.documentElement.dataset.theme=get("vx-theme")||"light";
-F.forEach((f,i)=>{const e=document.createElement("i"),a=i*Math.PI/4;e.textContent=f[0];e.style.left=50+50*Math.cos(a)+"%";e.style.top=50+50*Math.sin(a)+"%";$("#orb").append(e)});draw();
+F.forEach((f,i)=>{const e=document.createElement("i"),a=i*Math.PI/4;e.textContent=f[0];e.style.setProperty("--c",K[i]);e.style.left=50+50*Math.cos(a)+"%";e.style.top=50+50*Math.sin(a)+"%";$("#orb").append(e)});draw();
 </script></body></html>
