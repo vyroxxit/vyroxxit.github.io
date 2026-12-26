@@ -69,7 +69,7 @@ async function students(){
 function draw(){
   view.textContent="";
   if(tab==="c")view.append(...courses.map(courseForm),courseForm());
-  if(tab==="l"){const s=h("section",{},btn("+ درس جديد",()=>edit()));lessons.forEach(l=>s.append(h("div",{className:"row"},h("span",{textContent:l.id+" — "+name(l.title)}),h("span",{},btn("تعديل",()=>edit(l)),btn("حذف",async()=>{
+  if(tab==="l"){const s=h("section",{},btn("+ درس جديد",()=>edit()));const q=h("input",{placeholder:"🔍 ابحث في الدروس"});q.oninput=()=>s.querySelectorAll(".row").forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q.value.toLowerCase()));s.append(q);lessons.forEach(l=>s.append(h("div",{className:"row"},h("span",{textContent:l.id+" — "+name(l.title)}),h("span",{},btn("تعديل",()=>edit(l)),btn("نسخ",async()=>{const id=prompt("معرّف النسخة",l.id+"-copy");if(!id)return;okId(id);if(lessons.some(x=>x.id===id))throw new Error("المعرّف مستعمل");await saveLesson({...l,id});await load()}),btn("حذف",async()=>{
     if(lessons.some(x=>x.requires===l.id))throw new Error("درس آخر يعتمد عليه، غيّره أولًا");
     if(confirm("حذف الدرس نهائيًا؟")){const b=F.writeBatch(db);b.delete(ref("academyLessons",l.id));b.delete(ref("academyKeys",l.id));await b.commit();await load()}},"red")))));view.append(s)}
   if(tab==="s")students().catch(e=>say("خطأ: "+e.message));
@@ -80,6 +80,7 @@ document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;
 $("#login").onclick=()=>Au.signInWithPopup(auth,new Au.GoogleAuthProvider()).catch(e=>say(e.message));
 let idle;const touch=()=>{clearTimeout(idle);idle=setTimeout(()=>Au.signOut(auth),12e5)};["click","keydown"].forEach(e=>addEventListener(e,touch));touch();
 Au.onAuthStateChanged(auth,async u=>{
+  document.getElementById("who").textContent=u?.email||"";const o=document.getElementById("out");o.hidden=!u;o.onclick=()=>Au.signOut(auth);
   $("#panel").hidden=true;view.textContent="";$("#login").hidden=!!u;if(!u)return;
   try{await load();$("#panel").hidden=false;say("")}catch(e){say("لا توجد صلاحية، أو لم تُنشر القواعد الجديدة: "+e.message)}
 });

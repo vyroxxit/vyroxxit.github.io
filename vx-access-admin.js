@@ -19,7 +19,12 @@ async function makeCode({code,platform,days,max,start,end,email}){
   const r=F.doc(db,"accessCodes",code);if((await F.getDoc(r)).exists())throw new Error("الكود موجود");
   await F.setDoc(r,{platform,days,max,used:0,active:true,email,start:F.Timestamp.fromDate(start),end:F.Timestamp.fromDate(end)});return code;
 }
-let D,tab="p",filter="";
+let D,tab="p",filter="",seen="";
+function preview(P){
+  const box=$("#pvbox"),s=sel(Object.fromEntries(P.map(p=>[p.id,p.name])),seen),f=h("iframe",{title:"معاينة"});
+  const show=()=>{seen=s.value;const p=P.find(x=>x.id===seen);f.src="locked.html?p="+seen+(p?.mode==="closed"?"&m=closed":"");$("#pvn").textContent=p?MODE[p.mode]:""};
+  s.onchange=show;box.replaceChildren(s,f);if(P.length)show();
+}
 const URLA=new URL("access.html",location.href).href;
 const copy=async(t,m="نُسخ")=>{try{await navigator.clipboard.writeText(t);say(m)}catch(e){prompt("انسخ:",t)}};
 const invite=(c,n)=>`مرحبًا، كود تفعيل ${n}:\n${c}\nفعّله من هنا: ${URLA}`;
@@ -32,7 +37,7 @@ async function load(){
 function draw(){
   const {P,C,Q,L,G}=D,names=Object.fromEntries(P.map(p=>[p.id,p.name])),news=Q.filter(q=>q.status==="pending").length;
   $("#stats").replaceChildren(...[["المنصات",P.length],["مفتوحة",P.filter(p=>p.mode==="open").length],["أكواد نشطة",C.filter(c=>!dead(c)).length],["طلبات جديدة",news]].map(([t,n])=>h("div",{className:"card"},h("b",{textContent:n}),t)));
-  $(".tabs").replaceChildren(...[["p","🧩 المنصات"],["c","🔑 الأكواد"],["r","📨 الطلبات"+(news?" ("+news+")":"")],["l","🕘 السجل"]].map(([k,t])=>b2(t,()=>{tab=k;say("");draw()},tab===k?"":"alt")));
+  $(".tabs").replaceChildren(...[["p","🧩 المنصات"],["c","🔑 الأكواد"],["r","📨 الطلبات"+(news?" ("+news+")":"")],["u","👥 المستخدمون"],["l","🕘 السجل"]].map(([k,t])=>b2(t,()=>{tab=k;say("");draw()},tab===k?"":"alt")));
   const view=$("#view");view.replaceChildren();
   const quick=async(platform,email="")=>{const c=await makeCode({platform,days:30,max:1,start:new Date(Date.now()-6e4),end:new Date(Date.now()+14*864e5),email});await copy(invite(c,names[platform]),"أُنشئ الكود ونُسخت رسالته: "+c);return c};
   if(tab==="p"){
@@ -48,21 +53,27 @@ function draw(){
   if(tab==="c"){
     const day=d=>d.toISOString().slice(0,10),cp=sel(names),code=inp("كود يدوي (فارغ = تلقائي)"),days=inp("أيام الوصول",30,"number"),max=inp("عدد المستخدمين",1,"number"),from=inp("يبدأ",day(new Date()),"date"),to=inp("ينتهي",day(new Date(Date.now()+30*864e5)),"date"),mail=inp("خاص ببريد (اختياري)");
     const L2=(t,x)=>h("label",{},t,x);
-    const list=h("div",{className:"grid"}),show=()=>list.replaceChildren(...C.filter(c=>(c.id+names[c.platform]+G.filter(g=>g.code===c.id).map(g=>g.email)).toLowerCase().includes(filter.toLowerCase())).map(c=>card(
+    const list=h("div",{className:"grid"}),st=sel({all:"كل الحالات",on:"النشطة فقط",off:"غير النشطة"}),show=()=>list.replaceChildren(...C.filter(c=>st.value==="all"||(st.value==="on")===!dead(c)).filter(c=>(c.id+names[c.platform]+G.filter(g=>g.code===c.id).map(g=>g.email)).toLowerCase().includes(filter.toLowerCase())).map(c=>card(
       h("div",{className:"code",textContent:c.id}),row(tag(names[c.platform]||c.platform),tag(dead(c)||"✅ نشط"),tag(`${c.used}/${c.max}`),tag(c.days+" يوم")),
       h("p",{className:"mu",textContent:G.filter(g=>g.code===c.id).map(g=>g.email).join("، ")||"لم يستعمله أحد"}),
-      row(b2("📋 نسخ الرسالة",()=>copy(invite(c.id,names[c.platform])),"alt"),b2(c.active?"إلغاء":"إعادة تفعيل",async()=>{if(c.active&&!confirm("إلغاء الكود؟ سيفقد مستعملوه الوصول."))return;await F.updateDoc(F.doc(db,"accessCodes",c.id),{active:!c.active});await done((c.active?"إلغاء ":"تفعيل ")+c.id)},c.active?"red":"")))));
+      row(b2("📋 نسخ الرسالة",()=>copy(invite(c.id,names[c.platform])),"alt"),b2(c.active?"إلغاء":"إعادة تفعيل",async()=>{if(c.active&&!confirm("إلغاء الكود؟ سيفقد مستعملوه الوصول."))return;await F.updateDoc(F.doc(db,"accessCodes",c.id),{active:!c.active});await done((c.active?"إلغاء ":"تفعيل ")+c.id)},c.active?"red":""),b2("+30 يوم",async()=>{await F.updateDoc(F.doc(db,"accessCodes",c.id),{days:c.days+30,end:F.Timestamp.fromMillis(Math.max(c.end.toMillis(),Date.now())+30*864e5)});await done("تمديد "+c.id)},"alt"),b2("حذف",async()=>{if(!confirm("حذف الكود نهائيًا؟ سيفقد مستعملوه الوصول."))return;await F.deleteDoc(F.doc(db,"accessCodes",c.id));await done("حذف "+c.id)},"red")))));st.onchange=show;
     const search=inp("🔍 ابحث بالكود أو البريد أو المنصة",filter);search.oninput=()=>{filter=search.value;show()};show();
     view.append(card(h("h3",{textContent:"كود جديد"}),L2("المنصة",cp),L2("أيام الوصول",days),L2("عدد المستخدمين",max),h("details",{},h("summary",{textContent:"خيارات متقدمة"}),code,L2("يبدأ",from),L2("ينتهي",to),mail),
-      b2("إنشاء ونسخ",async()=>{const c=await makeCode({code:code.value,platform:cp.value,days:+days.value,max:+max.value,start:new Date(from.value+"T00:00"),end:new Date(to.value+"T23:59"),email:mail.value.trim().toLowerCase()});await copy(invite(c,names[cp.value]));await done("إنشاء كود "+c)},"full")),search,h("br"),list);
+      b2("إنشاء ونسخ",async()=>{const c=await makeCode({code:code.value,platform:cp.value,days:+days.value,max:+max.value,start:new Date(from.value+"T00:00"),end:new Date(to.value+"T23:59"),email:mail.value.trim().toLowerCase()});await copy(invite(c,names[cp.value]));await done("إنشاء كود "+c)},"full")),search,st,list);
   }
   if(tab==="r")view.append(...(Q.length?Q.sort((a,b)=>b.at-a.at).map(q=>{const s=sel(ST,q.status),note=inp("ملاحظة إدارية",q.note||""),r=F.doc(db,"accessRequests",q.id);
     return card(row(h("h3",{textContent:q.name}),tag(ST[q.status])),h("p",{className:"mu",textContent:`${q.email} · ${names[q.platform]||q.platform} · ${when(q.at)}`}),h("p",{textContent:q.reason||""}),s,note,
       row(b2("✅ قبول ونسخ الكود",async()=>{const c=await quick(q.platform,q.email);await F.updateDoc(r,{status:"approved",note:(note.value+" الكود: "+c).trim()});await done("قبول "+q.email)}),
         b2("حفظ",async()=>{await F.updateDoc(r,{status:s.value,note:note.value});await done("طلب "+q.email+" → "+ST[s.value])},"alt"),
-        b2("رفض",async()=>{await F.updateDoc(r,{status:"rejected",note:note.value});await done("رفض "+q.email)},"red")))}):[card(h("p",{textContent:"لا توجد طلبات بعد."}))]));
+        b2("رفض",async()=>{await F.updateDoc(r,{status:"rejected",note:note.value});await done("رفض "+q.email)},"red"),
+        b2("حذف",async()=>{if(!confirm("حذف الطلب؟"))return;await F.deleteDoc(r);await done("حذف طلب "+q.email)},"red")))}):[card(h("p",{textContent:"لا توجد طلبات بعد."}))]));
+  if(tab==="u")view.append(...(G.length?G.map(g=>{const c=C.find(x=>x.id===g.code),end=c&&new Date(g.at.toMillis()+c.days*864e5),ok=c?.active&&end>Date.now();
+    return card(row(h("h3",{textContent:g.email}),tag(ok?"✅ له وصول":"⛔ منتهٍ")),h("p",{className:"mu",textContent:`${names[g.platform]||g.platform} · فعّل في ${when(g.at)}${end?" · ينتهي "+end.toLocaleDateString("ar-MA"):""}`}),h("div",{className:"code",textContent:g.code}),
+      b2("سحب الوصول",async()=>{if(!confirm("سحب وصول "+g.email+"؟"))return;await F.deleteDoc(F.doc(db,"accessGrants",g.id));await done("سحب وصول "+g.email)},"red"))}):[card(h("p",{textContent:"لا يوجد مستخدمون بعد."}))]));
+  preview(P);
   if(tab==="l")view.append(card(...L.sort((a,b)=>b.at-a.at).slice(0,50).map(l=>h("p",{className:"mu",textContent:`${when(l.at)} · ${l.action} · ${l.by}`}))));
 }
 $("#login").onclick=()=>login().catch(e=>say(e.message));
 let idle;const touch=()=>{clearTimeout(idle);idle=setTimeout(()=>Au.signOut(auth),12e5)};["click","keydown"].forEach(e=>addEventListener(e,touch));touch();
-Au.onAuthStateChanged(auth,async u=>{$("#panel").hidden=true;$("#login").hidden=!!u;if(!u)return;try{await load();$("#panel").hidden=false}catch(e){say("لا توجد صلاحية، أو لم تُنشر القواعد الجديدة: "+e.message)}});
+Au.onAuthStateChanged(auth,async u=>{
+  document.getElementById("who").textContent=u?.email||"";const o=document.getElementById("out");o.hidden=!u;o.onclick=()=>Au.signOut(auth);$("#panel").hidden=true;$("#login").hidden=!!u;if(!u)return;try{await load();$("#panel").hidden=false}catch(e){say("لا توجد صلاحية، أو لم تُنشر القواعد الجديدة: "+e.message)}});
