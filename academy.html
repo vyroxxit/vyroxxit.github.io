@@ -261,6 +261,12 @@ footer{padding:34px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 [data-theme=hacker] .tile .ib{background:#000;border:1px solid #00FF41;color:#00FF41;box-shadow:0 0 14px #00ff4166}
 [data-theme=hacker] :is(.deck,.tile,.vh .ttl){font-family:ui-monospace,Consolas,"IBM Plex Sans Arabic",monospace}
 [data-theme=hacker] #app .deck h1,[data-theme=hacker] .deck h1 b,[data-theme=hacker] .vh .ttl,[data-theme=hacker] .vh .ttl b{color:#00FF41;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 0 14px #00ff4199}
+
+.nx{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:center;padding:20px 0 30px}.nx h1{font-size:clamp(40px,5.6vw,72px)!important;font-weight:800;line-height:1.15;margin:16px 0 6px}.nx h1 b{display:block;background:linear-gradient(120deg,var(--accent),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx .tag{font-size:23px;font-weight:700;margin:0}.nx .lead{color:var(--muted);margin:8px 0 26px}#globe{display:block;width:100%;max-width:560px;aspect-ratio:1;margin:auto;touch-action:pan-y}
+[data-theme=legend] .nx h1,[data-theme=legend] .nx h1 b{background:linear-gradient(90deg,#FFE29A,#F5B83D 45%,#E58BFF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+[data-theme=hacker] .nx h1,[data-theme=hacker] .nx h1 b{color:#00FF41;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 0 16px #00ff4199;font-family:ui-monospace,Consolas,monospace}
+@media(max-width:860px){.nx{grid-template-columns:1fr}}
 </style></head><body><div class="wrap"><header><a class="logo" href="index.html">VYROXX <b>IT</b></a><div class="tools"><a class="acc" href="index.html" id="home"></a><a class="acc me" id="acct" href="account.html?next=academy.html"></a><button class="acc" id="acctOut" type="button" hidden></button><div class="seg" id="langs" role="group" aria-label="Language"></div><button class="theme" id="th" type="button" aria-label="Theme">🌙</button></div></header><main id="app"></main><footer><span>VYROXX Academy</span><span id="acc"></span></footer></div>
 
 <script src="vx-academy-data.js"></script><script src="vx-academy-ui.js"></script>
@@ -279,15 +285,36 @@ function status(){$("#acc").textContent=u(state)}
 const open_=i=>i==0||P.done[C.lessons[i-1].id];
 const S=[["firewall: active|2 alerts to review|✓ threat blocked", "Firewalls,Encryption,SOC"], ["$ nmap -sV lab.local|22/tcp open ssh|✓ report ready", "Recon,Exploitation,Reporting"], ["R1# show ip route|O 10.0.2.0/24 via R2|✓ link up", "TCP/IP,VLAN,OSPF"], ["$ systemctl status web|Active: running|✓ backup done", "Users,Services,Backups"], ["$ chmod 640 report.txt|PS> Get-Service|✓ access secured", "Shell,PowerShell,Permissions"], ["def total(cart):|  return sum(cart)|✓ 12 tests passed", "Python,Git,Testing"], ["<main class=\"app\">|  fetch('/api/users')|✓ 200 OK", "HTML,CSS,JavaScript"], ["region: eu-west|instances: 3 healthy|✓ autoscaling on", "IaaS,Storage,IAM"], ["git push origin main|build → test → deploy|✓ pipeline passed", "CI/CD,Docker,Kubernetes"], ["SELECT name FROM users|WHERE active = 1;|✓ 0.004 s", "SQL,Indexes,Backups"], ["sha256: 9f2c…a41b|timeline: 14 events|✓ evidence sealed", "Disk,Memory,Logs"], ["model.fit(X, y)|epoch 20/20|✓ accuracy checked", "Python,ML,LLMs"], ["rack A: 6 servers|UPS 98% · cooling ok|✓ uptime stable", "Servers,Virtualization,Storage"], ["sensor/temp → 21.4|edge node online|✓ synced", "IoT,Edge,Blockchain"]];
 const esc=x=>x.replace(/</g,"&lt;");
+function globe(){const c=$("#globe"),g=c.getContext("2d"),N=D.fields.length,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const ico=D.fields.map((f,i)=>new Path2D(X.svg(i).match(/ d="([^"]+)"/)[1]));
+const sph=(n)=>Array.from({length:n},(_,i)=>{const y=1-(i+.5)*2/n,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]});
+const P=sph(N),stars=sph(260);let ry=0,tilt=-.3,tx=-.3,speed=.0035;
+c.onpointermove=e=>{const b=c.getBoundingClientRect();speed=((e.clientX-b.left)/b.width-.5)*.02;tx=((e.clientY-b.top)/b.height-.5)*-1.2};c.onpointerleave=()=>{speed=.0035;tx=-.3};
+function frame(){if(!c.isConnected)return;const w=c.clientWidth,d=devicePixelRatio||1;if(c.width!=Math.round(w*d))c.width=c.height=Math.round(w*d);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,w);
+const th=document.documentElement.dataset.theme,cs=getComputedStyle(document.documentElement),v=k=>cs.getPropertyValue(k).trim(),ac=v("--accent"),O=w/2,R=w*.37;
+const col=i=>th=="hacker"?"#00FF41":th=="legend"?["#F5B83D","#B07CFF","#FF6B94"][i%3]:X.C[i];
+ry+=speed;tilt+=(tx-tilt)*.05;
+const pr=(p,k=1)=>{const x=p[0]*Math.cos(ry)+p[2]*Math.sin(ry),z=p[2]*Math.cos(ry)-p[0]*Math.sin(ry),y=p[1]*Math.cos(tilt)-z*Math.sin(tilt),Z=p[1]*Math.sin(tilt)+z*Math.cos(tilt),s=2.8/(2.8-Z);return[O+x*R*k*s,O+y*R*k*s,Z,s]};
+const glow=g.createRadialGradient(O,O,0,O,O,w/2);glow.addColorStop(0,ac+"55");glow.addColorStop(1,ac+"00");g.fillStyle=glow;g.fillRect(0,0,w,w);
+g.fillStyle=ac;stars.forEach(p=>{const q=pr(p,.82);g.globalAlpha=.12+(q[2]+1)*.28;g.beginPath();g.arc(q[0],q[1],1.7*q[3],0,7);g.fill()});
+g.strokeStyle=ac;[0,1,2].forEach(k=>{g.globalAlpha=.28;g.beginPath();for(let a=0;a<=64;a++){const t_=a/64*6.2832,q=pr([Math.cos(t_),Math.sin(t_)*(k-1)*.55,Math.sin(t_)],1.02+k*.08);a?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke()});
+const Q=P.map(p=>pr(p));
+P.forEach((a,i)=>P.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<1.15){g.globalAlpha=.12+(Q[i][2]+Q[j][2]+2)*.14;g.beginPath();g.moveTo(Q[i][0],Q[i][1]);g.lineTo(Q[j][0],Q[j][1]);g.stroke()}}));
+Q.map((q,i)=>[q,i]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([q,i])=>{const r=w*.043*q[3]*(.8+q[2]*.2),k=col(i);g.globalAlpha=.4+(q[2]+1)*.3;
+g.shadowColor=k;g.shadowBlur=q[2]>0?24:6;g.fillStyle=v("--surface");g.strokeStyle=k;g.lineWidth=2;g.beginPath();g.arc(q[0],q[1],r,0,7);g.fill();g.stroke();g.shadowBlur=0;
+g.save();g.translate(q[0]-r*.6,q[1]-r*.6);g.scale(r*.05,r*.05);g.lineWidth=1.7;g.stroke(ico[i]);g.restore();
+if(q[2]>.45){const s=t(D.fields[i][1]);g.globalAlpha=Math.min(1,(q[2]-.45)*3);g.font='700 13px "IBM Plex Sans Arabic",sans-serif';g.textAlign="center";const m=g.measureText(s).width+20,y=q[1]+r+8;g.fillStyle=v("--surface");g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(q[0]-m/2,y,m,24,12):g.rect(q[0]-m/2,y,m,24);g.fill();g.stroke();g.fillStyle=v("--ink");g.fillText(s,q[0],y+17)}});
+g.globalAlpha=1;if(!still)requestAnimationFrame(frame)}frame()}
 function who(){$("#acct").textContent=user?(user.displayName||user.email).split(/[ @]/)[0]:u("in");$("#acctOut").hidden=!user;$("#acctOut").textContent=u("out");$("#home").textContent=u("home")}
 function render(){const h=document.documentElement;h.lang=lang;h.dir=lang=="ar"?"rtl":"ltr";status();who();
 $("#langs").innerHTML=L.map(l=>`<button data-l="${l}" aria-pressed="${l==lang}">${l=="ar"?"ع":l.toUpperCase()}</button>`).join("");
 const n=C.lessons.filter(l=>P.done[l.id]).length,A=$("#app");
 if(view=="home"){const weak=C.lessons.filter(l=>P.weak[l.id]&&!P.done[l.id]);
 const pc=Math.round(n*100/C.lessons.length);
-A.innerHTML=`<section class="deck"><h1>VYROXX <b>ACADEMY</b></h1><p class="tag">${u("tg")}</p><p class="lead">${u("h")}</p><button class="btn" data-go="course">${u("start")}</button><a class="btn alt" href="cyberrange.html">Cyber Range</a><div class="kp">${[[D.fields.length,"n1"],[C.lessons.length,"n2"],[n,"n3"],[pc+"%","n4"]].map(x=>`<div><b>${x[0]}</b><small>${u(x[1])}</small></div>`).join("")}</div></section>
+A.innerHTML=`<section class="nx"><div><span class="eyebrow"><i></i><span>${u("eb")}</span></span><h1>VYROXX <b>ACADEMY</b></h1><p class="tag">${u("tg")}</p><p class="lead">${u("h")}</p><div class="hero-act"><button class="btn" data-go="course">${u("start")}</button><a class="btn alt" href="cyberrange.html">Cyber Range</a></div></div><canvas id="globe" aria-hidden="true"></canvas></section>
+<div class="stats">${[[D.fields.length,"n1"],[C.lessons.length,"n2"],[n,"n3"],[pc+"%","n4"]].map(x=>`<div class="stat"><small>${u(x[1])}</small><b>${x[0]}</b></div>`).join("")}</div>
 ${weak.length?`<div class="card">${u("weak")}: ${weak.map(l=>t(l.title)).join("، ")}</div>`:""}
-<section><span class="eyebrow"><i></i><span>${u("all")}</span></span><p></p><div class="bento">${D.fields.map((f,i)=>[f,i]).sort((a,b)=>!!b[0][2]-!!a[0][2]).map(([f,i])=>`<article class="tile ${f[2]?"big":""}" style="--c:${X.C[i]}"><span class="wm">${X.svg(i)}</span><span class="ib">${X.svg(i)}</span>${f[2]?`<pre>${S[i][0].split("|").map(esc).join("\n")}</pre>`:""}<b>${t(f[1])}</b><small>${S[i][1].split(",").join(" · ")}</small>${f[2]?`<progress max="100" value="${pc}"></progress><button class="btn" data-go="course">${u("start")}</button>`:`<small>${u("soon")}</small>`}</article>`).join("")}</div></section>`}
+<section><span class="eyebrow"><i></i><span>${u("all")}</span></span><p></p><div class="bento">${D.fields.map((f,i)=>[f,i]).sort((a,b)=>!!b[0][2]-!!a[0][2]).map(([f,i])=>`<article class="tile ${f[2]?"big":""}" style="--c:${X.C[i]}"><span class="wm">${X.svg(i)}</span><span class="ib">${X.svg(i)}</span>${f[2]?`<pre>${S[i][0].split("|").map(esc).join("\n")}</pre>`:""}<b>${t(f[1])}</b><small>${S[i][1].split(",").join(" · ")}</small>${f[2]?`<progress max="100" value="${pc}"></progress><button class="btn" data-go="course">${u("start")}</button>`:`<small>${u("soon")}</small>`}</article>`).join("")}</div></section>`;globe()}
 else if(view=="course")A.innerHTML=`<button data-go="home">${u("back")}</button><h2 >${t(C.title)}</h2><progress max="${C.lessons.length}" value="${n}"></progress><p><small>${u("note")}</small></p><div class="path">${C.lessons.map((l,i)=>`<div class="step"><i>${P.done[l.id]?"✓":i+1}</i><div><b>${t(l.title)}</b><small>${loc(l).concept}</small></div><button class="btn" data-i="${i}" ${open_(i)?"":"disabled"}>${open_(i)?"▶":"🔒"}</button></div>`).join("")}</div>`;
 else lesson()}
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
