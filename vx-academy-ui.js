@@ -25,6 +25,7 @@ var s=document.createElement("style");s.textContent=`
 [data-theme=legend] .vh .ttl,[data-theme=legend] .vh .ttl b{background:linear-gradient(90deg,#FFE29A,#F5B83D 45%,#E58BFF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 [data-theme=hacker] .vh .ttl,[data-theme=hacker] .vh .ttl b{color:#00FF41;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 0 14px #00ff4199}`;
 document.head.appendChild(s);
+var l=document.createElement("link");l.rel="stylesheet";l.href="vx-academy-epic.css";document.head.appendChild(l);
 var player='<div class="pl" aria-hidden="true"><div class="bar"><s></s><s></s><s></s></div><div class="cols"><aside><p>✓ Files and navigation</p><p class="on">▶ Permissions</p><p>🔒 Users</p><p>🔒 Processes</p></aside><div class="mn"><b>chmod</b><pre>$ chmod 640 report.txt\n-rw-r----- report.txt</pre>What can others do?<div class="op">Read</div><div class="op ok">Nothing ✓</div><div class="br"></div></div></div></div>';
 return{svg:svg,C:C,player:player,row:function(){return'<div class="ics">'+[0,2,5,4,7,11,9,10].map(function(i){return'<i style="--c:'+C[i]+'">'+svg(i)+'</i>'}).join("")+'</div>'}};
 })();

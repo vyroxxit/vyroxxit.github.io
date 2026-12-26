@@ -1,0 +1,28 @@
+/* VYROXX Academy: extra layer. Uses site theme variables only. */
+@property --vxa{syntax:"<angle>";inherits:false;initial-value:0deg}
+.vh.vx-epic{border:2px solid transparent;background:radial-gradient(700px 460px at 85% 0,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%) padding-box,linear-gradient(var(--surface),var(--bg)) padding-box,conic-gradient(from var(--vxa),var(--accent),var(--line) 28%,var(--hot) 50%,var(--line) 72%,var(--accent)) border-box;box-shadow:0 40px 90px -45px var(--accent);animation:vxa-turn 9s linear infinite}
+@keyframes vxa-turn{to{--vxa:360deg}}
+.vx-epic .ttl{font-size:clamp(40px,7vw,78px);letter-spacing:0}
+.vx-epic .go{font-size:18px;padding:15px 40px;transition:translate .2s}
+.vx-epic .go:hover{translate:0 -3px}
+.vx-path{grid-column:1/-1;list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(4,1fr);position:relative;text-align:center}
+.vx-path::before{content:"";position:absolute;top:36px;inset-inline:12.5%;height:3px;background:linear-gradient(90deg,var(--accent) 33%,var(--line) 33%)}
+[dir=rtl] .vx-path::before{background:linear-gradient(270deg,var(--accent) 33%,var(--line) 33%)}
+.vx-path li{position:relative;font-weight:700;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.vx-path i{display:grid;place-content:center;width:56px;height:56px;margin:0 auto 8px;border-radius:50%;font-style:normal;font-size:20px;background:var(--surface);border:2px solid var(--line)}
+.vx-path .n0 i{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.vx-path .n1 i{border-color:var(--accent);color:var(--accent);animation:vxa-ring 2s ease-out infinite}
+.vx-path .n2,.vx-path .n3{color:var(--muted)}
+@keyframes vxa-ring{from{box-shadow:0 0 0 0 var(--accent)}to{box-shadow:0 0 0 16px transparent}}
+/* داخل المنصة */
+#app .tile,#app .card,#app .stat{border-radius:20px;border:1px solid color-mix(in srgb,var(--c,var(--accent)) 35%,var(--line));box-shadow:inset 0 3px 0 var(--c,var(--accent)),0 22px 44px -34px var(--c,var(--accent))}
+#app .tile{transition:translate .2s,box-shadow .2s}
+#app .tile:hover,#app .tile:focus-visible{translate:0 -5px;box-shadow:inset 0 3px 0 var(--c,var(--accent)),0 26px 44px -22px var(--c,var(--accent))}
+#app .stat b{font-variant-numeric:tabular-nums;color:var(--accent)}
+#app .btn{border-radius:14px}
+#app .lesson p{max-width:70ch;line-height:2}
+#app pre{direction:ltr;text-align:left;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:14px;overflow-x:auto}
+[data-theme=hacker] :is(.vx-path i,#app .tile,#app .card,#app .stat,#app .btn){border-radius:4px}
+@media(prefers-reduced-motion:reduce){.vh.vx-epic,.vx-path i{animation:none!important}}
+@media(max-width:480px){.vx-path li{font-size:11.5px}}
+#app #globe{max-width:640px}.vx-globe,#app #globe{display:block;width:100%;aspect-ratio:1;margin:auto;min-width:0}.vx-globe{max-width:560px}

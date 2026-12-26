@@ -1,9 +1,10 @@
 (function(){var el=document.getElementById("vxaPromo");if(!el)return;
-var T={en:["Learning platform","Understand. Practise. Prove it.","Structured lessons with diagrams, real scenarios, exercises and tests. Each lesson unlocks the next, and your progress follows your account.","Enter the Academy"],
-ar:["منصة التكوين","افهم. طبّق. أثبت.","دروس منظّمة بمخططات وسيناريوهات واقعية وتمارين واختبارات. كل درس تنجح فيه يفتح التالي، وتقدّمك محفوظ في حسابك.","ادخل الأكاديمية"],
-fr:["Plateforme de formation","Comprendre. Pratiquer. Réussir.","Des leçons structurées avec schémas, cas réels, exercices et tests. Chaque leçon réussie ouvre la suivante.","Entrer à l’Académie"],
-es:["Plataforma de formación","Comprende. Practica. Demuestra.","Lecciones con diagramas, casos reales, ejercicios y pruebas. Cada lección superada abre la siguiente.","Entrar en la Academia"]};
-function go(){var U=window.VXUI;el.innerHTML='<div class="vh"><div><span class="eb"></span><h2 class="ttl">VYROXX <b>Academy</b></h2><p class="tg"></p><p class="ld"></p>'+U.row()+'<a class="go" href="academy.html"></a></div>'+U.player+'</div>';
-function set(){var t=T[document.documentElement.lang]||T.en;el.querySelectorAll(".eb,.tg,.ld,.go").forEach(function(e,i){e.textContent=t[i]})}
-set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}
-var s=document.createElement("script");s.src="vx-academy-ui.js";s.onload=go;document.head.appendChild(s)})();
+var T={en:["Learning platform","Understand. Practise. Prove it.","Structured lessons with diagrams, real scenarios, exercises and tests. Each lesson unlocks the next, and your progress follows your account.","Enter the Academy","Files","Permissions","Users","Processes"],
+ar:["منصة التكوين","افهم. طبّق. أثبت.","دروس منظّمة بمخططات وسيناريوهات واقعية وتمارين واختبارات. كل درس تنجح فيه يفتح التالي، وتقدّمك محفوظ في حسابك.","ادخل الأكاديمية","الملفات","الصلاحيات","المستخدمون","العمليات"],
+fr:["Plateforme de formation","Comprendre. Pratiquer. Réussir.","Des leçons structurées avec schémas, cas réels, exercices et tests. Chaque leçon réussie ouvre la suivante.","Entrer à l’Académie","Fichiers","Permissions","Utilisateurs","Processus"],
+es:["Plataforma de formación","Comprende. Practica. Demuestra.","Lecciones con diagramas, casos reales, ejercicios y pruebas. Cada lección superada abre la siguiente.","Entrar en la Academia","Archivos","Permisos","Usuarios","Procesos"]};
+function go(){var U=window.VXUI;
+el.innerHTML='<div class="vh vx-epic"><div><span class="eb" data-k="0"></span><h2 class="ttl">VYROXX <b>Academy</b></h2><p class="tg" data-k="1"></p><p class="ld" data-k="2"></p>'+U.row()+'<a class="go" href="academy.html" data-k="3"></a></div>'+'<canvas class="vx-globe" aria-hidden="true"></canvas>'+'<ol class="vx-path">'+["✓","▶","🔒","🔒"].map(function(m,i){return'<li class="n'+i+'"><i>'+m+'</i><span data-k="'+(i+4)+'"></span></li>'}).join("")+'</ol></div>';
+function set(){var t=T[document.documentElement.lang]||T.en;el.querySelectorAll("[data-k]").forEach(function(e){e.textContent=t[e.dataset.k]})}
+set();VXGlobe(el.querySelector("canvas"),function(){var i=["en","ar","fr","es"].indexOf(document.documentElement.lang);return VXA.fields.map(function(f){return f[1].split("|")[i<0?0:i]})},true);new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}
+(function load(q){if(!q.length)return go();var s=document.createElement("script");s.src=q.shift();s.onload=function(){load(q)};document.head.appendChild(s)})(["vx-academy-data.js","vx-academy-ui.js","vx-academy-globe.js"])})();
