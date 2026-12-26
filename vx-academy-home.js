@@ -1,5 +1,9 @@
 (function(){var el=document.getElementById("vxaPromo");if(!el)return;
-var T={en:["Lessons, practice and tests, step by step. Your progress follows your account.","Enter the Academy"],ar:["دروس وتطبيق واختبارات، خطوة بخطوة. وتقدّمك محفوظ في حسابك.","ادخل الأكاديمية"],fr:["Cours, pratique et tests, pas à pas. Votre progression suit votre compte.","Entrer à l’Académie"],es:["Lecciones, práctica y pruebas. Tu progreso sigue a tu cuenta.","Entrar en la Academia"]};
-el.innerHTML='<div class="rgx"><div><h2 class="rgx-h">VYROXX <b>Academy</b></h2><p class="sub"></p><a class="btn" href="academy.html"></a></div><div class="rgx-term" dir="ltr" aria-hidden="true"><span class="rgx-bar"><i></i><i></i><i></i><em>student@vx-academy</em></span><span class="rgx-body"><b>$ cd /var/log</b><b class="l2">lesson 1: passed</b><b>$ chmod 600 secret.txt</b><b class="l4">next lesson unlocked</b></span></div></div>';
-function set(){var t=T[document.documentElement.lang]||T.en;el.querySelector(".sub").textContent=t[0];el.querySelector(".btn").textContent=t[1]}
-set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();
+var T={en:["Learning platform","Understand. Practise. Prove it.","Structured lessons with diagrams, real scenarios, exercises and tests. Each lesson unlocks the next, and your progress follows your account.","Enter the Academy"],
+ar:["منصة التكوين","افهم. طبّق. أثبت.","دروس منظّمة بمخططات وسيناريوهات واقعية وتمارين واختبارات. كل درس تنجح فيه يفتح التالي، وتقدّمك محفوظ في حسابك.","ادخل الأكاديمية"],
+fr:["Plateforme de formation","Comprendre. Pratiquer. Réussir.","Des leçons structurées avec schémas, cas réels, exercices et tests. Chaque leçon réussie ouvre la suivante.","Entrer à l’Académie"],
+es:["Plataforma de formación","Comprende. Practica. Demuestra.","Lecciones con diagramas, casos reales, ejercicios y pruebas. Cada lección superada abre la siguiente.","Entrar en la Academia"]};
+function go(){var U=window.VXUI;el.innerHTML='<div class="vh"><div><span class="eb"></span><h2 class="ttl">VYROXX <b>Academy</b></h2><p class="tg"></p><p class="ld"></p>'+U.row()+'<a class="go" href="academy.html"></a></div>'+U.player+'</div>';
+function set(){var t=T[document.documentElement.lang]||T.en;el.querySelectorAll(".eb,.tg,.ld,.go").forEach(function(e,i){e.textContent=t[i]})}
+set();new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}
+var s=document.createElement("script");s.src="vx-academy-ui.js";s.onload=go;document.head.appendChild(s)})();
