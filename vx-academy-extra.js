@@ -33,11 +33,9 @@ function add(p){for(var i=1;i<arguments.length;i++)p.appendChild(arguments[i]);r
 function sec(eb,title){var s=E("section","vxx"),b=E("span","eyebrow");add(b,E("i"),E("span","",eb));return add(s,b,E("h2","",title))}
 function cards(list,num){return add.apply(null,[E("div","vxx-g")].concat(list.map(function(a,i){var c=E("div","vxx-c");if(num)add(c,E("em","",i+1));return add(c,E("i","",a[0]),E("b","",a[1]),E("p","",a[2]))})))}
 function fill(){
-  var lead=app.querySelector(".nx .lead"),go=app.querySelector('[data-go="course"]');
+  var lead=app.querySelector(".ah .lead"),go=app.querySelector('[data-go="course"]');
   if(!lead||!app.querySelector("#globe")||app.querySelector(".vxx"))return;
   var t=T[document.documentElement.lang]||T.en;
-  var chips=add.apply(null,[E("div","vxx-chips")].concat(t.chips.map(function(c){return E("span","","✓ "+c)})));
-  lead.after(E("p","vxx-long",t.long),chips);
   var how=add(sec(t.how,t.howT),cards(t.steps,true)),why=add(sec(t.why,t.whyT),cards(t.feats));
   var lab=E("section","vxx vxx-band"),a=E("a","btn",t.labB);a.href="cyberrange.html";add(lab,add(E("div"),E("small","",t.lab),E("h2","",t.labT),E("p","",t.labP)),a);
   var faq=add.apply(null,[sec("FAQ",t.faq)].concat(t.q.map(function(q){return add(E("details"),E("summary","",q[0]),E("p","",q[1]))})));

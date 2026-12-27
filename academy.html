@@ -269,7 +269,7 @@ footer{padding:34px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 @media(max-width:860px){.nx{grid-template-columns:1fr}}
 </style></head><body><div class="wrap"><header><a class="logo" href="index.html">VYROXX <b>IT</b></a><div class="tools"><a class="acc" href="index.html" id="home"></a><a class="acc me" id="acct" href="account.html?next=academy.html"></a><button class="acc" id="acctOut" type="button" hidden></button><div class="seg" id="langs" role="group" aria-label="Language"></div><button class="theme" id="th" type="button" aria-label="Theme">🌙</button></div></header><main id="app"></main><footer><span>VYROXX Academy</span><span id="acc"></span></footer></div>
 
-<script src="vx-academy-data.js"></script><script src="vx-academy-ui.js"></script><script src="vx-academy-globe.js"></script><script src="vx-academy-extra.js"></script>
+<script src="vx-academy-data.js"></script><script src="vx-academy-ui.js"></script><script src="vx-academy-globe.js"></script><script src="vx-academy-v2.js"></script><script src="vx-academy-extra.js"></script>
 <script type="module">
 const L=["en","ar","fr","es"],X=window.VXUI,D=window.VXA,$=s=>document.querySelector(s),C=D.courses.linux;
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -292,10 +292,7 @@ $("#langs").innerHTML=L.map(l=>`<button data-l="${l}" aria-pressed="${l==lang}">
 const n=C.lessons.filter(l=>P.done[l.id]).length,A=$("#app");
 if(view=="home"){const weak=C.lessons.filter(l=>P.weak[l.id]&&!P.done[l.id]);
 const pc=Math.round(n*100/C.lessons.length);
-A.innerHTML=`<section class="nx"><div><span class="eyebrow"><i></i><span>${u("eb")}</span></span><h1>VYROXX <b>ACADEMY</b></h1><p class="tag">${u("tg")}</p><p class="lead">${u("h")}</p><div class="hero-act"><button class="btn" data-go="course">${u("start")}</button><a class="btn alt" href="cyberrange.html">Cyber Range</a></div></div><canvas id="globe" aria-hidden="true"></canvas></section>
-<div class="stats">${[[D.fields.length,"n1"],[C.lessons.length,"n2"],[n,"n3"],[pc+"%","n4"]].map(x=>`<div class="stat"><small>${u(x[1])}</small><b>${x[0]}</b></div>`).join("")}</div>
-${weak.length?`<div class="card">${u("weak")}: ${weak.map(l=>t(l.title)).join("، ")}</div>`:""}
-<section><span class="eyebrow"><i></i><span>${u("all")}</span></span><p></p><div class="bento">${D.fields.map((f,i)=>[f,i]).sort((a,b)=>!!b[0][2]-!!a[0][2]).map(([f,i])=>`<article class="tile ${f[2]?"big":""}" style="--c:${X.C[i]}"><span class="wm">${X.svg(i)}</span><span class="ib">${X.svg(i)}</span>${f[2]?`<pre>${S[i][0].split("|").map(esc).join("\n")}</pre>`:""}<b>${t(f[1])}</b><small>${S[i][1].split(",").join(" · ")}</small>${f[2]?`<progress max="100" value="${pc}"></progress><button class="btn" data-go="course">${u("start")}</button>`:`<small>${u("soon")}</small>`}</article>`).join("")}</div></section>`;VXGlobe($("#globe"),()=>D.fields.map(f=>t(f[1])),true)}
+VXHome(A,{D,S,X,t,C,P,n,pc,weak})}
 else if(view=="course")A.innerHTML=`<button data-go="home">${u("back")}</button><h2 >${t(C.title)}</h2><progress max="${C.lessons.length}" value="${n}"></progress><p><small>${u("note")}</small></p><div class="path">${C.lessons.map((l,i)=>`<div class="step"><i>${P.done[l.id]?"✓":i+1}</i><div><b>${t(l.title)}</b><small>${loc(l).concept}</small></div><button class="btn" data-i="${i}" ${open_(i)?"":"disabled"}>${open_(i)?"▶":"🔒"}</button></div>`).join("")}</div>`;
 else lesson()}
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
