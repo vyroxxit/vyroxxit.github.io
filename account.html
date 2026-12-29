@@ -726,7 +726,16 @@ function reqCard(r,who,bm,inner){
   h+=rF(t.rq_l_status,'<span class="badge '+esc(r.status)+'">'+esc(t.st[r.status]||r.status)+'</span>');
   const kinds=[r.first?t.b_first:"",r.free?t.b_free:""].filter(Boolean);
   if(kinds.length)h+=rF(t.rq_l_kind,kinds.map(x=>'<span class="badge">'+esc(x)+'</span>').join(" "));
-  h+=rF(t.rq_l_msg,'<span style="white-space:pre-wrap">'+esc(r.message)+'</span>');
+  { /* split the request header into separate fields */
+    const m=String(r.message==null?"":r.message).replace(/\r/g,""),x=/^Urgency: (.+?) \| Where: (.+?) \| Contact via: (.+?)(?: \| City: (.+?))?(?: \| Device\/system: (.+?))? \| Language: ([a-z]{2})(?:\n+([\s\S]*))?$/.exec(m);
+    const M={ar:["درجة الاستعجال","مكان التنفيذ","طريقة التواصل المفضلة","المدينة / الدولة","الجهاز / النظام","لغة العميل"],en:["Urgency","Where","Preferred contact","City / country","Device / system","Client language"],fr:["Urgence","Lieu d’intervention","Contact préféré","Ville / pays","Appareil / système","Langue du client"],es:["Urgencia","Lugar","Contacto preferido","Ciudad / país","Dispositivo / sistema","Idioma del cliente"]}[lang]||["Urgency","Where","Preferred contact","City / country","Device / system","Client language"];
+    const V={ar:{"Normal":"عادي","Urgent (24h)":"عاجل (24 ساعة)","EMERGENCY":"طارئ (الآن)","On-site":"حضوري","Remote":"عن بُعد","WhatsApp":"واتساب","Phone call":"مكالمة هاتفية","Email":"بريد إلكتروني",ar:"العربية",en:"الإنجليزية",fr:"الفرنسية",es:"الإسبانية"},en:{ar:"Arabic",en:"English",fr:"French",es:"Spanish"},fr:{"Normal":"Normale","Urgent (24h)":"Urgente (24 h)","EMERGENCY":"URGENCE","On-site":"Sur place","Remote":"À distance","Phone call":"Appel",ar:"Arabe",en:"Anglais",fr:"Français",es:"Espagnol"},es:{"Urgent (24h)":"Urgente (24 h)","EMERGENCY":"EMERGENCIA","On-site":"Presencial","Remote":"Remoto","Phone call":"Llamada","Email":"Correo",ar:"Árabe",en:"Inglés",fr:"Francés",es:"Español"}}[lang]||{};
+    if(x){
+      for(let i=0;i<6;i++){const v=x[i+1];if(!v)continue;const txt=esc(V[v]||v);
+        h+=rF(M[i],i===0&&v!=="Normal"?'<span class="badge urg">'+txt+'</span>':'<span dir="auto">'+txt+'</span>')}
+    }
+    h+=rF(t.rq_l_msg,'<span dir="auto" style="white-space:pre-wrap">'+(esc(x?(x[7]||"").trim():m)||"—")+'</span>');
+  }
   if(who){
     h+=rS(t.rq_s_cust);
     h+=rF(t.rq_l_name,esc(r.name));
