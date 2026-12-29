@@ -256,7 +256,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 @media (min-width:1241px){.wrap{max-width:1280px}}
 @media (min-width:1360px){html{zoom:1.1}}
 </style>
-<script src="vx-staff.js"></script></head>
+<script src="vx-staff.js"></script><script src="vx-hub.js"></script></head>
 <body>
 <div class="wrap">
   <header>
@@ -621,7 +621,7 @@ function renderTabs(){
   if(isOwner)list.push(["staff",t.tab_staff]);
   if(!list.some(x=>x[0]===tab))tab=list.length?list[0][0]:"";
   $("tabs").innerHTML=list.map(x=>'<button type="button" class="tabbtn" data-tab="'+x[0]+'" aria-pressed="'+(x[0]===tab)+'">'+esc(x[1])+'</button>').join("");
-  [["academy","🎓","vx-control-academy-3f9c2b71e6a4.html"],["access","🔐","vx-control-access-8d41a6c0f2b9.html"]].forEach(x=>{if(can(x[0]))$("tabs").insertAdjacentHTML("beforeend",'<a class="tabbtn" href="'+x[2]+'">'+({ar:["استوديو الأكاديمية","مركز الوصول"],en:["Academy Studio","Access Hub"],fr:["Studio Académie","Centre d’accès"],es:["Estudio Academia","Centro de accesos"]}[lang]||["Academy Studio","Access Hub"])[x[0]==="academy"?0:1]+"</a>")});
+  if(window.vxHub)vxHub($("tabs"),k=>k==="all"||isOwner||(k==="ctl"?["control","ctlSwitch","ctlContent"].some(p=>perms[p]===true):k==="contracts"||k==="certs"?perms[k]===true:k!=="own"&&can(k)),lang);
   ["req","users","vis","reviews","reports","pay","certs","staff"].forEach(k=>{$("tab_"+k).hidden=k!==tab});
 }
 function renderRev(){
