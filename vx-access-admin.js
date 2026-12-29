@@ -22,7 +22,7 @@ async function makeCode({code,platform,days,max,start,end,email}){
 let D,tab="p",filter="",seen="";
 function preview(P){
   const box=$("#pvbox"),s=sel(Object.fromEntries(P.map(p=>[p.id,p.name])),seen),f=h("iframe",{title:"معاينة"});
-  const show=()=>{seen=s.value;const p=P.find(x=>x.id===seen);f.src="locked.html?p="+seen+(p?.mode==="closed"?"&m=closed":"");$("#pvn").textContent=p?MODE[p.mode]:""};
+  const show=()=>{seen=s.value;const p=P.find(x=>x.id===seen);const page=p?.mode==="open"?(DEF[seen]?seen+".html":""):"locked.html?p="+seen+"&m="+(p?.mode||"request");f.src=page||"about:blank";$("#pvn").textContent=p?MODE[p.mode]:""};
   s.onchange=show;box.replaceChildren(s,f);if(P.length)show();
 }
 const URLA=new URL("access.html",location.href).href;
@@ -41,10 +41,10 @@ function draw(){
   const view=$("#view");view.replaceChildren();
   const quick=async(platform,email="")=>{const c=await makeCode({platform,days:30,max:1,start:new Date(Date.now()-6e4),end:new Date(Date.now()+14*864e5),email});await copy(invite(c,names[platform]),"أُنشئ الكود ونُسخت رسالته: "+c);return c};
   if(tab==="p"){
-    const save=async(p,change)=>{const {id,...x}={...p,...change};await F.setDoc(F.doc(db,"platforms",id),{name:x.name,mode:x.mode,price:x.price});await done(x.name+" → "+MODE[x.mode])};
+    const save=async(p,change)=>{if(p.id)seen=p.id;else seen=change.id||seen;const {id,...x}={...p,...change};await F.setDoc(F.doc(db,"platforms",id),{name:x.name,mode:x.mode,price:x.price});await done(x.name+" → "+(x.price==="paid"?"مدفوعة":"مجانية")+" · "+MODE[x.mode])};
     const cards=P.map(p=>card(row(h("h3",{textContent:p.name}),tag(p.price==="paid"?"مدفوعة":"مجانية")),
-      h("div",{className:"seg"},...[["open","🌍 مفتوحة"],["request","🔑 بتصريح"],["closed","⛔ مقفلة"]].map(([m,t])=>b2(t,()=>save(p,{mode:m}),p.mode===m?"on"+(m==="closed"?" x":""):""))),
-      row(b2("⚡ كود سريع",async()=>{await quick(p.id);await load()}),b2(p.price==="paid"?"اجعلها مجانية":"اجعلها مدفوعة",()=>save(p,{price:p.price==="paid"?"free":"paid"}),"alt"))));
+      h("div",{className:"seg"},...[["open","🌍 مفتوحة"],["request","🔑 بتصريح"],["closed","⛔ مقفلة"]].map(([m,t])=>b2(t,()=>save(p,m==="open"?{mode:m,price:"free"}:{mode:m}),p.mode===m?"on"+(m==="closed"?" x":""):""))),
+      row(b2("⚡ كود سريع",async()=>{await quick(p.id);await load()}),b2(p.price==="paid"?"اجعلها مجانية":"اجعلها مدفوعة",()=>{if(p.price==="paid")return save(p,{price:"free",mode:"open"});if(!confirm("جعلها مدفوعة سيقفلها على الزوار، ولن يفتحها إلا من لديه كود. متابعة؟"))return;return save(p,{price:"paid",mode:p.mode==="closed"?"closed":"request"})},"alt"))));
     const id=inp("المعرف بالإنجليزية"),name=inp("اسم المنصة");
     cards.push(card(h("h3",{textContent:"➕ منصة جديدة"}),id,name,b2("إضافة",async()=>{if(!/^[a-z0-9-]{2,30}$/.test(id.value)||!name.value.trim())throw new Error("أدخل المعرف والاسم");await save({id:id.value,name:name.value,mode:"open",price:"free"},{})},"full")));
     view.append(h("div",{className:"grid"},...cards));
