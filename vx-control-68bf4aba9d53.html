@@ -176,7 +176,7 @@ label.chk input{margin-top:5px}
 @media (max-width:760px){.perms{grid-template-columns:1fr}.pre{grid-template-columns:1fr}.plate-main{grid-template-columns:1fr}.langs{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.dt{grid-template-columns:1fr 1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<script src="vx-staff.js"></script></head>
 <body>
 <div class="wrap">
   <div class="top">
@@ -323,8 +323,8 @@ label.chk input{margin-top:5px}
         <a class="btn" href="account.html" data-i="k_acc"></a>
         <a class="btn" href="vx-control-contracts-7c41e92b5d08.html" data-g="ctr" data-i="k_ctr"></a>
         <a class="btn" href="vx-control-certs-a93d5e1f7b26.html" data-g="cg" data-i="k_cg"></a>
-        <a class="btn" href="vx-control-academy-3f9c2b71e6a4.html">🎓 إدارة الأكاديمية</a>
-        <a class="btn" href="vx-control-access-8d41a6c0f2b9.html">🔐 ACCESS CONTROL</a>
+        <a class="btn" href="vx-control-academy-3f9c2b71e6a4.html" data-n="استوديو الأكاديمية|Academy Studio|Studio Académie|Estudio Academia"></a>
+        <a class="btn" href="vx-control-access-8d41a6c0f2b9.html" data-n="مركز الوصول|Access Hub|Centre d’accès|Centro de accesos"></a>
         <a class="btn alt" href="/" target="_blank" rel="noopener" data-i="k_site"></a>
         <a class="btn alt" href="/report.html" target="_blank" rel="noopener" data-i="k_rep"></a>
         <a class="btn alt" href="https://console.firebase.google.com/project/vyroxx-it/firestore" target="_blank" rel="noopener noreferrer" data-i="k_fb"></a>
@@ -423,7 +423,7 @@ en:{contracts:"Contract generator",certs:"Certificate studio and certificate req
 fr:{contracts:"Générateur de contrats",certs:"Studio de certificats et demandes de certificats",control:"Centre de contrôle : accès complet",ctlSwitch:"Centre de contrôle : arrêt et planification",ctlContent:"Centre de contrôle : messages et bandeau",all:"Toutes les permissions (hors centre de contrôle)",viewRequests:"Voir les demandes",editRequests:"Modifier le statut",editPayment:"Définir le paiement",viewUsers:"Voir les clients",banUsers:"Bannir des clients",moderateReviews:"Modérer les avis",viewReports:"Voir les signalements",editReports:"Traiter les signalements"},
 es:{contracts:"Generador de contratos",certs:"Estudio de certificados y solicitudes de certificados",control:"Centro de control: acceso completo",ctlSwitch:"Centro de control: parar y programar",ctlContent:"Centro de control: mensajes y barra",all:"Todos los permisos (sin centro de control)",viewRequests:"Ver solicitudes",editRequests:"Cambiar estado",editPayment:"Fijar estado de pago",viewUsers:"Ver clientes",banUsers:"Bloquear clientes",moderateReviews:"Moderar opiniones",viewReports:"Ver denuncias",editReports:"Gestionar denuncias"}
 };
-const PK=Object.keys(SP.ar);
+const PK=VXSTAFF.keys;
 const LOC={ar:"ar-MA",en:"en-GB",fr:"fr-FR",es:"es-ES"};
 const TPL={
   maint:{ar:"نجري صيانة مجدولة لتحسين الخدمة. سنعود قريبًا، شكرًا لتفهمك.",en:"We’re running scheduled maintenance to improve the service. We’ll be back shortly. Thank you for your patience.",fr:"Nous effectuons une maintenance planifiée pour améliorer le service. Nous revenons très bientôt. Merci de votre patience.",es:"Estamos realizando un mantenimiento programado para mejorar el servicio. Volveremos en breve. Gracias por tu paciencia."},
@@ -754,7 +754,7 @@ function schInfo(){
 
 /* ============ staff manager (main administrator only) ============ */
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const permHtml=(m,attr)=>PK.map(k=>'<label class="chk"><input type="checkbox" '+attr+' data-p="'+k+'"'+(m[k]===true?" checked":"")+'><span>'+SP[L][k]+'</span></label>').join("");
+const permHtml=(m,attr)=>VXSTAFF.html(m,attr,"p",L);
 let STF=[];
 function stNew(){const cur={};document.querySelectorAll("#stNew input").forEach(x=>cur[x.dataset.p]=x.checked);$("stNew").innerHTML=permHtml(cur,"")}
 function stRender(){
@@ -803,5 +803,5 @@ $("cuQ").addEventListener("keydown",e=>{if(e.key==="Enter")$("cuGo").click()});
 setTheme(effTheme());
 applyLang();
 </script>
-</body>
+<script>(function(){function n(){var i=Math.max(0,["ar","en","fr","es"].indexOf(document.documentElement.lang));document.querySelectorAll("[data-n]").forEach(function(a){a.textContent=a.dataset.n.split("|")[i]})}n();new MutationObserver(n).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()</script></body>
 </html>

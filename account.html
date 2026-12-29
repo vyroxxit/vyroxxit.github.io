@@ -256,7 +256,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 @media (min-width:1241px){.wrap{max-width:1280px}}
 @media (min-width:1360px){html{zoom:1.1}}
 </style>
-</head>
+<script src="vx-staff.js"></script></head>
 <body>
 <div class="wrap">
   <header>
@@ -563,21 +563,17 @@ function renderMine(){
     +'<br><small>'+t.trk+' <span dir="ltr">'+esc(r.code)+'</span> · '+esc(when(r))+'</small><p>'+esc(r.message)+'</p><button type="button" class="btn alt sm" data-pdf="'+esc(r.id)+'">'+esc(t.pdf_btn)+'</button></div>').join("")
     :'<p class="muted">'+t.none+'</p>';
 }
-const PK=["all","viewRequests","editRequests","editPayment","viewUsers","banUsers","moderateReviews","viewReports","editReports","control","ctlSwitch","ctlContent","contracts","certs"];
+const PK=VXSTAFF.keys;
 const can=p=>isOwner||perms.all===true||perms[p]===true;
 window.vxCtx=()=>({email:user&&user.email,isOwner:!!isOwner,canCerts:!!(isOwner||perms.certs===true),lang});
 window.vxCertChanged=()=>{renderTabs()};
 const seen=r=>r&&r.seconds?r.toDate().toLocaleDateString(LOC[lang]):"";
-function permsHtml(p,attr){
-  const t=tt();
-  return PK.map(k=>{const all=p.all===true&&k!=="all"&&!["control","ctlSwitch","ctlContent","contracts","certs"].includes(k);
-    return '<label class="chk"><input type="checkbox" '+attr+' data-perm="'+k+'"'+((all||p[k]===true)?" checked":"")+(all?" disabled":"")+'> '+esc(t["p_"+k])+'</label>'}).join("");
-}
+function permsHtml(p,attr){return VXSTAFF.html(p,attr,"perm",lang)}
 function renderNewPerms(){
   const cur={};
   document.querySelectorAll("#stNewPerms input").forEach(x=>{if(!x.disabled)cur[x.dataset.perm]=x.checked});
   $("stNewPerms").innerHTML=permsHtml(cur,'data-new="1"');
-  const t=tt(),tp=$("stTpl");if(tp)tp.innerHTML='<span class="muted">'+esc(t.ad_tpl_h)+'</span>'+[["support",t.ad_tpl_support],["fin",t.ad_tpl_fin],["mod",t.ad_tpl_mod],["full",t.ad_tpl_full],["all",t.ad_tpl_all]].map(x=>'<button type="button" class="chip" data-tpl="'+x[0]+'">'+esc(x[1])+'</button>').join("");
+  const tp=$("stTpl");if(tp)tp.innerHTML="";
 }
 const ms=x=>x&&x.toDate?x.toDate().getTime():(x&&x.seconds?x.seconds*1000:(typeof x==="number"?x:null));
 const fmtd=m=>m?new Date(m).toLocaleString(LOC[lang]):"";
@@ -625,6 +621,7 @@ function renderTabs(){
   if(isOwner)list.push(["staff",t.tab_staff]);
   if(!list.some(x=>x[0]===tab))tab=list.length?list[0][0]:"";
   $("tabs").innerHTML=list.map(x=>'<button type="button" class="tabbtn" data-tab="'+x[0]+'" aria-pressed="'+(x[0]===tab)+'">'+esc(x[1])+'</button>').join("");
+  [["academy","🎓","vx-control-academy-3f9c2b71e6a4.html"],["access","🔐","vx-control-access-8d41a6c0f2b9.html"]].forEach(x=>{if(can(x[0]))$("tabs").insertAdjacentHTML("beforeend",'<a class="tabbtn" href="'+x[2]+'">'+({ar:["استوديو الأكاديمية","مركز الوصول"],en:["Academy Studio","Access Hub"],fr:["Studio Académie","Centre d’accès"],es:["Estudio Academia","Centro de accesos"]}[lang]||["Academy Studio","Access Hub"])[x[0]==="academy"?0:1]+"</a>")});
   ["req","users","vis","reviews","reports","pay","certs","staff"].forEach(k=>{$("tab_"+k).hidden=k!==tab});
 }
 function renderRev(){
