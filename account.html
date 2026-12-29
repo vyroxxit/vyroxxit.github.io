@@ -1401,7 +1401,7 @@ $("adminBox").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dat
     if(b.dataset.rpsub){rpsub=b.dataset.rpsub;renderAdmin();return}
     if(b.dataset.rpsave){
       if(!can("editReports"))return;
-      const c=b.closest(".req"),id=b.dataset.rpsave,st=c.querySelector("[data-rpst]").value,note=c.querySelector("[data-rpnote]").value.trim().slice(0,2000);
+      const c=b.closest(".rqb,.req"),id=b.dataset.rpsave,st=c.querySelector("[data-rpst]").value,note=c.querySelector("[data-rpnote]").value.trim().slice(0,2000);
       b.disabled=true;
       try{
         await updateDoc(doc(db,"reports",id),{status:st,note:note,handledBy:user.email,handledAt:serverTimestamp()});
@@ -1415,7 +1415,7 @@ $("adminBox").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dat
           }
         }catch(e2){alert(t.rp_trk_fail+(e2.code||""))}
         const r=(rep||[]).find(x=>x.id===id);if(r){r.status=st;r.note=note;r.handledBy=user.email;r.handledAt={toDate:()=>new Date()}}
-        renderAdmin();
+        renderAdmin();axToast("✓ "+t.rp_save);
       }catch(err){alert(t.e_upd+(err.code||""));b.disabled=false}
       return;
     }
