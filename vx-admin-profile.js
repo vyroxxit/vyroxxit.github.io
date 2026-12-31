@@ -30,8 +30,8 @@ window.vxProfRows=function(uid,rF,rS,esc,lang){var i=Math.max(0,["ar","en","fr",
  if(!p)return rS(x(0))+rF(x(0),x(9));
  var ph=String(p.photo||""),m=/^a:(\d{1,2})$/.exec(ph),src=m&&S[+m[1]]!==undefined?av(+m[1]):/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(ph)?ph:"",v=function(s){return s?'<span dir="auto" style="white-space:pre-wrap">'+esc(s)+'</span>':"—"},w=String(p.website||"");
  return rS(x(0))+rF(x(1),src?'<img alt="" width="110" height="110" style="border-radius:50%;object-fit:cover;border:3px solid var(--accent)" src="'+src.replace(/"/g,"%22")+'">':"—")
-  +rF(x(2),v(p.job))+rF(x(3),v(p.company))+rF(x(4),v(p.city))
+  +rF(x(2),v(p.job))+rF(x(3),v(p.company))
   +rF(x(5),/^https?:\/\//i.test(w)?'<a dir="ltr" target="_blank" rel="noopener noreferrer" href="'+esc(w).replace(/"/g,"&quot;")+'">'+esc(w)+'</a>':v(w))
-  +rF(x(6),v(p.birth))+rF(x(7),v(p.bio))
+  +rF(x(7),v(p.bio))
   +rF(x(8),p.updatedAt&&p.updatedAt.seconds?new Date(p.updatedAt.seconds*1000).toLocaleString(lang):"—")};
 })();

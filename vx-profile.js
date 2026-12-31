@@ -48,7 +48,29 @@ function mini(){
   const x=X[L()];card.replaceChildren(h("img",{src:src(data.photo||"a:5"),alt:""}),h("div",{},h("h3",{textContent:name()}),h("span",{className:"mu",textContent:x[1]+": "}),h("b",{className:"id",textContent:num})),h("a",{className:"vxp-btn",href:"profile.html",textContent:x[0]+" ←"}));
   if(L()!=="ar")card.lastChild.textContent=x[0]+" →";
 }
-async function save(d){await F.setDoc(F.doc(db,"profiles",user.uid),{...d,updatedAt:F.serverTimestamp()});data=d}
+async function save(d){await F.setDoc(F.doc(db,"profiles",user.uid),{...d,updatedAt:F.serverTimestamp()});data=d;
+  const sync={city:String(d.city||"").slice(0,80),birth:String(d.birth||"").slice(0,10)};
+  try{await F.updateDoc(F.doc(db,"users",user.uid),sync);Object.assign(users,sync)}catch(e){console.warn("profile sync",e.code)}}
+// account fields shared by every sign-in method (platform, Google, Facebook). ar|en|fr|es
+const N=["اسم المستخدم|Username|Nom d’utilisateur|Nombre de usuario","الاسم|Name|Nom|Nombre","رقم الهاتف / WhatsApp|Phone / WhatsApp|Téléphone / WhatsApp|Teléfono / WhatsApp","يمكن تغيير اسم المستخدم مرة كل 60 يومًا (3 إلى 20: a-z و0-9 و . _)|You can change your username once every 60 days (3–20: a-z, 0-9, . _)|Modifiable une fois tous les 60 jours (3 à 20 : a-z, 0-9, . _)|Se puede cambiar cada 60 días (3–20: a-z, 0-9, . _)","التغيير القادم متاح في|Next change available on|Prochain changement le|Próximo cambio disponible el","اسم المستخدم غير صالح|Invalid username|Nom d’utilisateur non valide|Nombre de usuario no válido","اسم المستخدم محجوز|This username is taken|Nom d’utilisateur déjà pris|Ese nombre ya está en uso","اكتب اسمك|Enter your name|Saisissez votre nom|Escribe tu nombre"];
+const n_=i=>N[i].split("|")[Math.max(0,["ar","en","fr","es"].indexOf(L()))];
+const nextChange=()=>{const at=users.usernameAt?.toMillis?.()??users.usernameAt;const t=at?at+60*864e5:0;return t>Date.now()?new Date(t):null};
+async function saveAccount(nm,ph,un){
+  nm=nm.slice(0,200);ph=ph.slice(0,100);un=un.toLowerCase();
+  if(!nm)throw{msg:n_(7)};
+  const ref=F.doc(db,"users",user.uid),old=users.username||"",base={name:nm,phone:ph};
+  if(un&&un!==old){
+    if(!/^[a-z0-9._]{3,20}$/.test(un))throw{msg:n_(5)};
+    const wait=nextChange();if(wait)throw{msg:n_(4)+" "+wait.toLocaleDateString(L())};
+    const uref=F.doc(db,"usernames",un);if((await F.getDoc(uref)).exists())throw{msg:n_(6)};
+    const w=F.writeBatch(db);
+    w.set(uref,{uid:user.uid,email:user.email,createdAt:F.serverTimestamp()});
+    if(old){const o=F.doc(db,"usernames",old),x=await F.getDoc(o);if(x.exists()&&x.data().uid===user.uid)w.delete(o)}
+    w.update(ref,{...base,username:un,usernameAt:F.serverTimestamp()});
+    await w.commit();Object.assign(users,base,{username:un,usernameAt:Date.now()});
+  }else if(nm!==(users.name||"")||ph!==(users.phone||"")){await F.updateDoc(ref,base);Object.assign(users,base)}
+  if(nm!==user.displayName)try{await Au.updateProfile(user,{displayName:nm})}catch(e){}
+}
 const clean=()=>Object.fromEntries([["photo",data.photo||"a:5"],...keys.map(k=>[k,data[k]||""])]);
 function full(){
   const t=T[L()],x=X[L()],msg=h("p",{className:"mu",role:"status"});
@@ -61,10 +83,12 @@ function full(){
   const main=h("div",{className:"vxp vxp-main"},h("div",{className:"vxp-head"},h("h3",{textContent:x[5]}),btn(editing?x[7]:"✎ "+x[6],()=>{editing=!editing;full()},"alt")));
   if(editing){
     const f=keys.map((k,i)=>{const e=h(k==="bio"?"textarea":"input",{maxLength:max[i],value:data[k]||""});if(k==="birth")e.type="date";if(k==="bio")e.rows=3;return e});
-    main.append(h("div",{className:"vxp-f"},...f.map((e,i)=>h("label",{},t[4+i],e))),btn(t[10],async()=>{try{await save({photo:data.photo||"a:5",...Object.fromEntries(keys.map((k,i)=>[k,f[i].value.trim()]))});editing=false;full()}catch(e){msg.textContent=t[12]}}));
+    const inN=h("input",{maxLength:200,value:users.name||user.displayName||""}),inP=h("input",{maxLength:100,dir:"ltr",value:users.phone||""}),inU=h("input",{maxLength:20,dir:"ltr",value:users.username||"",autocomplete:"off",disabled:!!nextChange()});
+    const hint=h("p",{className:"mu",textContent:nextChange()?n_(4)+" "+nextChange().toLocaleDateString(L()):n_(3)});
+    main.append(h("div",{className:"vxp-f"},h("label",{},n_(1),inN),h("label",{},n_(2),inP),h("label",{},n_(0),inU,hint),...f.map((e,i)=>h("label",{},t[4+i],e))),btn(t[10],async()=>{try{await saveAccount(inN.value.trim(),inP.value.trim(),inU.value.trim());await save({photo:data.photo||"a:5",...Object.fromEntries(keys.map((k,i)=>[k,f[i].value.trim()]))});editing=false;full()}catch(e){msg.textContent=e.msg||t[12]}}));
   }else{
     const copy=btn(x[8],async()=>{await navigator.clipboard.writeText(num);copy.textContent=x[9]},"alt");
-    const rows=[[x[1],h("span",{},h("b",{className:"id",textContent:num})," ",copy)],[x[2],name()],[x[3],user.email],[x[4],users.phone],...keys.map((k,i)=>[t[4+i],data[k]])];
+    const rows=[[x[1],h("span",{},h("b",{className:"id",textContent:num})," ",copy)],[x[2],name()],[n_(0),users.username?"@"+users.username:""],[x[3],user.email],[x[4],users.phone],...keys.map((k,i)=>[t[4+i],data[k]])];
     main.append(h("table",{},h("tbody",{},...rows.map(([k,v])=>h("tr",{},h("th",{textContent:k}),h("td",{},v||"—"))))));
   }
   page.replaceChildren(h("div",{className:"vxp-grid"},side,main));
@@ -75,6 +99,7 @@ Au.onAuthStateChanged(auth,async u=>{
   if(!u){if(page)page.replaceChildren(h("p",{},h("a",{className:"vxp-btn",href:"account.html",textContent:X[L()][11]})));return}
   const get=c=>F.getDoc(F.doc(db,c,u.uid)).then(s=>s.data()||{}).catch(()=>({}));
   [data,users,num]=await Promise.all([get("profiles"),get("users"),cid(u.uid)]);if(user!==u)return;
+ for(const k of ["city","birth"])if(!data[k]&&users[k])data[k]=users[k];
   if(!page){if(!app)return;card?.remove();card=h("section",{className:"vxp vxp-mini"});const title=app.querySelector("h1");title?title.after(card):app.prepend(card)}
   draw();
 });

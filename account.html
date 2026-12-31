@@ -349,7 +349,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
           <div id="loyal" class="muted"></div>
           <div id="offer" class="offer" hidden></div>
         </div>
-        <div class="card">
+        <div class="card" style="display:none">
           <h2 data-i="me_h">معلوماتي</h2>
           <label for="name" data-i="l_name">الاسم</label><input id="name" autocomplete="name">
           <label for="phone" data-i="l_phone">رقم الهاتف / WhatsApp</label><input id="phone" dir="ltr" placeholder="+212..." autocomplete="tel">
@@ -947,7 +947,7 @@ function renderAdmin(){
       const cnt=u=>regR.filter(r=>r.uid===u.id).length,sm=seenMap();
       if(uf==="reqs")U=U.slice().sort((x,y)=>cnt(y)-cnt(x));else if(uf==="name")U=U.slice().sort((x,y)=>byName(x.name,y.name));else if(uf==="banned")U=U.filter(u=>u.banned===true);
       $("usersList").innerHTML=U.map(u=>{const rs=regR.filter(r=>r.uid===u.id);
-        const body=rS(t.rq_s_cust)+rF(t.rq_l_name,esc(u.name||"—"))+rF(t.ad_cid,'<span dir="ltr">'+esc(custId(u.id))+'</span>'+cpBtn(custId(u.id)))+rF(t.rq_l_user,u.username?'<span dir="ltr">@'+esc(u.username)+'</span>'+cpBtn(u.username):'—')+rF(t.rq_l_email,rL(u.email)+mailBtn(u.email)+cpBtn(u.email))+rF(t.rq_l_phone,rL(u.phone)+waBtn(u.phone)+cpBtn(u.phone))+rF(t.rq_l_cc,rC(u.country))+rF(t.rq_l_city,esc(u.city||'—'))+rF(t.rq_l_birth,rB(u.birth))+rF(t.rq_l_type,esc(t.sub_reg))+(can("viewUsers")?vxProfRows(u.id,rF,rS,esc,lang):"")+(isOwner&&window.vxDevRows?vxDevRows(u.id,rF,rS,esc,lang):"")
+        const body=rS(t.rq_s_cust)+rF(t.rq_l_name,esc(u.name||"—"))+rF(t.ad_cid,'<span dir="ltr">'+esc(custId(u.id))+'</span>'+cpBtn(custId(u.id)))+rF(t.rq_l_user,u.username?'<span dir="ltr">@'+esc(u.username)+'</span>'+cpBtn(u.username):'—')+rF(t.rq_l_email,rL(u.email)+mailBtn(u.email)+cpBtn(u.email))+rF(t.rq_l_phone,rL(u.phone)+waBtn(u.phone)+cpBtn(u.phone))+rF(t.rq_l_cc,rC(u.country))+rF(t.rq_l_city,esc((window.vxProf[u.id]||{}).city||u.city||'—'))+rF(t.rq_l_birth,rB((window.vxProf[u.id]||{}).birth||u.birth))+rF(t.rq_l_type,esc(t.sub_reg))+(can("viewUsers")?vxProfRows(u.id,rF,rS,esc,lang):"")+(isOwner&&window.vxDevRows?vxDevRows(u.id,rF,rS,esc,lang):"")
           +rF(t.rq_l_last,rD(u.lastLogin))+(sm[u.id]?rF(t.ad_seen,(sm[u.id].online?'<span class="badge done">'+esc(t.ad_online)+'</span> ':'')+esc(rel(sm[u.id].last))+' · '+esc(fmtd(sm[u.id].last)))+rF(t.ad_vcount,String(sm[u.id].visits))+rF(t.ad_vdev,esc(({m:t.ad_dm,t:t.ad_dt,d:t.ad_dd})[sm[u.id].dev]||'—')):'')+rF(t.rq_l_acc,u.banned?'<span class="badge new">'+esc(t.is_banned)+'</span>':esc(t.rq_active))+rF(t.rq_l_count,String(rs.length))
           +banBtn(u.id,u.email)+reqBox("u:"+u.id,rs);
         return cuRow("c:"+u.id,ini(u.name),esc(u.name||"—"),(u.username?'<bdi dir="ltr">@'+esc(u.username)+'</bdi> · ':'')+'<bdi dir="ltr">'+esc(u.email||"")+'</bdi>',(sm[u.id]&&sm[u.id].online?'<span class="badge done">● '+esc(t.ad_online)+'</span>':'')+'<span class="badge" dir="ltr">'+esc(custId(u.id))+'</span>'+(u.banned?'<span class="badge new">'+esc(t.is_banned)+'</span>':'')+reqN(rs)+unp(rs),rel(Math.max(ms(u.lastLogin)||0,(sm[u.id]||{}).last||0)),body)}).join("")||'<p class="muted">'+t.u_none+'</p>';
