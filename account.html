@@ -256,7 +256,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 @media (min-width:1241px){.wrap{max-width:1280px}}
 @media (min-width:1360px){html{zoom:1.1}}
 </style>
-<script src="vx-staff.js"></script><script src="vx-hub.js"></script><script src="vx-admin-profile.js"></script></head>
+<script src="vx-staff.js"></script><script src="vx-hub.js"></script><script src="vx-admin-profile.js"></script><script src="vx-devlog.js"></script></head>
 <body>
 <div class="wrap">
   <header>
@@ -947,7 +947,7 @@ function renderAdmin(){
       const cnt=u=>regR.filter(r=>r.uid===u.id).length,sm=seenMap();
       if(uf==="reqs")U=U.slice().sort((x,y)=>cnt(y)-cnt(x));else if(uf==="name")U=U.slice().sort((x,y)=>byName(x.name,y.name));else if(uf==="banned")U=U.filter(u=>u.banned===true);
       $("usersList").innerHTML=U.map(u=>{const rs=regR.filter(r=>r.uid===u.id);
-        const body=rS(t.rq_s_cust)+rF(t.rq_l_name,esc(u.name||"—"))+rF(t.ad_cid,'<span dir="ltr">'+esc(custId(u.id))+'</span>'+cpBtn(custId(u.id)))+rF(t.rq_l_user,u.username?'<span dir="ltr">@'+esc(u.username)+'</span>'+cpBtn(u.username):'—')+rF(t.rq_l_email,rL(u.email)+mailBtn(u.email)+cpBtn(u.email))+rF(t.rq_l_phone,rL(u.phone)+waBtn(u.phone)+cpBtn(u.phone))+rF(t.rq_l_cc,rC(u.country))+rF(t.rq_l_city,esc(u.city||'—'))+rF(t.rq_l_birth,rB(u.birth))+rF(t.rq_l_type,esc(t.sub_reg))+(can("viewUsers")?vxProfRows(u.id,rF,rS,esc,lang):"")
+        const body=rS(t.rq_s_cust)+rF(t.rq_l_name,esc(u.name||"—"))+rF(t.ad_cid,'<span dir="ltr">'+esc(custId(u.id))+'</span>'+cpBtn(custId(u.id)))+rF(t.rq_l_user,u.username?'<span dir="ltr">@'+esc(u.username)+'</span>'+cpBtn(u.username):'—')+rF(t.rq_l_email,rL(u.email)+mailBtn(u.email)+cpBtn(u.email))+rF(t.rq_l_phone,rL(u.phone)+waBtn(u.phone)+cpBtn(u.phone))+rF(t.rq_l_cc,rC(u.country))+rF(t.rq_l_city,esc(u.city||'—'))+rF(t.rq_l_birth,rB(u.birth))+rF(t.rq_l_type,esc(t.sub_reg))+(can("viewUsers")?vxProfRows(u.id,rF,rS,esc,lang):"")+(isOwner&&window.vxDevRows?vxDevRows(u.id,rF,rS,esc,lang):"")
           +rF(t.rq_l_last,rD(u.lastLogin))+(sm[u.id]?rF(t.ad_seen,(sm[u.id].online?'<span class="badge done">'+esc(t.ad_online)+'</span> ':'')+esc(rel(sm[u.id].last))+' · '+esc(fmtd(sm[u.id].last)))+rF(t.ad_vcount,String(sm[u.id].visits))+rF(t.ad_vdev,esc(({m:t.ad_dm,t:t.ad_dt,d:t.ad_dd})[sm[u.id].dev]||'—')):'')+rF(t.rq_l_acc,u.banned?'<span class="badge new">'+esc(t.is_banned)+'</span>':esc(t.rq_active))+rF(t.rq_l_count,String(rs.length))
           +banBtn(u.id,u.email)+reqBox("u:"+u.id,rs);
         return cuRow("c:"+u.id,ini(u.name),esc(u.name||"—"),(u.username?'<bdi dir="ltr">@'+esc(u.username)+'</bdi> · ':'')+'<bdi dir="ltr">'+esc(u.email||"")+'</bdi>',(sm[u.id]&&sm[u.id].online?'<span class="badge done">● '+esc(t.ad_online)+'</span>':'')+'<span class="badge" dir="ltr">'+esc(custId(u.id))+'</span>'+(u.banned?'<span class="badge new">'+esc(t.is_banned)+'</span>':'')+reqN(rs)+unp(rs),rel(Math.max(ms(u.lastLogin)||0,(sm[u.id]||{}).last||0)),body)}).join("")||'<p class="muted">'+t.u_none+'</p>';
@@ -1259,7 +1259,8 @@ e_loc:["اختر الدولة وأكمل المدينة وتاريخ الازد�
   async function loadAdmin(){
     const jobs=[];
     if(can("viewRequests"))jobs.push(getDocs(collection(db,"requests")).then(q=>{adm=q.docs.map(d=>({id:d.id,...d.data()})).sort(byDate)}).catch(()=>{adm=[]}));
-    if(can("viewUsers"))jobs.push(getDocs(collection(db,"profiles")).then(q=>{window.vxProf=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]))}).catch(()=>{}));
+    if(isOwner)jobs.push(getDocs(collection(db,"deviceLog")).then(q=>{const m={};q.docs.forEach(d=>{const x=d.data();(m[x.uid]=m[x.uid]||[]).push(x)});window.vxDev=m}).catch(()=>{}));
+      if(can("viewUsers"))jobs.push(getDocs(collection(db,"profiles")).then(q=>{window.vxProf=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]))}).catch(()=>{}));
       if(can("viewUsers")||can("banUsers"))jobs.push(getDocs(collection(db,"users")).then(q=>{usr=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.lastLogin&&b.lastLogin.seconds)||0)-((a.lastLogin&&a.lastLogin.seconds)||0))}).catch(()=>{usr=[]}));
     if(can("viewReports"))jobs.push(getDocs(collection(db,"reports")).then(q=>{rep=q.docs.map(d=>({id:d.id,...d.data()})).sort(byDate)}).catch(()=>{rep=[]}));
     if(can("moderateReviews"))jobs.push(getDocs(collection(db,"reviews")).then(q=>{rev=q.docs.map(d=>({id:d.id,...d.data()})).sort(byDate)}).catch(()=>{rev=[]}));
