@@ -47,7 +47,7 @@ mk("Certificate",[["ID","VX-C-••••"],["Status","✓ valid"]],"VERIFIED")
 ["vxcontrol","#2F9BD9","","int",["Scheduling","Roles","Firebase rules"],["Control Center and staff roles","مركز التحكم وصلاحيات الموظفين","Centre de contrôle et rôles","Centro de control y roles"],
 ["One back office to pause or schedule the site, post announcements and grant each staff member precise permissions.","لوحة واحدة لإيقاف الموقع أو جدولته ونشر الإعلانات ومنح كل موظف صلاحيات دقيقة.","Un back-office pour suspendre ou planifier le site, publier des annonces et attribuer des droits précis.","Un panel para pausar o programar el sitio, publicar avisos y asignar permisos precisos."],
 mk("Control Center",[["Site","● live"],["Staff","roles"],["Schedule","22:00"]],"SERVER RULES")]];
-N.forEach(function(n){MK[n[0]]=n[8];S.push({id:n[0],c:n[1],link:n[2],badge:n[3],tags:n[4],t:n[5],d:n[6],l:n[2]?["Open the platform","افتح المنصة","Ouvrir la plateforme","Abrir la plataforma"]:["","","",""]})});
+N.forEach(function(n){MK[n[0]]=n[7];S.push({id:n[0],c:n[1],link:n[2],badge:n[3],tags:n[4],t:n[5],d:n[6],l:n[2]?["Open the platform","افتح المنصة","Ouvrir la plateforme","Abrir la plataforma"]:["","","",""]})});
 })();
 /* one distinct colour per card */
 S.forEach(function(x,i){x.c=["#0F8B8D","#E4483B","#8B5CF6","#E09A12","#3B7DD8","#1C9B63","#D9487E","#64748B","#0E93B8","#B45309"][i%10]});
