@@ -1997,6 +1997,7 @@ var KRP=["report content","report a ","report an ","report this","report serious
 function route(q){q=q.toLowerCase();var n=q.length<22,k;
 if(n&&h(KT,q))return["ty"];if(n&&h(KH,q))return["hi"];
 if(h(KTR,q))return["trk"];if(h(KRP,q))return["rp"];
+if(!h(KP,q)&&window.vxKB){var kb=window.vxKB(q);if(kb)return["kb",kb]}
 if(h(KP,q)){k=svc(q);return k>-1?["svc",k]:["price"]}
 k=svc(q);if(k>17)return["svc",k];
 if(h(KTI,q))return["time"];if(h(KC,q))return["contact"];
@@ -2005,6 +2006,7 @@ if(h(KSA,q))return["safe"];if(h(KW,q))return["warr"];if(h(KL,q))return["loy"];if
 return["nf"]}
 function ans(r){var id=r[0],k=r[1],t=T_(),u=u_(),S=SV[lang]||SV.en,ls=function(a){return a.map(function(x){return"• "+x}).join("\n")};
 switch(id){
+case"kb":return window.vxKBA(k,lang);
 case"sv":return[ls(S.map(function(s){return s[0]}))+"\n\n"+u.ab,[]];
 case"price":return[t.p_h+"\n"+ls(S.map(function(s,i){return s[0]+": "+u.fr+" "+money(i)}))+"\n\n"+t.p_note,[]];
 case"svc":return[S[k][0]+"\n"+ls(S[k][1])+"\n\n"+u.fr+" "+money(k)+(k==7?"\n\n"+t.qa1:""),[{t:u.rq,r:k}]];
@@ -2202,5 +2204,5 @@ function lay(){var two=mq.matches,has=!!f.querySelector(".fq-c");f.classList.tog
  else if(!two&&has){d.forEach(function(x){f.appendChild(x)});[].forEach.call(f.querySelectorAll(".fq-c"),function(c){c.parentNode.removeChild(c)})}}
 lay();if(mq.addEventListener)mq.addEventListener("change",lay);else if(mq.addListener)mq.addListener(lay)})();
 </script>
-<script src="vx-devlog.js" defer></script></body>
+<script src="vx-devlog.js" defer></script><script src="vx-bot.js" defer></script></body>
 </html>
