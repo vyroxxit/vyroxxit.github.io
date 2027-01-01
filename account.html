@@ -341,14 +341,17 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <main id="app" hidden>
     <h1><span data-i="hi">مرحبًا،</span> <span id="hello"></span></h1>
     <div class="cidc" id="cidc"><span class="cid-l" data-i="ad_cid"></span><b id="cidv"></b><button type="button" class="mini" id="cidCp" data-i="ad_copy"></button><small data-i="ad_cidnote"></small></div>
+    <section class="vxtk" id="vxtk">
+      <div class="vxtk-m">
+        <h2 data-x="🎁 كل 5 طلبات مكتملة = خدمة مجانية|🎁 Every 5 completed requests = a free service|🎁 5 demandes terminées = un service offert|🎁 Cada 5 solicitudes completadas = un servicio gratis"></h2>
+        <div class="bar" hidden><i id="barFill" style="width:0"></i></div>
+        <div id="loyal" class="muted"></div>
+        <div id="offer" class="offer" hidden></div>
+      </div>
+      <div class="vxtk-s"><div class="vxtk-st" id="vxtkSt" dir="ltr"></div><a class="vxtk-b" href="request.html" data-x="ابدأ طلبًا جديدًا|Start a new request|Nouvelle demande|Nueva solicitud"></a></div>
+    </section>
     <div class="grid">
       <div>
-        <div class="card">
-          <h2 data-i="loy_h">🎁 نقاط الولاء</h2>
-          <div class="bar"><i id="barFill" style="width:0"></i></div>
-          <div id="loyal" class="muted"></div>
-          <div id="offer" class="offer" hidden></div>
-        </div>
         <div class="card" style="display:none">
           <h2 data-i="me_h">معلوماتي</h2>
           <label for="name" data-i="l_name">الاسم</label><input id="name" autocomplete="name">
@@ -1483,5 +1486,24 @@ const nl=(navigator.language||"ar").slice(0,2);
 setLang(sl&&T[sl]?sl:"en");
 </script>
 <script type="module" src="vx-profile.js"></script>
+<style>
+#app .grid{grid-template-columns:1fr}
+.vxtk{position:relative;display:grid;grid-template-columns:1fr auto;margin:14px 0;border-radius:26px;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:radial-gradient(420px 220px at 100% 20%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%),radial-gradient(380px 220px at 35% 40%,color-mix(in srgb,var(--hot,#d9482b) 12%,transparent),transparent 70%),var(--surface)}
+.vxtk::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--accent) 9%,transparent) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent) 1px,transparent 1px) 0 0/34px 34px;mask-image:radial-gradient(circle at 80% 40%,#000,transparent 70%)}
+.vxtk-m{position:relative;padding:30px 32px}.vxtk h2{margin:0 0 10px;font-size:clamp(21px,2.6vw,30px)}
+.vxtk-s{position:relative;display:grid;gap:16px;align-content:center;justify-items:center;padding:24px 28px;border-inline-start:2px dashed color-mix(in srgb,var(--hot,#d9482b) 60%,transparent);background:color-mix(in srgb,var(--line) 30%,transparent)}
+.vxtk-s::before,.vxtk-s::after{content:"";position:absolute;inset-inline-start:-17px;width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line))}.vxtk-s::before{top:-17px}.vxtk-s::after{bottom:-17px}
+.vxtk-st{display:flex;gap:10px}.vxtk-st i{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:19px;font-weight:800;border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);color:var(--muted)}
+.vxtk-st i.on{border-style:solid;background:var(--accent);color:var(--on-accent);box-shadow:0 0 16px -2px var(--accent)}.vxtk-st i.g{border-color:var(--hot,#d9482b);box-shadow:0 0 18px -4px var(--hot,#d9482b);animation:vxtk 2s ease-in-out infinite}@keyframes vxtk{50%{transform:scale(1.12)}}
+.vxtk-b{padding:14px 30px;border-radius:14px;font-weight:700;text-decoration:none;color:var(--on-accent);background:var(--accent);box-shadow:0 14px 24px -12px var(--accent)}
+@media(max-width:720px){.vxtk{grid-template-columns:1fr}.vxtk-s{border-inline-start:0;border-top:2px dashed var(--line)}.vxtk-s::before,.vxtk-s::after{display:none}.vxtk-st i{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.vxtk-st i{animation:none!important}}
+</style>
+<script>
+(function(){var h=document.documentElement,f=document.getElementById("barFill"),st=document.getElementById("vxtkSt");
+function stamps(){var n=Math.round((parseFloat(f.style.width)||0)/20),o="";for(var i=0;i<4;i++)o+=i<n?'<i class="on">✓</i>':"<i>"+(i+1)+"</i>";st.innerHTML=o+'<i class="g">🎁</i>'}
+function words(){var k=Math.max(0,["ar","en","fr","es"].indexOf(h.lang));document.querySelectorAll("#vxtk [data-x]").forEach(function(e){e.textContent=e.getAttribute("data-x").split("|")[k]})}
+new MutationObserver(stamps).observe(f,{attributes:true,attributeFilter:["style"]});new MutationObserver(words).observe(h,{attributes:true,attributeFilter:["lang"]});stamps();words()})();
+</script>
 </body>
 </html>
