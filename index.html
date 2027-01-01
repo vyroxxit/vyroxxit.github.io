@@ -973,7 +973,14 @@ if(!window.VX_PORTFOLIO){window.VX_PORTFOLIO=[
  k:{en:["Account recovery and session revocation","Malware removal and device clean-up","2FA, password manager and privacy review"],ar:["استعادة الحساب وإنهاء كل الجلسات المشبوهة","إزالة البرمجيات الخبيثة وتنظيف الجهاز","مصادقة ثنائية ومدير كلمات مرور ومراجعة الخصوصية"],fr:["Récupération du compte et révocation des sessions","Suppression de logiciels malveillants et nettoyage","2FA, gestionnaire de mots de passe et revue de confidentialité"],es:["Recuperación de la cuenta y cierre de sesiones","Eliminación de malware y limpieza del equipo","2FA, gestor de contraseñas y revisión de privacidad"]},
  r:{en:"Back in control, with protections that stay.",ar:"تستعيد السيطرة بحمايات تدوم.",fr:"Vous reprenez le contrôle, avec des protections durables.",es:"Recuperas el control, con protecciones duraderas."}}
 ];}</script>
-<script src="/vx-url.js" defer></script></head>
+<script src="/vx-url.js" defer></script><style>/* phones: the call-to-action card must fit the screen */
+@media(max-width:640px){
+.lo-pro.tp-cta{grid-template-columns:minmax(0,1fr)!important;padding:24px 20px}
+.lo-pro.tp-cta>*{min-width:0;max-width:100%;grid-column:1/-1}
+.lo-pro.tp-cta h2{font-size:21px;overflow-wrap:anywhere}
+.lo-pro.tp-cta .btn{width:100%;box-sizing:border-box;white-space:normal;height:auto;text-align:center;padding:14px 18px;line-height:1.5}
+}
+</style></head>
 <body>
 <div class="wrap">
   <header>
