@@ -34,6 +34,23 @@ var S=[
  d:["A contract generator that produces a clear service agreement as a PDF in four languages, with an automatic contract number and an internal register, built to formalize every job.","مولّد عقود ينتج عقد خدمة واضحاً بصيغة PDF بأربع لغات، برقم عقد تلقائي وسجل داخلي، صُمّم لتوثيق كل عمل.","Un générateur de contrats qui produit un accord de service clair en PDF en quatre langues, avec numéro automatique et registre interne, conçu pour formaliser chaque mission.","Un generador de contratos que crea un acuerdo de servicio claro en PDF en cuatro idiomas, con número automático y registro interno, pensado para formalizar cada trabajo."],
  l:["",""," ",""]}];
 var BD={live:["Live","يعمل فعليًا","En ligne","En producción"],int:["Internal tool","أداة داخلية","Outil interne","Herramienta interna"]};
+/* newer platforms. Texts: [en, ar, fr, es] */
+(function(){
+function mk(head,rows,pill){return '<div class="mk"><div class="mk-card"><div class="mk-h">'+head+'</div>'+rows.map(function(r){return '<div class="mk-f"><span>'+r[0]+'</span><em>'+r[1]+'</em></div>'}).join("")+'<span class="mk-pill">'+pill+'</span></div></div>'}
+var N=[
+["vxaccess","#8B5CF6","","int",["Access codes","Permits","Audit log"],["Access Hub","مركز الوصول","Centre d’accès","Centro de accesos"],
+["Opens, restricts or locks each platform, issues activation codes and handles access requests.","يفتح كل منصة أو يقيّدها أو يقفلها، وينشئ أكواد التفعيل ويعالج طلبات الوصول.","Ouvre, restreint ou verrouille chaque plateforme, crée des codes et traite les demandes.","Abre, restringe o bloquea cada plataforma, genera códigos y gestiona solicitudes."],
+mk("Access Hub",[["Academy","open"],["Arsenal","permit"],["Range","locked"]],"CODES")],
+["vxcert","#D9900F","certificate.html","live",["Verification","Unique ID","PDF"],["Certificates and verification","الشهادات والتحقق منها","Certificats et vérification","Certificados y verificación"],
+["A certificate studio with a public page where anyone can check that a certificate is genuine.","استوديو لإصدار الشهادات مع صفحة عامة يتحقق منها أي شخص من صحة الشهادة.","Un studio de certificats avec une page publique pour vérifier leur authenticité.","Un estudio de certificados con una página pública para comprobar su autenticidad."],
+mk("Certificate",[["ID","VX-C-••••"],["Status","✓ valid"]],"VERIFIED")],
+["vxcontrol","#2F9BD9","","int",["Scheduling","Roles","Firebase rules"],["Control Center and staff roles","مركز التحكم وصلاحيات الموظفين","Centre de contrôle et rôles","Centro de control y roles"],
+["One back office to pause or schedule the site, post announcements and grant each staff member precise permissions.","لوحة واحدة لإيقاف الموقع أو جدولته ونشر الإعلانات ومنح كل موظف صلاحيات دقيقة.","Un back-office pour suspendre ou planifier le site, publier des annonces et attribuer des droits précis.","Un panel para pausar o programar el sitio, publicar avisos y asignar permisos precisos."],
+mk("Control Center",[["Site","● live"],["Staff","roles"],["Schedule","22:00"]],"SERVER RULES")]];
+N.forEach(function(n){MK[n[0]]=n[8];S.push({id:n[0],c:n[1],link:n[2],badge:n[3],tags:n[4],t:n[5],d:n[6],l:n[2]?["Open the platform","افتح المنصة","Ouvrir la plateforme","Abrir la plataforma"]:["","","",""]})});
+})();
+/* one distinct colour per card */
+S.forEach(function(x,i){x.c=["#0F8B8D","#E4483B","#8B5CF6","#E09A12","#3B7DD8","#1C9B63","#D9487E","#64748B","#0E93B8","#B45309"][i%10]});
 window.__vxSysKit={MK:MK,M:M,s:s};
 var LI={en:0,ar:1,fr:2,es:3},lang=document.documentElement.lang||"en",built=false,ups=[];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -94,7 +111,7 @@ function mount(){
  sec=document.createElement("section");sec.id="platforms";sec.className="sx";
  var d=document.createElement("div"),t=document.createElement("div"),ic2=document.createElement("span");d.className="dh";ic2.className="di";ic2.textContent="🏗️";h2=document.createElement("h2");pp=document.createElement("p");t.appendChild(h2);t.appendChild(pp);d.appendChild(ic2);d.appendChild(t);sec.appendChild(d);sec.appendChild(window.__vxPlHost);
  ar.parentNode.insertBefore(sec,ar);
- navA=document.createElement("a");navA.href="#platforms";navA.dataset.s="platforms";navS=document.createElement("span");navA.appendChild(navS);var b=document.createElement("b");b.textContent="4";navA.appendChild(b);
+ navA=document.createElement("a");navA.href="#platforms";navA.dataset.s="platforms";navS=document.createElement("span");navA.appendChild(navS);var b=document.createElement("b");b.textContent=window.__vxPlHost.children.length;navA.appendChild(b);
  qn.insertBefore(navA,qn.children[1]||null);
  if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)[].forEach.call(qn.children,function(a){a.classList.toggle("on",a.dataset.s===e.target.id)})})},{rootMargin:"-35% 0px -55% 0px"}).observe(sec)}
  return true}
